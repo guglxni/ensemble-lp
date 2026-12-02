@@ -20,7 +20,7 @@ jobs:
   protocol:
     name: Protocol (Forge)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: foundry-rs/foundry-toolchain@v1
@@ -36,15 +36,30 @@ jobs:
           git -C lib/forge-std checkout --detach "$FORGE_STD_SHA"
           test "$(git -C lib/v4-core rev-parse HEAD)" = "$V4_CORE_SHA"
           test "$(git -C lib/forge-std rev-parse HEAD)" = "$FORGE_STD_SHA"
-      - name: Build (with contract sizes)
-        working-directory: protocol
-        run: forge build --sizes
       - name: Format check
         working-directory: protocol
         run: forge fmt --check
+      # The default profile compiles with via-IR. Compiling the whole project (src + 40 test files) in one solc invocation
+      # peaks at ~6.4 GB RSS and runs single-threaded for 5+ minutes even on a fast machine. Private-repo `ubuntu-latest`
+      # runners have 2 vCPU / 7 GB, so the runner was killed ("received a shutdown signal", exit 143) about 10 minutes
+      # into `forge build --sizes`. Compile in smaller sparse units instead: production sources first (this is the
+      # EIP-170 contract-size gate), then the test files in batches of four (each batch peaks at roughly 2-3 GB).
+      - name: Build production contracts (with contract sizes)
+        working-directory: protocol
+        run: forge build --sizes --skip test --skip script
       - name: Test
         working-directory: protocol
-        run: forge test
+        run: |
+          # forge only compiles the matched test files and their imports (sparse mode); artifacts accumulate in cache/out.
+          mapfile -t files < <(find test -name '*.t.sol' | sort)
+          batch=4
+          for ((i = 0; i < ${#files[@]}; i += batch)); do
+            group=("${files[@]:i:batch}")
+            glob="{$(IFS=,; echo "${group[*]}")}"
+            echo "::group::forge test ${group[*]}"
+            forge test --match-path "$glob"
+            echo "::endgroup::"
+          done
 
   python-tools:
     name: Evidence and documentation tooling
