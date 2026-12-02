@@ -2,6 +2,8 @@
 
 Start with the [root README](../README.md) for the project overview, then use this page to find the right deep dive.
 
+**Hookathon project ID: `HK-UHI11-1317`** · UHI11 · Active Management and Curation
+
 ## Understand the protocol
 
 | Document | Read it for |
@@ -12,7 +14,8 @@ Start with the [root README](../README.md) for the project overview, then use th
 | [`CONTRACTS.md`](CONTRACTS.md) | Contract interfaces, events, errors and invariants |
 | [`ALLOCATION.md`](ALLOCATION.md) | Deterministic five-range planner and the integer lambda search |
 | [`DECISIONS.md`](DECISIONS.md) | Design decisions and what was rejected |
-| [`RESEARCH-FOUNDATIONS.md`](RESEARCH-FOUNDATIONS.md) | Papers and sources mapped to formulas, contracts and tests |
+| [`RESEARCH-FOUNDATIONS.md`](RESEARCH-FOUNDATIONS.md) | Papers and sources mapped to formulas, contracts and tests; the [README research section](../README.md#research-foundations-the-papers-behind-ensemblelp) is the readable summary |
+| [`RESEARCH-LINK-CHECK.md`](RESEARCH-LINK-CHECK.md) | Generated record: every research URL, HTTP status and title match |
 | [`../SECURITY.md`](../SECURITY.md) | Threat model, trust boundaries and non-claims |
 
 ## Run and verify
