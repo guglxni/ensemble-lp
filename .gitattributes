@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+# Retained evidence and generated captures should not dominate language statistics or diffs.
+demo/**                         linguist-generated=true
+verification/**/*.json          linguist-generated=true
+research/**                     linguist-documentation=true
+research/**/*.json              linguist-generated=true
+assets/**                       linguist-generated=true
+frontend/src/**/*.js            linguist-generated=true
+frontend/src/**/*.d.ts          linguist-generated=true

@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a reproducible protocol, runner, backend or frontend defect
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include private keys, mnemonics, tokens, `.env` values, RPC credentials or raw secret-scan matches.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Protocol / Solidity
+        - Core demo
+        - Integrated Vault demo
+        - Synthetic backend
+        - Synthetic frontend
+        - Documentation / evidence
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Name the binding requirement or invariant when possible.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the observed error class and evidence state. Redact sensitive values.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Exact working directory, commands, tool versions and minimal input.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and scope
+      description: Link retained logs or test identities. State whether this is synthetic, local Forge, owned Anvil, fresh replay or another layer.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: This report contains no credentials, wallet material or unredacted secret-scan candidates.
+          required: true

@@ -1,0 +1,42 @@
+name: Design or feature proposal
+description: Propose a scoped change with measurable acceptance and evidence boundaries
+title: "[Proposal] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user or protocol behavior is missing? Avoid promotional or performance claims.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Name actors, inputs, units, state transitions, failure behavior and affected files.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance tests
+      description: Include positive behavior, negative controls and the required real integration layer.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Dependencies, security and licensing
+      description: List new pins, external services, credentials, authority or license questions. Write "none" only if checked.
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Review policy
+      options:
+        - label: I understand that behavior changes need independent specification review followed by quality/security review.
+          required: true
+        - label: This proposal does not request public visibility, deployment, organizer contact or submission implicitly.
+          required: true

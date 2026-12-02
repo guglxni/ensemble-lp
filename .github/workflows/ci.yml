@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  V4_CORE_SHA: bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6
+  FORGE_STD_SHA: 15b2df92a05d4d2f76a06653872fefb287e0e01c
+
+jobs:
+  protocol:
+    name: Protocol (Forge)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.0
+      - name: Bootstrap pinned dependencies
+        working-directory: protocol
+        run: |
+          git clone https://github.com/Uniswap/v4-core lib/v4-core
+          git -C lib/v4-core checkout --detach "$V4_CORE_SHA"
+          git -C lib/v4-core submodule update --init --recursive
+          git clone https://github.com/foundry-rs/forge-std lib/forge-std
+          git -C lib/forge-std checkout --detach "$FORGE_STD_SHA"
+          test "$(git -C lib/v4-core rev-parse HEAD)" = "$V4_CORE_SHA"
+          test "$(git -C lib/forge-std rev-parse HEAD)" = "$FORGE_STD_SHA"
+      - name: Build (with contract sizes)
+        working-directory: protocol
+        run: forge build --sizes
+      - name: Test
+        working-directory: protocol
+        run: forge test
+
+  python-tools:
+    name: Evidence and documentation tooling
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Helper tests
+        run: python3 -m unittest discover -s tools/tests -v
+      - name: Testnet lane runner tests
+        run: python3 -m unittest tools.testnet_live.test_lane -v
+      - name: Documentation link and fixture audit (informational)
+        # Raw third-party research captures contain site-root-relative links that are classified incrementally in
+        # research/artifact-origins.json. Findings are reported but do not gate merges until that backlog is cleared.
+        continue-on-error: true
+        run: python3 tools/audit_docs.py --workspace
+
+  backend:
+    name: Backend (FastAPI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.lock.txt
+      - run: pip install -r backend/requirements.lock.txt
+      - run: python -m pytest backend/tests -q
+
+  frontend:
+    name: Frontend (React)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run typecheck
+      - run: npm --prefix frontend run test -- --run
+      - run: npm --prefix frontend run build

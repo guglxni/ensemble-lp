@@ -1,0 +1,77 @@
+# Credentials and local signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+**/private/
+**/keystores/
+
+# Python, Node and test state
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.benchmarks/
+.coverage
+node_modules/
+
+# Build output and transient files
+/protocol/out/
+/protocol/cache/
+/protocol/broadcast/
+/frontend/dist/
+/frontend/.next/
+coverage/
+foundry-cache/
+reth-cache/
+.DS_Store
+*.tmp
+*.swp
+
+# Nested dependency and reference checkouts are bootstrapped separately.
+# Keeping them out prevents accidental gitlinks and preserves their own Git metadata.
+/protocol/lib/
+/research/uniswap-stack/notes/v4-core/
+/research/uniswap-stack/notes/v4-periphery/
+/research/uniswap-stack/notes/v4-template/
+/research/uniswap-stack/notes/universal-router/
+
+# Per-case scratch output of the evidence-mutation driver (hundreds of MB; the summary report is retained).
+/demo/vault/mutations/
+
+# Packaged duplicate of the documentation tree; the canonical files live at their repository paths.
+/ensemble-lp-documentation-pack/
+
+# Fork rehearsals and per-run scratch state are reproducible; only live evidence is retained.
+/deployments/*/fork-rehearsal/
+/deployments/*/live/state.json
+
+# Raw or private research material is not part of the curated source tree.
+artifacts/
+anon-evidence/
+/research/*/raw-private/
+/research/*/captures/
+/research/research-tradfi/primary-texts/
+/research/reuse-toolchain/evidence/
+/research/integrator/official-api/
+/research/ethglobal-winners/*.json
+!/research/ethglobal-winners/SOURCES.json
+!/research/ethglobal-winners/CITATION_LEDGER.json
+
+# Replay-required demo artifacts are evidence, not disposable build output.
+!demo/local/artifacts/
+!demo/local/artifacts/**
+!demo/local/broadcast/
+!demo/local/broadcast/**
+!demo/vault/artifacts/
+!demo/vault/artifacts/**
+!demo/vault-replay/artifacts/
+!demo/vault-replay/artifacts/**
+
+# Candidate matches may remain in this raw local report despite --redact.
+/verification/gitleaks.json

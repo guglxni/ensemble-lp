@@ -1,0 +1,7 @@
+# Default owner for everything; protocol and evidence changes always need review.
+*                       @guglxni
+/protocol/src/          @guglxni
+/protocol/script/       @guglxni
+/tools/testnet_live/    @guglxni
+/verification/          @guglxni
+/demo/                  @guglxni
