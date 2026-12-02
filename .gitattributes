@@ -1,4 +1,9 @@
+# Source is normalised to LF; retained evidence and captures are stored byte-for-byte because reviews bind their hashes.
 * text=auto eol=lf
+verification/** -text
+research/** -text
+demo/** -text
+deployments/** -text
 *.png binary
 # Retained evidence and generated captures should not dominate language statistics or diffs.
 demo/**                         linguist-generated=true
