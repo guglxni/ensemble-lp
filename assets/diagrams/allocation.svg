@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">EnsembleLP deterministic five-range allocation</title>
+  <desc id="desc">Five ordered occupancy targets pass through grid validation, exact probes, integer lambda fitting and whole-plan verification before one atomic router application. Any failure prevents mutation and observation.</desc>
+  <defs><pattern id="alloc-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2c3934" opacity=".35"/></pattern><marker id="alloc-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#718078"/></marker><style>.t{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.m{font-family:'IBM Plex Mono',SFMono-Regular,Consolas,monospace}.box{fill:#131917;stroke:#2c3934;stroke-width:2}.name{fill:#edf3eb;font-size:20px;font-weight:600}.sub{fill:#a0aea5;font-size:14px}.link{fill:none;stroke:#718078;stroke-width:2;marker-end:url(#alloc-arrow)}</style></defs>
+  <rect width="1600" height="1000" fill="#0d1110"/><rect width="1600" height="1000" fill="url(#alloc-grid)"/>
+  <text x="64" y="70" class="t" fill="#edf3eb" font-size="36" font-weight="650">Probability mass is a target, not a token amount.</text><text x="64" y="104" class="t" fill="#a0aea5" font-size="17">Pinned v4 amount functions, current tick, token decimals, balances and reserves decide feasibility.</text>
+  <g id="allocation-bins">
+    <rect class="box" x="64" y="160" width="500" height="640" rx="18"/>
+    <text x="96" y="204" class="m" fill="#718078" font-size="14" letter-spacing="2">ORDERED FIVE-BIN GRID</text>
+    <g id="alloc-bin-0"><rect x="96" y="238" width="436" height="88" rx="12" fill="#1a1824" stroke="#c2b2ff"/><text x="120" y="274" class="t name">0 · far-below</text><text x="120" y="302" class="m sub">[aligned MIN, ref − 3h)</text></g>
+    <g id="alloc-bin-1"><rect x="96" y="342" width="436" height="88" rx="12" fill="#142125" stroke="#79d9e7"/><text x="120" y="378" class="t name">1 · below</text><text x="120" y="406" class="m sub">[ref − 3h, ref − h)</text></g>
+    <g id="alloc-bin-2"><rect x="96" y="446" width="436" height="88" rx="12" fill="#1a2219" stroke="#c8f36a"/><text x="120" y="482" class="t name">2 · center</text><text x="120" y="510" class="m sub">[ref − h, ref + h)</text></g>
+    <g id="alloc-bin-3"><rect x="96" y="550" width="436" height="88" rx="12" fill="#142125" stroke="#79d9e7"/><text x="120" y="586" class="t name">3 · above</text><text x="120" y="614" class="m sub">[ref + h, ref + 3h)</text></g>
+    <g id="alloc-bin-4"><rect x="96" y="654" width="436" height="88" rx="12" fill="#1a1824" stroke="#c2b2ff"/><text x="120" y="690" class="t name">4 · far-above</text><text x="120" y="718" class="m sub">[ref + 3h, aligned MAX)</text></g>
+  </g>
+  <g id="allocation-links">
+    <path id="alloc-grid-normalize" data-from="allocation-bins" data-to="step-normalize" class="link" d="M564 300H640"/>
+    <path id="alloc-normalize-probe" data-from="step-normalize" data-to="step-probe" class="link" d="M900 300H960"/>
+    <path id="alloc-probe-fit" data-from="step-probe" data-to="step-fit" class="link" d="M1220 300H1280"/>
+    <path id="alloc-fit-verify" data-from="step-fit" data-to="step-verify" class="link" d="M1400 360V500"/>
+    <path id="alloc-verify-apply" data-from="step-verify" data-to="step-apply" class="link" d="M1280 560H1220"/>
+    <path id="alloc-apply-evidence" data-from="step-apply" data-to="step-evidence" class="link" d="M960 560H900"/>
+  </g>
+  <g id="step-normalize"><rect class="box" x="640" y="240" width="260" height="120" rx="14"/><text x="664" y="280" class="t name">1 · Normalize cohort</text><text x="664" y="310" class="t sub">Valid reveals only</text><text x="664" y="334" class="m sub">Σ q̄Wad = 1e18</text></g>
+  <g id="step-probe"><rect class="box" x="960" y="240" width="260" height="120" rx="14"/><text x="984" y="280" class="t name">2 · Probe each range</text><text x="984" y="310" class="t sub">Pinned amount adapter</text><text x="984" y="334" class="t sub">One whole quote unit</text></g>
+  <g id="step-fit"><rect class="box" x="1280" y="240" width="240" height="120" rx="14"/><text x="1304" y="280" class="t name">3 · Fit integer λ</text><text x="1304" y="310" class="t sub">Finite binary search</text><text x="1304" y="334" class="t sub">Net token budgets</text></g>
+  <g id="step-verify"><rect class="box" x="1280" y="500" width="240" height="120" rx="14"/><text x="1304" y="540" class="t name">4 · Verify plan</text><text x="1304" y="570" class="t sub">Every row + residual</text><text x="1304" y="594" class="t sub">Source + reserve identity</text></g>
+  <g id="step-apply"><rect x="960" y="500" width="260" height="120" rx="14" fill="#1a2219" stroke="#c8f36a" stroke-width="2"/><text x="984" y="540" class="t name">5 · Apply atomically</text><text x="984" y="570" class="t sub">Router-owned v4 positions</text><text x="984" y="594" class="t sub">Unlock · settle · take</text></g>
+  <g id="step-evidence"><rect class="box" x="640" y="500" width="260" height="120" rx="14"/><text x="664" y="540" class="t name">6 · Bind evidence</text><text x="664" y="570" class="t sub">Active position set hash</text><text x="664" y="594" class="t sub">Allocation evidence hash</text></g>
+  <g id="allocation-formula"><rect class="box" x="640" y="680" width="880" height="120" rx="14"/><text x="672" y="726" class="m" fill="#c8f36a" font-size="20">Lᵢ(λ) = floor(LProbeᵢ · λWad · qWadᵢ / 1e36)</text><text x="672" y="762" class="t sub">Maximal means maximal integer λ in the proven finite domain, not a continuous or economic optimum.</text></g>
+  <g id="allocation-reject"><rect x="640" y="836" width="880" height="88" rx="14" fill="#241817" stroke="#75413d" stroke-width="2"/><text x="672" y="874" class="t" fill="#ff9c91" font-size="19" font-weight="600">Fail closed</text><text x="672" y="902" class="t sub">Bad geometry, marks, probes, balances or proofs → no mutation, no observation origin.</text></g>
+  <path id="alloc-any-reject" data-from="step-verify" data-to="allocation-reject" class="link" d="M1520 620V880"/>
+</svg>

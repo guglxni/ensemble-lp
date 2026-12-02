@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">EnsembleLP social preview</title>
+  <desc id="desc">Dark green social card with the five-bin EnsembleLP mark, the words Forecast the time, Inspect the liquidity, and Uniswap v4, commit reveal and local evidence labels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06110E"/><stop offset="1" stop-color="#0A1E17"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(1010 180) rotate(135) scale(650 560)"><stop stop-color="#B8F34A" stop-opacity=".16"/><stop offset="1" stop-color="#B8F34A" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#B8F34A" stroke-opacity=".055"/></pattern>
+    <linearGradient id="bin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#B8F34A"/><stop offset="1" stop-color="#5D9E35"/></linearGradient>
+  </defs>
+  <rect width="1280" height="640" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#grid)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#glow)"/>
+  <g transform="translate(82 190)">
+    <rect width="220" height="220" rx="48" fill="#0D1F19" stroke="#31523B" stroke-width="3"/>
+    <g transform="translate(32 32)">
+      <rect x="0" y="64" width="20" height="60" rx="7" fill="#2E8B57"/>
+      <rect x="32" y="36" width="20" height="88" rx="7" fill="#62D9B5"/>
+      <rect x="64" y="0" width="20" height="124" rx="7" fill="url(#bin)"/>
+      <rect x="96" y="44" width="20" height="80" rx="7" fill="#62D9B5"/>
+      <rect x="128" y="78" width="20" height="46" rx="7" fill="#2E8B57"/>
+      <path d="M-8 140H156" stroke="#7A8B80" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="74" cy="140" r="6" fill="#B8F34A"/>
+    </g>
+  </g>
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="370" y="250" fill="#F1F5F0" font-size="68" font-weight="700" letter-spacing="-2">EnsembleLP</text>
+    <text x="374" y="310" fill="#B8F34A" font-size="32" font-weight="500">Forecast the time. Inspect the liquidity.</text>
+    <text x="374" y="370" fill="#B7C5BA" font-size="23">Forecast-weighted Uniswap v4 liquidity</text>
+    <g font-size="18" font-weight="500">
+      <rect x="374" y="420" width="142" height="44" rx="22" fill="#10271E" stroke="#31523B"/>
+      <text x="445" y="449" fill="#DDE8DE" text-anchor="middle">Uniswap v4</text>
+      <rect x="532" y="420" width="166" height="44" rx="22" fill="#10271E" stroke="#31523B"/>
+      <text x="615" y="449" fill="#DDE8DE" text-anchor="middle">Commit / reveal</text>
+      <rect x="714" y="420" width="156" height="44" rx="22" fill="#10271E" stroke="#31523B"/>
+      <text x="792" y="449" fill="#DDE8DE" text-anchor="middle">Local evidence</text>
+    </g>
+  </g>
+  <path d="M80 548H1200" stroke="#31523B"/>
+  <text x="82" y="588" fill="#7A8B80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">DECIDE  →  APPLY  →  LEARN  →  INSPECT</text>
+  <text x="1198" y="588" fill="#7A8B80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" text-anchor="end">FIVE BINS · ONE INSPECTABLE PLAN</text>
+</svg>

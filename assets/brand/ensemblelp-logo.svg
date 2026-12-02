@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">EnsembleLP five-bin mark</title>
+  <desc id="desc">Five rounded vertical bins gather around a lime center on a dark green field.</desc>
+  <defs>
+    <pattern id="logo-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2c3934" stroke-width="1" opacity=".45"/></pattern>
+    <linearGradient id="logo-center" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8fa96"/><stop offset="1" stop-color="#c8f36a"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#0d1110" stroke="#2c3934" stroke-width="4"/>
+  <rect x="12" y="12" width="488" height="488" rx="108" fill="url(#logo-grid)"/>
+  <g id="ensemble-bins">
+    <rect id="bin-far-below" x="94" y="218" width="48" height="112" rx="18" fill="#c2b2ff"/>
+    <rect id="bin-below" x="162" y="174" width="48" height="156" rx="18" fill="#79d9e7"/>
+    <rect id="bin-center" x="230" y="102" width="52" height="228" rx="19" fill="url(#logo-center)"/>
+    <rect id="bin-above" x="302" y="174" width="48" height="156" rx="18" fill="#79d9e7"/>
+    <rect id="bin-far-above" x="370" y="218" width="48" height="112" rx="18" fill="#c2b2ff"/>
+  </g>
+  <path id="ensemble-baseline" d="M86 366H426" stroke="#718078" stroke-width="4" stroke-linecap="round"/>
+  <path d="M116 366v16m70-16v16m70-16v16m70-16v16m70-16v16" stroke="#718078" stroke-width="4" stroke-linecap="round"/>
+  <circle id="ensemble-origin" cx="256" cy="366" r="9" fill="#edf3eb"/>
+</svg>

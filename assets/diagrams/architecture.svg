@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">EnsembleLP system architecture</title>
+  <desc id="desc">Curator forecasts enter commit and reveal, aggregation and deterministic allocation drive a router and Uniswap v4 PoolManager, swaps feed occupancy and scoring, vault accounting remains separate, and local evidence supports offline verification and fresh replay.</desc>
+  <defs>
+    <pattern id="arch-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2c3934" stroke-width="1" opacity=".38"/></pattern>
+    <marker id="arch-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 3L0 6Z" fill="#718078"/></marker>
+    <marker id="arch-arrow-signal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 3L0 6Z" fill="#c8f36a"/></marker>
+    <style>.t{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.m{font-family:'IBM Plex Mono',SFMono-Regular,Consolas,monospace}.node{fill:#131917;stroke:#2c3934;stroke-width:2}.name{fill:#edf3eb;font-size:20px;font-weight:600}.sub{fill:#a0aea5;font-size:14px}.lane{fill:#718078;font-size:14px;letter-spacing:2px}.link{fill:none;stroke:#718078;stroke-width:2;marker-end:url(#arch-arrow)}.signal{stroke:#c8f36a;marker-end:url(#arch-arrow-signal)}</style>
+  </defs>
+  <rect width="1600" height="1000" fill="#0d1110"/><rect width="1600" height="1000" fill="url(#arch-grid)"/>
+  <text x="64" y="68" class="t" fill="#edf3eb" font-size="36" font-weight="650" letter-spacing="-1">One forecast loop. Separate evidence planes.</text>
+  <text x="64" y="102" class="t" fill="#a0aea5" font-size="17">Protocol source is local; the integrated Vault/direct-exit demo remains under final independent review.</text>
+  <g id="lane-decide"><rect x="48" y="140" width="1504" height="230" rx="20" fill="#131917" fill-opacity=".62" stroke="#2c3934"/><text x="72" y="174" class="m lane">DECIDE / LEARN</text></g>
+  <g id="lane-command"><rect x="48" y="394" width="1504" height="250" rx="20" fill="#131917" fill-opacity=".62" stroke="#2c3934"/><text x="72" y="428" class="m lane">COMMAND / INSPECT</text></g>
+  <g id="lane-evidence"><rect x="48" y="668" width="1504" height="250" rx="20" fill="#131917" fill-opacity=".62" stroke="#2c3934"/><text x="72" y="702" class="m lane">EVIDENCE / REPLAY</text></g>
+  <g id="links-decide">
+    <path id="link-forecast-commit" data-from="node-forecasts" data-to="node-commit" class="link" d="M280 260H340"/>
+    <path id="link-commit-aggregate" data-from="node-commit" data-to="node-aggregate" class="link" d="M580 260H640"/>
+    <path id="link-aggregate-plan" data-from="node-aggregate" data-to="node-plan" class="link signal" d="M880 260H940"/>
+    <path id="link-plan-router" data-from="node-plan" data-to="node-router" class="link signal" d="M1060 320V454"/>
+  </g>
+  <g id="links-command">
+    <path id="link-router-manager" data-from="node-router" data-to="node-manager" class="link signal" d="M1180 520H1240"/>
+    <path id="link-manager-hook" data-from="node-manager" data-to="node-hook" class="link" d="M1360 570V610H820V570"/>
+    <path id="link-vault-router" data-from="node-vault" data-to="node-router" class="link" d="M340 520H940"/>
+  </g>
+  <g id="links-evidence">
+    <path id="link-protocol-capture" data-from="node-manager" data-to="node-capture" class="link" d="M1360 570V740H1240"/>
+    <path id="link-capture-verify" data-from="node-capture" data-to="node-verify" class="link" d="M1000 790H940"/>
+    <path id="link-verify-replay" data-from="node-verify" data-to="node-replay" class="link signal" d="M700 790H640"/>
+    <path id="link-replay-report" data-from="node-replay" data-to="node-report" class="link" d="M400 790H340"/>
+  </g>
+  <g id="node-forecasts"><rect class="node" x="80" y="204" width="200" height="112" rx="12"/><text x="104" y="242" class="t name">Curator forecasts</text><text x="104" y="270" class="t sub">Five positive WAD bins</text><text x="104" y="292" class="t sub">Private q + salt until reveal</text></g>
+  <g id="node-commit"><rect class="node" x="340" y="204" width="240" height="112" rx="12"/><text x="364" y="242" class="t name">EnsembleHook</text><text x="364" y="270" class="t sub">Commit / reveal / phase clock</text><text x="364" y="292" class="t sub">Pool, epoch, grid, roster domain</text></g>
+  <g id="node-aggregate"><rect class="node" x="640" y="204" width="240" height="112" rx="12"/><text x="664" y="242" class="t name">Valid-cohort aggregate</text><text x="664" y="270" class="t sub">ForecastValidation</text><text x="664" y="292" class="t sub">Exact WAD apportionment</text></g>
+  <g id="node-plan"><rect class="node" x="940" y="204" width="240" height="112" rx="12"/><text x="964" y="242" class="t name">Deterministic plan</text><text x="964" y="270" class="t sub">AllocationMath · K ≤ 5</text><text x="964" y="292" class="t sub">Probes · integer λ · plan proof</text></g>
+  <g id="node-score-visible"><rect class="node" x="1200" y="204" width="280" height="112" rx="12"/><text x="1224" y="242" class="t name">EnsembleScoring</text><text x="1224" y="270" class="t sub">Relative log score · bounded update</text><text x="1224" y="292" class="t sub">Missing scores stay unavailable</text></g>
+  <path id="link-hook-scoring" data-from="node-hook" data-to="node-score-visible" class="link" d="M820 500H900V350H1340V316"/>
+  <path id="link-scoring-next" data-from="node-score-visible" data-to="node-aggregate" class="link" stroke-dasharray="6 6" d="M1200 230H880"/>
+  <g id="node-vault"><rect class="node" x="100" y="464" width="240" height="112" rx="12"/><text x="124" y="502" class="t name">EnsembleVault</text><text x="124" y="530" class="t sub">Two-token shares / inventory</text><text x="124" y="552" class="t sub">Deposit, partial and full exit</text></g>
+  <g id="node-hook"><rect class="node" x="580" y="464" width="240" height="112" rx="12"/><text x="604" y="502" class="t name">afterSwap observer</text><text x="604" y="530" class="t sub">Previous tick owns elapsed time</text><text x="604" y="552" class="t sub">Flush once to exclusive end</text></g>
+  <g id="node-router"><rect x="940" y="454" width="240" height="132" rx="12" fill="#1a2219" stroke="#c8f36a" stroke-width="2"/><text x="964" y="502" class="t name">EnsembleRouter</text><text x="964" y="530" class="t sub">Direct core position owner</text><text x="964" y="552" class="t sub">Unlock · settle · take · collect</text></g>
+  <g id="node-manager"><rect x="1240" y="454" width="240" height="132" rx="12" fill="#1a2219" stroke="#c8f36a" stroke-width="2"/><text x="1264" y="502" class="t name">Uniswap v4 core</text><text x="1264" y="530" class="t sub">PoolManager · static-fee pool</text><text x="1264" y="552" class="t sub">Pinned source · real local swaps</text></g>
+  <g id="node-capture"><rect class="node" x="1000" y="734" width="240" height="112" rx="12"/><text x="1024" y="772" class="t name">Captured local run</text><text x="1024" y="800" class="t sub">Receipts · logs · readbacks</text><text x="1024" y="822" class="t sub">Runtime code · artifact hashes</text></g>
+  <g id="node-verify"><rect class="node" x="700" y="734" width="240" height="112" rx="12"/><text x="724" y="772" class="t name">Offline verify</text><text x="724" y="800" class="t sub">Internal consistency</text><text x="724" y="822" class="t sub">No chain process started</text></g>
+  <g id="node-replay"><rect class="node" x="400" y="734" width="240" height="112" rx="12"/><text x="424" y="772" class="t name">Fresh replay</text><text x="424" y="800" class="t sub">Separate owned Anvil</text><text x="424" y="822" class="t sub">Raw chain authentication</text></g>
+  <g id="node-report"><rect class="node" x="100" y="734" width="240" height="112" rx="12"/><text x="124" y="772" class="t name">Evidence report</text><text x="124" y="800" class="t sub">Run / replay / mutations</text><text x="124" y="822" class="t sub">Review status stays explicit</text></g>
+  <text x="64" y="962" class="m" fill="#718078" font-size="14">BOUNDARY: local execution ≠ testnet deployment ≠ production security ≠ economic improvement.</text>
+</svg>

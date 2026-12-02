@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">EnsembleLP forecast and epoch lifecycle</title>
+  <desc id="desc">The lifecycle moves from idle through commit, reveal, cohort lock, allocation application, active observation, closing and finalization. Missing forecasts and failed allocation do not create scores or observation.</desc>
+  <defs><pattern id="life-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2c3934" opacity=".35"/></pattern><marker id="life-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#718078"/></marker><style>.t{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.m{font-family:'IBM Plex Mono',SFMono-Regular,Consolas,monospace}.phase{fill:#131917;stroke:#2c3934;stroke-width:2}.active{fill:#1a2219;stroke:#c8f36a}.label{fill:#edf3eb;font-size:21px;font-weight:600}.sub{fill:#a0aea5;font-size:14px}.link{fill:none;stroke:#718078;stroke-width:2;marker-end:url(#life-arrow)}</style></defs>
+  <rect width="1600" height="900" fill="#0d1110"/><rect width="1600" height="900" fill="url(#life-grid)"/>
+  <text x="64" y="72" class="t" fill="#edf3eb" font-size="36" font-weight="650">Forecast before outcome. Observe only after application.</text>
+  <text x="64" y="106" class="t" fill="#a0aea5" font-size="17">The grid, roster, pool and epoch are fixed before the future occupancy window begins.</text>
+  <g id="lifecycle-links">
+    <path id="life-idle-commit" data-from="phase-idle" data-to="phase-commit" class="link" d="M230 300H280"/>
+    <path id="life-commit-reveal" data-from="phase-commit" data-to="phase-reveal" class="link" d="M450 300H500"/>
+    <path id="life-reveal-lock" data-from="phase-reveal" data-to="phase-lock" class="link" d="M670 300H720"/>
+    <path id="life-lock-apply" data-from="phase-lock" data-to="phase-apply" class="link" d="M890 300H940"/>
+    <path id="life-apply-active" data-from="phase-apply" data-to="phase-active" class="link" d="M1110 300H1160"/>
+    <path id="life-active-close" data-from="phase-active" data-to="phase-close" class="link" d="M1330 300H1380"/>
+    <path id="life-close-final" data-from="phase-close" data-to="phase-final" class="link" d="M1440 360V460H1280"/>
+    <path id="life-final-next" data-from="phase-final" data-to="phase-idle" class="link" stroke-dasharray="7 7" d="M1160 520H170V360"/>
+  </g>
+  <g id="phase-idle"><rect class="phase" x="80" y="240" width="150" height="120" rx="14"/><text x="105" y="282" class="t label">IDLE</text><text x="105" y="312" class="t sub">Open epoch</text><text x="105" y="334" class="t sub">Fix grid + config</text></g>
+  <g id="phase-commit"><rect class="phase" x="280" y="240" width="170" height="120" rx="14"/><text x="305" y="282" class="t label">COMMIT</text><text x="305" y="312" class="t sub">Hash q + salt</text><text x="305" y="334" class="t sub">Bind full domain</text></g>
+  <g id="phase-reveal"><rect class="phase" x="500" y="240" width="170" height="120" rx="14"/><text x="525" y="282" class="t label">REVEAL</text><text x="525" y="312" class="t sub">Validate exact q</text><text x="525" y="334" class="t sub">Before cutoff</text></g>
+  <g id="phase-lock"><rect class="phase" x="720" y="240" width="170" height="120" rx="14"/><text x="745" y="282" class="t label">LOCK</text><text x="745" y="312" class="t sub">Freeze valid set</text><text x="745" y="334" class="t sub">Aggregate q̄</text></g>
+  <g id="phase-apply"><rect class="phase" x="940" y="240" width="170" height="120" rx="14"/><text x="965" y="282" class="t label">APPLY</text><text x="965" y="312" class="t sub">Verify whole plan</text><text x="965" y="334" class="t sub">Settle real tokens</text></g>
+  <g id="phase-active"><rect class="phase active" x="1160" y="240" width="170" height="120" rx="14" stroke-width="2"/><text x="1185" y="282" class="t label">ACTIVE</text><text x="1185" y="312" class="t sub">afterSwap time</text><text x="1185" y="334" class="t sub">Previous tick / bin</text></g>
+  <g id="phase-close"><rect class="phase" x="1380" y="240" width="150" height="120" rx="14"/><text x="1405" y="282" class="t label">CLOSING</text><text x="1405" y="312" class="t sub">Flush tail once</text><text x="1405" y="334" class="t sub">Exclusive end</text></g>
+  <g id="phase-final"><rect class="phase" x="1160" y="460" width="240" height="120" rx="14"/><text x="1185" y="502" class="t label">FINALIZED</text><text x="1185" y="532" class="t sub">Score valid reveals only</text><text x="1185" y="554" class="t sub">Persist bounded weights</text></g>
+  <g id="branch-no-valid"><rect x="500" y="500" width="360" height="120" rx="14" fill="#211d15" stroke="#624c2b" stroke-width="2"/><text x="526" y="542" class="t" fill="#f2bd6b" font-size="20" font-weight="600">No valid reveal</text><text x="526" y="572" class="t sub">No aggregate, application or scored epoch.</text><text x="526" y="594" class="t sub">Missing is unavailable, never zero-filled.</text></g>
+  <path id="life-reveal-empty" data-from="phase-reveal" data-to="branch-no-valid" class="link" d="M585 360V500"/>
+  <g id="branch-infeasible"><rect x="900" y="660" width="520" height="120" rx="14" fill="#241817" stroke="#75413d" stroke-width="2"/><text x="926" y="702" class="t" fill="#ff9c91" font-size="20" font-weight="600">Allocation invalid, infeasible or late</text><text x="926" y="732" class="t sub">Atomic rejection: no position mutation and no observation origin.</text><text x="926" y="754" class="t sub">Only a preconfigured whole prior set may remain unchanged.</text></g>
+  <path id="life-apply-reject" data-from="phase-apply" data-to="branch-infeasible" class="link" d="M1025 360V660"/>
+  <g id="occupancy-note"><rect x="80" y="680" width="700" height="100" rx="14" fill="#131917" stroke="#2c3934"/><text x="106" y="722" class="m" fill="#c8f36a" font-size="16">yₖ = elapsedSecondsₖ / (observationEndsAt − observationStartedAt)</text><text x="106" y="754" class="t sub">Setup, commit, reveal and pre-application time are excluded.</text></g>
+  <text x="64" y="846" class="m" fill="#718078" font-size="14">A score describes forecast calibration. It is not LP return, economic alpha or a strategy-proofness proof.</text>
+</svg>

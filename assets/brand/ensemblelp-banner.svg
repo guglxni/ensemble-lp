@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-labelledby="title desc">
+  <title id="title">EnsembleLP — Forecast the time. Inspect the liquidity.</title>
+  <desc id="desc">EnsembleLP banner with an original five-bin mark, dark green grid, lime center, and violet and cyan outer bins.</desc>
+  <defs>
+    <pattern id="banner-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2c3934" stroke-width="1" opacity=".45"/></pattern>
+    <radialGradient id="banner-glow" cx="0" cy="0" r="1" gradientTransform="translate(1270 300) rotate(90) scale(360 480)" gradientUnits="userSpaceOnUse"><stop stop-color="#c8f36a" stop-opacity=".11"/><stop offset="1" stop-color="#c8f36a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="banner-center" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8fa96"/><stop offset="1" stop-color="#c8f36a"/></linearGradient>
+  </defs>
+  <rect width="1600" height="640" fill="#0d1110"/>
+  <rect width="1600" height="640" fill="url(#banner-grid)"/>
+  <rect width="1600" height="640" fill="url(#banner-glow)"/>
+  <path d="M80 80H1520M80 560H1520" stroke="#2c3934" stroke-width="2"/>
+  <g id="banner-mark" transform="translate(88 172)">
+    <rect width="152" height="152" rx="36" fill="#131917" stroke="#2c3934" stroke-width="2"/>
+    <rect x="24" y="70" width="14" height="38" rx="6" fill="#c2b2ff"/>
+    <rect x="46" y="54" width="14" height="54" rx="6" fill="#79d9e7"/>
+    <rect x="68" y="30" width="16" height="78" rx="7" fill="url(#banner-center)"/>
+    <rect x="92" y="54" width="14" height="54" rx="6" fill="#79d9e7"/>
+    <rect x="114" y="70" width="14" height="38" rx="6" fill="#c2b2ff"/>
+    <path d="M22 122H130" stroke="#718078" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="76" cy="122" r="4" fill="#edf3eb"/>
+  </g>
+  <g id="banner-copy" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+    <text x="280" y="156" fill="#c8f36a" font-family="'IBM Plex Mono',SFMono-Regular,Consolas,monospace" font-size="18" font-weight="600" letter-spacing="3">DECIDE / LEARN · COMMAND / INSPECT</text>
+    <text x="272" y="258" fill="#edf3eb" font-family="'Space Grotesk',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="88" font-weight="700" letter-spacing="-5">ensemble<tspan fill="#c8f36a">LP</tspan></text>
+    <text x="280" y="326" fill="#edf3eb" font-size="34" font-weight="500" letter-spacing="-.8">Forecast the time. Inspect the liquidity.</text>
+    <text x="280" y="372" fill="#a0aea5" font-size="21">Five-bin occupancy forecasts → deterministic Uniswap v4 positions</text>
+    <text x="280" y="404" fill="#a0aea5" font-size="21">Replayable local evidence.</text>
+  </g>
+  <g id="banner-ensemble" transform="translate(1110 138)">
+    <path d="M0 318H360" stroke="#718078" stroke-width="3" stroke-linecap="round"/>
+    <rect x="10" y="198" width="48" height="120" rx="16" fill="#c2b2ff"/>
+    <rect x="82" y="142" width="48" height="176" rx="16" fill="#79d9e7"/>
+    <rect x="154" y="34" width="52" height="284" rx="18" fill="url(#banner-center)"/>
+    <rect x="230" y="142" width="48" height="176" rx="16" fill="#79d9e7"/>
+    <rect x="302" y="198" width="48" height="120" rx="16" fill="#c2b2ff"/>
+    <path d="M34 318v18m72-18v18m74-18v18m74-18v18m72-18v18" stroke="#718078" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="180" cy="318" r="7" fill="#edf3eb"/>
+    <g fill="#718078" font-family="'IBM Plex Mono',SFMono-Regular,Consolas,monospace" font-size="13" text-anchor="middle"><text x="34" y="364">FAR BELOW</text><text x="106" y="364">BELOW</text><text x="180" y="364">CENTER</text><text x="254" y="364">ABOVE</text><text x="326" y="364">FAR ABOVE</text></g>
+  </g>
+  <text x="88" y="600" fill="#718078" font-family="'IBM Plex Mono',SFMono-Regular,Consolas,monospace" font-size="16" letter-spacing="2">LOCAL PROTOCOL IMPLEMENTATION · SYNTHETIC UI · NO DEPLOYMENT CLAIM</text>
+  <text x="1512" y="600" fill="#718078" font-family="'IBM Plex Mono',SFMono-Regular,Consolas,monospace" font-size="16" text-anchor="end">FIVE BINS / ONE AUDITABLE LOOP</text>
+</svg>
