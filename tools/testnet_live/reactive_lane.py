@@ -1,0 +1,769 @@
+"""Reactive keeper exercise on testnet (issue #6): Lasna Reactive contract + destination adapter on an LP lane.
+
+What it does, in order (every step journaled in ``deployments/reactive/state.json`` so a re-run resumes):
+
+1. Preflight: chain IDs, official faucet / callback-proxy runtime hashes, hook phase and owner, balances.
+2. Fund the Lasna deployer with lREACT through the official Reactive faucet contract (``request(address)``).
+3. Reset the already-FINALIZED epoch on the lane and open a NEW epoch, then drive commit -> reveal -> lock -> apply
+   so the epoch is ACTIVE (the keeper spec requires an already-open, validated epoch before the RC is deployed).
+4. Deploy the Reactive contract on Lasna, deploy the adapter on the lane, arm the RC (``setCallback``), fund both.
+5. Wait for the Reactive Network to deliver the Cron100-driven callbacks. The runner NEVER calls ``requestClose`` or
+   ``finalizeManual`` itself on the callback path; the manual fallback is a separate, explicitly labelled command.
+6. Collect evidence (events, receipts, finality) into ``deployments/reactive/``.
+
+Safety: testnet chain IDs only; signing uses the encrypted Foundry keystores via ``tools.testnet_live.lane.Wallets``
+(passwords never touch a command line or the environment); lREACT purchases are capped far below the faucet's 5 ETH
+limit; every faucet / proxy address is checked against the first-party documentation constants below AND the
+runtime-code hash before any value is sent.
+
+Usage (repository root)::
+
+    python3 -m tools.testnet_live.reactive_lane --fork       # rehearse the lane side on an owned Anvil fork
+    python3 -m tools.testnet_live.reactive_lane --live       # real testnet transactions (resumable)
+    python3 -m tools.testnet_live.reactive_lane --verify     # receipts + finalized-head check, writes verify.json
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import sys
+import time
+from pathlib import Path
+
+from tools.demo.local_demo import parse_bytes_label
+from tools.testnet_live.lane import (
+    LANES,
+    PHASES,
+    ROOT,
+    Fork,
+    Lane,
+    LaneError,
+    Rpc,
+    Wallets,
+    run,
+)
+
+OUTPUT = ROOT / "deployments" / "reactive"
+SOURCE_LANE = "ethereum-sepolia"
+
+# --- Frozen constants (docs/agents/REACTIVE-IMPLEMENTATION-02.md section 3.3; official Reactive docs) --------------------
+LASNA = {
+    "chainId": 5318007,
+    "rpc": "https://lasna-rpc.rnk.dev/",
+    "explorer": "https://lasna.reactscan.net",
+    "system": "0x8888888888888888888888888888888888888888",
+    "cronEmitter": "0x0000000000000000000000000000000000fffFfF",
+    "cron100Topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70",
+    "systemRuntimeBytes": 239,
+}
+# https://dev.reactive.network/origins-and-destinations (callback proxy) and
+# https://dev.reactive.network/reactive-mainnet ("Get Testnet REACT": faucet contract on Ethereum Sepolia).
+REACTIVE_LANES = {
+    "ethereum-sepolia": {
+        "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+        "callbackProxyRuntimeSha256": "f5938b3271bd8a450c33e7f0a0930da35e0cb7a1b00183ebd81bf4a0438a13b3",
+        "faucet": "0x9b9BB25f1A81078C544C829c5EB7822d747Cf434",
+        "faucetRuntimeSha256": "873407a3732b034e94edc2a16c299158a4711dc4a1fb1d2adfc46adff8771b2b",
+        "docs": ["https://dev.reactive.network/origins-and-destinations", "https://dev.reactive.network/reactive-mainnet"],
+    },
+}
+KEEP_EPOCH_SIGNATURE = "keepEpoch(address,address,uint64,bytes32,bytes32)"
+KEEP_EPOCH_SELECTOR = "0xeecbeb07"
+CALLBACK_GAS_LIMIT = 600000
+MAX_REQUESTS = 20
+FAUCET_RATE = 100  # lREACT per ETH (official page)
+FAUCET_DOC_MAX_WEI = 5 * 10**18  # official per-transaction maximum
+FUND_WEI = 5 * 10**16  # 0.05 ETH -> 5 lREACT
+FUND_CAP_WEI = 10**17  # this tool refuses anything above 0.1 ETH
+RC_RESERVE_WEI = 2 * 10**18  # lREACT deposited as system reserves for the RC
+ADAPTER_RESERVE_WEI = 5 * 10**15  # ETH deposited at the callback proxy for the adapter
+OBSERVATION_SECONDS = 600
+
+TOPIC_APPLIED = "0x9850d88c84f7dc0f50190ca2f801d1f974fa75ef4d8a945d72de35e18c064603"
+TOPIC_IGNORED = "0x81b2f7c8cebdc5d079b4cc24bf549ae88e7723182f671ebb951f8b85a8046fea"
+TOPIC_CALLBACK_REQUESTED = "0xf74a39c3a03f8992b9db59cd39c52e9664d94a3bd1d267e849a5d7a2844ed26f"
+ACTIONS = {0: "NONE", 1: "REQUEST_CLOSE", 2: "FINALIZE_MANUAL"}
+OUTCOMES = {0: "DUPLICATE", 1: "NOT_DUE", 2: "PHASE_NOT_ACTIONABLE", 3: "ALREADY_SATISFIED"}
+
+
+# --- pure helpers (unit-tested) ---------------------------------------------------------------------------------------
+def lreact_for_wei(wei: int) -> int:
+    """Faucet conversion: 1 ETH -> 100 lREACT, in wei units."""
+    return wei * FAUCET_RATE
+
+
+def check_funding_amount(wei: int) -> int:
+    if not isinstance(wei, int) or wei <= 0:
+        raise LaneError("funding amount must be a positive integer wei value")
+    if wei > FUND_CAP_WEI:
+        raise LaneError(f"funding amount {wei} wei exceeds this tool's {FUND_CAP_WEI} wei cap")
+    if wei > FAUCET_DOC_MAX_WEI:
+        raise LaneError("amount exceeds the faucet's documented 5 ETH per-transaction maximum")
+    return wei
+
+
+def sha256_hex(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def code_sha256(code_hex: str) -> str:
+    return sha256_hex(bytes.fromhex(code_hex.removeprefix("0x")))
+
+
+def tuple_arg(values: list) -> str:
+    """Render a Solidity struct constructor argument for ``forge create --constructor-args``."""
+    return "(" + ",".join(str(value) for value in values) + ")"
+
+
+def rc_constructor_arg(*, destination_chain_id: int, hook: str, pool_id: str, epoch: int, config_hash: str,
+                       max_requests: int = MAX_REQUESTS) -> str:
+    """``ReactiveLaneConfig`` field order from ReactiveKeeperTypes.sol."""
+    return tuple_arg([destination_chain_id, hook, pool_id, epoch, config_hash, max_requests])
+
+
+def adapter_constructor_arg(*, destination_chain_id: int, callback_proxy: str, reactive: str, hook: str, pool_id: str,
+                            epoch: int, config_hash: str) -> str:
+    """``AdapterLaneConfig`` field order from ReactiveKeeperTypes.sol."""
+    return tuple_arg([destination_chain_id, callback_proxy, reactive, hook, pool_id, epoch, config_hash])
+
+
+def word(value: str) -> str:
+    return "0x" + value.removeprefix("0x").rjust(64, "0")
+
+
+def decode_adapter_log(log: dict) -> dict | None:
+    """Decode an ``EpochKeepApplied`` / ``EpochKeepIgnored`` log (indexed requestKey, hook, epoch)."""
+    topics = log.get("topics") or []
+    if len(topics) != 4:
+        return None
+    data = log.get("data", "0x").removeprefix("0x")
+    words = [int(data[i:i + 64], 16) for i in range(0, len(data), 64)]
+    base = {
+        "requestKey": topics[1],
+        "hook": "0x" + topics[2][-40:],
+        "epoch": int(topics[3], 16),
+        "transactionHash": log["transactionHash"],
+        "blockNumber": int(log["blockNumber"], 16) if isinstance(log["blockNumber"], str) else log["blockNumber"],
+        "logIndex": int(log["logIndex"], 16) if isinstance(log["logIndex"], str) else log["logIndex"],
+    }
+    if topics[0].lower() == TOPIC_APPLIED and len(words) == 4:
+        return {**base, "event": "EpochKeepApplied", "action": ACTIONS.get(words[0], str(words[0])),
+                "priorPhase": PHASES[words[1]], "resultingPhase": PHASES[words[2]], "expectedConfigHash": word(hex(words[3]))}
+    if topics[0].lower() == TOPIC_IGNORED and len(words) == 2:
+        return {**base, "event": "EpochKeepIgnored", "outcome": OUTCOMES.get(words[0], str(words[0])),
+                "observedPhase": PHASES[words[1]]}
+    return None
+
+
+def decode_callback_requested(log: dict) -> dict | None:
+    """Decode the RC's ``EpochCallbackRequested`` log (indexed requestKey, callback, hook)."""
+    topics = log.get("topics") or []
+    if len(topics) != 4 or topics[0].lower() != TOPIC_CALLBACK_REQUESTED:
+        return None
+    data = log.get("data", "0x").removeprefix("0x")
+    words = [int(data[i:i + 64], 16) for i in range(0, len(data), 64)]
+    if len(words) != 8:
+        return None
+    return {
+        "requestKey": topics[1],
+        "callback": "0x" + topics[2][-40:],
+        "hook": "0x" + topics[3][-40:],
+        "epoch": words[0],
+        "expectedConfigHash": word(hex(words[1])),
+        "destinationChainId": words[2],
+        "cronBlockNumber": words[3],
+        "cronBlockHash": word(hex(words[4])),
+        "cronTxHash": word(hex(words[5])),
+        "cronLogIndex": words[6],
+        "gasLimit": None,
+        "remainingRequests": words[7],
+        "transactionHash": log["transactionHash"],
+        "blockNumber": int(log["blockNumber"], 16) if isinstance(log["blockNumber"], str) else log["blockNumber"],
+    }
+
+
+def spend(before: int, after: int) -> int:
+    return before - after
+
+
+class ReactiveRun(Lane):
+    """Reactive keeper stages layered on the existing lane runner (same signing, retry and settle-delay behavior)."""
+
+    script_target = "script/ReactiveTestnet.s.sol:ReactiveTestnet"
+    script_file = "ReactiveTestnet.s.sol"
+
+    def __init__(self, name: str, *, live: bool, url: str, lasna_url: str | None, wallets: Wallets, output: Path):
+        super().__init__(name, live=live, url=url, wallets=wallets, output=output)
+        self.reactive_lane = REACTIVE_LANES[name]
+        self.lasna = Rpc(lasna_url) if lasna_url else None
+        self.state.setdefault("reactive", {})
+        self.state.setdefault("lasnaTxs", [])
+
+    # -- plumbing ---------------------------------------------------------------------------------------------------
+    def reactive(self) -> dict:
+        return self.state["reactive"]
+
+    def load_lane_environment(self) -> None:
+        """Adopt the contracts of the existing live lane; never redeploys them."""
+        if self.state["env"].get("LIVE_HOOK"):
+            return
+        source = json.loads((ROOT / "deployments" / self.name / "live" / "state.json").read_text())
+        keep = ("LIVE_HOOK", "LIVE_ROUTER", "LIVE_SCORING", "LIVE_SWAP_ROUTER", "LIVE_TOKEN0", "LIVE_TOKEN1", "LIVE_TOKEN_A", "LIVE_TOKEN_B")
+        self.state["env"] = {key: source["env"][key] for key in keep}
+        self.state["libraries"] = dict(source["libraries"])
+        self.state["pool_id"] = source["pool_id"]
+        self.save()
+
+    def record_tx(self, stage: str, tx_hash: str, chain: str = "lane", **extra) -> None:
+        item = {"stage": stage, "hash": tx_hash, "chain": chain, **extra}
+        (self.state["lasnaTxs"] if chain == "lasna" else self.state["txs"]).append(item)
+        self.save()
+
+    def cast(self, args: list[str], *, url: str, signer: bool = False, attempts: int = 4) -> str:
+        cmd = [shutil.which("cast") or "cast", *args, "--rpc-url", url]
+        if signer:
+            cmd += self.wallets.deployer_args()
+        for attempt in range(1, attempts + 1):
+            process = run(cmd, check=False)
+            if process.returncode == 0:
+                return process.stdout.strip()
+            text = process.stdout + process.stderr
+            # A pre-broadcast nonce/read race on a load-balanced RPC; nothing was sent.
+            if signer and ("nonce too low" in text or "block not found" in text or "429" in text) and attempt < attempts:
+                self.log(f"transient RPC error before broadcast; retry {attempt}/{attempts - 1}")
+                time.sleep(8)
+                continue
+            if not signer and attempt < attempts:
+                time.sleep(4)
+                continue
+            raise LaneError(f"cast {' '.join(args[:2])} failed ({process.returncode}): {text[-1500:]}")
+        raise LaneError("unreachable")
+
+    def view(self, address: str, signature: str, *args: str, url: str | None = None) -> str:
+        return self.cast(["call", address, signature, *args], url=url or self.url)
+
+    def settle_nonce(self, rpc: Rpc, address: str, timeout: int = 120) -> None:
+        """Wait until the node has no pending transaction from ``address`` (stale-nonce lesson from the lane runner)."""
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            latest = int(rpc.call("eth_getTransactionCount", [address, "latest"]), 16)
+            pending = int(rpc.call("eth_getTransactionCount", [address, "pending"]), 16)
+            if latest == pending:
+                time.sleep(4)
+                return
+            time.sleep(4)
+        raise LaneError(f"pending transaction from {address} did not settle")
+
+    def send(self, stage: str, to: str, signature: str, *args: str, value_wei: int = 0, chain: str = "lane") -> dict:
+        rpc, url = (self.lasna, self.lasna.url) if chain == "lasna" else (self.rpc, self.url)
+        self.expect_chain(rpc, chain)
+        self.settle_nonce(rpc, self.wallets.address("deployer"))
+        command = ["send", to, signature, *args, "--json", "--value", str(value_wei)]
+        receipt = json.loads(self.cast(command, url=url, signer=True))
+        if receipt.get("status") not in ("0x1", 1, "1"):
+            raise LaneError(f"{stage} reverted: {receipt.get('transactionHash')}")
+        self.record_tx(stage, receipt["transactionHash"], chain, gasUsed=int(receipt["gasUsed"], 16) if isinstance(receipt["gasUsed"], str) else receipt["gasUsed"])
+        self.log(f"{stage}: {receipt['transactionHash']}")
+        return receipt
+
+    def create(self, stage: str, contract: str, constructor_arg: str, *, chain: str = "lane", value_wei: int = 0) -> dict:
+        rpc, url = (self.lasna, self.lasna.url) if chain == "lasna" else (self.rpc, self.url)
+        self.expect_chain(rpc, chain)
+        self.settle_nonce(rpc, self.wallets.address("deployer"))
+        cmd = [shutil.which("forge") or "forge", "create", contract, "--broadcast", "--rpc-url", url, "--offline", "--json",
+               "--value", str(value_wei), *self.wallets.deployer_args(), "--constructor-args", constructor_arg]
+        process = None
+        for attempt in range(1, 5):
+            process = run(cmd, check=False)
+            text = process.stdout + process.stderr
+            if process.returncode == 0:
+                break
+            if ("nonce too low" in text or "block not found" in text or "429" in text) and attempt < 4:
+                self.log(f"transient RPC error before broadcast; retry {attempt}/3")
+                time.sleep(8)
+                continue
+            raise LaneError(f"forge create {contract} failed: {text[-2000:]}")
+        result = json.loads(process.stdout)
+        receipt = rpc.receipt(result["transactionHash"])
+        deadline = time.time() + 120
+        while receipt is None and time.time() < deadline:
+            time.sleep(3)
+            receipt = rpc.receipt(result["transactionHash"])
+        if receipt is None or receipt["status"] != "0x1":
+            raise LaneError(f"{stage} deployment did not succeed: {result['transactionHash']}")
+        self.record_tx(stage, result["transactionHash"], chain, gasUsed=int(receipt["gasUsed"], 16), contractAddress=result["deployedTo"])
+        self.log(f"{stage}: {result['deployedTo']} ({result['transactionHash']})")
+        return {**result, "receipt": receipt}
+
+    def expect_chain(self, rpc: Rpc, chain: str) -> None:
+        expected = LASNA["chainId"] if chain == "lasna" else self.lane["chainId"]
+        actual = rpc.chain_id()
+        if actual != expected:
+            raise LaneError(f"wrong chain for {chain}: expected {expected}, got {actual}")
+
+    # -- stages -----------------------------------------------------------------------------------------------------
+    def keeper_preflight(self) -> None:
+        self.preflight()
+        info = self.reactive_lane
+        for label, address, expected in (("faucet", info["faucet"], info["faucetRuntimeSha256"]),
+                                         ("callback proxy", info["callbackProxy"], info["callbackProxyRuntimeSha256"])):
+            code = self.rpc.call("eth_getCode", [address, "latest"])
+            if code in ("0x", "") or code_sha256(code) != expected:
+                raise LaneError(f"{label} {address} runtime code does not match the reviewed hash; stop")
+        if self.lasna is not None:
+            if self.lasna.chain_id() != LASNA["chainId"]:
+                raise LaneError("Lasna RPC reports the wrong chain ID")
+            system = self.lasna.call("eth_getCode", [LASNA["system"], "latest"])
+            if (len(system) - 2) // 2 != LASNA["systemRuntimeBytes"]:
+                raise LaneError("Lasna system contract runtime size changed; stop")
+            if self.lasna.call("eth_getCode", [LASNA["cronEmitter"], "latest"]) in ("0x", ""):
+                raise LaneError("Lasna cron emitter has no code")
+        hook = self.state["env"]["LIVE_HOOK"]
+        owner = self.view(hook, "owner()(address)").lower()
+        if owner != self.wallets.address("deployer").lower():
+            raise LaneError("hook owner is not the deployer role")
+        self.log("preflight ok: faucet/proxy runtime hashes, Lasna system contract, hook owner")
+
+    def fund_lasna(self) -> None:
+        if self.done("fund-lasna"):
+            return
+        amount = check_funding_amount(FUND_WEI)
+        deployer = self.wallets.address("deployer")
+        faucet = self.reactive_lane["faucet"]
+        before_l1 = self.rpc.balance(deployer)
+        before_lasna = self.lasna.balance(deployer)
+        receipt = self.send("fund-lasna", faucet, "request(address)", deployer, value_wei=amount)
+        expected = before_lasna + lreact_for_wei(amount)
+        deadline = time.time() + 1500
+        while True:
+            now = self.lasna.balance(deployer)
+            if now >= expected:
+                break
+            if time.time() > deadline:
+                raise LaneError(f"lREACT did not arrive within 25 minutes (have {now}, expected {expected}); stop and report")
+            time.sleep(10)
+        after_l1 = self.rpc.balance(deployer)
+        self.reactive()["funding"] = {
+            "faucet": faucet, "transaction": receipt["transactionHash"], "valueWei": amount,
+            "expectedLreactWei": lreact_for_wei(amount), "lasnaBalanceBeforeWei": before_lasna, "lasnaBalanceAfterWei": now,
+            "lasnaDeltaWei": now - before_lasna, "l1BalanceBeforeWei": before_l1, "l1BalanceAfterWei": after_l1,
+            "l1SpentWeiIncludingGas": spend(before_l1, after_l1),
+        }
+        if now - before_lasna != lreact_for_wei(amount):
+            raise LaneError(f"unexpected lREACT delta {now - before_lasna} for {amount} wei; stop and report")
+        self.mark("fund-lasna")
+
+    def open_epoch_two(self) -> dict:
+        hook = self.state["env"]["LIVE_HOOK"]
+        phase = self.epoch_state()["phase"]
+        if not self.done("reset-epoch"):
+            if PHASES[phase] != "FINALIZED":
+                raise LaneError(f"expected FINALIZED before reset, got {PHASES[phase]}")
+            self.reactive()["priorEpoch"] = self.epoch_state()
+            self.script_stage("reset-epoch", "resetEpochStage()")
+            self.mark("reset-epoch")
+        if not self.done("open-epoch"):
+            self.script_stage("open-epoch", "openNextEpoch()", {"LIVE_OBSERVATION_SECONDS": str(OBSERVATION_SECONDS)})
+            self.mark("open-epoch")
+        state = self.wait_state(1)
+        if state["phase"] != 1 or state["epoch"] != self.reactive()["priorEpoch"]["epoch"] + 1:
+            raise LaneError(f"unexpected state after opening a new epoch: {PHASES[state['phase']]} epoch {state['epoch']}")
+        self.reactive()["epoch"] = {"hook": hook, "epoch": state["epoch"], "configHash": state["configHash"],
+                                    "openedAt": state["openedAt"], "commitDeadline": state["commitDeadline"],
+                                    "revealDeadline": state["revealDeadline"]}
+        self.save()
+        return state
+
+    def drive_to_active(self, epoch: dict) -> dict:
+        token = self.state["env"]["LIVE_TOKEN0"]
+        router = self.state["env"]["LIVE_ROUTER"]
+        for stage, signature in (("commit-alice", "commitAlice()"), ("commit-bob", "commitBob()")):
+            if not self.done(stage):
+                if self.rpc.timestamp() >= epoch["commitDeadline"]:
+                    raise LaneError(f"commit window closed before {stage}")
+                self.script_stage(stage, signature)
+                self.mark(stage)
+        if not self.done("mint-inventory"):
+            balance = int(self.view(token, "balanceOf(address)(uint256)", router).split()[0])
+            if balance < 5 * 10**21:
+                self.script_stage("mint-inventory", "mintInventory()")
+            self.mark("mint-inventory")
+        self.wait_until(epoch["commitDeadline"])
+        for stage, signature in (("begin-reveal", "beginReveal()"), ("reveal-alice", "revealAlice()"), ("reveal-bob", "revealBob()")):
+            if not self.done(stage):
+                if self.rpc.timestamp() >= epoch["revealDeadline"] and stage.startswith("reveal"):
+                    raise LaneError(f"reveal window closed before {stage}")
+                self.script_stage(stage, signature)
+                self.mark(stage)
+        if not self.done("lock"):
+            self.wait_until(epoch["revealDeadline"])
+            self.script_stage("lock", "lockCohort()")
+            self.mark("lock")
+        if not self.done("apply"):
+            self.wait_until(epoch["revealDeadline"] + 1)
+            process = self.script_stage("apply", "applyAllocation()")
+            self.state["env"]["LIVE_PLAN"] = parse_bytes_label(process.stdout, "LIVE_PLAN")
+            self.mark("apply")
+        active = self.wait_state(3)
+        if active["phase"] != 3:
+            raise LaneError(f"expected ACTIVE, got {PHASES[active['phase']]}")
+        self.reactive()["active"] = {key: active[key] for key in ("observationStartedAt", "observationEndsAt", "configHash", "epoch")}
+        self.save()
+        self.log(f"ACTIVE epoch {active['epoch']}: observation {active['observationStartedAt']} -> {active['observationEndsAt']}")
+        return active
+
+    def arm_keeper(self, epoch: dict) -> None:
+        """Validate -> deploy RC (Lasna) -> deploy adapter (lane) -> setCallback -> fund both. Spec order, no deviation."""
+        hook = self.state["env"]["LIVE_HOOK"]
+        info = self.reactive_lane
+        keeper = self.reactive().setdefault("keeper", {})
+        # Fresh destination validation immediately before construction (the RC's constructor subscribes at once).
+        state = self.epoch_state()
+        if state["phase"] != 3 or state["epoch"] != epoch["epoch"] or state["configHash"] != epoch["configHash"]:
+            raise LaneError("destination epoch is not the validated ACTIVE epoch; refusing to deploy the RC")
+        if self.view(hook, "poolId()(bytes32)") != self.state["pool_id"]:
+            raise LaneError("hook pool ID differs from the lane record")
+        stored = self.view(hook, "getConfigHash(uint64)(bytes32)", str(epoch["epoch"]))
+        if stored != epoch["configHash"]:
+            raise LaneError("stored config hash differs from the opened epoch")
+
+        if not self.done("deploy-rc"):
+            result = self.create("deploy-rc", "src/reactive/EnsembleEpochReactive.sol:EnsembleEpochReactive",
+                                 rc_constructor_arg(destination_chain_id=self.lane["chainId"], hook=hook, pool_id=self.state["pool_id"],
+                                                    epoch=epoch["epoch"], config_hash=epoch["configHash"]), chain="lasna")
+            keeper["rc"] = {"address": result["deployedTo"], "transaction": result["transactionHash"],
+                            "block": int(result["receipt"]["blockNumber"], 16), "gasUsed": int(result["receipt"]["gasUsed"], 16)}
+            self.save()
+            self.mark("deploy-rc")
+        rc = keeper["rc"]["address"]
+        if not self.done("deploy-adapter"):
+            result = self.create("deploy-adapter", "src/reactive/EnsembleReactiveAdapter.sol:EnsembleReactiveAdapter",
+                                 adapter_constructor_arg(destination_chain_id=self.lane["chainId"], callback_proxy=info["callbackProxy"],
+                                                         reactive=rc, hook=hook, pool_id=self.state["pool_id"], epoch=epoch["epoch"],
+                                                         config_hash=epoch["configHash"]))
+            keeper["adapter"] = {"address": result["deployedTo"], "transaction": result["transactionHash"],
+                                 "block": int(result["receipt"]["blockNumber"], 16), "gasUsed": int(result["receipt"]["gasUsed"], 16)}
+            self.save()
+            self.mark("deploy-adapter")
+        adapter = keeper["adapter"]["address"]
+        if not self.done("set-callback"):
+            receipt = self.send("set-callback", rc, "setCallback(address)", adapter, chain="lasna")
+            keeper["setCallback"] = {"transaction": receipt["transactionHash"], "block": int(receipt["blockNumber"], 16)}
+            self.save()
+            self.mark("set-callback")
+        if not self.done("fund-rc-reserves"):
+            receipt = self.send("fund-rc-reserves", LASNA["system"], "depositTo(address)", rc, value_wei=RC_RESERVE_WEI, chain="lasna")
+            keeper["rcReserveTransaction"] = receipt["transactionHash"]
+            self.save()
+            self.mark("fund-rc-reserves")
+        if not self.done("fund-adapter-reserves"):
+            receipt = self.send("fund-adapter-reserves", info["callbackProxy"], "depositTo(address)", adapter, value_wei=ADAPTER_RESERVE_WEI)
+            keeper["adapterReserveTransaction"] = receipt["transactionHash"]
+            self.save()
+            self.mark("fund-adapter-reserves")
+        keeper["readback"] = self.readback(rc, adapter)
+        self.save()
+
+    def readback(self, rc: str, adapter: str) -> dict:
+        lasna = self.lasna.url
+        out = {"rc": {}, "adapter": {}}
+        for label, signature in (("owner", "owner()(address)"), ("DESTINATION_CHAIN_ID", "DESTINATION_CHAIN_ID()(uint256)"),
+                                 ("HOOK", "HOOK()(address)"), ("POOL_ID", "POOL_ID()(bytes32)"), ("EPOCH", "EPOCH()(uint64)"),
+                                 ("EXPECTED_CONFIG_HASH", "EXPECTED_CONFIG_HASH()(bytes32)"), ("MAX_REQUESTS", "MAX_REQUESTS()(uint32)"),
+                                 ("callback", "callback()(address)"), ("remainingRequests", "remainingRequests()(uint256)"),
+                                 ("subscribed", "subscribed()(bool)")):
+            out["rc"][label] = self.view(rc, signature, url=lasna).split()[0]
+        for label, signature in (("DESTINATION_CHAIN_ID", "DESTINATION_CHAIN_ID()(uint256)"), ("HOOK", "HOOK()(address)"),
+                                 ("POOL_ID", "POOL_ID()(bytes32)"), ("EPOCH", "EPOCH()(uint64)"),
+                                 ("EXPECTED_CONFIG_HASH", "EXPECTED_CONFIG_HASH()(bytes32)"),
+                                 ("_SERVICE_PROVIDER", "_SERVICE_PROVIDER()(address)"), ("_CALLBACK_SENDER", "_CALLBACK_SENDER()(address)")):
+            out["adapter"][label] = self.view(adapter, signature).split()[0]
+        out["rc"]["runtimeSha256"] = code_sha256(self.lasna.call("eth_getCode", [rc, "latest"]))
+        out["adapter"]["runtimeSha256"] = code_sha256(self.rpc.call("eth_getCode", [adapter, "latest"]))
+        out["rc"]["systemReserves"] = self.view(LASNA["system"], "reserves(address)(uint256)", rc, url=lasna).split()[0]
+        out["rc"]["systemDebt"] = self.view(LASNA["system"], "debt(address)(uint256)", rc, url=lasna).split()[0]
+        proxy = self.reactive_lane["callbackProxy"]
+        out["adapter"]["proxyReserves"] = self.view(proxy, "reserves(address)(uint256)", adapter).split()[0]
+        out["adapter"]["proxyDebt"] = self.view(proxy, "debt(address)(uint256)", adapter).split()[0]
+        return out
+
+    def observe_swaps(self, active: dict) -> None:
+        if not self.done("swap-one"):
+            self.wait_until(active["observationStartedAt"] + 15)
+            if self.rpc.timestamp() < active["observationEndsAt"] - 20:
+                self.script_stage("swap-one", "swapOne()")
+            self.mark("swap-one")
+        if not self.done("swap-two"):
+            self.wait_until(active["observationStartedAt"] + 60)
+            if self.rpc.timestamp() < active["observationEndsAt"] - 20:
+                self.script_stage("swap-two", "swapTwo()")
+            self.mark("swap-two")
+
+    def await_callbacks(self, active: dict, timeout: int = 1800) -> dict:
+        """Poll the hook until the callbacks finalize the epoch. Never sends requestClose/finalizeManual."""
+        deadline = time.time() + timeout
+        last = None
+        while True:
+            state = self.epoch_state()
+            phase = PHASES[state["phase"]]
+            if phase != last:
+                self.log(f"hook phase {phase} (chain time {self.rpc.timestamp()}, observation end {active['observationEndsAt']})")
+                last = phase
+                self.reactive().setdefault("phaseObservations", []).append({"phase": phase, "chainTime": self.rpc.timestamp(), "wall": int(time.time())})
+                self.save()
+            if phase == "FINALIZED":
+                return state
+            if time.time() > deadline:
+                raise LaneError(f"no Reactive callback finalized the epoch within {timeout}s (hook is {phase}); diagnose with tools.reactive "
+                                "and the Reactive MCP before any manual fallback")
+            time.sleep(15)
+
+    # -- evidence ---------------------------------------------------------------------------------------------------
+    def get_logs(self, rpc: Rpc, address: str, topic0s: list[str], from_block: int, step: int = 2000) -> list[dict]:
+        logs: list[dict] = []
+        head = int(rpc.call("eth_blockNumber"), 16)
+        start = from_block
+        while start <= head:
+            end = min(start + step - 1, head)
+            logs += rpc.call("eth_getLogs", [{"address": address, "fromBlock": hex(start), "toBlock": hex(end), "topics": [topic0s]}])
+            start = end + 1
+        return logs
+
+    def collect(self) -> dict:
+        """Gather callback evidence from both chains and write ``summary.json``."""
+        keeper = self.reactive()["keeper"]
+        rc, adapter = keeper["rc"]["address"], keeper["adapter"]["address"]
+        epoch = self.reactive()["epoch"]
+        requests = [item for item in (decode_callback_requested(log) for log in
+                    self.get_logs(self.lasna, rc, [TOPIC_CALLBACK_REQUESTED], keeper["rc"]["block"], 500)) if item]
+        applied = [item for item in (decode_adapter_log(log) for log in
+                   self.get_logs(self.rpc, adapter, [TOPIC_APPLIED, TOPIC_IGNORED], keeper["adapter"]["block"])) if item]
+        destination = []
+        for item in applied:
+            receipt = self.rpc.receipt(item["transactionHash"])
+            transaction = self.rpc.call("eth_getTransactionByHash", [item["transactionHash"]])
+            block = self.rpc.block(int(receipt["blockNumber"], 16))
+            destination.append({**item, "status": receipt["status"], "gasUsed": int(receipt["gasUsed"], 16),
+                                "blockHash": receipt["blockHash"], "blockTimestamp": int(block["timestamp"], 16),
+                                "from": transaction["from"], "to": transaction["to"]})
+        by_key = {item["requestKey"]: item for item in requests}
+        for item in destination:
+            item["rcRequest"] = by_key.get(item["requestKey"])
+        final = self.epoch_state()
+        hook = self.state["env"]["LIVE_HOOK"]
+        roster = self.view(hook, "getRoster()(address[2],uint256[2],bytes32)")
+        keeper["finalReadback"] = {"state": final, "roster": roster, "adapterConsumed": {}}
+        for item in destination:
+            if item["event"] == "EpochKeepApplied" or item.get("outcome") == "ALREADY_SATISFIED":
+                keeper["finalReadback"]["adapterConsumed"][item["requestKey"]] = self.view(adapter, "consumed(bytes32)(bool)", item["requestKey"])
+        keeper["rcRequests"] = requests
+        keeper["destinationEvents"] = destination
+        keeper["finalReadback"]["rcStatus"] = {
+            label: self.view(rc, signature, url=self.lasna.url).split()[0]
+            for label, signature in (("remainingRequests", "remainingRequests()(uint256)"), ("subscribed", "subscribed()(bool)"),
+                                     ("callback", "callback()(address)"))}
+        self.save()
+        return keeper
+
+    def pause_keeper(self) -> None:
+        """Stop Cron100 billing after the epoch is finalized (owner action; not part of the callback proof)."""
+        if self.done("pause-rc"):
+            return
+        rc = self.reactive()["keeper"]["rc"]["address"]
+        receipt = self.send("pause-rc", rc, "pause()", chain="lasna")
+        self.reactive()["keeper"]["pause"] = {"transaction": receipt["transactionHash"], "block": int(receipt["blockNumber"], 16),
+                                              "subscribedAfter": self.view(rc, "subscribed()(bool)", url=self.lasna.url)}
+        self.save()
+        self.mark("pause-rc")
+
+    def write_summary(self) -> dict:
+        """Write the retained ``summary.json`` (all addresses, hashes, blocks, gas) from the journal."""
+        reactive = self.reactive()
+        keeper = reactive["keeper"]
+        monitor_index = self.output / "monitor" / "index.json"
+        txs = [*self.state["txs"], *self.state["lasnaTxs"]]
+        summary = {
+            "schema": "ensemblelp-reactive-keeper/v1",
+            "issue": "https://github.com/guglxni/ensemble-lp/issues/6",
+            "lane": self.name,
+            "laneChainId": self.lane["chainId"],
+            "lasnaChainId": LASNA["chainId"],
+            "explorers": {"lane": self.lane["explorer"], "lasna": LASNA["explorer"]},
+            "reactiveNetwork": {"system": LASNA["system"], "cronEmitter": LASNA["cronEmitter"], "cron100Topic0": LASNA["cron100Topic0"],
+                                "callbackProxy": self.reactive_lane["callbackProxy"], "faucet": self.reactive_lane["faucet"],
+                                "docs": self.reactive_lane["docs"]},
+            "roles": {role: self.wallets.address(role) for role in Wallets.ROLES},
+            "hook": self.state["env"]["LIVE_HOOK"],
+            "poolId": self.state["pool_id"],
+            "parameters": {"callbackGasLimit": CALLBACK_GAS_LIMIT, "maxRequests": MAX_REQUESTS, "observationSeconds": OBSERVATION_SECONDS,
+                           "callbackSelector": KEEP_EPOCH_SELECTOR, "callbackSignature": KEEP_EPOCH_SIGNATURE,
+                           "rcReserveWei": RC_RESERVE_WEI, "adapterReserveWei": ADAPTER_RESERVE_WEI},
+            "funding": reactive.get("funding"),
+            "epoch": reactive["epoch"],
+            "priorEpoch": reactive.get("priorEpoch"),
+            "active": reactive.get("active"),
+            "keeper": keeper,
+            "phaseObservations": reactive.get("phaseObservations", []),
+            "transactions": txs,
+            "stages": self.state["done"],
+            "monitor": json.loads(monitor_index.read_text()) if monitor_index.exists() else None,
+        }
+        (self.output / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+        return summary
+
+    def verify(self) -> dict:
+        """Receipt + finalized-head check for the lane and Lasna transactions; writes ``verify.json``."""
+        rows, ok = [], True
+        for chain, rpc, txs in (("lane", self.rpc, self.state["txs"]), ("lasna", self.lasna, self.state["lasnaTxs"])):
+            finalized = rpc.block("finalized")
+            finalized_number = int(finalized["number"], 16)
+            for item in txs:
+                receipt = rpc.receipt(item["hash"])
+                if receipt is None:
+                    rows.append({**item, "chain": chain, "status": "MISSING"})
+                    ok = False
+                    continue
+                number = int(receipt["blockNumber"], 16)
+                block = rpc.block(number)
+                row = {**item, "chain": chain, "block": number, "blockHash": receipt["blockHash"], "gasUsed": int(receipt["gasUsed"], 16),
+                       "status": "SUCCESS" if receipt["status"] == "0x1" else "REVERTED", "finalizedHead": finalized_number,
+                       "finalized": number <= finalized_number and block["hash"] == receipt["blockHash"]}
+                ok = ok and row["status"] == "SUCCESS" and row["finalized"]
+                rows.append(row)
+        keeper = self.reactive().get("keeper", {})
+        for event in keeper.get("destinationEvents", []):
+            receipt = self.rpc.receipt(event["transactionHash"])
+            number = int(receipt["blockNumber"], 16)
+            finalized_number = int(self.rpc.block("finalized")["number"], 16)
+            row = {"stage": f"callback-{event.get('action') or event.get('outcome')}", "hash": event["transactionHash"], "chain": "lane",
+                   "block": number, "blockHash": receipt["blockHash"], "gasUsed": int(receipt["gasUsed"], 16),
+                   "status": "SUCCESS" if receipt["status"] == "0x1" else "REVERTED", "finalizedHead": finalized_number,
+                   "finalized": number <= finalized_number and self.rpc.block(number)["hash"] == receipt["blockHash"]}
+            ok = ok and row["status"] == "SUCCESS" and row["finalized"]
+            rows.append(row)
+        state = self.epoch_state()
+        report = {"lane": self.name, "chainId": self.rpc.chain_id(), "lasnaChainId": self.lasna.chain_id(),
+                  "allFinalized": ok, "phase": PHASES[state["phase"]], "transactions": rows}
+        (self.output / "verify.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        return report
+
+    # -- run --------------------------------------------------------------------------------------------------------
+    def run_live(self) -> None:
+        self.load_lane_environment()
+        self.keeper_preflight()
+        self.fund_lasna()
+        state = self.open_epoch_two()
+        epoch = self.reactive()["epoch"]
+        active = self.drive_to_active(epoch)
+        self.arm_keeper(epoch)
+        self.observe_swaps(active)
+        final = self.await_callbacks(active)
+        self.reactive()["finalState"] = final
+        self.save()
+        self.log("epoch FINALIZED by callbacks; collecting evidence")
+
+    # -- fork rehearsal (lane side only; Lasna cannot be forked meaningfully) -------------------------------------
+    def run_fork(self) -> None:
+        """Rehearse epoch 2 + adapter against a fork, impersonating the callback proxy for the three actions."""
+        self.load_lane_environment()
+        self.preflight()
+        state = self.open_epoch_two()
+        epoch = self.reactive()["epoch"]
+        active = self.drive_to_active(epoch)
+        hook = self.state["env"]["LIVE_HOOK"]
+        proxy = self.reactive_lane["callbackProxy"]
+        fake_rc = self.wallets.address("curatorB")  # stands in for the Lasna RC address on the fork
+        deployed = self.create("fork-deploy-adapter", "src/reactive/EnsembleReactiveAdapter.sol:EnsembleReactiveAdapter",
+                               adapter_constructor_arg(destination_chain_id=self.lane["chainId"], callback_proxy=proxy, reactive=fake_rc,
+                                                       hook=hook, pool_id=self.state["pool_id"], epoch=epoch["epoch"],
+                                                       config_hash=epoch["configHash"]))
+        adapter = deployed["deployedTo"]
+        self.rpc.call("anvil_impersonateAccount", [proxy])
+        self.rpc.call("anvil_setBalance", [proxy, hex(10**18)])
+        # Impersonating a contract account needs its code cleared on the fork (EIP-3607); fork only.
+        self.rpc.call("anvil_setCode", [proxy, "0x"])
+        results = []
+
+        def keep(label: str, key_suffix: int) -> None:
+            key = "0x" + f"{key_suffix:064x}"
+            out = self.cast(["send", adapter, KEEP_EPOCH_SIGNATURE, fake_rc, hook, str(epoch["epoch"]), epoch["configHash"], key,
+                             "--from", proxy, "--unlocked", "--json"], url=self.url)
+            receipt = json.loads(out)
+            logs = [decode_adapter_log(log) for log in receipt["logs"]]
+            results.append({"label": label, "key": key, "logs": [log for log in logs if log]})
+            self.log(f"{label}: {[(log.get('action') or log.get('outcome')) for log in logs if log]}")
+
+        self.observe_swaps(active)
+        keep("before-end", 1)
+        self.wait_until(active["observationEndsAt"])
+        keep("close", 2)
+        keep("close-duplicate", 2)
+        keep("early-finalize", 3)
+        self.wait_until(active["observationEndsAt"] + 31)
+        keep("finalize", 4)
+        keep("after-finalized", 5)
+        final = self.wait_state(5)
+        self.reactive()["fork"] = {"results": results, "finalPhase": PHASES[final["phase"]]}
+        self.save()
+        self.script_stage("remove", "removeCurrentAllocation()", {"LIVE_PLAN": self.state["env"]["LIVE_PLAN"]})
+        self.log("fork rehearsal complete")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--fork", action="store_true", help="rehearse the lane side on an owned Anvil fork (no Lasna)")
+    group.add_argument("--live", action="store_true", help="send real testnet transactions (resumable)")
+    group.add_argument("--collect", action="store_true", help="gather callback evidence from both chains into state.json")
+    group.add_argument("--finish", action="store_true", help="pause the RC (stops Cron100 billing) and remove the epoch's positions")
+    group.add_argument("--summary", action="store_true", help="write summary.json from the journal")
+    group.add_argument("--verify", action="store_true", help="receipts + finalized-head check; writes verify.json")
+    parser.add_argument("--lane", default=SOURCE_LANE, choices=sorted(REACTIVE_LANES))
+    parser.add_argument("--rpc-url", help="override the lane's public RPC URL")
+    args = parser.parse_args(argv)
+
+    lane = LANES[args.lane]
+    wallets = Wallets()
+    fork = None
+    try:
+        wallets.unlock()
+        if args.fork:
+            fork = Fork({**lane, "rpc": args.rpc_url or lane["rpc"]})
+            output = OUTPUT / "fork-rehearsal"
+            state_file = output / "state.json"
+            if state_file.exists():
+                state_file.unlink()
+            runner = ReactiveRun(args.lane, live=False, url=fork.url, lasna_url=None, wallets=wallets, output=output)
+            runner.run_fork()
+        else:
+            runner = ReactiveRun(args.lane, live=True, url=args.rpc_url or lane["rpc"], lasna_url=LASNA["rpc"], wallets=wallets, output=OUTPUT)
+            if args.live:
+                runner.run_live()
+            elif args.collect:
+                runner.collect()
+            elif args.summary:
+                runner.write_summary()
+            elif args.finish:
+                runner.pause_keeper()
+                if not runner.done("remove"):
+                    runner.script_stage("remove", "removeCurrentAllocation()", {"LIVE_PLAN": runner.state["env"]["LIVE_PLAN"]})
+                    runner.mark("remove")
+            else:
+                report = runner.verify()
+                print(json.dumps({k: v for k, v in report.items() if k != "transactions"}, indent=2))
+                return 0 if report["allFinalized"] else 3
+        return 0
+    except LaneError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
+    finally:
+        if fork:
+            fork.stop()
+        wallets.cleanup()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
