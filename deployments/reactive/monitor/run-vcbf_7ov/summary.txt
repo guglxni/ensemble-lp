@@ -1,0 +1,9 @@
+TRACE-REACTIVE: UNAVAILABLE
+mode: live
+- ORIGIN_EVENT_FILTER_UNAVAILABLE: authenticated origin chain, contract, and event topics are required by the reviewed policy
+- MCP_VERDICT_UNKNOWN: MCP diagnostic verdict is not the required OK_TRACE
+- REACT_EXECUTION_UNKNOWN: Reactive trace does not establish whether react succeeded
+- ORIGIN_IDENTITY_UNKNOWN: Reactive trace did not provide a complete origin identity
+- ORIGIN_BLOCK_HASH_UNAVAILABLE: Reactive trace requires the origin source block hash
+- CALLBACK_NOT_RECORDED: no callback is recorded; this is not proof of callback failure
+evidence records: 1

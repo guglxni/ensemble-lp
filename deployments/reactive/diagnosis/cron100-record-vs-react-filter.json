@@ -1,0 +1,50 @@
+{
+  "expectedByFrozenRc": {
+    "dataDecodesToBlockNumber": true,
+    "dataLength": 32,
+    "opCode": 1,
+    "source": "protocol/src/reactive/EnsembleEpochReactive.sol react(); docs/agents/REACTIVE-IMPLEMENTATION-02.md section 3.9",
+    "topic1": 0,
+    "topic2": 0,
+    "topic3": 0
+  },
+  "finding": "The frozen RC react() filter never matches real Lasna Cron100 logs",
+  "observedTicks": [
+    {
+      "cronBlock": 9804500,
+      "cronLogData": [
+        "0x"
+      ],
+      "cronLogTopics": [
+        [
+          "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70",
+          "0x0000000000000000000000000000000000000000000000000000000000959ad4"
+        ]
+      ],
+      "cronTransaction": "0xf2cf8f1ade436e3d4d5a9e29d6ef81553106d95adc22d7c51636f5fae4c8d713",
+      "logRecordAsDeliveredToReact": {
+        "blockHash": "0x1ae92644d4e4223ccd0a7f32eb29db098016de7333082dc3f1598da976d43d00",
+        "blockNumber": 9804500,
+        "chainId": 5318007,
+        "contractAddress": "0x0000000000000000000000000000000000ffffff",
+        "dataLength": 0,
+        "logIndex": 2,
+        "opCode": 2,
+        "topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70",
+        "topic1": "0x959ad4",
+        "topic2": 0,
+        "topic3": 0,
+        "txHash": "0xf2cf8f1ade436e3d4d5a9e29d6ef81553106d95adc22d7c51636f5fae4c8d713"
+      },
+      "outcomeInRc": "react() returned early (topic1 != 0, opCode != 1, data.length != 32); remainingRequests unchanged; 65803 gas charged",
+      "rcArgument": "0x1a7cd2b94ae13d4646528e08332c561b54fbd0df",
+      "reactiveBlock": 9804501,
+      "reactiveCalldataSelector": "0xcebbda8d",
+      "reactiveCalldataTo": "0x8888888888888888888888888888888888888888",
+      "reactiveGasUsed": 65803,
+      "reactiveStatus": "0x1",
+      "reactiveTransaction": "0x7e8b1471878c3df0b417a9f8849656d71b41d2a08da67b5d3b27385c140cb05c"
+    }
+  ],
+  "schema": "ensemblelp-reactive-diagnosis/v1"
+}

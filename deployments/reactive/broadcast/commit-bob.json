@@ -1,0 +1,54 @@
+{
+  "transactions": [
+    {
+      "hash": "0x6b8902a899a632be68622f740963f1c9f8afb84607b8b0db8648533fa12de92a",
+      "transactionType": "CALL",
+      "contractName": null,
+      "contractAddress": "0xd519e52279248fa5d1e64b9201535c295fbb8040",
+      "function": "commit(bytes32)",
+      "arguments": [
+        "0xd8437154439285ec2963e833b8a20e35cc25a849d2920212d5630f21e12b646b"
+      ],
+      "transaction": {
+        "from": "0xd20a1fb04096931c92d063bda2fecb03c92cef1f",
+        "to": "0xd519e52279248fa5d1e64b9201535c295fbb8040",
+        "value": "0x0",
+        "input": "0xf14fcbc8d8437154439285ec2963e833b8a20e35cc25a849d2920212d5630f21e12b646b",
+        "nonce": "0x6",
+        "chainId": "0xaa36a7"
+      },
+      "additionalContracts": [],
+      "isFixedGasLimit": false
+    }
+  ],
+  "receipts": [
+    {
+      "status": "0x1",
+      "cumulativeGasUsed": "0x6765ec",
+      "logs": [],
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "type": "0x2",
+      "transactionHash": "0x6b8902a899a632be68622f740963f1c9f8afb84607b8b0db8648533fa12de92a",
+      "transactionIndex": "0xc",
+      "blockHash": "0x48e4877f732833d17880053925e7732f0986d717c952820f788c006b6d4c7db3",
+      "blockNumber": "0xbb0eca",
+      "gasUsed": "0x2122c",
+      "effectiveGasPrice": "0xa",
+      "from": "0xd20a1fb04096931c92d063bda2fecb03c92cef1f",
+      "to": "0xd519e52279248fa5d1e64b9201535c295fbb8040",
+      "contractAddress": null
+    }
+  ],
+  "libraries": [
+    "src/libraries/DirectExitEvidence.sol:DirectExitEvidenceLib:0x9b5E9c365F74FeA300e759F617f8e9d785BdD591",
+    "src/libraries/DirectExitExecution.sol:DirectExitExecution:0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b",
+    "src/libraries/DirectExitLegacy.sol:DirectExitLegacy:0x19401526D11aDC4eEf71cA1295584a3d79e11384",
+    "src/libraries/ForecastValidation.sol:ForecastValidation:0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+    "src/types/AllocationExecutionTypes.sol:FiveRangeAllocationExecution:0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe"
+  ],
+  "pending": [],
+  "returns": {},
+  "timestamp": 1796245791568,
+  "chain": 11155111,
+  "commit": "1b6c91e"
+}

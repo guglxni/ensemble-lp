@@ -1,0 +1,10 @@
+TRACE-ORIGIN: UNAVAILABLE
+mode: live
+- ORIGIN_EVENT_FILTER_UNAVAILABLE: authenticated origin chain, contract, and event topics are required by the reviewed policy
+- ORIGIN_BLOCK_HASH_UNAVAILABLE: origin trace requires the source block hash
+- SOURCE_EVIDENCE_UNAVAILABLE: source receipt, canonical block and finality heads are required
+- MCP_VERDICT_UNKNOWN: MCP diagnostic verdict is not the required OK_TRACE
+- REACTIVE_TRANSACTION_NOT_RECORDED: no Reactive transaction is recorded for the origin log
+- CALLBACK_NOT_RECORDED: no callback is recorded; this is not proof of callback failure
+- ORIGIN_FINALITY_UNKNOWN: origin finality is not established by this diagnostic
+evidence records: 1
