@@ -1,0 +1,16 @@
+{
+  "url": "https://docs.optimism.io/op-stack/protocol/hardforks/ecotone",
+  "final_url": "https://docs.optimism.io/op-stack/protocol/hardforks/ecotone",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:31:59.823751+00:00",
+  "raw_capture": "captures/docs-optimism-io-op-stack-protocol-hardforks-ecotone.raw",
+  "raw_sha256": "18ba5bde2d1e1e64571cc49759d43ee6ff7257c0040bbedfdab98fb03bebb358",
+  "raw_bytes": 204860,
+  "text_capture": "captures/docs-optimism-io-op-stack-protocol-hardforks-ecotone.txt",
+  "text_sha256": "c44049d07be429332903f90200d8da06af5db0398fdf3f4e8c97c859ae246b15",
+  "text_chars": 2082,
+  "title": "Optimism Documentation",
+  "curl_stderr": "",
+  "parse_error": null
+}

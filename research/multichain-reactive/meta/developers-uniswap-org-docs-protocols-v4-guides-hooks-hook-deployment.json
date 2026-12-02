@@ -1,0 +1,16 @@
+{
+  "url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/hook-deployment",
+  "final_url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/hook-deployment",
+  "http_status": "200",
+  "content_type": "text/html",
+  "retrieved_at": "2026-12-01T20:30:49.079291+00:00",
+  "raw_capture": "captures/developers-uniswap-org-docs-protocols-v4-guides-hooks-hook-deployment.raw",
+  "raw_sha256": "d8137f48e5cc4ef5a6b4e18cad26a7a033aa68eef089fd5cfa5c97b01942165b",
+  "raw_bytes": 348616,
+  "text_capture": "captures/developers-uniswap-org-docs-protocols-v4-guides-hooks-hook-deployment.txt",
+  "text_sha256": "6e57d941f2f96b5488e4570de53c1054a7e494e20cb262cefe09edc50ed3e877",
+  "text_chars": 5480,
+  "title": "Hook Deployment | Uniswap Developers",
+  "curl_stderr": "",
+  "parse_error": null
+}

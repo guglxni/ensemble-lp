@@ -1,0 +1,49 @@
+{
+  "schema": "ensemblelp.hook4b-review-manifest.v2",
+  "scope": "HOOK-4B deterministic occupancy scoring and persistent influence updates with Q-01 postcondition repair",
+  "root_git": false,
+  "coordinator_verification": {
+    "forge_suite": "118 passed; 0 failed; 0 skipped across eight suites",
+    "python_fixture": "18 passed",
+    "differential_errors": {"canonical_score_a": 1, "canonical_score_b": -3, "canonical_weight_a": 0, "canonical_weight_b": 0, "extreme_score_abs_max": 13, "extreme_weight_abs_max": 1},
+    "tolerances_wad_units": {"score": 256, "weight": 512},
+    "fmt": "pass from protocol/",
+    "forced_build": "pass; 86 files",
+    "runtime_sizes": {"EnsembleHook": 24411, "EnsembleScoring": 3348, "EnsembleRouter": 6893, "EnsembleEpochController": 11274},
+    "repair": "HOOK-4B-REPAIR-01.md; five malformed-module real-hook regressions revert atomically",
+    "note": "combined commands that invoked Forge from workspace root were discarded; all reported Forge evidence was rerun from protocol/"
+  },
+  "files": [
+    {"path": "protocol/src/libraries/FixedPointScoring.sol", "sha256": "f15b9e9cf63a218d5fef12e9086f04501017b6e75a3de40061b79b39d85d911f"},
+    {"path": "protocol/src/EnsembleScoring.sol", "sha256": "805d230393858e0dc2311e6f595ee7bed493d432da67908e879fbcd181fc492c"},
+    {"path": "protocol/src/types/EnsembleTypes.sol", "sha256": "12f2b30d4c1b0486afb2a2f68696bbfdd8c1a694e1e159539c6bb8449547e300"},
+    {"path": "protocol/src/EnsembleHook.sol", "sha256": "a5ba8fd2bce551185b715d8e7dca6dbcccdda7bbc123abbb482fb2885979eafd"},
+    {"path": "protocol/src/EnsembleEpochController.sol", "sha256": "1d9314d695b7bc83b014279379b9e4eb03fe853408d3196839e69ea84185fa9c"},
+    {"path": "protocol/test/unit/EnsembleScoring.t.sol", "sha256": "d7c85d40f84d2164d6793b840454c1109d73484c88a8d17e851c37c2ce70f1e8"},
+    {"path": "protocol/test/integration/ScoringLifecycle.t.sol", "sha256": "efd3864b3ccd0adb53b270bb72c97a10ae79ac1cf47381353efd229709ec08e8"},
+    {"path": "protocol/test/integration/V4HarnessBase.t.sol", "sha256": "f8a479334c2b7ad7514be8e8910dee47232243fb20522a448b8c0e7d8643e4de"},
+    {"path": "protocol/test/integration/OccupancyLifecycle.t.sol", "sha256": "442154f7a7aecf6c79f81b8f621fbb576c71a4b9b7555a098d9e91aa7bd7f2b5"},
+    {"path": "protocol/test/integration/DirectPositionLifecycle.t.sol", "sha256": "7ce6ed1ff6561b2698bbef7aa8e7d1645ff0db780b1be01aa815f0b62039e16f"},
+    {"path": "protocol/src/libraries/OccupancyMath.sol", "sha256": "787875f6fc969498171c094e22e1e108ad8aace03dc416238a28db4845cdbaa6"},
+    {"path": "protocol/src/libraries/DirectPositionRegistry.sol", "sha256": "454d012d394a8c46676b6ac7f7670bf844e08ab403fa0f822698ba59158d4525"},
+    {"path": "protocol/src/EnsembleRouter.sol", "sha256": "fb552949a65bcdb33f96d02159554aca17a2e1ec10d9fbaeb5c9a2d410512d23"},
+    {"path": "protocol/src/libraries/CommitReveal.sol", "sha256": "b1e57712e25165cd45ebf48311206a65e828f3e60206cc8ef2432edc85c210a2"},
+    {"path": "protocol/src/libraries/ForecastValidation.sol", "sha256": "3b7f705f3ae4e66dd8e31ccf91b1a0951c88488e5d1d3af7c7f3ebff664992ce"},
+    {"path": "protocol/test/unit/EpochLifecycle.t.sol", "sha256": "fabf17b2294b01775f8691865f079618b39c87fe8b0ac0da0126440b1ca0f491"},
+    {"path": "protocol/test/unit/ForecastValidation.t.sol", "sha256": "96e98d69274a5e9f2ec9e235409f51865e4bb778b9e61d245810edf13fc9fe94"},
+    {"path": "protocol/test/unit/OccupancyMath.t.sol", "sha256": "7e6878780e53dc7cd70403198604b910316f068e904fa984a3906faa53142c0d"},
+    {"path": "protocol/test/Toolchain.t.sol", "sha256": "bfbd0cb2fc15136ba607c72d9f27d1c5d1ad994f3ea1e648846edc3bcecf25bd"},
+    {"path": "protocol/foundry.toml", "sha256": "75f414b8f9fcde2d1a6dd917477c9cd462ccf7abb325ced83f324638e6f8ba39"},
+    {"path": "protocol/remappings.txt", "sha256": "f3e3cd37968dd4361dc707e5e26bb942476f278f5be6bdcc5dcfc5f05c798f46"},
+    {"path": "protocol/dependencies.lock.json", "sha256": "a86b86bc8faf08cb2860cc3a6f2c633deab3f47cebaa3967a91d6ecf247a935c"},
+    {"path": "research/integrator/math-fixture.json", "sha256": "3e7edd07a12bf59ac84d8a02a8707ec3681d1d3e1994856748b0403aeddb1a93"}
+  ],
+  "intentional_boundaries": [
+    "scores are calibration nats relative to uniform, not LP return or economic evidence",
+    "fixed two-curator roster; one-valid weights unchanged and missing scores unavailable",
+    "external scoring results require structural postconditions; canonical module runtime/address remains a trusted deployment artifact requiring verification",
+    "K=1 center allocation remains; five-range execution is HOOK-4C",
+    "hook has only 165 runtime bytes margin; later allocation requires external execution or an explicit size refactor",
+    "local pinned-v4 execution only at this review gate; no deployment, publication or submission"
+  ]
+}

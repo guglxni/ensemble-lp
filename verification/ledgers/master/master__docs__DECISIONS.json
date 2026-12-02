@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 7,
+      "url": "https://github.com/Manuel-dev01/darwin",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/KaushalGoud/curator-vault",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 45,
+      "url": "https://developers.uniswap.org/docs/api-reference/create_position",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 58,
+      "url": "https://developers.uniswap.org/docs/liquidity/liquidity-provisioning-api/integration-guide",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 171,
+      "url": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/tree/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 184,
+      "url": "https://github.com/Mattboss10/Strata",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A signal-driven dynamic fee hook for Uniswap v4 that adjusts swap fees in response to a reputation-weighted, commit-reveal oracle",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/Position.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "// SPDX-License-Identifier: BUSL-1.1",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "Credits accumulated fees to a user's position",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 293,
+      "url": "https://github.com/oniblok/oniblock/tree/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72",
+      "title": "",
+      "accessed": "2026-11-19"
+    }
+  ]
+}

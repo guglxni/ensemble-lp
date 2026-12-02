@@ -1,0 +1,69 @@
+{
+  "tool": "search_docs",
+  "network": "lasna",
+  "verdict": "OK_DOCS",
+  "confidence": "proven",
+  "summary": "5 section(s) from the Reactive documentation (Reactive-Network/reactive-docs@a7904f2); best: Callback Contracts › Authorizing Callbacks.",
+  "findings": [],
+  "fix": [],
+  "limits": [],
+  "data": {
+    "source": {
+      "repo": "Reactive-Network/reactive-docs",
+      "commit": "a7904f2",
+      "site": "https://dev.reactive.network"
+    },
+    "results": [
+      {
+        "page": "Callback Contracts",
+        "slug": "callback-contracts",
+        "heading": "Authorizing Callbacks",
+        "anchor": "authorizing-callbacks",
+        "url": "https://dev.reactive.network/callback-contracts#authorizing-callbacks",
+        "score": 11.73,
+        "truncated": false,
+        "text": "The two modifiers answer two different questions, and one is not a substitute for the other.\n\n- `onlyServiceProvider` asks whether the caller is the callback proxy. Without it, anyone can call `myCallback()` directly and pass whatever address they like as the first argument, defeating the second check entirely.\n\n- `onlyCallbackSender(reactive_)` asks whether the injected address is the reactive contract you authorized. Without it, any reactive contract on the network can drive your callback through the legitimate proxy.\n\nTogether they establish that the call came through the network and originated from the contract you trust. Use both, always.\n\n- The first argument's name is yours; only its type and position matter. Pass it straight to `onlyCallbackSender` and use it as the sender's identity if you need it.\n\n- Inheriting [AbstractCallback](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractCallback.sol) isn't strictly required. Any contract with a matching function signature will receive the call, but then it has no authentication and no way to pay, so it will accept forged calls and accrue debt it can't settle.\n\n- The proxy checks that the target address has code before calling, reverting with `NotAContract` otherwise. A callback aimed at an address holding no contract never reaches the call stage, and isn't charged."
+      },
+      {
+        "page": "Reactive MCP",
+        "slug": "reactive-mcp",
+        "heading": "Tools",
+        "anchor": "tools",
+        "url": "https://dev.reactive.network/reactive-mcp#tools",
+        "score": 10.95,
+        "truncated": false,
+        "text": "| Tool | What It Answers |\n|------|-----------------|\n| `get_network_info` | Chain ID, system contract, cron emitter, supported origin and destination chains with their callback proxies, node capabilities, fee parameters, and whether the sequencer is ingesting origin-chain events right now. |\n| `list_subscriptions` | What an RC is subscribed to and whether each subscription is active, from the live filter index and `Subscribe`/`Unsubscribe` history. Pass the deployer address to catch subscriptions made from the deployer EOA by mistake. |\n| `validate_subscription` | Checks `subscribe()` criteria before or after deployment: chain support, mainnet/testnet mixing, `topic0` vs. event signature (`uint` instead of `uint256` is the classic), topics beyond the event's indexed parameters, zero topics used as wildcards instead of `REACTIVE_IGNORE`, origin contract code, matching events per day, and whether the filter is registered. |\n| `get_rc_health` | Whether the RC can react and pay right now: debt, reserves, balance, active subscriptions, recent `Blacklist`/`Whitelist`/`PaymentFailure` events, and `react()` reverts with decoded errors. |\n| `trace_origin_event` | Why an RC did or didn't react to an origin-chain transaction. Walks origin receipt → filter match → sequencer → reactive transaction → callback request → delivery, and stops at the stage that broke. |\n| `trace_reactive_tx` | Explains a Reactive transaction (for example, one found on Reactscan): which origin log triggered it, whether `react()` reverted, which callbacks it requested, and what's known about their delivery. |\n| `decode_callback` | Checks a callback request from a reactive transaction hash or a raw payload: the address slot in the first argument, gas limit against the callback proxy's overhead, recipient code, `_CALLBACK_SENDER`, and destination debt. |\n| `estimate_cost` | REACT per reaction and per day (events and cron ticks), plus destination-chain callback cost. Returns USD figures only if you pass prices. |\n| `explain_error` | Decodes revert data or an error name/selector (`InDebt`, `NotAuthorized`, `CallbackNotAuthorized`, `InsufficientGas`, `Panic`, and others). Works offline. |"
+      },
+      {
+        "page": "Callback Contracts",
+        "slug": "callback-contracts",
+        "heading": "Inheritance",
+        "anchor": "inheritance",
+        "url": "https://dev.reactive.network/callback-contracts#inheritance",
+        "score": 9.97,
+        "truncated": false,
+        "text": "[AbstractCallback](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractCallback.sol) is the base, and [IPayable](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/interfaces/IPayable.sol) is needed only as the type of the constructor's proxy argument.\n\n```solidity\n// SPDX-License-Identifier: UNLICENSED\n\npragma solidity ^0.8.29;\n\nimport { IPayable } from \"@reactive/src/interfaces/IPayable.sol\";\nimport { AbstractCallback } from \"@reactive/src/base/AbstractCallback.sol\";\n\ncontract MyCallback is AbstractCallback {\n    event Handled(address indexed reactive_, uint256 value_);\n\n    // `payable` so the contract can be funded at deployment.\n    constructor(IPayable callbackProxy_, address callbackSender_)\n        payable\n        AbstractCallback(callbackProxy_, callbackSender_)\n    {\n    }\n\n    function myCallback(address reactive_, uint256 value_)\n        external\n        onlyServiceProvider\n        onlyCallbackSender(reactive_)\n    {\n        emit Handled(reactive_, value_);\n    }\n}\n```\n\nThree requirements are doing the work:\n\n- **Inherit [AbstractCallback](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractCallback.sol) with two constructor arguments.** `callbackProxy_` is the callback proxy on the chosen chain, which becomes the contract's service provider for payment. `callbackSender_` is the reactive contract you're authorizing. Both are stored immutably, so neither can be changed after deployment.\n\n- **Declare the first parameter as an `address` and guard the method twice.** The proxy overwrites the first 160 bits of the payload with the address of the reactive contract that requested the callback, so the first argument is always that address regardless of what you name it.\n\n- **Keep the contract funded.** The proxy charges the recipient for callback execution, in this chain's native token. A `payable` constructor lets you fund at deployment, but it isn't required: `receive()` is inherited as payable, and `depositTo()` on the proxy credits the contract without its cooperation.\n\nA contract can't be both reactive and callback. [AbstractPayer](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractPayer.sol) holds a single immutable `_SERVICE_PROVIDER`, and [AbstractReactive](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractReactive.sol) hardcodes it to `SYSTEM` while [AbstractCallback](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractCallback.sol) sets it to the proxy, so inheriting both gives the same base constructor arguments twice and won't compile. A reactive contract that wants to call itself has to check `msg.sender` and the injected address by hand.\n\n| Name | Comes from | What it's for |\n|---|---|---|\n| `_CALLBACK_SENDER` | [AbstractCallback](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractCallback.sol) | The reactive contract authorized to trigger your callbacks |\n| `onlyCallbackSender` | [AbstractCallback](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractCallback.sol) | Checks the injected address against `_CALLBACK_SENDER`, reverting with `CallbackNotAuthorized` |\n| `_SERVICE_PROVIDER` | [AbstractPayer](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractPayer.sol) | The callback proxy, which is what bills you |\n| `onlyServiceProvider` | [AbstractPayer](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractPayer.sol) | Rejects calls from anyone but the proxy, reverting with `NotAuthorized` |\n| `pay(uint256)` | [AbstractPayer](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractPayer.sol) | Already implemented, and it verifies the caller. Don't write your own |\n| `_coverDebt()` | [AbstractPayer](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractPayer.sol) | Settles outstanding debt from the contract's balance. Internal, so expose it yourself if you want it callable |\n| `receive()` | [AbstractPayer](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractPayer.sol) | Accepts funds, `virtual` so you can override it |"
+      },
+      {
+        "page": "Reactive Contracts",
+        "slug": "reactive-contracts",
+        "heading": "Subscribing To CRON Events",
+        "anchor": "subscribing-to-cron-events",
+        "url": "https://dev.reactive.network/reactive-contracts#subscribing-to-cron-events",
+        "score": 9.45,
+        "truncated": false,
+        "text": "The legacy system contract at `0x0000000000000000000000000000000000fffFfF` emits `Cron` events at fixed block intervals, which gives a reactive contract scheduled execution with no polling and no external automation. Only authorized validator root addresses can call its `cron()` method, so these events come from the network itself rather than from anything you deploy.\n\nEach call to `cron()` emits one or more events depending on how the current block number divides. Larger intervals fire less often, and a block divisible by several intervals emits several events.\n\n| Event | Interval | Approximate Time | Topic 0 |\n|---|---|---|---|\n| `Cron1` | Every block | ~1 second | `0xf02d6ea5c22a71cffe930a4523fcb4f129be6c804db50e4202fb4e0b07ccb514` |\n| `Cron10` | Every 10 blocks | ~10 seconds | `0x04463f7c1651e6b9774d7f85c85bb94654e3c46ca79b0c16fb16d4183307b687` |\n| `Cron100` | Every 100 blocks | ~2 minutes | `0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70` |\n| `Cron1000` | Every 1000 blocks | ~17 minutes | `0xe20b31294d84c3661ddc8f423abb9c70310d0cf172aa2714ead78029b325e3f4` |\n| `Cron10000` | Every 10,000 blocks | ~3 hours | `0xd214e1d84db704ed42d37f538ea9bf71e44ba28bc1cc088b2f5deca654677a56` |\nThese are protocol values, so unlike the subscriptions above they're hardcoded. The only difference from any other subscription is that the contract position names the legacy address:\n\n```solidity\naddress internal constant LEGACY_SYSTEM_ADDR = 0x0000000000000000000000000000000000fffFfF;\nuint256 internal constant CRON100_TOPIC_0 = 0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70;\n\nfunction _subscribeToCron() internal {\n    SYSTEM.subscribe(\n        block.chainid,\n        LEGACY_SYSTEM_ADDR,\n        CRON100_TOPIC_0,\n        REACTIVE_IGNORE,\n        REACTIVE_IGNORE,\n        REACTIVE_IGNORE\n    );\n}\n```\n\n- Ticks arrive at the same `react()` as every other subscription, told apart by `topic0`.\n\n- Every `Cron` event carries one parameter, `number`, the block it fired for. It isn't indexed, so it arrives in `log_.data` as a single `uint256`. Inside `react()` you can usually read `block.number` instead and ignore the payload.\n\n- Because a single `cron()` call fires every interval the block number divides by, overlapping subscriptions overlap in practice. A contract subscribed to both `Cron1` and `Cron10` gets two separate reactive transactions on every tenth block, and pays for both.\n\n- Cron subscriptions bill on every tick whether or not your `react()` does anything. Pick the longest interval that fits, and build in a way to switch it off, unsubscribing to pause and resubscribing to resume.\n\n- A callback can target Reactive Network itself, with `chainId: block.chainid` and `recipient: address(this)`, which runs work in a fresh transaction rather than inside `react()`. The receiving method still needs the guards described in [Callback Contracts](/callback-contracts)."
+      },
+      {
+        "page": "Reactive MCP",
+        "slug": "reactive-mcp",
+        "heading": "Reactive MCP",
+        "anchor": "",
+        "url": "https://dev.reactive.network/reactive-mcp",
+        "score": 8.43,
+        "truncated": false,
+        "text": "Reactive MCP is a [Model Context Protocol](https://modelcontextprotocol.io) server that answers questions about reactive contracts (RCs) using live chain data. Connect it to Claude, Cursor, VS Code, or ChatGPT, then ask in plain language: why a contract didn't react, whether its subscriptions are active, whether it's in debt, why a callback never arrived, and what it will cost to run.\n\n> **Info:** Reactive MCP is read-only. It never asks for private keys and never sends transactions. The endpoint is public and needs no authentication. Reactive MCP is an early release (v0.1), so expect tools and report formats to evolve.\n\n```\nhttps://mcp.rnk.dev/mcp\n```"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+Compiling 2 files with Solc 0.8.26
+Solc 0.8.26 finished in 1.03s
+Compiler run successful!
+
+Ran 2 tests for test/reactive/EnsembleEpochReactive.t.sol:EnsembleEpochReactiveTest
+[PASS] test_constructorPerformsExactRcOwnedCronSubscription() (gas: 429074)
+[PASS] test_constructorRejectsWrongChain() (gas: 37874)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 553.00µs (132.08µs CPU time)
+
+Ran 1 test suite in 87.08ms (553.00µs CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

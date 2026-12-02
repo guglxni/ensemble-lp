@@ -1,0 +1,37 @@
+{
+  "state": "candidate_for_independent_read_only_review",
+  "boundary": "Documentation/research review only. No product, deployment, audit, economic-performance, event-eligibility or source-truth approval implied.",
+  "documents": {
+    "README.md": "ab8ffde6d22da7407740b3947213a2a15b589c17e54ddcf1fd446f77ca50af30",
+    "PRD.md": "d06c268e59a71b0b7a2e21a0eaed97bebdad510cd5b273296cd06190569a306b",
+    "PROPOSAL.md": "2b69eb3b0707842d49ff2ebde2a7c3823f03d4c0d42dffc64d342fa41efcaf3e",
+    "ARCHITECTURE.md": "b40c11e235a825cb7573321ee24b28fd55b1e885c4a9c87b063c9712c24ec750",
+    "MATH.md": "9eb78791160ce7b0a70e2c7b2773d2f228e7b5519775e5f0df8bf65b37e6ebba",
+    "SECURITY.md": "709428c190fa156a21f16bc41f96730f2e0577e6140c667fbd204f2b965e4213",
+    "REQUIREMENTS.md": "7371a13d628a1db137b90c441a3680d5cfcb2947f68e0ed471fa28e25a1c13b4",
+    "TESTING.md": "27e7815f1949083bd6c5c0774ee87fb19b1dd465fcfd27508842c0d1ba1f53a3",
+    "PLAN.md": "ac99fcb942483c84ae79648cbf6a14b864d806c498f91767a3dc08fd95bd5154",
+    "DESIGN.md": "5ec1eaea1a581e55d0a3bdd53bf0bbd811149701d45c7b4ecf3784fcdcc7cc22",
+    "docs/CONTRACTS.md": "002594b42a23dac6c6a7a3b724b90932024bb926d2a8d3c9069f63c1ccaea7ee",
+    "docs/ALLOCATION.md": "c1d55ee1df5987eb0dd0111d7bbc5cb222c9d22e536aa7f5e96a0613942e756b",
+    "docs/DECISIONS.md": "8c680b35ca98a45ed6c3b684141465ea9ee4590e13a2f26540fdbe15056085f2",
+    "docs/EVALUATION.md": "dc8662db4c5d7817314f4a3d50c797e93927e34b1c96de2c99b699dab6c9ff04",
+    "docs/DEMO.md": "4961db9d295e36e10b6978162959db3ce9a258fc84873937cd8b922b39068bcd",
+    "skills/ensemblelp/SKILL.md": "7ddd0b784b803843a022de2f0e5bc3689b2a3fdf56be2840e117254532069c35"
+  },
+  "supporting_evidence": {
+    "research/citations.json": "686824099fcb9f7d9a9c0d14180dce5f5ff2409d8fae298aedb585546fe0dea8",
+    "research/source-map.json": "f9152e011edaa5a302a6ba9c2ac042b513d3cf2ef1321d454c12cf6acddd35e2",
+    "verification/SCOPES.json": "8aa8d513f1c50171a4f4985700d43b66dafcfbf119f3fab940c47756047b656f",
+    "verification/citation-cli-integrated.json": "ad5de13cecea3d4da741cd96bccbeaa15086e2ddfdfbcb02ab758a60bcbcc2be",
+    "verification/accepted-helper-manifest.json": "c2c4eb8f69bf60e059ab6ad0f57928d7518eeb4e3a23a0cdc202048eb17fe07a",
+    "research/integrator/math-fixture.json": "3e7edd07a12bf59ac84d8a02a8707ec3681d1d3e1994856748b0403aeddb1a93"
+  },
+  "writer_report": "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/ensemblelp-core-spec-final-fix.json",
+  "writer_report_sha256": "eed81c55703b7fdb8733ba27e1f43cb74b0c9a3c7d2f33be2449a3e86934e96e",
+  "not_accepted": [
+    "exact fee/principal adapter semantics until independently reviewed",
+    "liquidity monotonicity and gas/stack feasibility until reviewed or tested",
+    "prior SPEC-REVIEW-2 remains REQUEST_CHANGES until this exact snapshot is freshly reviewed"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "url": "https://docs.base.org/get-started/connect-to-base",
+  "final_url": "https://docs.base.org/get-started/connect-to-base",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:30:51.411333+00:00",
+  "raw_capture": "captures/docs-base-org-get-started-connect-to-base.raw",
+  "raw_sha256": "2284ae53472a089e24aec048c1ba8049dd7a029291944fe5f614fb650e023d9e",
+  "raw_bytes": 156235,
+  "text_capture": "captures/docs-base-org-get-started-connect-to-base.txt",
+  "text_sha256": "bc9128b7c7242cbfd53fe08a83f5604bbaa76d4e51f6c5b300f33670d7f3fbd5",
+  "text_chars": 1097,
+  "title": "Connect to Base - Base Documentation",
+  "curl_stderr": "",
+  "parse_error": null
+}

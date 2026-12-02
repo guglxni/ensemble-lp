@@ -1,0 +1,2051 @@
+{
+  "schema_version": 1,
+  "master_ledger": "research/citations.json",
+  "pre_synthesis_backup": "citations-pre-synthesis.json",
+  "child_source_ids_are_preserved_in_raw_reports": true,
+  "source_count_at_synthesis": 319,
+  "current_master_source_count_at_last_read": 321,
+  "erc_4626_pin_correction": {
+    "source_id": 320,
+    "valid_sha": "10eca3cea34986aeeac0af98ad061ab8928dc15d",
+    "evidence": "../verification/erc-pin-discrepancy.json",
+    "treatment": "Same ERC-4626 canonical-source role; invalid opaque URL revision not silently normalized. Historical ledger backup and failed lookup preserved."
+  },
+  "duplicate_child_id_anomalies": {
+    "reuse-toolchain": {
+      "77": [
+        "https://docs.chain.link/data-feeds/using-data-feeds",
+        "https://github.com/KaushalGoud/curator-vault/tree/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c"
+      ]
+    }
+  },
+  "remaps": {
+    "uniswap-stack": {
+      "1": {
+        "child_1": 61,
+        "master": 61,
+        "url": "https://developers.uniswap.org/docs/protocols/overview",
+        "status": "resolved"
+      },
+      "2": {
+        "child_2": 17,
+        "master": 17,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/architecture",
+        "status": "resolved"
+      },
+      "3": {
+        "child_3": 16,
+        "master": 16,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks",
+        "status": "resolved"
+      },
+      "4": {
+        "child_4": 72,
+        "master": 72,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/hook-deployment",
+        "status": "resolved"
+      },
+      "5": {
+        "child_5": 226,
+        "master": 226,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/PoolManager.sol",
+        "status": "resolved"
+      },
+      "6": {
+        "child_6": 228,
+        "master": 228,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/Hooks.sol",
+        "status": "resolved"
+      },
+      "7": {
+        "child_7": 64,
+        "master": 64,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/dynamic-fees",
+        "status": "resolved"
+      },
+      "8": {
+        "child_8": 229,
+        "master": 229,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/LPFeeLibrary.sol",
+        "status": "resolved"
+      },
+      "9": {
+        "child_9": 66,
+        "master": 66,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/flash-accounting",
+        "status": "resolved"
+      },
+      "10": {
+        "child_10": 65,
+        "master": 65,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/erc-6909",
+        "status": "resolved"
+      },
+      "11": {
+        "child_11": 239,
+        "master": 239,
+        "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/PositionManager.sol",
+        "status": "resolved"
+      },
+      "12": {
+        "child_12": 75,
+        "master": 75,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/guides/managing-liquidity/overview",
+        "status": "resolved"
+      },
+      "13": {
+        "child_13": 73,
+        "master": 73,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/guides/managing-liquidity/batch-liquidity",
+        "status": "resolved"
+      },
+      "14": {
+        "child_14": 243,
+        "master": 243,
+        "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/libraries/LiquidityAmounts.sol",
+        "status": "resolved"
+      },
+      "15": {
+        "child_15": 231,
+        "master": 231,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/StateLibrary.sol",
+        "status": "resolved"
+      },
+      "16": {
+        "child_16": 76,
+        "master": 76,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/guides/state-view",
+        "status": "resolved"
+      },
+      "17": {
+        "child_17": 68,
+        "master": 68,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/subscribers",
+        "status": "resolved"
+      },
+      "18": {
+        "child_18": 70,
+        "master": 70,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/guides/custom-accounting",
+        "status": "resolved"
+      },
+      "19": {
+        "child_19": 71,
+        "master": 71,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/async-swap",
+        "status": "resolved"
+      },
+      "20": {
+        "child_20": 77,
+        "master": 77,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/security",
+        "status": "resolved"
+      },
+      "21": {
+        "child_21": 63,
+        "master": 63,
+        "url": "https://developers.uniswap.org/docs/protocols/universal-router/overview",
+        "status": "resolved"
+      },
+      "22": {
+        "child_22": 59,
+        "master": 59,
+        "url": "https://developers.uniswap.org/docs/liquidity/overview",
+        "status": "resolved"
+      },
+      "23": {
+        "child_23": 60,
+        "master": 60,
+        "url": "https://developers.uniswap.org/docs/liquidity/uniswapx/overview",
+        "status": "resolved"
+      },
+      "24": {
+        "child_24": 224,
+        "master": 224,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/licenses/BUSL_LICENSE",
+        "status": "resolved"
+      },
+      "25": {
+        "child_25": 225,
+        "master": 225,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/licenses/MIT_LICENSE",
+        "status": "resolved"
+      },
+      "26": {
+        "child_26": 237,
+        "master": 237,
+        "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/LICENSE",
+        "status": "resolved"
+      },
+      "27": {
+        "child_27": 309,
+        "master": 309,
+        "url": "https://github.com/uniswapfoundation/v4-template/blob/1fbf95547791f0821a170b88c750cb2e04e6818b/README.md",
+        "status": "resolved"
+      },
+      "28": {
+        "child_28": 308,
+        "master": 308,
+        "url": "https://github.com/uniswapfoundation/v4-template/blob/1fbf95547791f0821a170b88c750cb2e04e6818b/LICENSE",
+        "status": "resolved"
+      },
+      "29": {
+        "child_29": 219,
+        "master": 219,
+        "url": "https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/LICENSE",
+        "status": "resolved"
+      },
+      "30": {
+        "child_30": 217,
+        "master": 217,
+        "url": "https://github.com/Uniswap/permit2/blob/cc56ad0f3439c502c246fc5cfcc3db92bb8b7219/LICENSE",
+        "status": "resolved"
+      },
+      "31": {
+        "child_31": 193,
+        "master": 193,
+        "url": "https://github.com/OpenZeppelin/uniswap-hooks/blob/e59fe72c110c3862eec9b332530dce49ca506bbb/LICENSE",
+        "status": "resolved"
+      },
+      "32": {
+        "child_32": 244,
+        "master": 244,
+        "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/test/shared/HookMiner.sol",
+        "status": "resolved"
+      },
+      "33": {
+        "child_33": 240,
+        "master": 240,
+        "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/base/PoolInitializer_v4.sol",
+        "status": "resolved"
+      },
+      "34": {
+        "child_34": 242,
+        "master": 242,
+        "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/libraries/Actions.sol",
+        "status": "resolved"
+      },
+      "35": {
+        "child_35": 221,
+        "master": 221,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/README.md",
+        "status": "resolved"
+      },
+      "36": {
+        "child_36": 230,
+        "master": 230,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/Position.sol",
+        "status": "resolved"
+      },
+      "37": {
+        "child_37": 37,
+        "master": 238,
+        "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/README.md",
+        "status": "resolved"
+      }
+    },
+    "uhi-sponsors": {
+      "1": {
+        "child_1": 2,
+        "master": 2,
+        "url": "https://atriumacademy.notion.site/atrium-academy-request-for-hooks",
+        "status": "resolved"
+      },
+      "2": {
+        "child_2": 4,
+        "master": 4,
+        "url": "https://blog.atrium.academy/uniswap-hook-incubator-2025-wrapped",
+        "status": "resolved"
+      },
+      "3": {
+        "child_3": 3,
+        "master": 3,
+        "url": "https://atrium.academy/sponsors",
+        "status": "resolved"
+      },
+      "4": {
+        "child_4": 313,
+        "master": 313,
+        "url": "https://raw.githubusercontent.com/AtriumAcademy/UHI-Hook-Data/main/hook_directory.csv",
+        "status": "resolved"
+      },
+      "5": {
+        "child_5": 163,
+        "master": 163,
+        "url": "https://github.com/AtriumAcademy/UHI-Hook-Data/blob/main/README.md",
+        "status": "resolved"
+      },
+      "6": {
+        "child_6": 29,
+        "master": 29,
+        "url": "https://atriumacademy.notion.site/AlphaEngineHook-2735f0444abe81a78abde6a3f40efd99",
+        "status": "resolved"
+      },
+      "7": {
+        "child_7": 187,
+        "master": 187,
+        "url": "https://github.com/Nilay27/AlphaEngineHook",
+        "status": "resolved"
+      },
+      "8": {
+        "child_8": 30,
+        "master": 30,
+        "url": "https://atriumacademy.notion.site/Liquidity-Oracle-1c65f0444abe81e9a257c19f2c076515",
+        "status": "resolved"
+      },
+      "9": {
+        "child_9": 212,
+        "master": 212,
+        "url": "https://github.com/Suryansh-23/liquidity-oracle",
+        "status": "resolved"
+      },
+      "10": {
+        "child_10": 32,
+        "master": 32,
+        "url": "https://atriumacademy.notion.site/YOLO-Protocol-21f5f0444abe817eb7aac9e169b227ff",
+        "status": "resolved"
+      },
+      "11": {
+        "child_11": 25,
+        "master": 25,
+        "url": "https://github.com/Hijanhv/lambda-protocol",
+        "status": "resolved"
+      },
+      "12": {
+        "child_12": 318,
+        "master": 318,
+        "url": "https://x.com/AtriumAcademy/status/2068004764143751450",
+        "status": "resolved"
+      },
+      "13": {
+        "child_13": 317,
+        "master": 317,
+        "url": "https://x.com/AtriumAcademy/status/2068004606781862237",
+        "status": "resolved"
+      },
+      "14": {
+        "child_14": 24,
+        "master": 24,
+        "url": "https://github.com/OoJae/hindsight-hook",
+        "status": "resolved"
+      },
+      "15": {
+        "child_15": 319,
+        "master": 319,
+        "url": "https://x.com/AtriumAcademy/status/2098139300336640148",
+        "status": "resolved"
+      },
+      "16": {
+        "child_16": 31,
+        "master": 31,
+        "url": "https://atriumacademy.notion.site/QUEUE-Uniswap-LPs-fill-queue-3d15f0444abe8188bc5beb03c7d7449a",
+        "status": "resolved"
+      },
+      "17": {
+        "child_17": 7,
+        "master": 7,
+        "url": "https://github.com/Manuel-dev01/darwin",
+        "status": "resolved"
+      },
+      "18": {
+        "child_18": 8,
+        "master": 8,
+        "url": "https://github.com/KaushalGoud/curator-vault",
+        "status": "resolved"
+      },
+      "19": {
+        "child_19": 178,
+        "master": 178,
+        "url": "https://github.com/Manuel-dev01/darwin/blob/main/LICENSE",
+        "status": "resolved"
+      },
+      "20": {
+        "child_20": 213,
+        "master": 213,
+        "url": "https://github.com/Suryansh-23/liquidity-oracle/blob/main/LICENSE",
+        "status": "resolved"
+      },
+      "21": {
+        "child_21": 189,
+        "master": 189,
+        "url": "https://github.com/OoJae/hindsight-hook/blob/main/LICENSE",
+        "status": "resolved"
+      },
+      "22": {
+        "child_22": 167,
+        "master": 167,
+        "url": "https://github.com/Hijanhv/lambda-protocol/blob/main/LICENSE",
+        "status": "resolved"
+      },
+      "23": {
+        "child_23": 202,
+        "master": 202,
+        "url": "https://github.com/Reactive-Network/reactive-smart-contract-demos",
+        "status": "resolved"
+      },
+      "24": {
+        "child_24": 16,
+        "master": 16,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks",
+        "status": "resolved"
+      },
+      "25": {
+        "child_25": 17,
+        "master": 17,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/architecture",
+        "status": "resolved"
+      },
+      "26": {
+        "child_26": 92,
+        "master": 92,
+        "url": "https://developers.uniswap.org/docs/unichain",
+        "status": "resolved"
+      },
+      "27": {
+        "child_27": 38,
+        "master": 38,
+        "url": "https://dev.reactive.network/reactive-contracts",
+        "status": "resolved"
+      },
+      "28": {
+        "child_28": 37,
+        "master": 37,
+        "url": "https://dev.reactive.network/origins-and-destinations",
+        "status": "resolved"
+      },
+      "29": {
+        "child_29": 18,
+        "master": 18,
+        "url": "https://docs.chain.link/data-feeds",
+        "status": "resolved"
+      },
+      "30": {
+        "child_30": 106,
+        "master": 106,
+        "url": "https://docs.chain.link/data-feeds/price-feeds/addresses",
+        "status": "resolved"
+      },
+      "31": {
+        "child_31": 100,
+        "master": 100,
+        "url": "https://docs.chain.link/chainlink-automation/guides/compatible-contracts",
+        "status": "resolved"
+      },
+      "32": {
+        "child_32": 101,
+        "master": 101,
+        "url": "https://docs.chain.link/chainlink-functions",
+        "status": "resolved"
+      },
+      "33": {
+        "child_33": 102,
+        "master": 102,
+        "url": "https://docs.chain.link/cre/overview",
+        "status": "resolved"
+      },
+      "34": {
+        "child_34": 103,
+        "master": 103,
+        "url": "https://docs.chain.link/cre/supported-networks-ts",
+        "status": "resolved"
+      },
+      "35": {
+        "child_35": 20,
+        "master": 20,
+        "url": "https://coprocessor-docs.brevis.network/",
+        "status": "resolved"
+      },
+      "36": {
+        "child_36": 108,
+        "master": 108,
+        "url": "https://docs.eigenlayer.xyz/developers/Concepts/avs-developer-guide",
+        "status": "resolved"
+      },
+      "37": {
+        "child_37": 34,
+        "master": 34,
+        "url": "https://cofhe-docs.fhenix.zone/cofhe/get-started/introduction/compatibility",
+        "status": "resolved"
+      },
+      "38": {
+        "child_38": 97,
+        "master": 97,
+        "url": "https://docs.across.to/guides/concepts/across-v4",
+        "status": "resolved"
+      },
+      "39": {
+        "child_39": 96,
+        "master": 96,
+        "url": "https://docs.across.to/chains-and-contracts",
+        "status": "resolved"
+      },
+      "40": {
+        "child_40": 41,
+        "master": 41,
+        "url": "https://developers.circle.com/stablecoins/cctp-getting-started",
+        "status": "resolved"
+      },
+      "41": {
+        "child_41": 40,
+        "master": 40,
+        "url": "https://developers.circle.com/cctp",
+        "status": "resolved"
+      },
+      "42": {
+        "child_42": 110,
+        "master": 110,
+        "url": "https://docs.inkonchain.com/faq",
+        "status": "resolved"
+      },
+      "43": {
+        "child_43": 99,
+        "master": 99,
+        "url": "https://docs.arbitrum.io/stylus/quickstart",
+        "status": "resolved"
+      },
+      "44": {
+        "child_44": 98,
+        "master": 98,
+        "url": "https://docs.arbitrum.io/notices/stylus-activation-pause-notice",
+        "status": "resolved"
+      },
+      "45": {
+        "child_45": 109,
+        "master": 109,
+        "url": "https://docs.flaunch.gg/for-builders/manager-types",
+        "status": "resolved"
+      },
+      "46": {
+        "child_46": 307,
+        "master": 307,
+        "url": "https://github.com/uniswapfoundation/v4-template",
+        "status": "resolved"
+      },
+      "47": {
+        "child_47": 220,
+        "master": 220,
+        "url": "https://github.com/Uniswap/v4-core",
+        "status": "resolved"
+      },
+      "48": {
+        "child_48": 179,
+        "master": 179,
+        "url": "https://github.com/Manuel-dev01/darwin/blob/main/README.md",
+        "status": "resolved"
+      }
+    },
+    "ethglobal-winners": {
+      "1": {
+        "child_1": 145,
+        "master": 145,
+        "url": "https://ethglobal.com/showcase/dynamic-amm-fees-x3x1v",
+        "status": "resolved"
+      },
+      "2": {
+        "child_2": 283,
+        "master": 283,
+        "url": "https://github.com/jpw993/ethlondon_dynamicfeehook/tree/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7",
+        "status": "resolved"
+      },
+      "3": {
+        "child_3": 146,
+        "master": 146,
+        "url": "https://ethglobal.com/showcase/iceberg-doqwp",
+        "status": "resolved"
+      },
+      "4": {
+        "child_4": 287,
+        "master": 287,
+        "url": "https://github.com/marronjo/iceberg/tree/0aa11c2fb91fc5b65d731c575c57cfd71f2838dc",
+        "status": "resolved"
+      },
+      "5": {
+        "child_5": 156,
+        "master": 156,
+        "url": "https://ethglobal.com/showcase/univ4backtester-ht1e6",
+        "status": "resolved"
+      },
+      "6": {
+        "child_6": 162,
+        "master": 162,
+        "url": "https://github.com/Aperture-Finance/UniV4Backtester_ETHSF2024/tree/f1bebaa0ebf3d7ff60891d1633c1a00f790291cb",
+        "status": "resolved"
+      },
+      "7": {
+        "child_7": 144,
+        "master": 144,
+        "url": "https://ethglobal.com/showcase/curvy-vjk7e",
+        "status": "resolved"
+      },
+      "8": {
+        "child_8": 183,
+        "master": 183,
+        "url": "https://github.com/MarcusWentz/eth-sf-2024/tree/805f522d556776f43c0237094042560272b42d53",
+        "status": "resolved"
+      },
+      "9": {
+        "child_9": 152,
+        "master": 152,
+        "url": "https://ethglobal.com/showcase/proto-e9ct5",
+        "status": "resolved"
+      },
+      "10": {
+        "child_10": 186,
+        "master": 186,
+        "url": "https://github.com/MkuuWaUjinga/proto/tree/b56bf89dd10e6ccbb08fad8dc257c9e9963b96e1",
+        "status": "resolved"
+      },
+      "11": {
+        "child_11": 150,
+        "master": 150,
+        "url": "https://ethglobal.com/showcase/p-a-t-s0c42",
+        "status": "resolved"
+      },
+      "12": {
+        "child_12": 216,
+        "master": 216,
+        "url": "https://github.com/Suryansh-23/p.a.t/tree/6e6126aeed7178f98c2ffb9b3179eae4c93e0281",
+        "status": "resolved"
+      },
+      "13": {
+        "child_13": 139,
+        "master": 139,
+        "url": "https://ethglobal.com/showcase/ala-nxpw2",
+        "status": "resolved"
+      },
+      "14": {
+        "child_14": 160,
+        "master": 160,
+        "url": "https://github.com/ALA-eth-global/ala-protocol/tree/a6b30e0e621ee339bc4895343f44cea978403d67",
+        "status": "resolved"
+      },
+      "15": {
+        "child_15": 157,
+        "master": 157,
+        "url": "https://ethglobal.com/showcase/watchtower-d2c1o",
+        "status": "resolved"
+      },
+      "16": {
+        "child_16": 279,
+        "master": 279,
+        "url": "https://github.com/jordan-public/watchtower-1timehooks4sale/tree/d98d6ce48a0e59a25f80a54db708c3319e248973",
+        "status": "resolved"
+      },
+      "17": {
+        "child_17": 148,
+        "master": 148,
+        "url": "https://ethglobal.com/showcase/lvr-minimizing-hook-wk95t",
+        "status": "resolved"
+      },
+      "18": {
+        "child_18": 276,
+        "master": 276,
+        "url": "https://github.com/jeffishjeff/LVR-Minimizing-Hook/tree/00d2677d458bfdd96d30d9352b804ecb529dcf4f",
+        "status": "resolved"
+      },
+      "19": {
+        "child_19": 151,
+        "master": 151,
+        "url": "https://ethglobal.com/showcase/private-fhe-intents-4hrso",
+        "status": "resolved"
+      },
+      "20": {
+        "child_20": 306,
+        "master": 306,
+        "url": "https://github.com/tomi204/Private-v4-Hooks/tree/d538b5c85564ca5a96ff5984cd9b3d200c9b47bf",
+        "status": "resolved"
+      },
+      "21": {
+        "child_21": 149,
+        "master": 149,
+        "url": "https://ethglobal.com/showcase/oniblock-4hnma",
+        "status": "resolved"
+      },
+      "22": {
+        "child_22": 293,
+        "master": 293,
+        "url": "https://github.com/oniblok/oniblock/tree/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72",
+        "status": "resolved"
+      },
+      "23": {
+        "child_23": 153,
+        "master": 153,
+        "url": "https://ethglobal.com/showcase/tare-ozced",
+        "status": "resolved"
+      },
+      "24": {
+        "child_24": 171,
+        "master": 171,
+        "url": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/tree/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4",
+        "status": "resolved"
+      },
+      "25": {
+        "child_25": 155,
+        "master": 155,
+        "url": "https://ethglobal.com/showcase/unify-finance-9dipd",
+        "status": "resolved"
+      },
+      "26": {
+        "child_26": 208,
+        "master": 208,
+        "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/tree/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0",
+        "status": "resolved"
+      },
+      "27": {
+        "child_27": 140,
+        "master": 140,
+        "url": "https://ethglobal.com/showcase/alma-07pzd",
+        "status": "resolved"
+      },
+      "28": {
+        "child_28": 311,
+        "master": 311,
+        "url": "https://github.com/yanisepfl/alma/tree/7bc32d00f4b4eb41ce29e465fe848841b6b85e16",
+        "status": "resolved"
+      },
+      "29": {
+        "child_29": 143,
+        "master": 143,
+        "url": "https://ethglobal.com/showcase/crossliquid-mkd54",
+        "status": "resolved"
+      },
+      "30": {
+        "child_30": 290,
+        "master": 290,
+        "url": "https://github.com/mathijs81/crossliquid/tree/7892a2d6393ba58d22e9a71a4a805d28e05e2954",
+        "status": "resolved"
+      },
+      "31": {
+        "child_31": 141,
+        "master": 141,
+        "url": "https://ethglobal.com/showcase/alps-1yzq7",
+        "status": "resolved"
+      },
+      "32": {
+        "child_32": 312,
+        "master": 312,
+        "url": "https://github.com/yanisepfl/alps/tree/5c10d91114364ac412513000672a6251de6ecce5",
+        "status": "resolved"
+      },
+      "33": {
+        "child_33": 142,
+        "master": 142,
+        "url": "https://ethglobal.com/showcase/antidote-i18um",
+        "status": "resolved"
+      },
+      "34": {
+        "child_34": 303,
+        "master": 303,
+        "url": "https://github.com/tatdz/antidote/tree/775aa777a800c1060db2e9ea02354a40f5690bbc",
+        "status": "resolved"
+      },
+      "35": {
+        "child_35": 147,
+        "master": 147,
+        "url": "https://ethglobal.com/showcase/lptoken-fun-o8dda",
+        "status": "resolved"
+      },
+      "36": {
+        "child_36": 211,
+        "master": 211,
+        "url": "https://github.com/Steemhunt/lptoken-contracts/tree/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7",
+        "status": "resolved"
+      },
+      "37": {
+        "child_37": 133,
+        "master": 133,
+        "url": "https://ethglobal.com/events/lisbon",
+        "status": "resolved"
+      },
+      "38": {
+        "child_38": 134,
+        "master": 134,
+        "url": "https://ethglobal.com/events/london2024",
+        "status": "resolved"
+      },
+      "39": {
+        "child_39": 136,
+        "master": 136,
+        "url": "https://ethglobal.com/events/singapore2024",
+        "status": "resolved"
+      },
+      "40": {
+        "child_40": 135,
+        "master": 135,
+        "url": "https://ethglobal.com/events/sanfrancisco2024",
+        "status": "resolved"
+      },
+      "41": {
+        "child_41": 124,
+        "master": 124,
+        "url": "https://ethglobal.com/events/bangkok",
+        "status": "resolved"
+      },
+      "42": {
+        "child_42": 137,
+        "master": 137,
+        "url": "https://ethglobal.com/events/taipei",
+        "status": "resolved"
+      },
+      "43": {
+        "child_43": 125,
+        "master": 125,
+        "url": "https://ethglobal.com/events/buenosaires",
+        "status": "resolved"
+      },
+      "44": {
+        "child_44": 131,
+        "master": 131,
+        "url": "https://ethglobal.com/events/hackmoney2026",
+        "status": "resolved"
+      },
+      "45": {
+        "child_45": 127,
+        "master": 127,
+        "url": "https://ethglobal.com/events/cannes2026",
+        "status": "resolved"
+      },
+      "46": {
+        "child_46": 138,
+        "master": 138,
+        "url": "https://ethglobal.com/events/tokyo2026",
+        "status": "resolved"
+      },
+      "47": {
+        "child_47": 129,
+        "master": 129,
+        "url": "https://ethglobal.com/events/ethonline2026",
+        "status": "resolved"
+      },
+      "48": {
+        "child_48": 126,
+        "master": 126,
+        "url": "https://ethglobal.com/events/buenosaires/prizes/uniswap-foundation",
+        "status": "resolved"
+      },
+      "49": {
+        "child_49": 128,
+        "master": 128,
+        "url": "https://ethglobal.com/events/cannes2026/prizes/uniswap-foundation",
+        "status": "resolved"
+      },
+      "50": {
+        "child_50": 132,
+        "master": 132,
+        "url": "https://ethglobal.com/events/hackmoney2026/prizes/uniswap-foundation",
+        "status": "resolved"
+      },
+      "51": {
+        "child_51": 130,
+        "master": 130,
+        "url": "https://ethglobal.com/events/ethonline2026/prizes/uniswap-foundation",
+        "status": "resolved"
+      },
+      "52": {
+        "child_52": 4,
+        "master": 4,
+        "url": "https://blog.atrium.academy/uniswap-hook-incubator-2025-wrapped",
+        "status": "resolved"
+      },
+      "53": {
+        "child_53": 1,
+        "master": 1,
+        "url": "https://atrium.academy/uniswap",
+        "status": "resolved"
+      },
+      "54": {
+        "child_54": 314,
+        "master": 314,
+        "url": "https://uniswapfoundation.org/blog/introducing-the-uniswap-hook-incubator",
+        "status": "resolved"
+      },
+      "55": {
+        "child_55": 154,
+        "master": 154,
+        "url": "https://ethglobal.com/showcase/uniforum-psxf2",
+        "status": "resolved"
+      },
+      "56": {
+        "child_56": 185,
+        "master": 185,
+        "url": "https://github.com/MkuuWaUjinga/proto/blob/b56bf89dd10e6ccbb08fad8dc257c9e9963b96e1/contracts/src/Strategy.sol",
+        "status": "resolved"
+      },
+      "57": {
+        "child_57": 282,
+        "master": 282,
+        "url": "https://github.com/jpw993/ethlondon_dynamicfeehook/blob/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7/Uniswap/src/VolBasedDynamicFee.sol",
+        "status": "resolved"
+      },
+      "58": {
+        "child_58": 280,
+        "master": 280,
+        "url": "https://github.com/jpw993/ethlondon_dynamicfeehook/blob/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7/Pancakeswap/LICENSE",
+        "status": "resolved"
+      },
+      "59": {
+        "child_59": 281,
+        "master": 281,
+        "url": "https://github.com/jpw993/ethlondon_dynamicfeehook/blob/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7/Uniswap/LICENSE",
+        "status": "resolved"
+      },
+      "60": {
+        "child_60": 206,
+        "master": 206,
+        "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/src/ReputationSubscriber.sol",
+        "status": "resolved"
+      },
+      "61": {
+        "child_61": 205,
+        "master": 205,
+        "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/LICENSE",
+        "status": "resolved"
+      },
+      "62": {
+        "child_62": 207,
+        "master": 207,
+        "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/v4-periphery-example-contracts/LICENSE",
+        "status": "resolved"
+      },
+      "63": {
+        "child_63": 161,
+        "master": 161,
+        "url": "https://github.com/Aperture-Finance/UniV4Backtester_ETHSF2024/blob/f1bebaa0ebf3d7ff60891d1633c1a00f790291cb/src/SUniV4Backtester.sol",
+        "status": "resolved"
+      },
+      "64": {
+        "child_64": 182,
+        "master": 182,
+        "url": "https://github.com/MarcusWentz/eth-sf-2024/blob/805f522d556776f43c0237094042560272b42d53/src/CurveTest.sol",
+        "status": "resolved"
+      },
+      "65": {
+        "child_65": 181,
+        "master": 181,
+        "url": "https://github.com/MarcusWentz/eth-sf-2024/blob/805f522d556776f43c0237094042560272b42d53/LICENSE",
+        "status": "resolved"
+      },
+      "66": {
+        "child_66": 286,
+        "master": 286,
+        "url": "https://github.com/marronjo/iceberg/blob/0aa11c2fb91fc5b65d731c575c57cfd71f2838dc/src/Iceberg.sol",
+        "status": "resolved"
+      },
+      "67": {
+        "child_67": 285,
+        "master": 285,
+        "url": "https://github.com/marronjo/iceberg/blob/0aa11c2fb91fc5b65d731c575c57cfd71f2838dc/LICENSE",
+        "status": "resolved"
+      },
+      "68": {
+        "child_68": 275,
+        "master": 275,
+        "url": "https://github.com/jeffishjeff/LVR-Minimizing-Hook/blob/00d2677d458bfdd96d30d9352b804ecb529dcf4f/src/LvrMinimizingHook.sol",
+        "status": "resolved"
+      },
+      "69": {
+        "child_69": 274,
+        "master": 274,
+        "url": "https://github.com/jeffishjeff/LVR-Minimizing-Hook/blob/00d2677d458bfdd96d30d9352b804ecb529dcf4f/LICENSE",
+        "status": "resolved"
+      },
+      "70": {
+        "child_70": 278,
+        "master": 278,
+        "url": "https://github.com/jordan-public/watchtower-1timehooks4sale/blob/d98d6ce48a0e59a25f80a54db708c3319e248973/src/Watchtower.sol",
+        "status": "resolved"
+      },
+      "71": {
+        "child_71": 277,
+        "master": 277,
+        "url": "https://github.com/jordan-public/watchtower-1timehooks4sale/blob/d98d6ce48a0e59a25f80a54db708c3319e248973/LICENSE",
+        "status": "resolved"
+      },
+      "72": {
+        "child_72": 215,
+        "master": 215,
+        "url": "https://github.com/Suryansh-23/p.a.t/blob/6e6126aeed7178f98c2ffb9b3179eae4c93e0281/contracts/src/PropHook.sol",
+        "status": "resolved"
+      },
+      "73": {
+        "child_73": 214,
+        "master": 214,
+        "url": "https://github.com/Suryansh-23/p.a.t/blob/6e6126aeed7178f98c2ffb9b3179eae4c93e0281/LICENSE",
+        "status": "resolved"
+      },
+      "74": {
+        "child_74": 159,
+        "master": 159,
+        "url": "https://github.com/ALA-eth-global/ala-protocol/blob/a6b30e0e621ee339bc4895343f44cea978403d67/src/ALADynamicFeeHook.sol",
+        "status": "resolved"
+      },
+      "75": {
+        "child_75": 158,
+        "master": 158,
+        "url": "https://github.com/ALA-eth-global/ala-protocol/blob/a6b30e0e621ee339bc4895343f44cea978403d67/LICENSE",
+        "status": "resolved"
+      },
+      "76": {
+        "child_76": 305,
+        "master": 305,
+        "url": "https://github.com/tomi204/Private-v4-Hooks/blob/d538b5c85564ca5a96ff5984cd9b3d200c9b47bf/hardhat/contracts/PrivacyPoolHook.sol",
+        "status": "resolved"
+      },
+      "77": {
+        "child_77": 304,
+        "master": 304,
+        "url": "https://github.com/tomi204/Private-v4-Hooks/blob/d538b5c85564ca5a96ff5984cd9b3d200c9b47bf/hardhat/LICENSE",
+        "status": "resolved"
+      },
+      "78": {
+        "child_78": 302,
+        "master": 302,
+        "url": "https://github.com/tatdz/antidote/blob/775aa777a800c1060db2e9ea02354a40f5690bbc/contracts/src/MarginCallInsuranceHook.sol",
+        "status": "resolved"
+      },
+      "79": {
+        "child_79": 310,
+        "master": 310,
+        "url": "https://github.com/yanisepfl/alma/blob/7bc32d00f4b4eb41ce29e465fe848841b6b85e16/backend/src/lib/call-validator.ts",
+        "status": "resolved"
+      },
+      "80": {
+        "child_80": 289,
+        "master": 289,
+        "url": "https://github.com/mathijs81/crossliquid/blob/7892a2d6393ba58d22e9a71a4a805d28e05e2954/agent/src/agent.ts",
+        "status": "resolved"
+      },
+      "81": {
+        "child_81": 288,
+        "master": 288,
+        "url": "https://github.com/mathijs81/crossliquid/blob/7892a2d6393ba58d22e9a71a4a805d28e05e2954/LICENSE",
+        "status": "resolved"
+      },
+      "82": {
+        "child_82": 292,
+        "master": 292,
+        "url": "https://github.com/oniblok/oniblock/blob/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72/contracts/src/OniblockHook.sol",
+        "status": "resolved"
+      },
+      "83": {
+        "child_83": 291,
+        "master": 291,
+        "url": "https://github.com/oniblok/oniblock/blob/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72/LICENSE",
+        "status": "resolved"
+      },
+      "84": {
+        "child_84": 170,
+        "master": 170,
+        "url": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/blob/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4/engine/tare/measure.py",
+        "status": "resolved"
+      },
+      "85": {
+        "child_85": 169,
+        "master": 169,
+        "url": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/blob/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4/LICENSE",
+        "status": "resolved"
+      },
+      "86": {
+        "child_86": 210,
+        "master": 210,
+        "url": "https://github.com/Steemhunt/lptoken-contracts/blob/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7/src/LpTokenVault.sol",
+        "status": "resolved"
+      },
+      "87": {
+        "child_87": 209,
+        "master": 209,
+        "url": "https://github.com/Steemhunt/lptoken-contracts/blob/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7/LICENSE",
+        "status": "resolved"
+      }
+    },
+    "research-tradfi": {
+      "1": {
+        "child_1": 11,
+        "master": 11,
+        "url": "https://arxiv.org/abs/2609.37963",
+        "status": "resolved"
+      },
+      "2": {
+        "child_2": 12,
+        "master": 12,
+        "url": "https://arxiv.org/abs/2208.06046",
+        "status": "resolved"
+      },
+      "3": {
+        "child_3": 13,
+        "master": 13,
+        "url": "https://arxiv.org/abs/2306.09421",
+        "status": "resolved"
+      },
+      "4": {
+        "child_4": 14,
+        "master": 14,
+        "url": "https://arxiv.org/abs/2106.12033",
+        "status": "resolved"
+      },
+      "5": {
+        "child_5": 15,
+        "master": 15,
+        "url": "https://arxiv.org/abs/2610.28863",
+        "status": "resolved"
+      },
+      "6": {
+        "child_6": 22,
+        "master": 22,
+        "url": "https://arxiv.org/abs/2607.06166",
+        "status": "resolved"
+      },
+      "7": {
+        "child_7": 120,
+        "master": 120,
+        "url": "https://doi.org/10.1198/016214506000001437",
+        "status": "resolved"
+      },
+      "8": {
+        "child_8": 119,
+        "master": 119,
+        "url": "https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2",
+        "status": "resolved"
+      },
+      "9": {
+        "child_9": 115,
+        "master": 115,
+        "url": "https://doi.org/10.1057/jors.1969.103",
+        "status": "resolved"
+      },
+      "10": {
+        "child_10": 112,
+        "master": 112,
+        "url": "https://doi.org/10.1006/jcss.1997.1504",
+        "status": "resolved"
+      },
+      "11": {
+        "child_11": 117,
+        "master": 117,
+        "url": "https://doi.org/10.1080/14697680701381228",
+        "status": "resolved"
+      },
+      "12": {
+        "child_12": 121,
+        "master": 121,
+        "url": "https://doi.org/10.1287/moor.15.4.676",
+        "status": "resolved"
+      },
+      "13": {
+        "child_13": 316,
+        "master": 316,
+        "url": "https://www.gipsstandards.org/wp-content/uploads/2021/03/gips-handbook-3rd-edition.pdf",
+        "status": "resolved"
+      },
+      "14": {
+        "child_14": 315,
+        "master": 315,
+        "url": "https://www.esma.europa.eu/sites/default/files/library/esma34-39-992_guidelines_on_performance_fees_en.pdf",
+        "status": "resolved"
+      },
+      "15": {
+        "child_15": 118,
+        "master": 118,
+        "url": "https://doi.org/10.1111/j.1540-6261.1952.tb01525.x",
+        "status": "resolved"
+      },
+      "16": {
+        "child_16": 122,
+        "master": 122,
+        "url": "https://doi.org/10.21314/jor.2000.038",
+        "status": "resolved"
+      },
+      "17": {
+        "child_17": 111,
+        "master": 111,
+        "url": "https://doi.org/10.1006/inco.1994.1009",
+        "status": "resolved"
+      },
+      "18": {
+        "child_18": 113,
+        "master": 113,
+        "url": "https://doi.org/10.1016/0169-2070(89)90012-5",
+        "status": "resolved"
+      },
+      "19": {
+        "child_19": 114,
+        "master": 114,
+        "url": "https://doi.org/10.1016/j.ijforecast.2024.11.006",
+        "status": "resolved"
+      },
+      "20": {
+        "child_20": 116,
+        "master": 116,
+        "url": "https://doi.org/10.1080/01621459.1997.10473615",
+        "status": "resolved"
+      }
+    },
+    "competitor-security": {
+      "1": {
+        "child_1": 180,
+        "master": 180,
+        "url": "https://github.com/Manuel-dev01/darwin/tree/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e",
+        "status": "resolved"
+      },
+      "2": {
+        "child_2": 174,
+        "master": 174,
+        "url": "https://github.com/KaushalGoud/curator-vault/tree/68e9f787759afc8ca38762c9886f1d7aa9fe810f",
+        "status": "resolved"
+      },
+      "3": {
+        "child_3": 164,
+        "master": 164,
+        "url": "https://github.com/AtriumAcademy/UHI-Hook-Data/blob/main/hook_directory.md",
+        "status": "resolved"
+      },
+      "4": {
+        "child_4": 232,
+        "master": 232,
+        "url": "https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol",
+        "status": "resolved"
+      },
+      "5": {
+        "child_5": 233,
+        "master": 233,
+        "url": "https://github.com/Uniswap/v4-core/blob/main/src/interfaces/IPoolManager.sol",
+        "status": "resolved"
+      },
+      "6": {
+        "child_6": 234,
+        "master": 234,
+        "url": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/Position.sol",
+        "status": "resolved"
+      },
+      "9": {
+        "child_9": 77,
+        "master": 77,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/security",
+        "status": "resolved"
+      },
+      "10": {
+        "child_10": 104,
+        "master": 104,
+        "url": "https://docs.chain.link/data-feeds/api-reference",
+        "status": "resolved"
+      },
+      "11": {
+        "child_11": 105,
+        "master": 105,
+        "url": "https://docs.chain.link/data-feeds/l2-sequencer-feeds",
+        "status": "resolved"
+      },
+      "12": {
+        "child_12": 107,
+        "master": 107,
+        "url": "https://docs.chain.link/data-feeds/using-data-feeds",
+        "status": "resolved"
+      },
+      "13": {
+        "child_13": 284,
+        "master": 284,
+        "url": "https://github.com/jtardioli/aquarela/tree/1bd581740be7919b89764b959350e2dddcfbce81",
+        "status": "resolved"
+      },
+      "14": {
+        "child_14": 165,
+        "master": 165,
+        "url": "https://github.com/Gnome101/Pm-AMM-Hook/tree/9030ec5ac721b63ca527a7c299b4ae9f5c44d27b",
+        "status": "resolved"
+      },
+      "15": {
+        "child_15": 184,
+        "master": 184,
+        "url": "https://github.com/Mattboss10/Strata",
+        "status": "resolved"
+      },
+      "16": {
+        "child_16": 9,
+        "master": 9,
+        "url": "https://sgurgul.dev/projects/substrate-mandate-hook",
+        "status": "resolved"
+      },
+      "17": {
+        "child_17": 222,
+        "master": 222,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/docs/security/audits/OpenZeppelin_audit_core.pdf",
+        "status": "resolved"
+      },
+      "18": {
+        "child_18": 223,
+        "master": 223,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/docs/security/audits/TrailOfBits_audit_core.pdf",
+        "status": "resolved"
+      }
+    },
+    "reuse-toolchain": {
+      "1": {
+        "child_1": 249,
+        "master": 249,
+        "url": "https://github.com/Uniswap/v4-template",
+        "status": "resolved"
+      },
+      "2": {
+        "child_2": 220,
+        "master": 220,
+        "url": "https://github.com/Uniswap/v4-core",
+        "status": "resolved"
+      },
+      "3": {
+        "child_3": 236,
+        "master": 236,
+        "url": "https://github.com/Uniswap/v4-periphery",
+        "status": "resolved"
+      },
+      "4": {
+        "child_4": 191,
+        "master": 191,
+        "url": "https://github.com/OpenZeppelin/uniswap-hooks",
+        "status": "resolved"
+      },
+      "5": {
+        "child_5": 254,
+        "master": 254,
+        "url": "https://github.com/Vectorized/solady",
+        "status": "resolved"
+      },
+      "6": {
+        "child_6": 262,
+        "master": 262,
+        "url": "https://github.com/foundry-rs/forge-std",
+        "status": "resolved"
+      },
+      "7": {
+        "child_7": 266,
+        "master": 266,
+        "url": "https://github.com/foundry-rs/foundry",
+        "status": "resolved"
+      },
+      "8": {
+        "child_8": 195,
+        "master": 195,
+        "url": "https://github.com/Reactive-Network/reactive-lib-omni",
+        "status": "resolved"
+      },
+      "9": {
+        "child_9": 202,
+        "master": 202,
+        "url": "https://github.com/Reactive-Network/reactive-smart-contract-demos",
+        "status": "resolved"
+      },
+      "10": {
+        "child_10": 21,
+        "master": 21,
+        "url": "https://dev.reactive.network/",
+        "status": "resolved"
+      },
+      "11": {
+        "child_11": 39,
+        "master": 39,
+        "url": "https://dev.reactive.network/reactive-library",
+        "status": "resolved"
+      },
+      "12": {
+        "child_12": 297,
+        "master": 297,
+        "url": "https://github.com/smartcontractkit/chainlink-evm",
+        "status": "resolved"
+      },
+      "13": {
+        "child_13": 294,
+        "master": 294,
+        "url": "https://github.com/smartcontractkit/chainlink-brownie-contracts",
+        "status": "resolved"
+      },
+      "14": {
+        "child_14": 259,
+        "master": 259,
+        "url": "https://github.com/brevis-network/brevis-sdk",
+        "status": "resolved"
+      },
+      "15": {
+        "child_15": 257,
+        "master": 257,
+        "url": "https://github.com/brevis-network/brevis-contracts",
+        "status": "resolved"
+      },
+      "16": {
+        "child_16": 23,
+        "master": 23,
+        "url": "https://github.com/guglxni/STRATUM",
+        "status": "resolved"
+      },
+      "17": {
+        "child_17": 24,
+        "master": 24,
+        "url": "https://github.com/OoJae/hindsight-hook",
+        "status": "resolved"
+      },
+      "18": {
+        "child_18": 25,
+        "master": 25,
+        "url": "https://github.com/Hijanhv/lambda-protocol",
+        "status": "resolved"
+      },
+      "19": {
+        "child_19": 7,
+        "master": 7,
+        "url": "https://github.com/Manuel-dev01/darwin",
+        "status": "resolved"
+      },
+      "20": {
+        "child_20": 8,
+        "master": 8,
+        "url": "https://github.com/KaushalGoud/curator-vault",
+        "status": "resolved"
+      },
+      "22": {
+        "child_22": 252,
+        "master": 252,
+        "url": "https://github.com/Uniswap/v4-template/tree/1fbf95547791f0821a170b88c750cb2e04e6818b",
+        "status": "resolved"
+      },
+      "23": {
+        "child_23": 235,
+        "master": 235,
+        "url": "https://github.com/Uniswap/v4-core/tree/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6",
+        "status": "resolved"
+      },
+      "24": {
+        "child_24": 245,
+        "master": 245,
+        "url": "https://github.com/Uniswap/v4-periphery/tree/c6e4754dab11bd38c6f08ac51c3c868569e93d64",
+        "status": "resolved"
+      },
+      "25": {
+        "child_25": 194,
+        "master": 194,
+        "url": "https://github.com/OpenZeppelin/uniswap-hooks/tree/b5f10574f943911635754dd76ed6ce95858b7d93",
+        "status": "resolved"
+      },
+      "26": {
+        "child_26": 256,
+        "master": 256,
+        "url": "https://github.com/Vectorized/solady/tree/258f67cc71e39cff307b726939ade17e9d8bcf5c",
+        "status": "resolved"
+      },
+      "27": {
+        "child_27": 265,
+        "master": 265,
+        "url": "https://github.com/foundry-rs/forge-std/tree/15b2df92a05d4d2f76a06653872fefb287e0e01c",
+        "status": "resolved"
+      },
+      "28": {
+        "child_28": 268,
+        "master": 268,
+        "url": "https://github.com/foundry-rs/foundry/tree/9b2e485999acad0a92df356f60e068848e7e62a7",
+        "status": "resolved"
+      },
+      "29": {
+        "child_29": 200,
+        "master": 200,
+        "url": "https://github.com/Reactive-Network/reactive-lib-omni/tree/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+        "status": "resolved"
+      },
+      "30": {
+        "child_30": 204,
+        "master": 204,
+        "url": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/6fd02ce56d110762b9cecbacbf4374aa5951d491",
+        "status": "resolved"
+      },
+      "31": {
+        "child_31": 301,
+        "master": 301,
+        "url": "https://github.com/smartcontractkit/chainlink-evm/tree/cfc3cc2381a2c83ba0e3242ed740609a800f5fff",
+        "status": "resolved"
+      },
+      "32": {
+        "child_32": 296,
+        "master": 296,
+        "url": "https://github.com/smartcontractkit/chainlink-brownie-contracts/tree/f82d1ac09fc5d3190600d308be99a4a509854686",
+        "status": "resolved"
+      },
+      "33": {
+        "child_33": 261,
+        "master": 261,
+        "url": "https://github.com/brevis-network/brevis-sdk/tree/ab144820672d16962c0c4a7c6e074fa4e5ae68c2",
+        "status": "resolved"
+      },
+      "34": {
+        "child_34": 258,
+        "master": 258,
+        "url": "https://github.com/brevis-network/brevis-contracts/tree/62c7a0ece6b7d6723c87b4731f01976ca9ed39ec",
+        "status": "resolved"
+      },
+      "35": {
+        "child_35": 273,
+        "master": 273,
+        "url": "https://github.com/guglxni/STRATUM/tree/b1e98f489218f2048eeb5579091997a6ab46ba29",
+        "status": "resolved"
+      },
+      "36": {
+        "child_36": 190,
+        "master": 190,
+        "url": "https://github.com/OoJae/hindsight-hook/tree/63efd09c79f903c50ceefcb935501915d9b8261b",
+        "status": "resolved"
+      },
+      "37": {
+        "child_37": 168,
+        "master": 168,
+        "url": "https://github.com/Hijanhv/lambda-protocol/tree/fabd4a7c60b7d814c3481b3ac80e0d4f34c5653f",
+        "status": "resolved"
+      },
+      "38": {
+        "child_38": 180,
+        "master": 180,
+        "url": "https://github.com/Manuel-dev01/darwin/tree/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e",
+        "status": "resolved"
+      },
+      "39": {
+        "child_39": 174,
+        "master": 174,
+        "url": "https://github.com/KaushalGoud/curator-vault/tree/68e9f787759afc8ca38762c9886f1d7aa9fe810f",
+        "status": "resolved"
+      },
+      "40": {
+        "child_40": 201,
+        "master": 201,
+        "url": "https://github.com/Reactive-Network/reactive-lib/tree/f6990ce3526928d039fec78855b2004ff8d65c9f",
+        "status": "resolved"
+      },
+      "41": {
+        "child_41": 199,
+        "master": 199,
+        "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/interfaces/ISystemContract.sol",
+        "status": "resolved"
+      },
+      "42": {
+        "child_42": 224,
+        "master": 224,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/licenses/BUSL_LICENSE",
+        "status": "resolved"
+      },
+      "43": {
+        "child_43": 226,
+        "master": 226,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/PoolManager.sol",
+        "status": "resolved"
+      },
+      "44": {
+        "child_44": 227,
+        "master": 227,
+        "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/interfaces/IHooks.sol",
+        "status": "resolved"
+      },
+      "45": {
+        "child_45": 251,
+        "master": 251,
+        "url": "https://github.com/Uniswap/v4-template/blob/1fbf95547791f0821a170b88c750cb2e04e6818b/src/Counter.sol",
+        "status": "resolved"
+      },
+      "46": {
+        "child_46": 192,
+        "master": 192,
+        "url": "https://github.com/OpenZeppelin/uniswap-hooks/blob/b5f10574f943911635754dd76ed6ce95858b7d93/src/base/BaseHook.sol",
+        "status": "resolved"
+      },
+      "47": {
+        "child_47": 255,
+        "master": 255,
+        "url": "https://github.com/Vectorized/solady/blob/258f67cc71e39cff307b726939ade17e9d8bcf5c/src/utils/FixedPointMathLib.sol",
+        "status": "resolved"
+      },
+      "48": {
+        "child_48": 300,
+        "master": 300,
+        "url": "https://github.com/smartcontractkit/chainlink-evm/blob/cfc3cc2381a2c83ba0e3242ed740609a800f5fff/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol",
+        "status": "resolved"
+      },
+      "49": {
+        "child_49": 299,
+        "master": 299,
+        "url": "https://github.com/smartcontractkit/chainlink-evm/blob/cfc3cc2381a2c83ba0e3242ed740609a800f5fff/contracts/src/v0.8/l2ep/base/BaseSequencerUptimeFeed.sol",
+        "status": "resolved"
+      },
+      "50": {
+        "child_50": 270,
+        "master": 270,
+        "url": "https://github.com/guglxni/STRATUM/blob/b1e98f489218f2048eeb5579091997a6ab46ba29/src/libraries/EpochAccounting.sol",
+        "status": "resolved"
+      },
+      "51": {
+        "child_51": 271,
+        "master": 271,
+        "url": "https://github.com/guglxni/STRATUM/blob/b1e98f489218f2048eeb5579091997a6ab46ba29/src/peripherals/reactive/EpochSettler.sol",
+        "status": "resolved"
+      },
+      "52": {
+        "child_52": 272,
+        "master": 272,
+        "url": "https://github.com/guglxni/STRATUM/blob/b1e98f489218f2048eeb5579091997a6ab46ba29/test/unit/EpochAccounting.t.sol",
+        "status": "resolved"
+      },
+      "54": {
+        "child_54": 177,
+        "master": 177,
+        "url": "https://github.com/Manuel-dev01/darwin/blob/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e/src/modules/VaultModule.sol",
+        "status": "resolved"
+      },
+      "55": {
+        "child_55": 197,
+        "master": 197,
+        "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/base/AbstractReactive.sol",
+        "status": "resolved"
+      },
+      "56": {
+        "child_56": 196,
+        "master": 196,
+        "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/base/AbstractCallback.sol",
+        "status": "resolved"
+      },
+      "57": {
+        "child_57": 203,
+        "master": 203,
+        "url": "https://github.com/Reactive-Network/reactive-smart-contract-demos/blob/6fd02ce56d110762b9cecbacbf4374aa5951d491/src/demos/cron/README.md",
+        "status": "resolved"
+      },
+      "58": {
+        "child_58": 295,
+        "master": 295,
+        "url": "https://github.com/smartcontractkit/chainlink-brownie-contracts/blob/f82d1ac09fc5d3190600d308be99a4a509854686/README.md",
+        "status": "resolved"
+      },
+      "59": {
+        "child_59": 260,
+        "master": 260,
+        "url": "https://github.com/brevis-network/brevis-sdk/blob/ab144820672d16962c0c4a7c6e074fa4e5ae68c2/README.md",
+        "status": "resolved"
+      },
+      "60": {
+        "child_60": 188,
+        "master": 188,
+        "url": "https://github.com/OoJae/hindsight-hook/blob/63efd09c79f903c50ceefcb935501915d9b8261b/src/HindsightHook.sol",
+        "status": "resolved"
+      },
+      "61": {
+        "child_61": 166,
+        "master": 166,
+        "url": "https://github.com/Hijanhv/lambda-protocol/blob/fabd4a7c60b7d814c3481b3ac80e0d4f34c5653f/contracts/src/LambdaReactive.sol",
+        "status": "resolved"
+      },
+      "63": {
+        "child_63": 176,
+        "master": 176,
+        "url": "https://github.com/Manuel-dev01/darwin/blob/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e/README.md",
+        "status": "resolved"
+      },
+      "64": {
+        "child_64": 264,
+        "master": 264,
+        "url": "https://github.com/foundry-rs/forge-std/blob/15b2df92a05d4d2f76a06653872fefb287e0e01c/src/Test.sol",
+        "status": "resolved"
+      },
+      "65": {
+        "child_65": 241,
+        "master": 241,
+        "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/base/SafeCallback.sol",
+        "status": "resolved"
+      },
+      "66": {
+        "child_66": 237,
+        "master": 237,
+        "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/LICENSE",
+        "status": "resolved"
+      },
+      "67": {
+        "child_67": 36,
+        "master": 36,
+        "url": "https://dev.reactive.network/events-%26-callbacks",
+        "status": "resolved"
+      },
+      "68": {
+        "child_68": 35,
+        "master": 35,
+        "url": "https://dev.reactive.network/debugging",
+        "status": "resolved"
+      },
+      "69": {
+        "child_69": 238,
+        "master": 238,
+        "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/README.md",
+        "status": "resolved"
+      },
+      "70": {
+        "child_70": 250,
+        "master": 250,
+        "url": "https://github.com/Uniswap/v4-template/blob/1fbf95547791f0821a170b88c750cb2e04e6818b/foundry.toml",
+        "status": "resolved"
+      },
+      "71": {
+        "child_71": 198,
+        "master": 198,
+        "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/interfaces/ISubscriptionService.sol",
+        "status": "resolved"
+      },
+      "72": {
+        "child_72": 269,
+        "master": 269,
+        "url": "https://github.com/guglxni/STRATUM/blob/b1e98f489218f2048eeb5579091997a6ab46ba29/README.md",
+        "status": "resolved"
+      },
+      "73": {
+        "child_73": 267,
+        "master": 267,
+        "url": "https://github.com/foundry-rs/foundry/blob/9b2e485999acad0a92df356f60e068848e7e62a/LICENSE-MIT",
+        "status": "resolved"
+      },
+      "74": {
+        "child_74": 263,
+        "master": 263,
+        "url": "https://github.com/foundry-rs/forge-std/blob/15b2df92a05d4d2f76a06653872fefb287e0e01c/LICENSE-APACHE",
+        "status": "resolved"
+      },
+      "75": {
+        "child_75": 298,
+        "master": 298,
+        "url": "https://github.com/smartcontractkit/chainlink-evm/blob/cfc3cc2381a2c83ba0e3242ed740609a800f5fff/LICENSE",
+        "status": "resolved"
+      },
+      "76": {
+        "child_76": 105,
+        "master": 105,
+        "url": "https://docs.chain.link/data-feeds/l2-sequencer-feeds",
+        "status": "resolved"
+      },
+      "77": {
+        "child_77": null,
+        "status": "ambiguous-duplicate-child-id",
+        "url": "https://github.com/KaushalGoud/curator-vault/tree/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c",
+        "child_id_urls": [
+          "https://docs.chain.link/data-feeds/using-data-feeds",
+          "https://github.com/KaushalGoud/curator-vault/tree/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c"
+        ]
+      },
+      "78": {
+        "child_78": 173,
+        "master": 173,
+        "url": "https://github.com/KaushalGoud/curator-vault/blob/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c/src/CuratorVault.sol",
+        "status": "resolved"
+      },
+      "79": {
+        "child_79": 172,
+        "master": 172,
+        "url": "https://github.com/KaushalGoud/curator-vault/blob/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c/README.md",
+        "status": "resolved"
+      }
+    },
+    "developer-api": {
+      "1": {
+        "child_1": 86,
+        "master": 86,
+        "url": "https://developers.uniswap.org/docs/trading/overview",
+        "status": "resolved"
+      },
+      "2": {
+        "child_2": 88,
+        "master": 88,
+        "url": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started",
+        "status": "resolved"
+      },
+      "3": {
+        "child_3": 89,
+        "master": 89,
+        "url": "https://developers.uniswap.org/docs/trading/swapping-api/start-building/integration-guide",
+        "status": "resolved"
+      },
+      "4": {
+        "child_4": 90,
+        "master": 90,
+        "url": "https://developers.uniswap.org/docs/trading/swapping-api/supported-chains",
+        "status": "resolved"
+      },
+      "5": {
+        "child_5": 87,
+        "master": 87,
+        "url": "https://developers.uniswap.org/docs/trading/swapping-api/faqs",
+        "status": "resolved"
+      },
+      "6": {
+        "child_6": 33,
+        "master": 33,
+        "url": "https://blog.uniswap.org/uniswap-developer-platform-is-live",
+        "status": "resolved"
+      },
+      "7": {
+        "child_7": 43,
+        "master": 43,
+        "url": "https://developers.uniswap.org/docs/api-reference/aggregator_quote",
+        "status": "resolved"
+      },
+      "8": {
+        "child_8": 47,
+        "master": 47,
+        "url": "https://developers.uniswap.org/docs/api-reference/get_supported_chains",
+        "status": "resolved"
+      },
+      "9": {
+        "child_9": 48,
+        "master": 48,
+        "url": "https://developers.uniswap.org/docs/api-reference/get_tokens",
+        "status": "resolved"
+      },
+      "10": {
+        "child_10": 50,
+        "master": 50,
+        "url": "https://developers.uniswap.org/docs/api-reference/pool_info",
+        "status": "resolved"
+      },
+      "11": {
+        "child_11": 58,
+        "master": 58,
+        "url": "https://developers.uniswap.org/docs/liquidity/liquidity-provisioning-api/integration-guide",
+        "status": "resolved"
+      },
+      "12": {
+        "child_12": 45,
+        "master": 45,
+        "url": "https://developers.uniswap.org/docs/api-reference/create_position",
+        "status": "resolved"
+      },
+      "13": {
+        "child_13": 49,
+        "master": 49,
+        "url": "https://developers.uniswap.org/docs/api-reference/increase_position",
+        "status": "resolved"
+      },
+      "14": {
+        "child_14": 46,
+        "master": 46,
+        "url": "https://developers.uniswap.org/docs/api-reference/decrease_position",
+        "status": "resolved"
+      },
+      "15": {
+        "child_15": 44,
+        "master": 44,
+        "url": "https://developers.uniswap.org/docs/api-reference/claim_fees",
+        "status": "resolved"
+      },
+      "16": {
+        "child_16": 57,
+        "master": 57,
+        "url": "https://developers.uniswap.org/docs/ecosystem/subgraphs/overview",
+        "status": "resolved"
+      },
+      "17": {
+        "child_17": 55,
+        "master": 55,
+        "url": "https://developers.uniswap.org/docs/ecosystem/subgraphs/concepts/v4/queries",
+        "status": "resolved"
+      },
+      "18": {
+        "child_18": 54,
+        "master": 54,
+        "url": "https://developers.uniswap.org/docs/ecosystem/subgraphs/concepts/v4/entities",
+        "status": "resolved"
+      },
+      "19": {
+        "child_19": 56,
+        "master": 56,
+        "url": "https://developers.uniswap.org/docs/ecosystem/subgraphs/guides/v4-query-examples",
+        "status": "resolved"
+      },
+      "20": {
+        "child_20": 246,
+        "master": 246,
+        "url": "https://github.com/Uniswap/v4-subgraph",
+        "status": "resolved"
+      },
+      "21": {
+        "child_21": 248,
+        "master": 248,
+        "url": "https://github.com/Uniswap/v4-subgraph/blob/main/schema.graphql",
+        "status": "resolved"
+      },
+      "22": {
+        "child_22": 247,
+        "master": 247,
+        "url": "https://github.com/Uniswap/v4-subgraph/blob/main/networks.json",
+        "status": "resolved"
+      },
+      "23": {
+        "child_23": 83,
+        "master": 83,
+        "url": "https://developers.uniswap.org/docs/sdks/v4/overview",
+        "status": "resolved"
+      },
+      "24": {
+        "child_24": 81,
+        "master": 81,
+        "url": "https://developers.uniswap.org/docs/sdks/v4/guides/managing-liquidity/position-fetching",
+        "status": "resolved"
+      },
+      "25": {
+        "child_25": 80,
+        "master": 80,
+        "url": "https://developers.uniswap.org/docs/sdks/v4/guides/managing-liquidity/collect-fees",
+        "status": "resolved"
+      },
+      "26": {
+        "child_26": 76,
+        "master": 76,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/guides/state-view",
+        "status": "resolved"
+      },
+      "27": {
+        "child_27": 69,
+        "master": 69,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/deployments",
+        "status": "resolved"
+      },
+      "28": {
+        "child_28": 218,
+        "master": 218,
+        "url": "https://github.com/Uniswap/sdks",
+        "status": "resolved"
+      },
+      "29": {
+        "child_29": 220,
+        "master": 220,
+        "url": "https://github.com/Uniswap/v4-core",
+        "status": "resolved"
+      },
+      "30": {
+        "child_30": 236,
+        "master": 236,
+        "url": "https://github.com/Uniswap/v4-periphery",
+        "status": "resolved"
+      },
+      "31": {
+        "child_31": 63,
+        "master": 63,
+        "url": "https://developers.uniswap.org/docs/protocols/universal-router/overview",
+        "status": "resolved"
+      },
+      "32": {
+        "child_32": 62,
+        "master": 62,
+        "url": "https://developers.uniswap.org/docs/protocols/permit2/overview",
+        "status": "resolved"
+      },
+      "33": {
+        "child_33": 85,
+        "master": 85,
+        "url": "https://developers.uniswap.org/docs/trading/embed-app",
+        "status": "resolved"
+      },
+      "34": {
+        "child_34": 84,
+        "master": 84,
+        "url": "https://developers.uniswap.org/docs/trading/custom-interface-links",
+        "status": "resolved"
+      },
+      "35": {
+        "child_35": 79,
+        "master": 79,
+        "url": "https://developers.uniswap.org/docs/sdk/swap-widget/overview",
+        "status": "resolved"
+      },
+      "36": {
+        "child_36": 253,
+        "master": 253,
+        "url": "https://github.com/Uniswap/widgets",
+        "status": "resolved"
+      },
+      "37": {
+        "child_37": 95,
+        "master": 95,
+        "url": "https://developers.uniswap.org/docs/unichain/tools/data-indexers",
+        "status": "resolved"
+      },
+      "38": {
+        "child_38": 94,
+        "master": 94,
+        "url": "https://developers.uniswap.org/docs/unichain/technical-information/network-information",
+        "status": "resolved"
+      },
+      "39": {
+        "child_39": 51,
+        "master": 51,
+        "url": "https://developers.uniswap.org/docs/changelog/active-notifications/numeric-chain-ids-required",
+        "status": "resolved"
+      },
+      "40": {
+        "child_40": 123,
+        "master": 123,
+        "url": "https://ethereum.org/developers/docs/apis/json-rpc",
+        "status": "resolved"
+      },
+      "41": {
+        "child_41": 74,
+        "master": 74,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/guides/managing-liquidity/calculate-fees",
+        "status": "resolved"
+      },
+      "42": {
+        "child_42": 53,
+        "master": 53,
+        "url": "https://developers.uniswap.org/docs/deployments",
+        "status": "resolved"
+      },
+      "43": {
+        "child_43": 42,
+        "master": 42,
+        "url": "https://developers.uniswap.org/deployments.json",
+        "status": "resolved"
+      },
+      "44": {
+        "child_44": 67,
+        "master": 67,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/poolmanager",
+        "status": "resolved"
+      },
+      "45": {
+        "child_45": 16,
+        "master": 16,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks",
+        "status": "resolved"
+      },
+      "46": {
+        "child_46": 75,
+        "master": 75,
+        "url": "https://developers.uniswap.org/docs/protocols/v4/guides/managing-liquidity/overview",
+        "status": "resolved"
+      },
+      "47": {
+        "child_47": 82,
+        "master": 82,
+        "url": "https://developers.uniswap.org/docs/sdks/v4/guides/pool-data",
+        "status": "resolved"
+      },
+      "48": {
+        "child_48": 78,
+        "master": 78,
+        "url": "https://developers.uniswap.org/docs/sdk/swap-widget/guides/getting-started",
+        "status": "resolved"
+      },
+      "49": {
+        "child_49": 91,
+        "master": 91,
+        "url": "https://developers.uniswap.org/docs/trading/swapping-api/swapping-permissioned-pools",
+        "status": "resolved"
+      },
+      "50": {
+        "child_50": 52,
+        "master": 52,
+        "url": "https://developers.uniswap.org/docs/changelog/active-notifications/sunset-of-universal-router-2-0-and-2-1-1",
+        "status": "resolved"
+      },
+      "51": {
+        "child_51": 93,
+        "master": 93,
+        "url": "https://developers.uniswap.org/docs/unichain/guides/create-a-pool",
+        "status": "resolved"
+      }
+    }
+  }
+}

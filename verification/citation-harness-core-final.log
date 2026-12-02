@@ -1,0 +1,22 @@
+{
+  "documents_checked": 34,
+  "passed": 34,
+  "failed": [],
+  "legacy_duplicate_source_records": [
+    {
+      "stream": "reuse-toolchain",
+      "duplicate_id": 77,
+      "known_child_urls": [
+        "https://docs.chain.link/data-feeds/using-data-feeds",
+        "https://github.com/KaushalGoud/curator-vault/tree/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c"
+      ],
+      "reported_url": "https://docs.chain.link/data-feeds/using-data-feeds",
+      "status": "legacy_ambiguity_retained_and_disclosed_in_source_map"
+    }
+  ],
+  "master_count": 323,
+  "negative_control": {
+    "removed_displayed_quote_rejected": true,
+    "positive_unchanged_control_matches": true
+  }
+}

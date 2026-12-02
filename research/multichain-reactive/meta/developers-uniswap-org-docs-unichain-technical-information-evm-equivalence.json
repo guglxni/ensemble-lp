@@ -1,0 +1,16 @@
+{
+  "url": "https://developers.uniswap.org/docs/unichain/technical-information/evm-equivalence",
+  "final_url": "https://developers.uniswap.org/docs/unichain/technical-information/evm-equivalence",
+  "http_status": "200",
+  "content_type": "text/html",
+  "retrieved_at": "2026-12-01T20:30:45.887966+00:00",
+  "raw_capture": "captures/developers-uniswap-org-docs-unichain-technical-information-evm-equivalence.raw",
+  "raw_sha256": "7e95df1f0f150738d6ff959b35736fcd16e9ce67ca04d06bef42c6d0c040a851",
+  "raw_bytes": 290703,
+  "text_capture": "captures/developers-uniswap-org-docs-unichain-technical-information-evm-equivalence.txt",
+  "text_sha256": "367bef67c79c7d6b1a692cc86480443b610009845592b3f5b82e1df514e5767b",
+  "text_chars": 1042,
+  "title": "EVM Equivalence | Uniswap Developers",
+  "curl_stderr": "",
+  "parse_error": null
+}

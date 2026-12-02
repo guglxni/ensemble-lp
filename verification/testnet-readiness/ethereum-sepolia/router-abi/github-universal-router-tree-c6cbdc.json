@@ -1,0 +1,1297 @@
+{
+  "sha": "c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+  "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+  "tree": [
+    {
+      "path": ".env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78816600737a70aeadae0d41d520ca18f226808b",
+      "size": 15,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/78816600737a70aeadae0d41d520ca18f226808b"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8f9bb541d66051e1460ef085c20b5f6893f5441d",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/8f9bb541d66051e1460ef085c20b5f6893f5441d"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f036334658bfec6065660b9fc495ed4daf6e9f77",
+      "size": 21,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/f036334658bfec6065660b9fc495ed4daf6e9f77"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "092ebd30d5c73541c8cc8c008802cd387db7bbf9",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/092ebd30d5c73541c8cc8c008802cd387db7bbf9"
+    },
+    {
+      "path": ".github/workflows/deploy.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9cc276c6d46a121c3c135048fd8c106f4c0dafe",
+      "size": 1707,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/b9cc276c6d46a121c3c135048fd8c106f4c0dafe"
+    },
+    {
+      "path": ".github/workflows/forge.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ac8fecd078aa67a6ec4f63a909d604d884c3272",
+      "size": 1380,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/7ac8fecd078aa67a6ec4f63a909d604d884c3272"
+    },
+    {
+      "path": ".github/workflows/lint.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9ab6491748cafadcdf5f47f39069232e2ccec15",
+      "size": 827,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/f9ab6491748cafadcdf5f47f39069232e2ccec15"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "318e973456303ff998e508e017518ba506fc9f65",
+      "size": 1198,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/318e973456303ff998e508e017518ba506fc9f65"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ec726a95382f892ab32aa2fce27233f2b236a00",
+      "size": 227,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/8ec726a95382f892ab32aa2fce27233f2b236a00"
+    },
+    {
+      "path": ".gitmodules",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83489ecc6311e07ac9b3d49ba236b67275e8937a",
+      "size": 487,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/83489ecc6311e07ac9b3d49ba236b67275e8937a"
+    },
+    {
+      "path": ".nvmrc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5edcff03642dbdd807897066639be8d0038fefb1",
+      "size": 3,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/5edcff03642dbdd807897066639be8d0038fefb1"
+    },
+    {
+      "path": ".prettierignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b352d052ab56370b16202713feb64f8d6b0dc11",
+      "size": 96,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/2b352d052ab56370b16202713feb64f8d6b0dc11"
+    },
+    {
+      "path": ".prettierrc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31ba22d8430141f9034613a371547f3ad1b16188",
+      "size": 64,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/31ba22d8430141f9034613a371547f3ad1b16188"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "size": 35149,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d78574797bd894cf44f231153e65d19ea9eb6f0",
+      "size": 10331,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/9d78574797bd894cf44f231153e65d19ea9eb6f0"
+    },
+    {
+      "path": "audit",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8eb5de0c69241657466e306ce2996a3396bac574",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/8eb5de0c69241657466e306ce2996a3396bac574"
+    },
+    {
+      "path": "audit/ABDK_Uniswap_UniversalRouter_v_2_0.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e89f4e49e6c8c57298a02988f3d85443971a594c",
+      "size": 5227867,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/e89f4e49e6c8c57298a02988f3d85443971a594c"
+    },
+    {
+      "path": "audit/DRAFT_ABDK_audit_periphery_universal_router.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6fbb06a2e6aeb9637208a37efb3fd0ef4e5d8c7",
+      "size": 5018744,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/d6fbb06a2e6aeb9637208a37efb3fd0ef4e5d8c7"
+    },
+    {
+      "path": "audit/DRAFT_Spearbit_audit_UR.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01f89091be23acd7b5609c404a00bd73b5f53a91",
+      "size": 94135,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/01f89091be23acd7b5609c404a00bd73b5f53a91"
+    },
+    {
+      "path": "audit/OpenZeppelin_audit_periphery_universal_router.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "794db691c2c0d10b6c992907b586afd7693f0ac3",
+      "size": 280445,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/794db691c2c0d10b6c992907b586afd7693f0ac3"
+    },
+    {
+      "path": "contracts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ff98182df3935d1b4a4e87cc80fb1749e8e2315c",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/ff98182df3935d1b4a4e87cc80fb1749e8e2315c"
+    },
+    {
+      "path": "contracts/UniversalRouter.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f5929cdaecf5cb53d5b655d3f319bbe6b8ce4f7",
+      "size": 2698,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/9f5929cdaecf5cb53d5b655d3f319bbe6b8ce4f7"
+    },
+    {
+      "path": "contracts/base",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5c37053ab060bcce9060d5873062bfd87ee3f032",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/5c37053ab060bcce9060d5873062bfd87ee3f032"
+    },
+    {
+      "path": "contracts/base/Dispatcher.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0448a62406a52d7b352242a6b7e05f52ed1364f",
+      "size": 17183,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/d0448a62406a52d7b352242a6b7e05f52ed1364f"
+    },
+    {
+      "path": "contracts/base/Lock.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9f0c34521cd0e6e52024f222ae3ae5a56e48ce2",
+      "size": 1069,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/e9f0c34521cd0e6e52024f222ae3ae5a56e48ce2"
+    },
+    {
+      "path": "contracts/deploy",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b0bcb1acfa912b50e5959185f5ecee3f3a9e3ef8",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/b0bcb1acfa912b50e5959185f5ecee3f3a9e3ef8"
+    },
+    {
+      "path": "contracts/deploy/UnsupportedProtocol.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "562641bef262e8beb22b11df281ad50a4d4b0801",
+      "size": 377,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/562641bef262e8beb22b11df281ad50a4d4b0801"
+    },
+    {
+      "path": "contracts/interfaces",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2c8de31e574fca632460c2da96d59a2a59b84c87",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/2c8de31e574fca632460c2da96d59a2a59b84c87"
+    },
+    {
+      "path": "contracts/interfaces/IUniversalRouter.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c70134e3672b4ea8390e0ca881c6a2f51297b9b",
+      "size": 1172,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/6c70134e3672b4ea8390e0ca881c6a2f51297b9b"
+    },
+    {
+      "path": "contracts/libraries",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e7e0700436a0f96b465663793cfadc2af522e005",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/e7e0700436a0f96b465663793cfadc2af522e005"
+    },
+    {
+      "path": "contracts/libraries/Commands.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "416a4cebe66aa69b7315ec94d951defc0976760e",
+      "size": 1852,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/416a4cebe66aa69b7315ec94d951defc0976760e"
+    },
+    {
+      "path": "contracts/libraries/Constants.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "636da1d1b2b7d3abada26c6a02217236db2d9833",
+      "size": 1141,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/636da1d1b2b7d3abada26c6a02217236db2d9833"
+    },
+    {
+      "path": "contracts/libraries/Locker.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa506545ac3b76c08abfec151869679e29c56fea",
+      "size": 1065,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/aa506545ac3b76c08abfec151869679e29c56fea"
+    },
+    {
+      "path": "contracts/libraries/MaxInputAmount.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea99e4df40538066598e2d019ac9c2bd71d21c36",
+      "size": 793,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/ea99e4df40538066598e2d019ac9c2bd71d21c36"
+    },
+    {
+      "path": "contracts/modules",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "17fb2015a4f0c1deecafb8275d3574d0533d762d",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/17fb2015a4f0c1deecafb8275d3574d0533d762d"
+    },
+    {
+      "path": "contracts/modules/MigratorImmutables.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0874058f8bb1270e116b7e31fd3af61e644d3103",
+      "size": 1014,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/0874058f8bb1270e116b7e31fd3af61e644d3103"
+    },
+    {
+      "path": "contracts/modules/Payments.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "022e7cab4dc5b90042556ab7477e12af3c213132",
+      "size": 4282,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/022e7cab4dc5b90042556ab7477e12af3c213132"
+    },
+    {
+      "path": "contracts/modules/PaymentsImmutables.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c40f7166f8e8046f67747af968363b3a35ed6580",
+      "size": 600,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/c40f7166f8e8046f67747af968363b3a35ed6580"
+    },
+    {
+      "path": "contracts/modules/Permit2Payments.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45fef308cc70541fdbe28cadfc7fff2c1dd791c9",
+      "size": 2058,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/45fef308cc70541fdbe28cadfc7fff2c1dd791c9"
+    },
+    {
+      "path": "contracts/modules/V3ToV4Migrator.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "725ab8149c4813bfa0ded7d74278aba66550dfff",
+      "size": 4573,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/725ab8149c4813bfa0ded7d74278aba66550dfff"
+    },
+    {
+      "path": "contracts/modules/uniswap",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "244356bfb612f7f68a83c0856a090788f56a9864",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/244356bfb612f7f68a83c0856a090788f56a9864"
+    },
+    {
+      "path": "contracts/modules/uniswap/UniswapImmutables.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "076831687741adb636c6b68f786e682c6d703170",
+      "size": 943,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/076831687741adb636c6b68f786e682c6d703170"
+    },
+    {
+      "path": "contracts/modules/uniswap/v2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "36256acc698259f2aeff13633a29ee33437a614f",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/36256acc698259f2aeff13633a29ee33437a614f"
+    },
+    {
+      "path": "contracts/modules/uniswap/v2/UniswapV2Library.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b89e482d6aa1bdffa57a57b423121c67bfee009",
+      "size": 6517,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/3b89e482d6aa1bdffa57a57b423121c67bfee009"
+    },
+    {
+      "path": "contracts/modules/uniswap/v2/V2SwapRouter.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c573d0ff18b4c09a547cffd8a1d6c7aeb4b8bda8",
+      "size": 4467,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/c573d0ff18b4c09a547cffd8a1d6c7aeb4b8bda8"
+    },
+    {
+      "path": "contracts/modules/uniswap/v3",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7f13c2dae6492ef2587dc19631b2e85544281a73",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/7f13c2dae6492ef2587dc19631b2e85544281a73"
+    },
+    {
+      "path": "contracts/modules/uniswap/v3/BytesLib.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd938a2806fb0e832e3edeff7d00eb58cb728b28",
+      "size": 3584,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/dd938a2806fb0e832e3edeff7d00eb58cb728b28"
+    },
+    {
+      "path": "contracts/modules/uniswap/v3/V3Path.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0ec0450482ece3ea9bac3fc7655a38e5acf8b00",
+      "size": 1745,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/f0ec0450482ece3ea9bac3fc7655a38e5acf8b00"
+    },
+    {
+      "path": "contracts/modules/uniswap/v3/V3SwapRouter.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e64f4f700ed5df822c220906f4a40c7e908abccd",
+      "size": 7614,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/e64f4f700ed5df822c220906f4a40c7e908abccd"
+    },
+    {
+      "path": "contracts/modules/uniswap/v4",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3efde6c58dc11365bd97732390b66531f81f6041",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/3efde6c58dc11365bd97732390b66531f81f6041"
+    },
+    {
+      "path": "contracts/modules/uniswap/v4/V4SwapRouter.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cbe285d26c8c96e187fd8ac20aeedf86f27e707",
+      "size": 766,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/9cbe285d26c8c96e187fd8ac20aeedf86f27e707"
+    },
+    {
+      "path": "contracts/test",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "641dd57c3f1b3f405119b3cf8852d7532c9fd524",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/641dd57c3f1b3f405119b3cf8852d7532c9fd524"
+    },
+    {
+      "path": "contracts/test/ExampleModule.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d7b78aba470aa8f4e6ff34fa15ad6bc43cae091",
+      "size": 334,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/0d7b78aba470aa8f4e6ff34fa15ad6bc43cae091"
+    },
+    {
+      "path": "contracts/test/ImportsForTypechain.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08f4a346e8bb55d78d402e91b977403a721ab299",
+      "size": 729,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/08f4a346e8bb55d78d402e91b977403a721ab299"
+    },
+    {
+      "path": "contracts/test/MintableERC20.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5b52b5d6ce409415c7da34d1617ec2957f24cf1",
+      "size": 398,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/e5b52b5d6ce409415c7da34d1617ec2957f24cf1"
+    },
+    {
+      "path": "contracts/test/ReenteringWETH.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "699f77a4fc2012575bc488bda5f1dcdfca25c28b",
+      "size": 602,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/699f77a4fc2012575bc488bda5f1dcdfca25c28b"
+    },
+    {
+      "path": "contracts/test/TestCustomErrors.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b901cca06a2b920783202a1d6f6a42cc44e275f3",
+      "size": 245,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/b901cca06a2b920783202a1d6f6a42cc44e275f3"
+    },
+    {
+      "path": "contracts/types",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "39cac2d255e4f1e6222fc560b0c10d8a8d63758e",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/39cac2d255e4f1e6222fc560b0c10d8a8d63758e"
+    },
+    {
+      "path": "contracts/types/RouterParameters.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6c750ba6211277418640427343250e86ba9c73b",
+      "size": 441,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/c6c750ba6211277418640427343250e86ba9c73b"
+    },
+    {
+      "path": "deploy-addresses",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fb81ef713ee179923f1177382eb2d6b5d9e49bd6",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/fb81ef713ee179923f1177382eb2d6b5d9e49bd6"
+    },
+    {
+      "path": "deploy-addresses/arbitrum-goerli.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "348a9eb3e973f8a9353e4669749e6b24b5e78976",
+      "size": 212,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/348a9eb3e973f8a9353e4669749e6b24b5e78976"
+    },
+    {
+      "path": "deploy-addresses/arbitrum.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c34def955b2ceabf2a8a64caff55cfd662cf516a",
+      "size": 293,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/c34def955b2ceabf2a8a64caff55cfd662cf516a"
+    },
+    {
+      "path": "deploy-addresses/avalanche.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e66c3f22b294104082830d4b4d9ede62fbad8e4",
+      "size": 226,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/0e66c3f22b294104082830d4b4d9ede62fbad8e4"
+    },
+    {
+      "path": "deploy-addresses/base-goerli.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "966266c0cf491a8d1f68c5e4bf7ffbf34e4c1a50",
+      "size": 145,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/966266c0cf491a8d1f68c5e4bf7ffbf34e4c1a50"
+    },
+    {
+      "path": "deploy-addresses/base-sepolia.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa3856bc001a37fe7fa25d8a2884ffaea595c4df",
+      "size": 141,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/fa3856bc001a37fe7fa25d8a2884ffaea595c4df"
+    },
+    {
+      "path": "deploy-addresses/base.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea6dad15847427a25dee4be47673f0b3d19cc8ec",
+      "size": 226,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/ea6dad15847427a25dee4be47673f0b3d19cc8ec"
+    },
+    {
+      "path": "deploy-addresses/bsc.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f550fab521a49f8922862331054f7402114dcb16",
+      "size": 293,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/f550fab521a49f8922862331054f7402114dcb16"
+    },
+    {
+      "path": "deploy-addresses/celo-alfajores.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "348a9eb3e973f8a9353e4669749e6b24b5e78976",
+      "size": 212,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/348a9eb3e973f8a9353e4669749e6b24b5e78976"
+    },
+    {
+      "path": "deploy-addresses/celo.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "103882dc32cf0eab2a9b166714ebb0a4e54de16e",
+      "size": 212,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/103882dc32cf0eab2a9b166714ebb0a4e54de16e"
+    },
+    {
+      "path": "deploy-addresses/goerli.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "348a9eb3e973f8a9353e4669749e6b24b5e78976",
+      "size": 212,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/348a9eb3e973f8a9353e4669749e6b24b5e78976"
+    },
+    {
+      "path": "deploy-addresses/mainnet.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e2f82a70de7a307eb4d8bec4ed91f967573ddb6",
+      "size": 212,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/6e2f82a70de7a307eb4d8bec4ed91f967573ddb6"
+    },
+    {
+      "path": "deploy-addresses/op-sepolia.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c08eae6071aa5df8972c8a4d51a049625696e7f",
+      "size": 141,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/3c08eae6071aa5df8972c8a4d51a049625696e7f"
+    },
+    {
+      "path": "deploy-addresses/optimism-goerli.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "348a9eb3e973f8a9353e4669749e6b24b5e78976",
+      "size": 212,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/348a9eb3e973f8a9353e4669749e6b24b5e78976"
+    },
+    {
+      "path": "deploy-addresses/optimism.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "172c03efacccc68b97bd651edf354306f5350ee7",
+      "size": 293,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/172c03efacccc68b97bd651edf354306f5350ee7"
+    },
+    {
+      "path": "deploy-addresses/polygon-mumbai.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "348a9eb3e973f8a9353e4669749e6b24b5e78976",
+      "size": 212,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/348a9eb3e973f8a9353e4669749e6b24b5e78976"
+    },
+    {
+      "path": "deploy-addresses/polygon.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "479796a81ddd56e0db2b2dd815570c26f31af9d6",
+      "size": 293,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/479796a81ddd56e0db2b2dd815570c26f31af9d6"
+    },
+    {
+      "path": "deploy-addresses/sepolia.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbdb15a21cfb32c40ca2fe808e027edab694f55a",
+      "size": 145,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/dbdb15a21cfb32c40ca2fe808e027edab694f55a"
+    },
+    {
+      "path": "deploy-addresses/unichain-sepolia.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f30d2f98d5234e9daeeb6f09743d340f1709a7a3",
+      "size": 141,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/f30d2f98d5234e9daeeb6f09743d340f1709a7a3"
+    },
+    {
+      "path": "deploy-addresses/worldchain.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecb8a51ce4539c9174ecb1cdcb2faf701959706c",
+      "size": 155,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/ecb8a51ce4539c9174ecb1cdcb2faf701959706c"
+    },
+    {
+      "path": "foundry.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b71a57322f6e6f860be25ade1772d510f0fc050d",
+      "size": 824,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/b71a57322f6e6f860be25ade1772d510f0fc050d"
+    },
+    {
+      "path": "hardhat.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccecaa40b70ba15cd99d676c1ab202a3f494818a",
+      "size": 1850,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/ccecaa40b70ba15cd99d676c1ab202a3f494818a"
+    },
+    {
+      "path": "lib",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4ad4faeb0e0571534af72bf926e91fd931338330",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/4ad4faeb0e0571534af72bf926e91fd931338330"
+    },
+    {
+      "path": "lib/forge-std",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "73d44ec7d124e3831bc5f832267889ffb6f9bc3f"
+    },
+    {
+      "path": "lib/permit2",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "cc56ad0f3439c502c246fc5cfcc3db92bb8b7219"
+    },
+    {
+      "path": "lib/solmate",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "8d910d876f51c3b2585c9109409d601f600e68e1"
+    },
+    {
+      "path": "lib/v3-periphery",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "b325bb0905d922ae61fcc7df85ee802e8df5e96c"
+    },
+    {
+      "path": "lib/v4-periphery",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "24ae83fecbaef75bc53e73645199c09d88e5d76f"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0b842df863df5c35b80593cfebf73bfd48a696d",
+      "size": 2150,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/b0b842df863df5c35b80593cfebf73bfd48a696d"
+    },
+    {
+      "path": "remappings.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aafe04402614df323af6cdce83f836503636b76e",
+      "size": 254,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/aafe04402614df323af6cdce83f836503636b76e"
+    },
+    {
+      "path": "script",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "211493ffb22a68727b93423320652783b65535d8",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/211493ffb22a68727b93423320652783b65535d8"
+    },
+    {
+      "path": "script/DeployUniversalRouter.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a438db5136719c706077ed6082ec966be1b36a6",
+      "size": 2649,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/2a438db5136719c706077ed6082ec966be1b36a6"
+    },
+    {
+      "path": "script/deployParameters",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c53d22011a9cb9275b910384d5d22aa58053790b",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/c53d22011a9cb9275b910384d5d22aa58053790b"
+    },
+    {
+      "path": "script/deployParameters/DeployArbitrum.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2769b4f905cf91d62da8ce51a4a3913248f6fee4",
+      "size": 1037,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/2769b4f905cf91d62da8ce51a4a3913248f6fee4"
+    },
+    {
+      "path": "script/deployParameters/DeployArbitrumGoerli.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4e730f160f97f7509a6d745cd7df59a5cd6740f",
+      "size": 935,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/d4e730f160f97f7509a6d745cd7df59a5cd6740f"
+    },
+    {
+      "path": "script/deployParameters/DeployAvalanche.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc0c2522ab14fc79bb5fdb319ebcab51a359a466",
+      "size": 1038,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/cc0c2522ab14fc79bb5fdb319ebcab51a359a466"
+    },
+    {
+      "path": "script/deployParameters/DeployBSC.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ed8cd2d37f231b09b2f9e8a66d68142d3dac288",
+      "size": 1032,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/0ed8cd2d37f231b09b2f9e8a66d68142d3dac288"
+    },
+    {
+      "path": "script/deployParameters/DeployBase.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7720be0e644385b690240c7c832256c2fe970c5",
+      "size": 1033,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/b7720be0e644385b690240c7c832256c2fe970c5"
+    },
+    {
+      "path": "script/deployParameters/DeployBaseGoerli.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a3245fcb4dc369e4e66e0e77bd06b036fd1120e",
+      "size": 931,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/2a3245fcb4dc369e4e66e0e77bd06b036fd1120e"
+    },
+    {
+      "path": "script/deployParameters/DeployBaseSepolia.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6831fd35c429bf53cb9337c599bbdfc36e85ed69",
+      "size": 1104,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/6831fd35c429bf53cb9337c599bbdfc36e85ed69"
+    },
+    {
+      "path": "script/deployParameters/DeployBlast.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94cd248eb120d804d384b0eea08eef77e8d0c5fb",
+      "size": 1034,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/94cd248eb120d804d384b0eea08eef77e8d0c5fb"
+    },
+    {
+      "path": "script/deployParameters/DeployCelo.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90fe164c5384d0f098f61e76895f498c6485198f",
+      "size": 1011,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/90fe164c5384d0f098f61e76895f498c6485198f"
+    },
+    {
+      "path": "script/deployParameters/DeployCeloAlfajores.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90d975247c91127e80315d123c72b6f8f20da850",
+      "size": 912,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/90d975247c91127e80315d123c72b6f8f20da850"
+    },
+    {
+      "path": "script/deployParameters/DeployGoerli.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9956863ba49b683d673472e4570ee77ad1592b62",
+      "size": 1003,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/9956863ba49b683d673472e4570ee77ad1592b62"
+    },
+    {
+      "path": "script/deployParameters/DeployMainnet.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cbf20b752741b8ba2130762f11059bb32257fa2",
+      "size": 1036,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/9cbf20b752741b8ba2130762f11059bb32257fa2"
+    },
+    {
+      "path": "script/deployParameters/DeployOPSepolia.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "867ad8cdaa7eb00c56e6ee0a36810dc610773cd7",
+      "size": 1080,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/867ad8cdaa7eb00c56e6ee0a36810dc610773cd7"
+    },
+    {
+      "path": "script/deployParameters/DeployOptimism.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "106bb5ac280e9579c5baa72ef78624053e1a947a",
+      "size": 1037,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/106bb5ac280e9579c5baa72ef78624053e1a947a"
+    },
+    {
+      "path": "script/deployParameters/DeployOptimismGoerli.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c5de8e5d027a7add95467b8cb33dac8d7c6e322",
+      "size": 935,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/6c5de8e5d027a7add95467b8cb33dac8d7c6e322"
+    },
+    {
+      "path": "script/deployParameters/DeployPolygon.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ea72e8c3876a0250d67ab9db9c9415ca4ca2cc4",
+      "size": 1036,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/7ea72e8c3876a0250d67ab9db9c9415ca4ca2cc4"
+    },
+    {
+      "path": "script/deployParameters/DeployPolygonMumbai.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "885b06ae9a894b9952df0fb9df9e0dadd503f3b0",
+      "size": 966,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/885b06ae9a894b9952df0fb9df9e0dadd503f3b0"
+    },
+    {
+      "path": "script/deployParameters/DeploySepolia.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e18f7cf66b2d9951cfdfe5880e48e31f2acc5a5c",
+      "size": 1036,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/e18f7cf66b2d9951cfdfe5880e48e31f2acc5a5c"
+    },
+    {
+      "path": "script/deployParameters/DeployUnichainSepolia.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28be2663bb36e5d9bdfc650872887a6ad2070806",
+      "size": 1108,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/28be2663bb36e5d9bdfc650872887a6ad2070806"
+    },
+    {
+      "path": "script/deployParameters/DeployWorldchain.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c660d0f28717b4257e04509ed94688e2ad73728",
+      "size": 1036,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/0c660d0f28717b4257e04509ed94688e2ad73728"
+    },
+    {
+      "path": "test",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "953f2fed34dfe5645daac8e56ff28a3d06c75ecf",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/953f2fed34dfe5645daac8e56ff28a3d06c75ecf"
+    },
+    {
+      "path": "test/foundry-tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "59d2dc664e1854d19d8676f9e36560324e5e56bf",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/59d2dc664e1854d19d8676f9e36560324e5e56bf"
+    },
+    {
+      "path": "test/foundry-tests/Locker.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99080f101c762eee6ebdebedacc5285dc0d4bdb6",
+      "size": 1177,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/99080f101c762eee6ebdebedacc5285dc0d4bdb6"
+    },
+    {
+      "path": "test/foundry-tests/MaxInputAmount.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a04b137df4f43009af2ed13145087a89f1db3d6",
+      "size": 883,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/8a04b137df4f43009af2ed13145087a89f1db3d6"
+    },
+    {
+      "path": "test/foundry-tests/UniswapV2.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8642312c4210e9a4b2d1327ee97d5adfe5b23339",
+      "size": 7361,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/8642312c4210e9a4b2d1327ee97d5adfe5b23339"
+    },
+    {
+      "path": "test/foundry-tests/UniversalRouter.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cf49a99e3334e0c1ff44b30311c031eacc2e6fd",
+      "size": 3505,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/1cf49a99e3334e0c1ff44b30311c031eacc2e6fd"
+    },
+    {
+      "path": "test/foundry-tests/mock",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e7e879e2921c46cdfe3adefcda3ea877ac4bebbf",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/e7e879e2921c46cdfe3adefcda3ea877ac4bebbf"
+    },
+    {
+      "path": "test/foundry-tests/mock/MockERC20.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a22847e69d0dfe3fd19cb26fea28ea1a2d92f043",
+      "size": 288,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/a22847e69d0dfe3fd19cb26fea28ea1a2d92f043"
+    },
+    {
+      "path": "test/foundry-tests/uniswapTokens",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a4b1a65400dc35d341daa1ab729a97af10b66eb5",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/a4b1a65400dc35d341daa1ab729a97af10b66eb5"
+    },
+    {
+      "path": "test/foundry-tests/uniswapTokens/v2DaiWeth.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fafd3adb9662529ad416e853a7ffcadbaf4680e9",
+      "size": 517,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/fafd3adb9662529ad416e853a7ffcadbaf4680e9"
+    },
+    {
+      "path": "test/foundry-tests/uniswapTokens/v2MockMock.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f564b7627aac20456ad6d016d5922767ee444990",
+      "size": 603,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/f564b7627aac20456ad6d016d5922767ee444990"
+    },
+    {
+      "path": "test/foundry-tests/uniswapTokens/v2MockWeth.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e026efbdbcf1e88d31ee0b87cea8f2e7732613f",
+      "size": 546,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/2e026efbdbcf1e88d31ee0b87cea8f2e7732613f"
+    },
+    {
+      "path": "test/foundry-tests/uniswapTokens/v2WethApe.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e807c3466a93414ed0742f3fd8b1b35d5abe22fd",
+      "size": 517,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/e807c3466a93414ed0742f3fd8b1b35d5abe22fd"
+    },
+    {
+      "path": "test/integration-tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "728c97a7a5ef2388fc61de942920b172944713b4",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/728c97a7a5ef2388fc61de942920b172944713b4"
+    },
+    {
+      "path": "test/integration-tests/CheckOwnership.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d20f3de29a4142d2d0476f76477223772f5205af",
+      "size": 2299,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/d20f3de29a4142d2d0476f76477223772f5205af"
+    },
+    {
+      "path": "test/integration-tests/UniswapMixed.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7d024f4edf78dc128a37a6fba3e744702a31bb5",
+      "size": 33295,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/e7d024f4edf78dc128a37a6fba3e744702a31bb5"
+    },
+    {
+      "path": "test/integration-tests/UniswapV2.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a9aa71479ab8af2507319bc23672eb00c7f45be",
+      "size": 15941,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/8a9aa71479ab8af2507319bc23672eb00c7f45be"
+    },
+    {
+      "path": "test/integration-tests/UniswapV3.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b387718aa30148751068baa08fab2c56bf638a79",
+      "size": 12774,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/b387718aa30148751068baa08fab2c56bf638a79"
+    },
+    {
+      "path": "test/integration-tests/UniswapV4.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca5a644f3a36ac110e8fac90270bac225ca4dfb1",
+      "size": 30476,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/ca5a644f3a36ac110e8fac90270bac225ca4dfb1"
+    },
+    {
+      "path": "test/integration-tests/UniversalRouter.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "555fc834c9e29ed90ae7c056cf9d48c93c1fd252",
+      "size": 5747,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/555fc834c9e29ed90ae7c056cf9d48c93c1fd252"
+    },
+    {
+      "path": "test/integration-tests/V3ToV4Migration.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "438653d9b3bab25ae4a1f285bc3da18c5534a801",
+      "size": 64770,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/438653d9b3bab25ae4a1f285bc3da18c5534a801"
+    },
+    {
+      "path": "test/integration-tests/gas-tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "97426c735c1520d1adb20b0b0ddce86f95740428",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/97426c735c1520d1adb20b0b0ddce86f95740428"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/CheckOwnership.gas.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bad6f8796a28b4deb8d9548b0c2ca85fba878704",
+      "size": 1519,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/bad6f8796a28b4deb8d9548b0c2ca85fba878704"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/Payments.gas.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b861a2bf3d2d044178db95a2d6db95cfaa44a87d",
+      "size": 5725,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/b861a2bf3d2d044178db95a2d6db95cfaa44a87d"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/Uniswap.gas.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da5655df01c78fd7c99a0c34f93dc4bc1f815977",
+      "size": 47342,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/da5655df01c78fd7c99a0c34f93dc4bc1f815977"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/UniversalRouter.gas.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6dc567c24799601cb52d718c21ebeec753d163f5",
+      "size": 1528,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/6dc567c24799601cb52d718c21ebeec753d163f5"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/UniversalVSSwapRouter.gas.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "017841f2255b2c14dea893c9515b9810b4bf0249",
+      "size": 22083,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/017841f2255b2c14dea893c9515b9810b4bf0249"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/V3ToV4Migration.gas.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81821253f3591491d1491ae91743862f3a9c6118",
+      "size": 18156,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/81821253f3591491d1491ae91743862f3a9c6118"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/__snapshots__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "afc2a8c51721faf1e9e224ae9eb59eae50541ab8",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/afc2a8c51721faf1e9e224ae9eb59eae50541ab8"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/__snapshots__/CheckOwnership.gas.test.ts.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1f1ad0afccd14ed467a665467135d1f6d2752b0",
+      "size": 169,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/d1f1ad0afccd14ed467a665467135d1f6d2752b0"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/__snapshots__/Payments.gas.test.ts.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5e171e55b8fece8befb2830dc230dc3c49e3004",
+      "size": 1065,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/e5e171e55b8fece8befb2830dc230dc3c49e3004"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/__snapshots__/Uniswap.gas.test.ts.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a118b809be402029c9c74b42ded59eaf9d070343",
+      "size": 9822,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/a118b809be402029c9c74b42ded59eaf9d070343"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/__snapshots__/UniversalRouter.gas.test.ts.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd5ad1ac9bd9465491bfd3043fd05619ca94709b",
+      "size": 113,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/fd5ad1ac9bd9465491bfd3043fd05619ca94709b"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/__snapshots__/UniversalVSSwapRouter.gas.test.ts.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0ca2f033ec603d54ed031d63e016a396877271d",
+      "size": 2005,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/e0ca2f033ec603d54ed031d63e016a396877271d"
+    },
+    {
+      "path": "test/integration-tests/gas-tests/__snapshots__/V3ToV4Migration.gas.test.ts.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10b0a1ea0cfe6ee220de15ee22e1df20c6b8e927",
+      "size": 1380,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/10b0a1ea0cfe6ee220de15ee22e1df20c6b8e927"
+    },
+    {
+      "path": "test/integration-tests/shared",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ffcdc6d7f15f3b4a347895066ca2994d8758b51b",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/ffcdc6d7f15f3b4a347895066ca2994d8758b51b"
+    },
+    {
+      "path": "test/integration-tests/shared/constants.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c475f42b7fc0d4baf09818965591c5e0174f44b",
+      "size": 1768,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/4c475f42b7fc0d4baf09818965591c5e0174f44b"
+    },
+    {
+      "path": "test/integration-tests/shared/deployUniversalRouter.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "987404e90a5d52115e0f802bef0aa78e14adb67a",
+      "size": 1582,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/987404e90a5d52115e0f802bef0aa78e14adb67a"
+    },
+    {
+      "path": "test/integration-tests/shared/encodeCall.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99608e20dc544b37f4714d7953586332d8e90b2b",
+      "size": 4069,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/99608e20dc544b37f4714d7953586332d8e90b2b"
+    },
+    {
+      "path": "test/integration-tests/shared/executeRouter.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2c382d49aff2229de482f4f447f85bb757f082f",
+      "size": 2727,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/a2c382d49aff2229de482f4f447f85bb757f082f"
+    },
+    {
+      "path": "test/integration-tests/shared/expect.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dca90e6b81e5b71268666a60139bd93e86fee5f",
+      "size": 143,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/5dca90e6b81e5b71268666a60139bd93e86fee5f"
+    },
+    {
+      "path": "test/integration-tests/shared/getPermitNFTSignature.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "050c9089e5ad2148a26dad383cbf7740fe28c7cb",
+      "size": 1550,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/050c9089e5ad2148a26dad383cbf7740fe28c7cb"
+    },
+    {
+      "path": "test/integration-tests/shared/getPermitV4Signature.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31ad6e5076143de2d924ab7cf5a7ff35a8d348a9",
+      "size": 1411,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/31ad6e5076143de2d924ab7cf5a7ff35a8d348a9"
+    },
+    {
+      "path": "test/integration-tests/shared/helpers.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cc7e30f6913702728a6e8db6bf6e8479b567362",
+      "size": 481,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/9cc7e30f6913702728a6e8db6bf6e8479b567362"
+    },
+    {
+      "path": "test/integration-tests/shared/mainnetForkHelpers.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3987c87c3bba3c346da0399bc054bf71e40985b6",
+      "size": 4188,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/3987c87c3bba3c346da0399bc054bf71e40985b6"
+    },
+    {
+      "path": "test/integration-tests/shared/parseEvents.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4d77b13f7acd53ece180ca10a57b71a13a4aba3",
+      "size": 1330,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/d4d77b13f7acd53ece180ca10a57b71a13a4aba3"
+    },
+    {
+      "path": "test/integration-tests/shared/planner.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90dfbb3070f944d5bb1081dc565db1885c84cdd",
+      "size": 4247,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/e90dfbb3070f944d5bb1081dc565db1885c84cdd"
+    },
+    {
+      "path": "test/integration-tests/shared/protocolHelpers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8281f245731a8245cb9237fc53af3913f29988cd",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/8281f245731a8245cb9237fc53af3913f29988cd"
+    },
+    {
+      "path": "test/integration-tests/shared/protocolHelpers/permit2.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c922428e8db981e536bb16e1fb2f52dd78eb19bb",
+      "size": 3093,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/c922428e8db981e536bb16e1fb2f52dd78eb19bb"
+    },
+    {
+      "path": "test/integration-tests/shared/swapRouter02Helpers.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e50195ccf0c821d8a37648cf96e747d99bd319e",
+      "size": 3349,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/2e50195ccf0c821d8a37648cf96e747d99bd319e"
+    },
+    {
+      "path": "test/integration-tests/shared/v4Helpers.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91700e732577e25850dc198a8d1a9f68fd6b256e",
+      "size": 4611,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/91700e732577e25850dc198a8d1a9f68fd6b256e"
+    },
+    {
+      "path": "test/integration-tests/shared/v4Planner.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07dc55a07f2d9492eac1ff7de0035cbb47530fb5",
+      "size": 3840,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/07dc55a07f2d9492eac1ff7de0035cbb47530fb5"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b24a9d8a06a1a2659a2780c59c3e65c0e4e8aca8",
+      "size": 436,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/b24a9d8a06a1a2659a2780c59c3e65c0e4e8aca8"
+    },
+    {
+      "path": "yarn.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a2fd901ab4ea56c2b88b428dbc3d8322fbd1c8e",
+      "size": 166197,
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/blobs/5a2fd901ab4ea56c2b88b428dbc3d8322fbd1c8e"
+    }
+  ],
+  "truncated": false
+}

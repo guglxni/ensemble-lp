@@ -1,0 +1,16 @@
+{
+  "url": "https://developers.uniswap.org/docs/unichain/technical-information/network-information",
+  "final_url": "https://developers.uniswap.org/docs/unichain/technical-information/network-information",
+  "http_status": "200",
+  "content_type": "text/html",
+  "retrieved_at": "2026-12-01T20:30:44.120498+00:00",
+  "raw_capture": "captures/developers-uniswap-org-docs-unichain-technical-information-network-information.raw",
+  "raw_sha256": "ade113bd1d3fab298a5364dad3cd9e42be000300b5164a9a9aad6c270f886eae",
+  "raw_bytes": 291412,
+  "text_capture": "captures/developers-uniswap-org-docs-unichain-technical-information-network-information.txt",
+  "text_sha256": "81f07c6371d097840449b435d5bd90734a09da2287d6b810b1a31ed3c3741882",
+  "text_chars": 790,
+  "title": "Network Information | Uniswap Developers",
+  "curl_stderr": "",
+  "parse_error": null
+}

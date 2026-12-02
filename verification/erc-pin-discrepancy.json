@@ -1,0 +1,21 @@
+{
+  "scope": "diagnostic identity check, not product deployment or new source retrieval into authoritative prose",
+  "checks": [
+    {
+      "name": "metadata",
+      "supplied_length": 40,
+      "valid_full_sha_shape": true,
+      "command_exit": 0,
+      "resolved_sha": "10eca3cea34986aeeac0af98ad061ab8928dc15d",
+      "exact_match": true
+    },
+    {
+      "name": "citation",
+      "supplied_length": 38,
+      "valid_full_sha_shape": false,
+      "command_exit": 1,
+      "resolved_sha": null,
+      "exact_match": false
+    }
+  ]
+}

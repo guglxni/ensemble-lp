@@ -1,0 +1,5 @@
+contracts/UniversalRouter.sol 9f5929cdaecf5cb53d5b655d3f319bbe6b8ce4f7 blob
+lib/v4-periphery 39f762be4da8fdac49e1d1e067a44a98d3dfebbc commit
+lib/v4-core b619b6718e31aa5b4fa0286520c455ceb950276d commit
+src/V4Router.sol e149da21582687d6ec15e2a9379438a23f047a18 blob
+src/interfaces/IV4Router.sol f42715aa03c8c8db4d900bca425ff67e0e029204 blob

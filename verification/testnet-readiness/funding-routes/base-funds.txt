@@ -1,0 +1,550 @@
+
+Get Funds - Base Documentation
+(function(c){var P=c.primary,F=c.fallbacks,found,probes={},checks={},down,reported;window.__mintAssets=P;function owned(el){return !el.closest('#root')&&!el.hasAttribute('data-precedence')}function type(r){return (r.headers.get('content-type')||'').toLowerCase()}function fits(r,rest){var t=type(r),f=rest.split('?')[0];return r.ok&&(/\.css$/.test(f)?t.indexOf('text/css')>=0:/\.m?js$/.test(f)?/javascript|ecmascript/.test(t):t.indexOf('text/html')<0)}function broken(rest){return down?Promise.resolve(true):checks[rest]||(checks[rest]=fetch(P+rest).then(function(r){return !fits(r,rest)&&(!r.headers.has('x-mintlify-client-version')||type(r).indexOf('text/html')>=0)},function(){return false}).then(function(yes){if(yes)down=true;else delete checks[rest];return yes}))}function adopt(b){found=b;window.__mintAssets=b;var s=document.querySelectorAll('style');for(var i=0;i<s.length;i++)if(owned(s[i])&&s[i].textContent.indexOf(P)>=0)s[i].textContent=s[i].textContent.split(P).join(b);var l=document.querySelectorAll('link[href^="'+P+'"]');for(var j=0;j<l.length;j++)l[j].setAttribute('href',b+l[j].getAttribute('href').slice(P.length))}function pick(rest){if(found)return Promise.resolve(found);return probes[rest]||(probes[rest]=F.reduce(function(p,b){return p.then(function(hit){return hit||fetch(b+rest).then(function(r){return fits(r,rest)?b:null},function(){return null})})},Promise.resolve(null)).then(function(b){if(b&&!found)adopt(b);if(!b)delete probes[rest];return found||null}))}function report(b,rest){if(reported)return;reported=true;console.error('[mintlify] /_mintlify/* is not reachable, so the reverse proxy for this site is likely misconfigured. Site owner? See https://www.mintlify.com/docs/deploy/reverse-proxy#pages-load-without-styles. Otherwise, let the owner know.');var sent=null;try{sent=sessionStorage.getItem('mint-proxy-status')}catch(e){}if(!c.report||sent)return;try{fetch(c.report,{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({hostname:location.host,pathname:location.pathname,asset:rest,fallback:b,guard:2})}).then(function(r){if(r.ok)try{sessionStorage.setItem('mint-proxy-status','1')}catch(e){}},function(){})}catch(e){}}function swap(el,url){if(el.tagName==='LINK')return el.setAttribute('href',url);if(!owned(el)||!el.parentNode)return;var n=document.createElement('script');if(el.type)n.type=el.type;if(el.crossOrigin!==null)n.crossOrigin=el.crossOrigin;n.src=url;el.parentNode.replaceChild(n,el)}addEventListener('error',function(e){var el=e.target,attr=el&&el.tagName==='LINK'?'href':el&&el.tagName==='SCRIPT'?'src':null;if(!attr)return;var u=el.getAttribute(attr);if(!u||u.lastIndexOf(P,0)!==0)return;var rest=u.slice(P.length);broken(rest).then(function(yes){if(yes)pick(rest).then(function(b){if(b)swap(el,b+rest);report(b,rest)})})},true)})({"primary":"/_mintlify/assets/","fallbacks":["/mintlify-assets/_next/static/_mintlify/assets/"],"report":"https://base-a060aa97.mintlify.site/_mintlify/api/proxy-status"})
+!function(){var b="";
+function a(p){if(p==null)return"/";p=""+p;if(""===p)return"/";return"/"===p.charAt(0)?p:"/"+p}
+function u(p){if(p==null)return p;p=""+p;if(!p||p.charAt(p.length-1)==="/")return p.slice(0,-1);return p}
+function i(p){if(p==null)return p;p=""+p;if(6<=p.length&&p.substring(p.length-6)==="/index")return p.substring(0,p.length-6);if("index"===p)return"";return p}
+var p=(location.pathname||"").split("?")[0].split("#")[0]||"";
+if(b)if(p===b)p="";else if(0===p.indexOf(b+"/"))p=p.substring(b.length);
+p=a(p);p=u(p);p=i(p);p=""===p||"index"===p?"/":a(p);
+document.documentElement.setAttribute("data-current-path",p);
+}();
+(() => {
+  const isIOS =
+    /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (!isIOS) return;
+  const apply = () => {
+    for (const meta of document.querySelectorAll('meta[name="viewport"]')) {
+      const content = meta.getAttribute('content') || '';
+      if (!content.includes('maximum-scale')) {
+        meta.setAttribute('content', content + ', maximum-scale=1');
+      }
+    }
+  };
+  apply();
+  new MutationObserver(apply).observe(document.head, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['content'],
+  });
+})();
+!function(){
+function read(){try{
+var e=performance.getEntriesByType?performance.getEntriesByType("navigation"):[];
+var st=(e[0]&&e[0].serverTiming)||[];
+var g={};
+for(var i=0;i<st.length;i++){var n=st[i].name,d=st[i].description;if(!d)continue;try{d=decodeURIComponent(d)}catch(x){}
+if(n==="country")g.country=d;else if(n==="region")g.region=d;else if(n==="continent")g.continent=d;}
+var w=window;w.mintlify=w.mintlify||{};w.mintlify.geo=g;
+}catch(x){}}
+read();document.addEventListener("DOMContentLoaded",read);
+}();
+!function(){try{
+var w=window;w.mintlify=w.mintlify||{};
+var q=w.mintlify.__apiPlaygroundInputsQueue;
+if(!Array.isArray(q)){q=[];w.mintlify.__apiPlaygroundInputsQueue=q;}
+w.mintlify.api=w.mintlify.api||{};
+w.mintlify.api.playground=w.mintlify.api.playground||{};
+if(typeof w.mintlify.api.playground.setServerVariables!=="function"){
+w.mintlify.api.playground.setServerVariables=function(v){q.push({type:"set",variables:v});};
+}
+if(typeof w.mintlify.api.playground.clearServerVariables!=="function"){
+w.mintlify.api.playground.clearServerVariables=function(){q.push({type:"clear"});};
+}
+}catch(e){}}();
+(function(){
+if(typeof CSS==="undefined"||!("registerProperty" in CSS))return;
+if(CSS.supports&&CSS.supports("-webkit-backdrop-filter:none"))return;
+var n=["--scroll-area-overflow-x-start","--scroll-area-overflow-x-end","--scroll-area-overflow-y-start","--scroll-area-overflow-y-end"];
+var d={"syntax":"<length>","inherits":false,"initialValue":"0px"};
+for(var i=0;i<n.length;i++){try{CSS.registerProperty({name:n[i],syntax:d.syntax,inherits:d.inherits,initialValue:d.initialValue})}catch(e){}}
+})();
+(function genericBannerScriptFn(bannerDismissedKey, attr) {
+	try {
+		const bannerText = document.querySelector("div#banner")?.innerText;
+		if (!!bannerText) {
+			for (let i = 0; i < localStorage.length; i++) {
+				const key = localStorage.key(i);
+				if (!key?.endsWith(bannerDismissedKey)) continue;
+				if (localStorage.getItem(key) !== bannerText) continue;
+				document.documentElement.setAttribute(attr, "hidden");
+				return;
+			}
+			document.documentElement.setAttribute(attr, "visible");
+			return;
+		}
+		for (let i = 0; i < localStorage.length; i++) {
+			const key = localStorage.key(i);
+			if (!key?.endsWith(bannerDismissedKey)) continue;
+			if (!localStorage.getItem(key)) continue;
+			document.documentElement.setAttribute(attr, "hidden");
+			return;
+		}
+		document.documentElement.setAttribute(attr, "visible");
+	} catch (e) {
+		document.documentElement.setAttribute(attr, "hidden");
+	}
+})(
+  "bannerDismissed",
+  "data-banner-state",
+)
+(function(){var d=document.documentElement,p=null;if(!p){try{p=localStorage.getItem("isDarkMode")}catch(e){}if(p==='true')p='dark';else if(p==='false')p='light';if(p!=='light'&&p!=='dark'&&p!=='system')p="system"}var r=p==='system'?(matchMedia("(prefers-color-scheme: dark)").matches?'dark':'light'):p;d.classList.remove(r==='dark'?'light':'dark');d.classList.add(r);d.setAttribute("data-theme-preference",p)})();
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://docs.base.org/#organization","name":"Base Documentation","url":"https://docs.base.org","logo":{"@type":"ImageObject","url":"https://mintcdn.com/base-a060aa97/9LdNiQhE-qTXRlrp/logo/logo_light.svg?fit=max&auto=format&n=9LdNiQhE-qTXRlrp&q=85&s=346ebfbc4cbad6fa96a3466bb7f5aa3a"}},{"@type":"WebSite","@id":"https://docs.base.org#website","name":"Base Documentation","url":"https://docs.base.org","publisher":{"@id":"https://docs.base.org/#organization"}},{"@type":"WebPage","@id":"https://docs.base.org/get-started/get-funds#webpage","url":"https://docs.base.org/get-started/get-funds","name":"Get Funds","description":"Fund an address on Base: withdraw from a Coinbase account, bridge from another chain, or use a testnet faucet.","dateModified":"2026-11-13T14:02:19.652Z","isPartOf":{"@id":"https://docs.base.org#website"},"breadcrumb":{"@id":"https://docs.base.org/get-started/get-funds#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://docs.base.org/get-started/get-funds#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Quickstart","item":"https://docs.base.org/get-started/base"},{"@type":"ListItem","position":2,"name":"Get Funds","item":"https://docs.base.org/get-started/get-funds"}]},{"@type":["Article","TechArticle"],"@id":"https://docs.base.org/get-started/get-funds#article","headline":"Get Funds","name":"Get Funds","description":"Fund an address on Base: withdraw from a Coinbase account, bridge from another chain, or use a testnet faucet.","url":"https://docs.base.org/get-started/get-funds","mainEntityOfPage":{"@id":"https://docs.base.org/get-started/get-funds#webpage"},"dateModified":"2026-11-13T14:02:19.652Z","keywords":"get funds Base, fund Base wallet, Base testnet faucet, bridge to Base","publisher":{"@id":"https://docs.base.org/#organization"},"isPartOf":{"@id":"https://docs.base.org#website"}}]}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-latin-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-vietnamese.woff2)format("woff2");unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-cyrillic.woff2)format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-cyrillic-ext.woff2)format("woff2");unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-greek.woff2)format("woff2");unicode-range:U+370-377,U+37A-37F,U+384-38A,U+38C,U+38E-3A1,U+3A3-3FF}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-greek-ext.woff2)format("woff2");unicode-range:U+1F??}@font-face{font-family:Paper Mono;src:url(/_mintlify/assets/fonts/PaperMono-Variable.woff2)format("woff2");font-weight:100 800;font-display:swap}:root{--font-inter:"Inter";--font-paper-mono:"Paper Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-italic-cyrillic-ext.woff2)format("woff2");unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-italic-cyrillic.woff2)format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-italic-greek-ext.woff2)format("woff2");unicode-range:U+1F??}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-italic-greek.woff2)format("woff2");unicode-range:U+370-377,U+37A-37F,U+384-38A,U+38C,U+38E-3A1,U+3A3-3FF}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-italic-vietnamese.woff2)format("woff2");unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-italic-latin-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/_mintlify/assets/fonts/inter/Inter-italic-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Thin.woff2') format('woff2');font-weight:100;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-ThinItalic.woff2') format('woff2');font-weight:100;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-LightItalic.woff2') format('woff2');font-weight:300;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-MediumItalic.woff2') format('woff2');font-weight:500;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-BoldItalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-BlackItalic.woff2') format('woff2');font-weight:900;font-style:italic;font-display:swap}
+      window.process = window.process || { env: {} };
+(function(){var ran=false;function run(){if(ran)return;ran=true;var s=document.createElement('script');s.type='module';s.crossOrigin='';s.fetchPriority='low';s.src=(globalThis.__mintAssets||"/_mintlify/assets/")+"index-4xVkRh9a.js?dpl=dpl_3VZr4zL4q2wbintGwWjSCGUgnuP7";document.head.appendChild(s)}function arm(){if(document.visibilityState==='hidden')return run();requestAnimationFrame(run);document.addEventListener('visibilitychange',run,{once:true});setTimeout(run,5000)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm,{once:true});else arm()})()
+.base-ui-disable-scrollbar{scrollbar-width:none}.base-ui-disable-scrollbar::-webkit-scrollbar{display:none}
+(function(){var d=document.documentElement,p=null;if(!p){try{p=localStorage.getItem("isDarkMode")}catch(e){}if(p==='true')p='dark';else if(p==='false')p='light';if(p!=='light'&&p!=='dark'&&p!=='system')p="system"}var r=p==='system'?(matchMedia("(prefers-color-scheme: dark)").matches?'dark':'light'):p;d.classList.remove(r==='dark'?'light':'dark');d.classList.add(r);d.setAttribute("data-theme-preference",p)})();
+Documentation Index
+Fetch the complete documentation index at:
+/llms.txt
+Use this file to discover all available pages before exploring further.
+:root{--banner-height:0px!important}
+(function bannerScriptFn(bannerByLocale, defaultLang, validLangs, attr, bannerDismissedKey) {
+	try {
+		let pathSegments = [];
+		try {
+			pathSegments = window.location.pathname.split("/").filter((segment) => segment !== "" && segment !== "global").slice(0, 2);
+		} catch {
+			pathSegments = [];
+		}
+		const matchedLang = pathSegments.map((seg) => validLangs.find((lang) => lang.toLowerCase() === seg.toLowerCase())).find((lang) => lang !== void 0);
+		const candidates = [];
+		if (matchedLang) candidates.push(matchedLang);
+		else candidates.push(defaultLang);
+		candidates.push("global");
+		let content = void 0;
+		let usedLang = void 0;
+		for (const key of candidates) {
+			if (!key) continue;
+			const banner = bannerByLocale[key];
+			if (!banner?.content) continue;
+			content = banner.content;
+			usedLang = key;
+			break;
+		}
+		if (!content) {
+			document.documentElement.setAttribute(attr, "hidden");
+			return;
+		}
+		let shouldShow = true;
+		let i = 0;
+		while (i < localStorage.length) {
+			const key = localStorage.key(i);
+			i++;
+			if (!key?.endsWith(bannerDismissedKey)) continue;
+			const langSpecificDismissal = localStorage.getItem(key);
+			if (!!langSpecificDismissal && langSpecificDismissal === content) {
+				shouldShow = false;
+				break;
+				//!key.startsWith("lang:")) makes this backwards compatible with removing legacy local storage
+			} else if (usedLang && (key.startsWith(`lang:${usedLang}_`) || !key.startsWith("lang:"))) {
+				localStorage.removeItem(key);
+				i--;
+			}
+		}
+		document.documentElement.setAttribute(attr, shouldShow ? "visible" : "hidden");
+	} catch (e) {
+		console.error(e);
+		document.documentElement.setAttribute(attr, "hidden");
+	}
+})(
+  {},
+  "en",
+  [],
+  "data-banner-state",
+  "bannerDismissed",
+)
+:root {
+    --primary: 0 0 255;
+    --primary-light: 87 139 250;
+    --primary-dark: 0 0 255;
+    --tooltip-foreground: 255 255 255;
+    --background-light: 255 255 255;
+    --background-dark: 11 12 16;
+    --gray-50: 242 242 250;
+    --gray-100: 238 238 245;
+    --gray-200: 222 222 230;
+    --gray-300: 206 206 213;
+    --gray-400: 158 158 166;
+    --gray-500: 111 111 119;
+    --gray-600: 79 79 87;
+    --gray-700: 62 62 70;
+    --gray-800: 37 37 45;
+    --gray-900: 22 22 30;
+    --gray-950: 10 10 17;
+  }
+          (function() {
+            function loadKatex() {
+              const link = document.querySelector('link[data-mint-katex]');
+              if (link) link.rel = 'stylesheet';
+            }
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', loadKatex);
+            } else {
+              loadKatex();
+            }
+          })();
+(function applyNavbarTransition(navbarTransitionId) {
+	function setIsOpaque() {
+		const offset = 50;
+		let isOpaque = false;
+		if (window.scrollY > offset) isOpaque = true;
+		else isOpaque = false;
+		const el = document.getElementById(navbarTransitionId);
+		if (!el || !el.hasAttribute("data-is-opaque")) return;
+		el.setAttribute("data-is-opaque", `${!!isOpaque}`);
+	}
+	/** https://github.com/pacocoursey/next-themes/blob/a7eeabc39cfb37d74ea3d82eac674d0e1851b1cb/next-themes/src/index.tsx#L234-L253 */
+	function disableAnimation() {
+		const css = document.createElement("style");
+		const scope = `#${navbarTransitionId}`;
+		css.appendChild(document.createTextNode(`${scope},${scope} *,${scope} *::before,${scope} *::after{-webkit-transition:none!important;-moz-transition:none!important;-o-transition:none!important;-ms-transition:none!important;transition:none!important}`));
+		document.head.appendChild(css);
+		return function() {
+			window.getComputedStyle(document.body);
+			setTimeout(() => {
+				document.head.removeChild(css);
+			}, 1);
+		};
+	}
+	const restoreAnimation = disableAnimation();
+	function done() {
+		window.removeEventListener("scroll", setIsOpaque);
+		document.removeEventListener("DOMContentLoaded", setIsOpaque);
+		setIsOpaque();
+		restoreAnimation();
+	}
+	window.addEventListener("scroll", setIsOpaque, { passive: true });
+	document.addEventListener("DOMContentLoaded", setIsOpaque);
+	("requestAnimationFrame" in globalThis ? requestAnimationFrame : setTimeout)(setIsOpaque);
+	if (document.readyState === "complete") done();
+	else window.addEventListener("load", done, { once: true });
+})("navbar-transition")
+(function () {
+  var measure = function measureScrollMarginTop() {
+	const chromeElements = document.querySelectorAll("header#navbar, [data-top-chrome]");
+	let chromeBottom = 0;
+	chromeElements.forEach((element) => {
+		const rect = element.getBoundingClientRect();
+		if (rect.height > 0) chromeBottom = Math.max(chromeBottom, rect.bottom);
+	});
+	let containerTop = 0;
+	const contentContainer = document.getElementById("content-container");
+	if (contentContainer) {
+		const { overflowY } = getComputedStyle(contentContainer);
+		if (overflowY === "auto" || overflowY === "scroll") containerTop = Math.max(0, contentContainer.getBoundingClientRect().top);
+	}
+	const scrollMt = `${Math.round(Math.max(0, chromeBottom - containerTop)) + 40}px`;
+	const rootStyle = document.documentElement.style;
+	if (rootStyle.getPropertyValue("--scroll-mt") !== scrollMt) rootStyle.setProperty("--scroll-mt", scrollMt);
+};
+  (function watchScrollMarginTop(measure) {
+	let observed = [];
+	let frame = 0;
+	const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
+	function run() {
+		const elements = Array.from(document.querySelectorAll("header#navbar, [data-top-chrome]"));
+		if ((elements.length !== observed.length || elements.some((element, index) => element !== observed[index])) && resizeObserver) {
+			resizeObserver.disconnect();
+			elements.forEach((element) => resizeObserver.observe(element));
+		}
+		observed = elements;
+		measure();
+	}
+	function schedule() {
+		if (frame) return;
+		frame = requestAnimationFrame(() => {
+			frame = 0;
+			run();
+		});
+	}
+	const chromeSelector = "header#navbar, [data-top-chrome]";
+	function touchesChrome(mutation) {
+		const target = mutation.target;
+		if (target instanceof Element && target.closest(chromeSelector)) return true;
+		for (const node of mutation.addedNodes) if (node instanceof Element && (node.matches(chromeSelector) || node.querySelector(chromeSelector))) return true;
+		for (const node of mutation.removedNodes) if (node instanceof Element && (node.matches(chromeSelector) || node.querySelector(chromeSelector))) return true;
+		return false;
+	}
+	new MutationObserver((mutations) => {
+		if (mutations.some(touchesChrome)) schedule();
+	}).observe(document.documentElement, {
+		childList: true,
+		subtree: true
+	});
+	window.addEventListener("resize", schedule);
+	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+	run();
+})(measure);
+  (function pinInitialHash(measure) {
+	const hash = window.location.hash.slice(1);
+	if (!hash) return;
+	function isSmooth() {
+		return getComputedStyle(document.documentElement).scrollBehavior === "smooth";
+	}
+	function pin(behavior) {
+		const target = document.getElementById(hash);
+		if (!target) return false;
+		measure();
+		target.scrollIntoView(behavior ? { behavior } : void 0);
+		return true;
+	}
+	if (document.readyState === "complete") {
+		pin();
+		return;
+	}
+	const observer = new MutationObserver(() => {
+		if (!isSmooth() && pin("instant")) stop();
+	});
+	function stop() {
+		observer.disconnect();
+		window.removeEventListener("load", onLoad);
+	}
+	function settle() {
+		const inputEvents = [
+			"wheel",
+			"touchstart",
+			"keydown",
+			"pointerdown"
+		];
+		let ticks = 0;
+		let lastY = window.scrollY;
+		const interval = setInterval(() => {
+			ticks += 1;
+			const target = document.getElementById(hash);
+			if (!target || ticks >= 6) return done();
+			const scrolling = Math.abs(window.scrollY - lastY) > 1;
+			lastY = window.scrollY;
+			if (scrolling) return;
+			const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+			if (Math.abs(target.getBoundingClientRect().top - margin) > 4) pin();
+		}, 350);
+		function done() {
+			clearInterval(interval);
+			inputEvents.forEach((event) => window.removeEventListener(event, done));
+		}
+		inputEvents.forEach((event) => window.addEventListener(event, done, { passive: true }));
+	}
+	function onLoad() {
+		const smooth = isSmooth();
+		stop();
+		if (smooth) requestAnimationFrame(() => {
+			pin();
+			settle();
+		});
+	}
+	window.addEventListener("load", onLoad);
+	observer.observe(document.documentElement, {
+		childList: true,
+		subtree: true
+	});
+	if (!isSmooth() && pin("instant")) stop();
+})(measure);
+})();
+Skip to main content
+(function assistantScriptFn(storageKey, widthKey, cssVar, hasChatPermissions) {
+  var defaultWidth = 368;
+  try {
+    var isMobile = window.matchMedia('(max-width: 1024px)').matches;
+    if (isMobile || !hasChatPermissions) {
+      document.documentElement.style.setProperty(cssVar, '0px');
+      document.documentElement.setAttribute('data-assistant-state', 'closed');
+      if (!hasChatPermissions) localStorage.setItem(storageKey, 'false');
+      return;
+    }
+    var raw = localStorage.getItem(storageKey);
+    if (raw === null) {
+      document.documentElement.style.setProperty(cssVar, '0px');
+      document.documentElement.setAttribute('data-assistant-state', 'closed');
+      return;
+    }
+    var isOpen = JSON.parse(raw);
+    var widthRaw = localStorage.getItem(widthKey);
+    var width = widthRaw !== null ? JSON.parse(widthRaw) : defaultWidth;
+    document.documentElement.style.setProperty(cssVar, isOpen ? width + 'px' : '0px');
+    document.documentElement.setAttribute('data-assistant-state', isOpen ? 'open' : 'closed');
+  } catch (e) {
+    document.documentElement.style.setProperty(cssVar, '0px');
+    document.documentElement.setAttribute('data-assistant-state', 'closed');
+  }
+})(
+    "chat-assistant-sheet-open",
+    "chat-assistant-sheet-width",
+    "--assistant-sheet-width",
+    true
+  )
+Assistant
+Responses are generated using AI and may contain mistakes.
+@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Thin.woff2') format('woff2');font-weight:100;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-ThinItalic.woff2') format('woff2');font-weight:100;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-LightItalic.woff2') format('woff2');font-weight:300;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-MediumItalic.woff2') format('woff2');font-weight:500;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-BoldItalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-BlackItalic.woff2') format('woff2');font-weight:900;font-style:italic;font-display:swap}body,body *{font-family:'Base Sans', sans-serif!important}code,code *,pre,pre *,.mono,[class*="mono"]{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace!important}body,h1,h2,h3,h4,h5,h6,a,strong,b,th,td,label,span,p,li,button{font-weight:400!important}body{font-size:15px;line-height:1.7;color:#374151}.dark body,body:is(.dark *){color:#d1d5db}#content-area h1{font-size:2rem;margin-bottom:0.75rem;letter-spacing:-0.03em}#content-area h2{font-size:1.5rem;margin-top:2rem;margin-bottom:0.5rem}#content-area h3{font-size:1.25rem;margin-top:1.5rem;margin-bottom:0.5rem}#content-area h4,#content-area h5,#content-area h6{font-size:1.1rem;margin-top:1.25rem;margin-bottom:0.5rem}#content{margin-top:1rem}#content>h2:first-child{margin-top:0}p{margin-bottom:1.25rem}[data-component-part="accordion-title"]{font-weight:500!important}summary[data-component-part="accordion-button"] p{margin-bottom:0!important}#content-area a{color:#0000ff}.dark #content-area a{color:#578BFA}h2[data-component-part="card-title"],[class*="card"] h2,[class*="card"] h3,[class*="Card"] h2,[class*="Card"] h3{font-size:1rem!important}#sidebar a,#sidebar button{font-size:0.875rem!important;color:#6b7280!important}#sidebar a:hover,#sidebar button:hover{color:#111827!important}.dark #sidebar a,.dark #sidebar button{color:#9ca3af!important}.dark #sidebar a:hover,.dark #sidebar button:hover{color:#f9fafb!important}#sidebar a[data-active="true"],#sidebar a[aria-current="page"]{color:#111827!important;background:rgba(0, 0, 0, 0.03)!important;border-radius:6px}.dark #sidebar a[data-active="true"],.dark #sidebar a[aria-current="page"]{color:#f9fafb!important;background:rgba(255, 255, 255, 0.05)!important}#sidebar [class*="group"]>span,#sidebar [class*="group"]>button>span,#sidebar [class*="group"]>button,#sidebar [class*="group"]>div,#sidebar [class*="group"]>div>span,#sidebar [class*="group"]>div>button,#sidebar h2,#sidebar h3,#sidebar h4,#sidebar h5,#sidebar p[class*="heading"],#sidebar span[class*="heading"],#sidebar div[class*="heading"]{font-size:0.875rem!important;font-weight:500!important;letter-spacing:normal!important;text-transform:none!important;color:#9ca3af!important}.dark #sidebar [class*="group"]>span,.dark #sidebar [class*="group"]>button>span,.dark #sidebar h3,.dark #sidebar h4{color:#6b7280!important}#navbar a{color:#374151!important}#navbar a:hover,#navbar a[data-active="true"],#navbar a[aria-current="page"]{color:#111827!important}.dark #navbar a{color:#9ca3af!important}.dark #navbar a:hover,.dark #navbar a[data-active="true"],.dark #navbar a[aria-current="page"]{color:#f9fafb!important}#content-area [class*="eyebrow"],#content-area [class*="breadcrumb"],#content-area [class*="section-label"],#content-area nav[aria-label="Breadcrumb"],#content-area nav[aria-label="Breadcrumb"] *{font-size:0.875rem!important;font-weight:500!important;color:#0000ff!important;text-transform:none!important}.dark #content-area [class*="eyebrow"],.dark #content-area [class*="breadcrumb"],.dark #content-area [class*="section-label"],.dark #content-area nav[aria-label="Breadcrumb"],.dark #content-area nav[aria-label="Breadcrumb"] *{color:#578BFA!important}#content-area{max-width:100%;padding-left:4rem;padding-right:4rem}#content-area ol{padding-left:2rem}body>div,main{padding-left:1rem;padding-right:1rem}@media (max-width: 768px){#content-area{padding-left:1rem;padding-right:1rem}body>div,main{padding-left:0;padding-right:0}}#navbar{border-bottom:1px solid rgba(0, 0, 0, 0.06)!important;box-shadow:none!important}.dark #navbar{border-bottom-color:rgba(255, 255, 255, 0.08)!important}#sidebar{border-right:1px solid rgba(0, 0, 0, 0.06)!important;box-shadow:none!important}.dark #sidebar{border-right-color:rgba(255, 255, 255, 0.08)!important}.danger-admonition{border:1px solid rgba(239, 68, 68, 0.2);background-color:rgba(254, 242, 242, 0.5)}.dark\:danger-admonition:is(.dark *){border-color:rgba(239, 68, 68, 0.3);background-color:rgba(239, 68, 68, 0.1)}.dark .callout :is(h1,h2,h3,h4,h5,h6){color:inherit}.assistant-entry{background-color:#0000ff!important;color:#ffffff!important;border:1px solid rgba(0, 0, 0, 0.15)!important;box-shadow:none!important;font-weight:600!important}.assistant-entry:focus-visible{outline:2px solid rgba(0, 0, 0, 0.25)!important;outline-offset:2px!important}.dark .assistant-entry{background-color:#578BFA!important;border-color:rgba(0, 0, 0, 0.55)!important}.dark .assistant-entry:focus-visible{outline:2px solid rgba(87, 139, 250, 0.5)!important}.dark .chat-assistant-send-button{background-color:rgba(87, 139, 250, 0.3)!important}.chat-assistant-floating-input{display:none!important}.dark #topbar-cta-button a span.bg-primary-dark,.dark #topbar-cta-button span[class*="bg-primary-dark"]{background-color:rgb(87, 139, 250)!important}#navbar a[href="https://github.com/base"],#navbar a[href="https://discord.com/invite/buildonbase"],#navbar a[href="https://dashboard.base.org/?utm_source=docs"],#navbar a[href="https://dashboard.base.org?utm_source=docs"],#navbar a[href="https://dashboard.base.org/?utm_source=docs"]>span.absolute,#navbar a[href="https://dashboard.base.org?utm_source=docs"]>span.absolute{border-radius:1rem!important}.base_header_img{margin:auto}.nav-logo{height:1.25rem}.homepage_wrapper{width:75%;max-width:1376px;margin:auto;margin-bottom:50px}.home_header{padding-bottom:0!important}.home_header h1{margin-bottom:24px}.home_header div p{margin-top:10px}.use-cases{display:grid;grid-template-columns:repeat(2, 1fr);gap:2rem;padding-bottom:2rem}.use-cases-links a{display:block;width:fit-content;margin-bottom:0.25rem;text-decoration:none;border-bottom:none}.use-cases-links a:hover{color:#000000}.dark .use-cases-links a:hover{color:#ffffff}.resources-section{padding-top:2rem}.resources-section h3{margin-bottom:0}.resources-row{display:grid;grid-template-columns:repeat(2, 1fr);gap:2rem}.resources-row h4{margin-top:0.75rem;margin-bottom:0.5rem;opacity:0.7}.resource-link{display:block;margin-bottom:0.25rem}.resource-link a{margin-left:0.25rem;text-decoration:none;border-bottom:none}.resource-link a:hover{color:#000000}.dark .resource-link a:hover{color:#ffffff}[data-component-part="update-label"]{background:transparent!important;color:#9ca3af!important}.dark [data-component-part="update-label"]{color:#6b7280!important}[data-component-part="update-tag"]{background:rgba(0, 0, 255, 0.1)!important;color:#0000ff!important;padding:0.125rem 0.5rem!important;border-radius:0.5rem!important;font-weight:400!important}.dark [data-component-part="update-tag"]{background:rgba(87, 139, 250, 0.1)!important;color:#578BFA!important}[data-component-part="update-content"] h2:first-child{margin-top:0!important}#content-area a.view-features-btn{display:inline-flex;align-items:center;gap:0.25rem;padding:0.375rem 0.75rem;font-size:0.875rem;font-weight:400!important;color:#374151!important;background:rgba(0, 0, 0, 0.06);border-radius:0.75rem;border:none!important;box-shadow:none!important;text-decoration:none!important}#content-area a.view-features-btn:hover{background:rgba(0, 0, 0, 0.1)}.dark #content-area a.view-features-btn{color:#9ca3af!important;background:rgba(255, 255, 255, 0.08)}.dark #content-area a.view-features-btn:hover{background:rgba(255, 255, 255, 0.12)}#content-area a.view-features-btn.button-white{color:#000000!important}.dark #content-area a.view-features-btn.button-white{color:#ffffff!important}
+Base Documentation
+ home page
+Search...
+⌘
+K
+Ask Assistant
+⌘
+I
+GitHub
+Support
+Dashboard
+Dashboard
+Search...
+Navigation
+Quickstart
+Get Funds
+Get Started
+Build on Base
+Specifications
+SDKs & APIs
+Upgrades
+Quickstart
+Base
+Connect to Base
+Get Funds
+Make a Transaction
+Bridge to Base
+Solutions
+Integrate DeFi
+Tokenize Assets
+Issue a Stablecoin
+Accept Payments
+Private Transactions
+Coding Agents
+Resources for AI Agents
+MCP Server
+Static Docs Files
+Get Funding
+Base Batches
+Base Ecosystem Fund
+Builder Stack
+Resources
+Builders
+Creators
+References
+Base Protocol
+SDKs & APIs
+(function () {
+  try {
+    if (window.__mintlifyInitialSidebarScrollDone) return;
+    var items = document.querySelectorAll('#sidebar [data-active-nav-item], #sidebar-content [data-active-nav-item], [data-layout-item="sidebar"] [data-active-nav-item]');
+    var item = null;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].getClientRects().length) {
+        item = items[i];
+        break;
+      }
+    }
+    if (!item) return;
+    window.__mintlifyInitialSidebarScrollDone = true;
+    var parent = item.closest('[data-component-part="scroll-area-viewport"]');
+    if (!parent) {
+      parent = item.parentElement;
+      while (parent) {
+        var style = getComputedStyle(parent);
+        if (style.overflowY === 'auto' || style.overflowY === 'scroll') break;
+        parent = parent.parentElement;
+      }
+    }
+    if (!parent) return;
+    var parentRect = parent.getBoundingClientRect();
+    var itemRect = item.getBoundingClientRect();
+    if (itemRect.top < parentRect.top || itemRect.bottom > parentRect.bottom) {
+      var itemTopRelative = itemRect.top - parentRect.top + parent.scrollTop;
+      parent.scrollTop = itemTopRelative - parentRect.height / 2 + itemRect.height / 2;
+    }
+    var fade = parent.closest('[data-edge-fade]');
+    if (fade) {
+      fade.style.setProperty('--fade-start', parent.scrollTop + 'px');
+      fade.style.setProperty(
+        '--fade-end',
+        Math.max(0, parent.scrollHeight - parent.clientHeight - parent.scrollTop) + 'px'
+      );
+    }
+  } catch (e) {}
+})();
+document.documentElement.setAttribute('data-page-mode', "none");
+html{background:rgb(var(--background-light))!important}html.dark{background:rgb(var(--background-dark))!important}html body{background:transparent!important}
+On this page
+Back to top
+Mainnet
+Testnet (Base Sepolia)
+Preview Network (Vibenet)
+Next Steps
+Quickstart
+Get Funds
+Copy page
+Copy page
+Fund an address on Base: withdraw from a Coinbase account, bridge from another chain, or use a testnet faucet.
+Copy page
+Copy page
+You need a small amount of ETH on Base to pay for gas, plus whatever assets your app uses (USDC is the most common). How you fund depends on where your assets are.
+Mainnet
+From a Coinbase account:
+ withdraw ETH or USDC and select 
+Base
+ as the network. Often the fastest path, no bridge required.
+From another chain:
+ see 
+Bridge to Base
+ for routes from Ethereum, Solana, and Bitcoin.
+Testnet (Base Sepolia)
+Get free test ETH from one of these faucets. Each one rate-limits claims, usually to one per 24 hours.
+Coinbase Developer Platform faucet
+: up to 0.1 ETH per 24 hours, plus USDC, EURC, and cbBTC. Also available 
+programmatically
+ through the CDP SDK.
+thirdweb faucet
+Alchemy faucet
+: requires a free Alchemy account.
+QuickNode faucet
+Chainstack faucet
+: requires a Chainstack API key.
+ethfaucet.com
+Test USDC is also available from the 
+Circle faucet
+. Select 
+Base Sepolia
+.
+Preview Network (Vibenet)
+Vibenet is Base’s experimental preview network, where new chain-level features go live before they roll out to Base Sepolia or Base Mainnet. Use it to build against the newest Base features early.
+Get free test ETH from the 
+Vibenet faucet
+ at chain.base.org, which also tracks what’s live on Vibenet and hosts its block explorer.
+Vibenet is for experiments only. Its state can be reset without notice, so don’t rely on contracts, balances, or history persisting there.
+For the RPC endpoint, chain ID, and a programmatic faucet, see 
+Test on Vibenet
+.
+Next Steps
+Make a Transaction
+Send your first transaction on Base.
+Facilitate Payments
+Accept USDC from your users.
+Was this page helpful?
+Yes
+No
+Connect to Base
+Previous
+Make a Transaction
+Next
+Base Documentation
+ home page
+x
+github
+reddit
+linkedin
+Base.org
+Blog
+Privacy Policy
+Terms of Service
+Cookie Policy
+x
+github
+reddit
+linkedin
+{"docsConfig":{"theme":"aspen","$schema":"https://mintlify.com/docs.json","name":"Base Documentation","colors":{"primary":"#0000ff","light":"#578BFA","dark":"#0000ff"},"logo":{"light":"https://mintcdn.com/base-a060aa97/9LdNiQhE-qTXRlrp/logo/logo_light.svg?fit=max\u0026auto=format\u0026n=9LdNiQhE-qTXRlrp\u0026q=85\u0026s=346ebfbc4cbad6fa96a3466bb7f5aa3a","dark":"https://mintcdn.com/base-a060aa97/9LdNiQhE-qTXRlrp/logo/logo_dark.svg?fit=max\u0026auto=format\u0026n=9LdNiQhE-qTXRlrp\u0026q=85\u0026s=ad62d6e6969ec9fee460b89cf51033d0"},"favicon":"https://mintcdn.com/base-a060aa97/nnaK9UEOgZ1ZSTpu/logo/favicon.png?fit=max\u0026auto=format\u0026n=nnaK9UEOgZ1ZSTpu\u0026q=85\u0026s=bc2c7662bd6c9526efc8526eebaa3c5c","api":{"playground":{"display":"simple"},"examples":{"languages":["javascript"]}},"navbar":{"links":[{"icon":"github","href":"https://github.com/base","label":"GitHub"},{"icon":"discord","href":"https://discord.com/invite/buildonbase","label":"Support"}],"primary":{"type":"button","label":"Dashboard","href":"https://dashboard.base.org/?utm_source=docs"}},"footer":{"socials":{"x":"https://x.com/base","github":"https://github.com/base","reddit":"https://www.reddit.com/r/BASE","linkedin":"https://www.linkedin.com/company/buildonbase"},"links":[{"header":"Base","items":[{"label":"Base.org","href":"https://www.base.org/?utm_source=docs"},{"label":"Blog","href":"https://www.base.org/blog?utm_source=docs"},{"label":"Privacy Policy","href":"https://docs.base.org/privacy-policy"},{"label":"Terms of Service","href":"https://docs.base.org/terms-of-service"},{"label":"Cookie Policy","href":"https://docs.base.org/cookie-policy"}]}]},"seo":{"metatags":{"og:type":"website","og:site_name":"Base documentation"}},"integrations":{"ga4":{"measurementId":"G-TKCM02YFWN"}},"contextual":{"options":["copy","view","claude","chatgpt"],"display":"header"},"markdown":{"instructions":["For the current source of truth, read https://docs.base.org/llms.txt and connect the Base docs MCP server at https://docs.base.org/mcp."]},"styling":{"latex":true},"navigation":{"pages":[]}},"deployment":{"deploymentMetadataValue":{"subdomain":"base-a060aa97","hasAudioNarration":false,"actualSubdomain":"base-a060aa97","customDomains":["docs.base.org"],"gitSource":{"type":"github","owner":"base","repo":"docs","deployBranch":"master","contentDirectory":"docs","isPrivate":true,"mountPath":"","label":""},"feedback":{"thumbs":true,"edits":false,"issues":false},"entitlements":{"AI_CHAT":{"status":"ENABLED"},"REMOVE_BRANDING":{"status":"ENABLED"},"CONTEXTUAL_FEEDBACK":{"status":"ENABLED"},"CODE_SNIPPET_FEEDBACK":{"status":"ENABLED"},"WEB_MCP":{"status":"ENABLED"},"NARRATION":{"status":"ENABLED"}},"buildId":"6b0f0c9f688d8c4ddd61f577","clientVersion":"0.0.4410","searchFilterCounts":[{"language":"default","tag":"Specifications","count":111},{"language":"default","tag":"SDKs \u0026 APIs","count":65},{"language":"default","tag":"Upgrades","count":51},{"language":"default","tag":"Build on Base","count":45},{"language":"default","tag":"Base Chain API","count":33},{"language":"default","tag":"Ethereum JSON-RPC API","count":28},{"language":"default","tag":"Optimism","count":28},{"language":"default","tag":"Base Protocol","count":23},{"language":"default","tag":"Get Started","count":20},{"language":"default","tag":"Accept Payments","count":16}]},"assistantConfig":{},"basePath":"","hasChatPermissions":true,"hasWebMcpPermissions":true,"toggles":[{"name":"kill-isr","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-mintlify-slack","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-integrations-settings","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"rbac-expansion","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-pr-grouping","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"custom-prefix","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"analytics-v7","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"user-flows-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"no-publish-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving-live","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"stripTemperatureMiddleware","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"support-platform-pylon-zendesk","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"instant-rollback","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications-server","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-fable","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fixed-ai-action-pricing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automation-resolve-merge-conflict","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"scoped-publishing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"mintql","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"page-level-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-version-history-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"billing-page-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"full-page-search","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"workspace-projects","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fork-pr-previews","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"revalidation-jwt","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"hobby-abuse-scan","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"dashboard-inbox","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-dual-write","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"approve-review-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-metadata","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-serve","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"live-agents","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"starter-pricing","enabled":true,"variant":{"name":"treatment","enabled":true,"payload":{"type":"string","value":"treatment"},"feature_enabled":true},"impressionData":false},{"name":"llms-txt-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false}],"starterQuestions":[],"googleFontsInlined":false},"customCss":[{"filePath":"style.css","content":"@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Thin.woff2') format('woff2');font-weight:100;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-ThinItalic.woff2') format('woff2');font-weight:100;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-LightItalic.woff2') format('woff2');font-weight:300;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-MediumItalic.woff2') format('woff2');font-weight:500;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-BoldItalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}@font-face{font-family:'Base Sans';src:url('/fonts/base-sans/BaseSans-BlackItalic.woff2') format('woff2');font-weight:900;font-style:italic;font-display:swap}body,body *{font-family:'Base Sans', sans-serif!important}code,code *,pre,pre *,.mono,[class*=\"mono\"]{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace!important}body,h1,h2,h3,h4,h5,h6,a,strong,b,th,td,label,span,p,li,button{font-weight:400!important}body{font-size:15px;line-height:1.7;color:#374151}.dark body,body:is(.dark *){color:#d1d5db}#content-area h1{font-size:2rem;margin-bottom:0.75rem;letter-spacing:-0.03em}#content-area h2{font-size:1.5rem;margin-top:2rem;margin-bottom:0.5rem}#content-area h3{font-size:1.25rem;margin-top:1.5rem;margin-bottom:0.5rem}#content-area h4,#content-area h5,#content-area h6{font-size:1.1rem;margin-top:1.25rem;margin-bottom:0.5rem}#content{margin-top:1rem}#content>h2:first-child{margin-top:0}p{margin-bottom:1.25rem}[data-component-part=\"accordion-title\"]{font-weight:500!important}summary[data-component-part=\"accordion-button\"] p{margin-bottom:0!important}#content-area a{color:#0000ff}.dark #content-area a{color:#578BFA}h2[data-component-part=\"card-title\"],[class*=\"card\"] h2,[class*=\"card\"] h3,[class*=\"Card\"] h2,[class*=\"Card\"] h3{font-size:1rem!important}#sidebar a,#sidebar button{font-size:0.875rem!important;color:#6b7280!important}#sidebar a:hover,#sidebar button:hover{color:#111827!important}.dark #sidebar a,.dark #sidebar button{color:#9ca3af!important}.dark #sidebar a:hover,.dark #sidebar button:hover{color:#f9fafb!important}#sidebar a[data-active=\"true\"],#sidebar a[aria-current=\"page\"]{color:#111827!important;background:rgba(0, 0, 0, 0.03)!important;border-radius:6px}.dark #sidebar a[data-active=\"true\"],.dark #sidebar a[aria-current=\"page\"]{color:#f9fafb!important;background:rgba(255, 255, 255, 0.05)!important}#sidebar [class*=\"group\"]>span,#sidebar [class*=\"group\"]>button>span,#sidebar [class*=\"group\"]>button,#sidebar [class*=\"group\"]>div,#sidebar [class*=\"group\"]>div>span,#sidebar [class*=\"group\"]>div>button,#sidebar h2,#sidebar h3,#sidebar h4,#sidebar h5,#sidebar p[class*=\"heading\"],#sidebar span[class*=\"heading\"],#sidebar div[class*=\"heading\"]{font-size:0.875rem!important;font-weight:500!important;letter-spacing:normal!important;text-transform:none!important;color:#9ca3af!important}.dark #sidebar [class*=\"group\"]>span,.dark #sidebar [class*=\"group\"]>button>span,.dark #sidebar h3,.dark #sidebar h4{color:#6b7280!important}#navbar a{color:#374151!important}#navbar a:hover,#navbar a[data-active=\"true\"],#navbar a[aria-current=\"page\"]{color:#111827!important}.dark #navbar a{color:#9ca3af!important}.dark #navbar a:hover,.dark #navbar a[data-active=\"true\"],.dark #navbar a[aria-current=\"page\"]{color:#f9fafb!important}#content-area [class*=\"eyebrow\"],#content-area [class*=\"breadcrumb\"],#content-area [class*=\"section-label\"],#content-area nav[aria-label=\"Breadcrumb\"],#content-area nav[aria-label=\"Breadcrumb\"] *{font-size:0.875rem!important;font-weight:500!important;color:#0000ff!important;text-transform:none!important}.dark #content-area [class*=\"eyebrow\"],.dark #content-area [class*=\"breadcrumb\"],.dark #content-area [class*=\"section-label\"],.dark #content-area nav[aria-label=\"Breadcrumb\"],.dark #content-area nav[aria-label=\"Breadcrumb\"] *{color:#578BFA!important}#content-area{max-width:100%;padding-left:4rem;padding-right:4rem}#content-area ol{padding-left:2rem}body>div,main{padding-left:1rem;padding-right:1rem}@media (max-width: 768px){#content-area{padding-left:1rem;padding-right:1rem}body>div,main{padding-left:0;padding-right:0}}#navbar{border-bottom:1px solid rgba(0, 0, 0, 0.06)!important;box-shadow:none!important}.dark #navbar{border-bottom-color:rgba(255, 255, 255, 0.08)!important}#sidebar{border-right:1px solid rgba(0, 0, 0, 0.06)!important;box-shadow:none!important}.dark #sidebar{border-right-color:rgba(255, 255, 255, 0.08)!important}.danger-admonition{border:1px solid rgba(239, 68, 68, 0.2);background-color:rgba(254, 242, 242, 0.5)}.dark\\:danger-admonition:is(.dark *){border-color:rgba(239, 68, 68, 0.3);background-color:rgba(239, 68, 68, 0.1)}.dark .callout :is(h1,h2,h3,h4,h5,h6){color:inherit}.assistant-entry{background-color:#0000ff!important;color:#ffffff!important;border:1px solid rgba(0, 0, 0, 0.15)!important;box-shadow:none!important;font-weight:600!important}.assistant-entry:focus-visible{outline:2px solid rgba(0, 0, 0, 0.25)!important;outline-offset:2px!important}.dark .assistant-entry{background-color:#578BFA!important;border-color:rgba(0, 0, 0, 0.55)!important}.dark .assistant-entry:focus-visible{outline:2px solid rgba(87, 139, 250, 0.5)!important}.dark .chat-assistant-send-button{background-color:rgba(87, 139, 250, 0.3)!important}.chat-assistant-floating-input{display:none!important}.dark #topbar-cta-button a span.bg-primary-dark,.dark #topbar-cta-button span[class*=\"bg-primary-dark\"]{background-color:rgb(87, 139, 250)!important}#navbar a[href=\"https://github.com/base\"],#navbar a[href=\"https://discord.com/invite/buildonbase\"],#navbar a[href=\"https://dashboard.base.org/?utm_source=docs\"],#navbar a[href=\"https://dashboard.base.org?utm_source=docs\"],#navbar a[href=\"https://dashboard.base.org/?utm_source=docs\"]>span.absolute,#navbar a[href=\"https://dashboard.base.org?utm_source=docs\"]>span.absolute{border-radius:1rem!important}.base_header_img{margin:auto}.nav-logo{height:1.25rem}.homepage_wrapper{width:75%;max-width:1376px;margin:auto;margin-bottom:50px}.home_header{padding-bottom:0!important}.home_header h1{margin-bottom:24px}.home_header div p{margin-top:10px}.use-cases{display:grid;grid-template-columns:repeat(2, 1fr);gap:2rem;padding-bottom:2rem}.use-cases-links a{display:block;width:fit-content;margin-bottom:0.25rem;text-decoration:none;border-bottom:none}.use-cases-links a:hover{color:#000000}.dark .use-cases-links a:hover{color:#ffffff}.resources-section{padding-top:2rem}.resources-section h3{margin-bottom:0}.resources-row{display:grid;grid-template-columns:repeat(2, 1fr);gap:2rem}.resources-row h4{margin-top:0.75rem;margin-bottom:0.5rem;opacity:0.7}.resource-link{display:block;margin-bottom:0.25rem}.resource-link a{margin-left:0.25rem;text-decoration:none;border-bottom:none}.resource-link a:hover{color:#000000}.dark .resource-link a:hover{color:#ffffff}[data-component-part=\"update-label\"]{background:transparent!important;color:#9ca3af!important}.dark [data-component-part=\"update-label\"]{color:#6b7280!important}[data-component-part=\"update-tag\"]{background:rgba(0, 0, 255, 0.1)!important;color:#0000ff!important;padding:0.125rem 0.5rem!important;border-radius:0.5rem!important;font-weight:400!important}.dark [data-component-part=\"update-tag\"]{background:rgba(87, 139, 250, 0.1)!important;color:#578BFA!important}[data-component-part=\"update-content\"] h2:first-child{margin-top:0!important}#content-area a.view-features-btn{display:inline-flex;align-items:center;gap:0.25rem;padding:0.375rem 0.75rem;font-size:0.875rem;font-weight:400!important;color:#374151!important;background:rgba(0, 0, 0, 0.06);border-radius:0.75rem;border:none!important;box-shadow:none!important;text-decoration:none!important}#content-area a.view-features-btn:hover{background:rgba(0, 0, 0, 0.1)}.dark #content-area a.view-features-btn{color:#9ca3af!important;background:rgba(255, 255, 255, 0.08)}.dark #content-area a.view-features-btn:hover{background:rgba(255, 255, 255, 0.12)}#content-area a.view-features-btn.button-white{color:#000000!important}.dark #content-area a.view-features-btn.button-white{color:#ffffff!important}"}]}
+{"page":{"pagePath":"get-started/get-funds","slug":"/get-started/get-funds","pageMetadata":{"title":"Get Funds","keywords":["get funds Base","fund Base wallet","Base testnet faucet","bridge to Base"],"description":"Fund an address on Base: withdraw from a Coinbase account, bridge from another chain, or use a testnet faucet.","href":"/get-started/get-funds"},"description":{"compiledSource":"\"use strict\";\nconst {jsx: _jsx} = arguments[0];\nconst {useMDXComponents: _provideComponents} = arguments[0];\nfunction _createMdxContent(props) {\n  const _components = {\n    p: \"p\",\n    ..._provideComponents(),\n    ...props.components\n  };\n  return _jsx(_components.p, {\n    children: \"Fund an address on Base: withdraw from a Coinbase account, bridge from another chain, or use a testnet faucet.\"\n  });\n}\nfunction MDXContent(props = {}) {\n  const {wrapper: MDXLayout} = {\n    ..._provideComponents(),\n    ...props.components\n  };\n  return MDXLayout ? _jsx(MDXLayout, {\n    ...props,\n    children: _jsx(_createMdxContent, {\n      ...props\n    })\n  }) : _createMdxContent(props);\n}\nreturn {\n  default: MDXContent\n};\n","frontmatter":{},"scope":{}},"pageType":"default","mdx":{"mdxSource":{"compiledSource":"\"use strict\";const{Fragment:_Fragment,jsx:_jsx,jsxs:_jsxs}=arguments[0];const{useMDXComponents:_provideComponents}=arguments[0];function _createMdxContent(props){const _components={a:`a`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,..._provideComponents(),...props.components},{Card,CardGroup,Heading,Warning}=_components;if(!Card)_missingMdxReference(`Card`,true);if(!CardGroup)_missingMdxReference(`CardGroup`,true);if(!Heading)_missingMdxReference(`Heading`,true);if(!Warning)_missingMdxReference(`Warning`,true);return _jsxs(_Fragment,{children:[_jsx(_components.p,{children:`You need a small amount of ETH on Base to pay for gas, plus whatever assets your app uses (USDC is the most common). How you fund depends on where your assets are.`}),`\n`,_jsx(Heading,{level:`2`,id:`mainnet`,children:`Mainnet`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`From a Coinbase account:`}),` withdraw ETH or USDC and select `,_jsx(_components.strong,{children:`Base`}),` as the network. Often the fastest path, no bridge required.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`From another chain:`}),` see `,_jsx(_components.a,{href:`/base-chain/network-information/ecosystem-bridges`,children:`Bridge to Base`}),` for routes from Ethereum, Solana, and Bitcoin.`]}),`\n`]}),`\n`,_jsx(Heading,{level:`2`,id:`testnet-base-sepolia`,children:`Testnet (Base Sepolia)`}),`\n`,_jsx(_components.p,{children:`Get free test ETH from one of these faucets. Each one rate-limits claims, usually to one per 24 hours.`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.a,{href:`https://portal.cdp.coinbase.com/onchain-tools/faucet`,children:`Coinbase Developer Platform faucet`}),`: up to 0.1 ETH per 24 hours, plus USDC, EURC, and cbBTC. Also available `,_jsx(_components.a,{href:`https://docs.cdp.coinbase.com/faucets/introduction/quickstart`,children:`programmatically`}),` through the CDP SDK.`]}),`\n`,_jsx(_components.li,{children:_jsx(_components.a,{href:`https://thirdweb.com/base-sepolia-testnet`,children:`thirdweb faucet`})}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.a,{href:`https://www.alchemy.com/faucets/base-sepolia`,children:`Alchemy faucet`}),`: requires a free Alchemy account.`]}),`\n`,_jsx(_components.li,{children:_jsx(_components.a,{href:`https://faucet.quicknode.com/base/sepolia`,children:`QuickNode faucet`})}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.a,{href:`https://faucet.chainstack.com/`,children:`Chainstack faucet`}),`: requires a Chainstack API key.`]}),`\n`,_jsx(_components.li,{children:_jsx(_components.a,{href:`https://ethfaucet.com/networks/base`,children:`ethfaucet.com`})}),`\n`]}),`\n`,_jsxs(_components.p,{children:[`Test USDC is also available from the `,_jsx(_components.a,{href:`https://faucet.circle.com`,children:`Circle faucet`}),`. Select `,_jsx(_components.strong,{children:`Base Sepolia`}),`.`]}),`\n`,_jsx(Heading,{level:`2`,id:`preview-network-vibenet`,children:`Preview Network (Vibenet)`}),`\n`,_jsx(_components.p,{children:`Vibenet is Base’s experimental preview network, where new chain-level features go live before they roll out to Base Sepolia or Base Mainnet. Use it to build against the newest Base features early.`}),`\n`,_jsxs(_components.p,{children:[`Get free test ETH from the `,_jsx(_components.a,{href:`https://chain.base.org/vibenet/faucet`,children:`Vibenet faucet`}),` at chain.base.org, which also tracks what’s live on Vibenet and hosts its block explorer.`]}),`\n`,_jsx(Warning,{children:_jsx(_components.p,{children:`Vibenet is for experiments only. Its state can be reset without notice, so don’t rely on contracts, balances, or history persisting there.`})}),`\n`,_jsxs(_components.p,{children:[`For the RPC endpoint, chain ID, and a programmatic faucet, see `,_jsx(_components.a,{href:`/build-on-base/test-on-vibenet`,children:`Test on Vibenet`}),`.`]}),`\n`,_jsx(Heading,{level:`2`,id:`next-steps`,children:`Next Steps`}),`\n`,_jsxs(CardGroup,{cols:2,children:[_jsx(Card,{title:`Make a Transaction`,icon:`paper-plane`,href:`/get-started/make-a-transaction`,children:_jsx(_components.p,{children:`Send your first transaction on Base.`})}),_jsx(Card,{title:`Facilitate Payments`,icon:`credit-card`,href:`/get-started/accept-payments`,children:_jsx(_components.p,{children:`Accept USDC from your users.`})})]})]})}function MDXContent(props={}){const{wrapper:MDXLayout}={..._provideComponents(),...props.components};return MDXLayout?_jsx(MDXLayout,{...props,children:_jsx(_createMdxContent,{...props})}):_createMdxContent(props)}return{default:MDXContent};function _missingMdxReference(id,component){throw new Error(`Expected `+(component?`component`:`object`)+\" `\"+id+\"` to be defined: you likely forgot to import, pass, or provide it.\")}","frontmatter":{},"scope":{"config":{},"pageMetadata":{"title":"Get Funds","keywords":["get funds Base","fund Base wallet","Base testnet faucet","bridge to Base"],"description":"Fund an address on Base: withdraw from a Coinbase account, bridge from another chain, or use a testnet faucet.","href":"/get-started/get-funds"}}},"mdxSourceWithNoJs":null},"mdxExtracts":{"tableOfContents":[{"title":"Mainnet","slug":"mainnet","depth":2,"children":[]},{"title":"Testnet (Base Sepolia)","slug":"testnet-base-sepolia","depth":2,"children":[]},{"title":"Preview Network (Vibenet)","slug":"preview-network-vibenet","depth":2,"children":[]},{"title":"Next Steps","slug":"next-steps","depth":2,"children":[]}],"codeExamples":{}},"jsLinks":[],"subdomain":"base-a060aa97","siteName":"Base Documentation","title":"Get Funds - Base Documentation","contextualStarterQuestions":[],"navMaps":{"firstHrefInVersion":{},"firstHrefInLanguage":{}},"lastModified":"2026-11-13T14:02:19.652Z","originalFileLocation":"get-started/get-funds.mdx"},"headHtml":"\u003cscript data-mint-head>(function(){var d=document.documentElement,p=null;if(!p){try{p=localStorage.getItem(\"isDarkMode\")}catch(e){}if(p==='true')p='dark';else if(p==='false')p='light';if(p!=='light'\u0026\u0026p!=='dark'\u0026\u0026p!=='system')p=\"system\"}var r=p==='system'?(matchMedia(\"(prefers-color-scheme: dark)\").matches?'dark':'light'):p;d.classList.remove(r==='dark'?'light':'dark');d.classList.add(r);d.setAttribute(\"data-theme-preference\",p)})();\u003c/script>\u003cmeta data-mint-head name=\"description\" content=\"Fund an address on Base: withdraw from a Coinbase account, bridge from another chain, or use a testnet faucet.\">\u003cmeta data-mint-head name=\"application-name\" content=\"Base Documentation\">\u003cmeta data-mint-head name=\"generator\" content=\"Mintlify\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/mintlify-assets/_mintlify/favicons/base-a060aa97/j9xtk5UEjYZZf8JS/_generated/favicon/android-chrome-192x192.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"180x180\" href=\"/mintlify-assets/_mintlify/favicons/base-a060aa97/j9xtk5UEjYZZf8JS/_generated/favicon/apple-touch-icon.png\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/mintlify-assets/_mintlify/favicons/base-a060aa97/j9xtk5UEjYZZf8JS/_generated/favicon/favicon-16x16.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/mintlify-assets/_mintlify/favicons/base-a060aa97/j9xtk5UEjYZZf8JS/_generated/favicon/favicon-32x32.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/mintlify-assets/_mintlify/favicons/base-a060aa97/j9xtk5UEjYZZf8JS/_generated/favicon/favicon.ico\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/mintlify-assets/_mintlify/favicons/base-a060aa97/j9xtk5UEjYZZf8JS/_generated/favicon-dark/android-chrome-192x192.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/mintlify-assets/_mintlify/favicons/base-a060aa97/j9xtk5UEjYZZf8JS/_generated/favicon-dark/favicon-16x16.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/mintlify-assets/_mintlify/favicons/base-a060aa97/j9xtk5UEjYZZf8JS/_generated/favicon-dark/favicon-32x32.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/mintlify-assets/_mintlify/favicons/base-a060aa97/j9xtk5UEjYZZf8JS/_generated/favicon-dark/favicon.ico\" media=\"(prefers-color-scheme: dark)\">\u003cmeta data-mint-head property=\"og:title\" content=\"Get Funds - Base Documentation\">\u003cmeta data-mint-head property=\"og:description\" content=\"Fund an address on Base: withdraw from a Coinbase account, bridge from another chain, or use a testnet faucet.\">\u003cmeta data-mint-head property=\"og:site_name\" content=\"Base documentation\">\u003cmeta data-mint-head property=\"og:url\" content=\"https://docs.base.org/get-started/get-funds\">\u003cmeta data-mint-head property=\"og:type\" content=\"website\">\u003cmeta data-mint-head property=\"og:image\" content=\"https://base-a060aa97.mintlify.site/_mintlify/api/og/v2?division=Quickstart\u0026amp;title=Get+Funds\u0026amp;description=Fund+an+address+on+Base%3A+withdraw+from+a+Coinbase+account%2C+bridge+from+another+chain%2C+or+use+a+testnet+faucet.\u0026amp;theme=f579a0223e8ef711c2998647\u0026amp;signature=e3ceed756d41827b7b6df6242de2abb65a903d539eb8e7133f73a6811139caec\">\u003cmeta data-mint-head property=\"og:image:width\" content=\"1200\">\u003cmeta data-mint-head property=\"og:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"twitter:card\" content=\"summary_large_image\">\u003cmeta data-mint-head name=\"twitter:title\" content=\"Get Funds - Base Documentation\">\u003cmeta data-mint-head name=\"twitter:description\" content=\"Fund an address on Base: withdraw from a Coinbase account, bridge from another chain, or use a testnet faucet.\">\u003cmeta data-mint-head name=\"twitter:image\" content=\"https://base-a060aa97.mintlify.site/_mintlify/api/og/v2?division=Quickstart\u0026amp;title=Get+Funds\u0026amp;description=Fund+an+address+on+Base%3A+withdraw+from+a+Coinbase+account%2C+bridge+from+another+chain%2C+or+use+a+testnet+faucet.\u0026amp;theme=f579a0223e8ef711c2998647\u0026amp;signature=e3ceed756d41827b7b6df6242de2abb65a903d539eb8e7133f73a6811139caec\">\u003cmeta data-mint-head name=\"twitter:image:width\" content=\"1200\">\u003cmeta data-mint-head name=\"twitter:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"msapplication-config\" content=\"/mintlify-assets/_mintlify/favicons/base-a060aa97/j9xtk5UEjYZZf8JS/_generated/favicon/browserconfig.xml\">\u003cmeta data-mint-head name=\"apple-mobile-web-app-title\" content=\"Base Documentation\">\u003cmeta data-mint-head name=\"msapplication-TileColor\" content=\"#0000ff\">\u003clink data-mint-head rel=\"canonical\" href=\"https://docs.base.org/get-started/get-funds\">\u003clink data-mint-head rel=\"alternate\" type=\"application/xml\" href=\"/sitemap.xml\">\u003clink data-mint-head rel=\"alternate\" type=\"text/markdown\" href=\"/get-started/get-funds.md\">\u003cscript data-mint-head type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://docs.base.org/#organization\",\"name\":\"Base Documentation\",\"url\":\"https://docs.base.org\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://mintcdn.com/base-a060aa97/9LdNiQhE-qTXRlrp/logo/logo_light.svg?fit=max\u0026auto=format\u0026n=9LdNiQhE-qTXRlrp\u0026q=85\u0026s=346ebfbc4cbad6fa96a3466bb7f5aa3a\"}},{\"@type\":\"WebSite\",\"@id\":\"https://docs.base.org#website\",\"name\":\"Base Documentation\",\"url\":\"https://docs.base.org\",\"publisher\":{\"@id\":\"https://docs.base.org/#organization\"}},{\"@type\":\"WebPage\",\"@id\":\"https://docs.base.org/get-started/get-funds#webpage\",\"url\":\"https://docs.base.org/get-started/get-funds\",\"name\":\"Get Funds\",\"description\":\"Fund an address on Base: withdraw from a Coinbase account, bridge from another chain, or use a testnet faucet.\",\"dateModified\":\"2026-11-13T14:02:19.652Z\",\"isPartOf\":{\"@id\":\"https://docs.base.org#website\"},\"breadcrumb\":{\"@id\":\"https://docs.base.org/get-started/get-funds#breadcrumb\"}},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://docs.base.org/get-started/get-funds#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Quickstart\",\"item\":\"https://docs.base.org/get-started/base\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Get Funds\",\"item\":\"https://docs.base.org/get-started/get-funds\"}]},{\"@type\":[\"Article\",\"TechArticle\"],\"@id\":\"https://docs.base.org/get-started/get-funds#article\",\"headline\":\"Get Funds\",\"name\":\"Get Funds\",\"description\":\"Fund an address on Base: withdraw from a Coinbase account, bridge from another chain, or use a testnet faucet.\",\"url\":\"https://docs.base.org/get-started/get-funds\",\"mainEntityOfPage\":{\"@id\":\"https://docs.base.org/get-started/get-funds#webpage\"},\"dateModified\":\"2026-11-13T14:02:19.652Z\",\"keywords\":\"get funds Base, fund Base wallet, Base testnet faucet, bridge to Base\",\"publisher\":{\"@id\":\"https://docs.base.org/#organization\"},\"isPartOf\":{\"@id\":\"https://docs.base.org#website\"}}]}\u003c/script>","agentPointerHref":"/get-started/get-funds.md","siteName":"Base Documentation","nav":{"global":null,"tabs":[{"tab":"Home","hidden":true,"searchable":true,"pages":[{"title":"Home","href":""}]},{"tab":"Get Started","groups":[{"group":"Quickstart","pages":[{"title":"Base","mode":"wide","href":"/get-started/base"},{"title":"Connect to Base","description":"Network details for Base Mainnet and Base Sepolia: RPC endpoints, chain IDs, and block explorers.","href":"/get-started/connect-to-base"},{"title":"Get Funds","href":"/get-started/get-funds"},{"title":"Make a Transaction","description":"Send your first transaction on Base with viem: connect, sign, and confirm in seconds for a fraction of a cent.","href":"/get-started/make-a-transaction"},{"title":"Bridge to Base","href":"/base-chain/network-information/ecosystem-bridges"}]},{"group":"Solutions","pages":[{"title":"Integrate DeFi","href":"/get-started/integrate-defi"},{"title":"Tokenize Assets","href":"/get-started/issue-rwa"},{"title":"Issue a Stablecoin","href":"/get-started/issue-stablecoins"},{"title":"Accept Payments","href":"/get-started/accept-payments"},{"title":"Private Transactions","href":"/get-started/private-transactions"}]},{"group":"Coding Agents","pages":[{"title":"Resources for AI Agents","href":"/get-started/resources-for-ai-agents"},{"title":"MCP Server","sidebarTitle":"MCP Server","href":"/get-started/docs-mcp"},{"title":"Static Docs Files","sidebarTitle":"Static Docs Files","href":"/get-started/docs-llms"}]},{"group":"Get Funding","pages":[{"title":"Base Batches","href":"/get-started/base-batches"},{"title":"Base Ecosystem Fund","href":"/get-started/base-ecosystem-fund"},{"title":"Builder Stack","href":"/get-started/builder-stack"}]},{"group":"Resources","pages":[{"title":"Builders","href":"/get-started/builders"},{"title":"Creators","href":"/get-started/creators"}]},{"group":"References","pages":[{"title":"Base Protocol","href":"/get-started/base-chain"},{"title":"SDKs \u0026 APIs","href":"/get-started/sdks-and-apis"}]}]},{"tab":"Build on Base","pages":[{"title":"Build on Base","href":"/build-on-base/overview"}]},{"tab":"Specifications","pages":[{"title":"Specifications","href":"/specifications/overview"}]},{"tab":"SDKs \u0026 APIs","pages":[{"title":"SDKs \u0026 APIs","href":"/sdks/overview"}]},{"tab":"Upgrades","pages":[{"title":"Upgrades","href":"/upgrades/overview"}]}]},"basePath":"","title":"Get Funds - Base Documentation","deploymentId":"dpl_3VZr4zL4q2wbintGwWjSCGUgnuP7","buildId":"dpl_3VZr4zL4q2wbintGwWjSCGUgnuP7","dynamics":[],"chunks":[]}

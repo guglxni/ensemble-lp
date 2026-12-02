@@ -1,0 +1,30 @@
+Compiler run failed:
+Error (6275): Source "src/reactive/EnsembleEpochReactive.sol" not found: File not found. Searched the following locations: "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/reactive-writera-JSSjSNgD/protocol".
+ParserError: Source "src/reactive/EnsembleEpochReactive.sol" not found: File not found. Searched the following locations: "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/reactive-writera-JSSjSNgD/protocol".
+ --> test/reactive/EnsembleEpochReactive.t.sol:5:1:
+  |
+5 | import {EnsembleEpochReactive} from "../../src/reactive/EnsembleEpochReactive.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (6275): Source "src/reactive/types/ReactiveKeeperTypes.sol" not found: File not found. Searched the following locations: "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/reactive-writera-JSSjSNgD/protocol".
+ParserError: Source "src/reactive/types/ReactiveKeeperTypes.sol" not found: File not found. Searched the following locations: "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/reactive-writera-JSSjSNgD/protocol".
+ --> test/reactive/EnsembleEpochReactive.t.sol:6:1:
+  |
+6 | import {ReactiveLaneConfig} from "../../src/reactive/types/ReactiveKeeperTypes.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (6275): Source "src/reactive/interfaces/IOmniReactiveMinimal.sol" not found: File not found. Searched the following locations: "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/reactive-writera-JSSjSNgD/protocol".
+ParserError: Source "src/reactive/interfaces/IOmniReactiveMinimal.sol" not found: File not found. Searched the following locations: "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/reactive-writera-JSSjSNgD/protocol".
+ --> test/reactive/EnsembleEpochReactive.t.sol:7:1:
+  |
+7 | import {LASNA_CHAIN_ID, SYSTEM} from "../../src/reactive/interfaces/IOmniReactiveMinimal.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (6275): Source "src/reactive/interfaces/IOmniReactiveMinimal.sol" not found: File not found. Searched the following locations: "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/reactive-writera-JSSjSNgD/protocol".
+ParserError: Source "src/reactive/interfaces/IOmniReactiveMinimal.sol" not found: File not found. Searched the following locations: "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/reactive-writera-JSSjSNgD/protocol".
+ --> test/reactive/mocks/MockOmniSystem.sol:4:1:
+  |
+4 | import {ISystemContractMinimal} from "../../../src/reactive/interfaces/IOmniReactiveMinimal.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error: Compilation failed

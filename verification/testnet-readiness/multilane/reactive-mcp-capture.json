@@ -1,0 +1,45 @@
+{
+  "capturedAt": "2026-12-02T09:16:37.546041+00:00",
+  "command": "npx --yes mcporter call 'https://mcp.rnk.dev/mcp.get_network_info(network: \"lasna\")' --output json",
+  "exitCode": 0,
+  "head": 9763866,
+  "limits": [
+    "The public RPC is load-balanced: capabilities such as the archive flag can differ between requests, so treat them as hints.",
+    "The node is not an archive node: historical eth_call and debug traces are unavailable, so trigger-level revert reasons and exact past balances cannot be recovered."
+  ],
+  "network": "lasna",
+  "outputPath": "reactive-mcp-get-network-info-lasna.json",
+  "outputSha256": "b558e767f07aeed8ef23ed8525e4aeb22cb1347cc9bfc789907266a2a7c567fb",
+  "readOnly": true,
+  "rpcRequestsReportedByTool": 11,
+  "schema": "ensemblelp.multilane.reactive-mcp-capture.v1",
+  "stderrPath": "reactive-mcp-get-network-info-lasna.stderr",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "supportedChains": [
+    {
+      "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+      "chainId": 11155111,
+      "name": "Ethereum Sepolia",
+      "rpcHost": "ethereum-sepolia-rpc.publicnode.com"
+    },
+    {
+      "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "chainId": 84532,
+      "name": "Base Sepolia",
+      "rpcHost": "base-sepolia-rpc.publicnode.com"
+    },
+    {
+      "callbackProxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+      "chainId": 1301,
+      "name": "Unichain Sepolia",
+      "rpcHost": "sepolia.unichain.org"
+    },
+    {
+      "callbackProxy": null,
+      "chainId": 5318007,
+      "name": "Reactive Lasna",
+      "rpcHost": "lasna-rpc.rnk.dev"
+    }
+  ],
+  "verdict": "OK_NETWORK"
+}

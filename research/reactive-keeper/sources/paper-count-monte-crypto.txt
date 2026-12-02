@@ -1,0 +1,127 @@
+[2410.01107] Count of Monte Crypto: Accounting-based Defenses for Cross-Chain Bridges
+Skip to main content
+Search
+Submit
+Donate
+Log in
+Search arXiv
+Press Enter to search · Advanced search
+Computer Science > Cryptography and Security
+arXiv:2410.01107 (cs)
+[Submitted on 1 Oct 2024 (v1), last revised 19 Apr 2026 (this version, v3)]
+Title:Count of Monte Crypto: Accounting-based Defenses for Cross-Chain Bridges
+Authors:Enze Liu, Elisa Luo, Jian Chen Yan, Katherine Izhikevich, Stewart Grant, Deian Stefan, Geoffrey M Voelker, Stefan Savage
+View a PDF of the paper titled Count of Monte Crypto: Accounting-based Defenses for Cross-Chain Bridges, by Enze Liu and 7 other authors
+View PDF
+HTML (experimental)
+Abstract:Between 2021 and 2023, crypto assets valued at over \$US2.6 billion were stolen via attacks on "bridges" -- decentralized services designed to allow inter-blockchain exchange. While the individual exploits in each attack vary, a single design flaw underlies them all: the lack of end-to-end value accounting in cross-chain transactions. In this paper, we empirically analyze 10 million transactions used by key bridges during this period. We show that a simple invariant that balances cross-chain inflows and outflows is compatible with legitimate use, yet precisely identifies every known attack (and several likely attacks) in this data. Further, we show that this approach is not only sufficient for post-hoc audits, but can be implemented in-line in existing bridge designs to provide generic protection against a broad array of bridge vulnerabilities.
+Comments:
+Currently under submission
+Subjects:
+Cryptography and Security (cs.CR)
+Cite as:
+arXiv:2410.01107 [cs.CR]
+(or
+arXiv:2410.01107v3 [cs.CR] for this version)
+https://doi.org/10.48550/arXiv.2410.01107
+Focus to learn more
+arXiv-issued DOI via DataCite
+Submission history
+From: Enze Liu [view email]
+[v1]
+Tue, 1 Oct 2024 22:33:03 UTC (7,286 KB)
+[v2]
+Fri, 15 Nov 2024 07:01:15 UTC (7,506 KB)
+[v3]
+Sun, 19 Apr 2026 21:47:11 UTC (790 KB)
+Full-text links:
+Access Paper:
+View a PDF of the paper titled Count of Monte Crypto: Accounting-based Defenses for Cross-Chain Bridges, by Enze Liu and 7 other authors
+View PDF
+HTML (experimental)
+TeX Source
+view license
+Additional Features
+Audio Summary
+Current browse context:
+cs.CR
+< prev
+|
+next >
+new
+|
+recent
+| 2024-10
+Change to browse by:
+cs
+References & Citations
+SciX
+Google Scholar
+Semantic Scholar
+export BibTeX citation
+Loading...
+BibTeX formatted citation
+×
+loading...
+Data provided by:
+Bookmark
+Bibliographic Tools
+Bibliographic and Citation Tools
+Bibliographic Explorer Toggle
+Bibliographic Explorer (What is the Explorer?)
+Connected Papers Toggle
+Connected Papers (What is Connected Papers?)
+Litmaps Toggle
+Litmaps (What is Litmaps?)
+scite.ai Toggle
+scite Smart Citations (What are Smart Citations?)
+Code, Data, Media
+Code, Data and Media Associated with this Article
+alphaXiv Toggle
+alphaXiv (What is alphaXiv?)
+Links to Code Toggle
+CatalyzeX Code Finder for Papers (What is CatalyzeX?)
+DagsHub Toggle
+DagsHub (What is DagsHub?)
+GotitPub Toggle
+Gotit.pub (What is GotitPub?)
+Huggingface Toggle
+Hugging Face (What is Huggingface?)
+ScienceCast Toggle
+ScienceCast (What is ScienceCast?)
+Demos
+Demos
+Replicate Toggle
+Replicate (What is Replicate?)
+Spaces Toggle
+Hugging Face Spaces (What is Spaces?)
+Spaces Toggle
+TXYZ.AI (What is TXYZ.AI?)
+Related Papers
+Recommenders and Search Tools
+Link to Influence Flower
+Influence Flower (What are Influence Flowers?)
+Core recommender toggle
+CORE Recommender (What is CORE?)
+Author
+Venue
+Institution
+Topic
+About arXivLabs
+arXivLabs: experimental projects with community collaborators
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+Have an idea for a project that will add value for arXiv's community? Learn more about arXivLabs.
+Which authors of this paper are endorsers? |
+Disable MathJax (What is MathJax?)
+We gratefully acknowledge support from our major funders,
+member institutions, ,
+and all contributors.
+About ·
+Help ·
+Contact ·
+Subscribe ·
+Copyright ·
+Privacy ·
+Accessibility ·
+Operational Status (opens in new tab)

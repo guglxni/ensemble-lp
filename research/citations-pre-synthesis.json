@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://atrium.academy/uniswap",
+      "title": "Uniswap Hook Incubator",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 2,
+      "url": "https://atriumacademy.notion.site/atrium-academy-request-for-hooks",
+      "title": "Request for Hooks",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 3,
+      "url": "https://atrium.academy/sponsors",
+      "title": "UHI Sponsor Information",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 4,
+      "url": "https://blog.atrium.academy/uniswap-hook-incubator-2025-wrapped",
+      "title": "Uniswap Hook Incubator: 2025 Wrapped",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 5,
+      "url": "https://atriumacademy.notion.site/hook-directory",
+      "title": "UHI Hook Directory",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 6,
+      "url": "https://luma.com/atrium-pu5d",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/Manuel-dev01/darwin",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/KaushalGoud/curator-vault",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 9,
+      "url": "https://sgurgul.dev/projects/substrate-mandate-hook",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/AtriumAcademy/UHI-Hook-Data",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 11,
+      "url": "https://arxiv.org/abs/2609.37963",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 12,
+      "url": "https://arxiv.org/abs/2208.06046",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 13,
+      "url": "https://arxiv.org/abs/2306.09421",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 14,
+      "url": "https://arxiv.org/abs/2106.12033",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 15,
+      "url": "https://arxiv.org/abs/2610.28863",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 16,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 17,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/architecture",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 18,
+      "url": "https://docs.chain.link/data-feeds",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 19,
+      "url": "https://docs.chain.link/changelog",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 20,
+      "url": "https://coprocessor-docs.brevis.network",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 21,
+      "url": "https://dev.reactive.network",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 22,
+      "url": "https://arxiv.org/abs/2607.06166",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/guglxni/STRATUM",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/OoJae/hindsight-hook",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/Hijanhv/lambda-protocol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 26,
+      "url": "https://eips.ethereum.org/EIPS/eip-4626",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/ethereum/EIPs",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/ethereum/ercs/blob/master/ERCS/erc-4626.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    }
+  ]
+}

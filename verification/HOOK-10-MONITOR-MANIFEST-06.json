@@ -1,0 +1,48 @@
+{
+  "deterministic_reports": {
+    "lasna_to_ethereum": {
+      "delay_seconds": 10,
+      "report_sha256": "06652c2be7fc6dbb08425b678b96ec6cba0965c98b3ab58f343079e6ec8215f2",
+      "summary_sha256": "171d206c7aa027b1871c11c4ecbbad2a268f0da055116a614cf9365ed50aaa19"
+    },
+    "same_chain": {
+      "report_sha256": "deff57c6f7ad0221e9ca3b6b39a946328151ec7ae84f431aed39b7cf4c32aba3",
+      "summary_sha256": "83788f0114a718c32f4522404df6d9f788467240191c89967d06c237fd001544"
+    }
+  },
+  "files": {
+    "tools/reactive/README.md": "6e9a653e3f7bc885056e04dd7d7a21c205eca5178a6bf02f4b1cbc48ef339b65",
+    "tools/reactive/__init__.py": "802472035bbdcf2a29d8c2bbc4ee3aa368aaf3bac4986bd7cab9bd36a28b9b08",
+    "tools/reactive/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "tools/reactive/canonical.py": "21eef5583a2849492b2cb4ab2ece17e7409ca5e957b7f47834db24a983d25a0e",
+    "tools/reactive/cli.py": "590af1292dbda3a0a5bad907a66372a87f183875dfa8a5b1344582a10feedcc9",
+    "tools/reactive/evidence.py": "1a7b88448bcb481d93fb837c2f809954b4b653d87994e358d7cbe2b731f9a6e0",
+    "tools/reactive/monitor.py": "9d73191695932df52a9b6f87db024f9c10d912830e2ba48e61823e8e3eb774d7",
+    "tools/reactive/report.py": "313df3806d41bba1a6dc4ccd085b9f0a2eb65c6b1e34bca438a9e704222c8432",
+    "tools/reactive/tests/run_repair05_evidence.py": "edda5e3c421a5da67167461d024b5152869c93e40ea1e427b4615bec156f214a",
+    "tools/reactive/tests/test_canonical_evidence.py": "b8095467961b7f56627fe64c5babb15bab873fce2c2f32182273a5231a53eea6",
+    "tools/reactive/tests/test_cli_report.py": "1c4eba7f2fdd5fa5e5e9498971b6060d5c57dadba42db071207d0e7791427ea6",
+    "tools/reactive/tests/test_monitor.py": "dab7c8158db1a294a17670d5aade12f39d32c2600dcfb1e1396153bfc158d14b",
+    "tools/reactive/tests/test_monitor_repair.py": "62c2c72c569401b517d5a540e7a3792985b43ebe68e9da1f347c121a0a601467",
+    "tools/reactive/tests/test_monitor_repair03.py": "634405f52e71e29dcafe8e034f4655de77e7880bedb14ee212e0b1fd60019fd9",
+    "tools/reactive/tests/test_monitor_repair05.py": "16b338cab143e13860336256c221c6d6b5d9490f59abc351c4acd9ffe4293762",
+    "tools/reactive/tests/test_regressions.py": "1b38dc536c8107f93a75ed47e04e7e26448e367a96d803df39cc4eea19e2d115",
+    "tools/reactive/tests/test_transport.py": "d6311cd83e2a1f86f6cc5a297aef01609bd64effabd7a44923f1403c9e4ea236",
+    "tools/reactive/transport.py": "a0f5d2a8bc72c20410a7dd1929aed4c3a323e97815255085697617e5299a9e97"
+  },
+  "focused_repair05_tests": 17,
+  "live_acceptance": "UNAVAILABLE_NO_TRUSTED_LIVE_COLLECTION_OR_DEPLOYMENT_AUTHENTICATION",
+  "prior_quality_review": "verification/HOOK-10-MONITOR-QUALITY-REVIEW-03.md",
+  "repair_receipt": "verification/HOOK-10-MONITOR-REPAIR-05.md",
+  "root": "/Users/aaryanguglani/Projects/ensemble-lp",
+  "slice": "HOOK-10 Reactive monitor repair05",
+  "status": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+  "tests": {
+    "command": "/usr/local/bin/python3 -m unittest discover -s tools/reactive/tests -v",
+    "coordinator_rerun": true,
+    "distinct_displayed_test_ids": 134,
+    "executions_passed": 138,
+    "skipped": 0
+  },
+  "worker_model": "gpt-6-astra"
+}

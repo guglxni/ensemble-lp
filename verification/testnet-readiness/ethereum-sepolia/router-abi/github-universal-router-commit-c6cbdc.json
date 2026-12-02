@@ -1,0 +1,95 @@
+{
+  "sha": "c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+  "node_id": "C_kwDOHulSC9oAKGM2Y2JkYzMyMGQyZWMyYTRmNzM0NGYwZTI0MjhiM2MzZWMxMjM1MGE",
+  "commit": {
+    "author": {
+      "name": "Alice Henshaw",
+      "email": "henshawalice@gmail.com",
+      "date": "2024-12-04T16:20:49Z"
+    },
+    "committer": {
+      "name": "Alice Henshaw",
+      "email": "henshawalice@gmail.com",
+      "date": "2024-12-04T16:20:49Z"
+    },
+    "message": "merge main",
+    "tree": {
+      "sha": "6e0d98dde110ac9e43619db37893c0ee7d2cdd1b",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/6e0d98dde110ac9e43619db37893c0ee7d2cdd1b"
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRUKEHx1U7z4QJCAUsrb5w7lM1jQQUCZ1CBYQAKCRArb5w7lM1j\nQe3DAQCweMhlZoh94L5eUIFWi3fOKN0dzIb1DjzffAuCPjBVogEAiLHguxtN4FJ2\n9OWDO+EkdTKxawred6QVLlTJQvW0uQ0=\n=fFFB\n-----END PGP SIGNATURE-----",
+      "payload": "tree 6e0d98dde110ac9e43619db37893c0ee7d2cdd1b\nparent f6ac0a2c6d1545b58321677dc5018b3b924a6c30\nparent ae8941899d91a39a611b285e7970707f9ec9dcad\nauthor Alice Henshaw <henshawalice@gmail.com> 1733329249 +0000\ncommitter Alice Henshaw <henshawalice@gmail.com> 1733329249 +0000\n\nmerge main\n",
+      "verified_at": "2024-12-04T16:22:03Z"
+    }
+  },
+  "url": "https://api.github.com/repos/Uniswap/universal-router/commits/c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+  "html_url": "https://github.com/Uniswap/universal-router/commit/c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+  "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a/comments",
+  "author": {
+    "login": "hensha256",
+    "id": 34962750,
+    "node_id": "MDQ6VXNlcjM0OTYyNzUw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/34962750?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/hensha256",
+    "html_url": "https://github.com/hensha256",
+    "followers_url": "https://api.github.com/users/hensha256/followers",
+    "following_url": "https://api.github.com/users/hensha256/following{/other_user}",
+    "gists_url": "https://api.github.com/users/hensha256/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/hensha256/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/hensha256/subscriptions",
+    "organizations_url": "https://api.github.com/users/hensha256/orgs",
+    "repos_url": "https://api.github.com/users/hensha256/repos",
+    "events_url": "https://api.github.com/users/hensha256/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/hensha256/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "hensha256",
+    "id": 34962750,
+    "node_id": "MDQ6VXNlcjM0OTYyNzUw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/34962750?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/hensha256",
+    "html_url": "https://github.com/hensha256",
+    "followers_url": "https://api.github.com/users/hensha256/followers",
+    "following_url": "https://api.github.com/users/hensha256/following{/other_user}",
+    "gists_url": "https://api.github.com/users/hensha256/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/hensha256/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/hensha256/subscriptions",
+    "organizations_url": "https://api.github.com/users/hensha256/orgs",
+    "repos_url": "https://api.github.com/users/hensha256/repos",
+    "events_url": "https://api.github.com/users/hensha256/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/hensha256/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "f6ac0a2c6d1545b58321677dc5018b3b924a6c30",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/f6ac0a2c6d1545b58321677dc5018b3b924a6c30",
+      "html_url": "https://github.com/Uniswap/universal-router/commit/f6ac0a2c6d1545b58321677dc5018b3b924a6c30"
+    },
+    {
+      "sha": "ae8941899d91a39a611b285e7970707f9ec9dcad",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/ae8941899d91a39a611b285e7970707f9ec9dcad",
+      "html_url": "https://github.com/Uniswap/universal-router/commit/ae8941899d91a39a611b285e7970707f9ec9dcad"
+    }
+  ],
+  "stats": {
+    "total": 0,
+    "additions": 0,
+    "deletions": 0
+  },
+  "files": [
+
+  ]
+}

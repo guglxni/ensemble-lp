@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "unit": "U4-loop-verification",
+  "status": "BLOCKED_ON_U3_SPEC_AND_QUALITY_ACCEPTANCE",
+  "ownership": {
+    "writer": "one fresh tooling implementer after U3 acceptance",
+    "exclusive_paths": [
+      "tools/development/__init__.py",
+      "tools/development/loop_runner.py",
+      "tools/tests/test_loop_runner.py",
+      "verification/development/**",
+      "aidlc/spaces/default/intents/261129-ensemblelp-development/construction/u4-loop-verification/**"
+    ],
+    "forbidden_paths": [
+      "backend/**",
+      "frontend/**",
+      "research/integrator/math-fixture.json",
+      "tools/audit_docs.py",
+      "tools/math_fixture.py",
+      "tools/tests/test_audit_docs.py",
+      "tools/tests/test_math_fixture.py",
+      "AGENTS.md",
+      "CLAUDE.md"
+    ]
+  },
+  "canonical_real_commands": [
+    "python -m unittest discover -s tools/tests -v",
+    "backend/.venv/bin/python -m pytest backend/tests -q",
+    "npm --prefix frontend run test -- --run",
+    "npm --prefix frontend run typecheck",
+    "npm --prefix frontend run build",
+    "python tools/audit_docs.py --workspace"
+  ],
+  "required_guards": [
+    "manual trigger only; no schedule or external effect",
+    "argv subprocess with shell=False and sanitized environment",
+    "explicit root containment and symlink-escape rejection",
+    "pre/post source and test hash identity",
+    "per-command timeout and first-failure stop with preserved exit code",
+    "zero-test and unexpected-skip rejection",
+    "bounded redacted logs and deterministic JSON receipt",
+    "CHECKS_PASSED is not independent review or product approval"
+  ],
+  "acceptance": {
+    "spec_review": "pending",
+    "quality_review": "pending",
+    "integrated_run": "pending",
+    "source_hashes": "measured after implementation and rebound after every edit"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "url": "https://docs.base.org/specifications/transactions/transaction-finality",
+  "final_url": "https://docs.base.org/specifications/transactions/transaction-finality",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:32:02.271408+00:00",
+  "raw_capture": "captures/docs-base-org-specifications-transactions-transaction-finality.raw",
+  "raw_sha256": "2681759e140990321dfe53e583dbcc9b8510be23957275c4a13bfe928d148bc1",
+  "raw_bytes": 194960,
+  "text_capture": "captures/docs-base-org-specifications-transactions-transaction-finality.txt",
+  "text_sha256": "202fba20e961716dba5c9a8923f81ce29dfa49ec4395bb2bd16d9a1d039e21cf",
+  "text_chars": 2083,
+  "title": "Transaction Finality - Base Documentation",
+  "curl_stderr": "",
+  "parse_error": null
+}

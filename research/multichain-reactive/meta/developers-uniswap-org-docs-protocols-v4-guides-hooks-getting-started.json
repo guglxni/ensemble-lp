@@ -1,0 +1,16 @@
+{
+  "url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/getting-started",
+  "final_url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/getting-started",
+  "http_status": "200",
+  "content_type": "text/html",
+  "retrieved_at": "2026-12-01T20:31:59.147101+00:00",
+  "raw_capture": "captures/developers-uniswap-org-docs-protocols-v4-guides-hooks-getting-started.raw",
+  "raw_sha256": "0c2fd8fdfb897ff06ef11859eddd2f58752e65731ee8a70935aebc84c6a01a96",
+  "raw_bytes": 384084,
+  "text_capture": "captures/developers-uniswap-org-docs-protocols-v4-guides-hooks-getting-started.txt",
+  "text_sha256": "08ca36a4360a5b91a77c615b64c2377926d1dbdb85d5479e4b3a749a6651455e",
+  "text_chars": 7979,
+  "title": "Hooks Overview | Uniswap Developers",
+  "curl_stderr": "",
+  "parse_error": null
+}

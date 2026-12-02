@@ -1,0 +1,18 @@
+{
+  "url": "https://arxiv.org/pdf/2609.20010",
+  "retrieved_at": "2026-12-01T20:35:26.754537+00:00",
+  "http_status": "200",
+  "final_url": "https://arxiv.org/pdf/2609.20010",
+  "content_type": "application/pdf",
+  "raw_capture": "captures/arxiv-2609.20010.pdf",
+  "raw_sha256": "14991486c0bd4d6a3c1b5121323c94f68b4d560937ef06d04a06deb5d9862117",
+  "raw_bytes": 2322534,
+  "pdfinfo_exit": 0,
+  "pdfinfo": "Title:           XIR: A Framework for Interoperability across Cross-Chain Protocols Based on a Verifiable Intermediate Representation\nAuthor:          Yushen Li; Linpeng Jia; Jiaying Feng; Ziliang Liao; Yi Sun\nCreator:         arXiv GenPDF (tex2pdf:07e334b)\nProducer:        pikepdf 8.15.1\nCustom Metadata: yes\nMetadata Stream: yes\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           23\nEncrypted:       no\nPage size:       595.276 x 793.701 pts\nPage rot:        0\nFile size:       2322534 bytes\nOptimized:       no\nPDF version:     1.5\n",
+  "pdftotext_exit": 0,
+  "text_capture": "captures/arxiv-2609.20010.pdf.txt",
+  "text_sha256": "aef77813d6f3a2c5eda5f8dcaf23af07bf779e925dd250c8bd8b8926bd719219",
+  "text_chars": 169619,
+  "pdf_magic": "%PDF-",
+  "pdf_trailer_present": true
+}

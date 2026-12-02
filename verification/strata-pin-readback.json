@@ -1,0 +1,24 @@
+{
+  "repository": "Mattboss10/Strata",
+  "requested_sha": "f8ea84a72bebbff0a92239a86022bb9c89bdc757",
+  "canonical_repository_url": "https://github.com/Mattboss10/Strata",
+  "canonical_commit_url": "https://github.com/Mattboss10/Strata/commit/f8ea84a72bebbff0a92239a86022bb9c89bdc757",
+  "files": [
+    {
+      "path": "README.md",
+      "git_blob_sha": "bb80e8f2663cd5444a850b3f3453eab66779d862",
+      "url": "https://github.com/Mattboss10/Strata/blob/f8ea84a72bebbff0a92239a86022bb9c89bdc757/README.md",
+      "retained_local_path": "research/integrator/strata-readme.md",
+      "retained_git_blob_sha_matches": true,
+      "size_bytes": 11599
+    },
+    {
+      "path": "LICENSE",
+      "git_blob_sha": "381ddcd2a41e7e40d57492ce4d6d0c84d9a6e11d",
+      "url": "https://github.com/Mattboss10/Strata/blob/f8ea84a72bebbff0a92239a86022bb9c89bdc757/LICENSE",
+      "retained_local_path": "research/integrator/strata-license.md",
+      "retained_git_blob_sha_matches": true,
+      "size_bytes": 1067
+    }
+  ]
+}

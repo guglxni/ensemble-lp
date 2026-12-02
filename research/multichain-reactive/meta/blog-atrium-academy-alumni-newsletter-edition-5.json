@@ -1,0 +1,16 @@
+{
+  "url": "https://blog.atrium.academy/alumni-newsletter-edition-5",
+  "final_url": "https://blog.atrium.academy/alumni-newsletter-edition-5",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:27:22.349843+00:00",
+  "raw_capture": "captures/blog-atrium-academy-alumni-newsletter-edition-5.raw",
+  "raw_sha256": "622105bf73e5e7fc647df178ac57f28d68e38e7739e8e1cdebb7810877b6f049",
+  "raw_bytes": 205555,
+  "text_capture": "captures/blog-atrium-academy-alumni-newsletter-edition-5.txt",
+  "text_sha256": "e1f9f37aafe1f86751a4f9112dda255e7e5d5b6888b47ddf8e7d1da890001c99",
+  "text_chars": 5944,
+  "title": "Alumni Newsletter: Edition #5",
+  "curl_stderr": "",
+  "parse_error": null
+}

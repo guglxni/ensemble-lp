@@ -1,0 +1,36 @@
+HTTP/2 307 
+access-control-allow-headers: Content-Type
+access-control-allow-methods: GET, OPTIONS
+access-control-allow-origin: *
+location: https://sourcify.dev/server/repository/contracts/full_match/11155111/0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b/metadata.json
+x-cloud-trace-context: 07aacdf91e8262d9c574521a7120e10e
+date: Wed, 02 Dec 2026 01:34:48 GMT
+content-type: text/html
+server: Google Frontend
+content-length: 125
+via: 1.1 google
+alt-svc: h3=":443"; ma=2592000
+
+HTTP/2 404 
+content-type: application/problem+json
+x-guploader-uploadid: AFy3sg1ry5hXG1VR9xEIlTaxpblZaM-1BgTmhjoT4zJWITHBN6x7MqTcfMTBhJPee04gLqO7anfFN74
+date: Wed, 02 Dec 2026 01:34:50 GMT
+cache-control: no-store
+expires: Thu, 02 Dec 2027 01:34:50 GMT
+last-modified: Wed, 30 Sep 2026 07:33:35 GMT
+etag: "cb1f76e41105ffa84732384e2505c0ed"
+x-goog-generation: 1790753615722287
+x-goog-metageneration: 1
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 1131
+x-goog-hash: crc32c=kV1WJQ==
+x-goog-hash: md5=yx925BEF/6hHMjhOJQXA7Q==
+x-goog-storage-class: STANDARD
+accept-ranges: bytes
+content-length: 1131
+access-control-allow-origin: *
+access-control-expose-headers: Content-Type
+server: UploadServer
+via: 1.1 google
+alt-svc: h3=":443"; ma=2592000
+

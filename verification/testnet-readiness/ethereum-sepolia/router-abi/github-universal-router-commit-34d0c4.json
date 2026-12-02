@@ -1,0 +1,113 @@
+{
+  "sha": "34d0c4fda086c12acc15165dec58415bfc86848f",
+  "node_id": "C_kwDOHulSC9oAKDM0ZDBjNGZkYTA4NmMxMmFjYzE1MTY1ZGVjNTg0MTViZmM4Njg0OGY",
+  "commit": {
+    "author": {
+      "name": "saucepoint",
+      "email": "saucepoint@protonmail.com",
+      "date": "2025-01-06T22:12:04Z"
+    },
+    "committer": {
+      "name": "saucepoint",
+      "email": "saucepoint@protonmail.com",
+      "date": "2025-01-06T22:12:04Z"
+    },
+    "message": "fix Base Sepolia POSM address",
+    "tree": {
+      "sha": "397e4fdec1c8c26feb8929ec32833682be8b4bc3",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/397e4fdec1c8c26feb8929ec32833682be8b4bc3"
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/34d0c4fda086c12acc15165dec58415bfc86848f",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgSDDnfFp/OFFdsqZFCrbJnzpGRd\n3AumUPPTad+S4HgsMAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQN5nCi84IcDviA1mWb6q9k0x8vPXshrlhzCPL0s//hemHZ4D+vvDlP29q+V3ZJSTkn\nDsj+22W1GBBJSAa/YY0gk=\n-----END SSH SIGNATURE-----",
+      "payload": "tree 397e4fdec1c8c26feb8929ec32833682be8b4bc3\nparent 6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f\nauthor saucepoint <saucepoint@protonmail.com> 1736201524 -0500\ncommitter saucepoint <saucepoint@protonmail.com> 1736201524 -0500\n\nfix Base Sepolia POSM address\n",
+      "verified_at": "2025-01-06T22:12:13Z"
+    }
+  },
+  "url": "https://api.github.com/repos/Uniswap/universal-router/commits/34d0c4fda086c12acc15165dec58415bfc86848f",
+  "html_url": "https://github.com/Uniswap/universal-router/commit/34d0c4fda086c12acc15165dec58415bfc86848f",
+  "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/34d0c4fda086c12acc15165dec58415bfc86848f/comments",
+  "author": {
+    "login": "saucepoint",
+    "id": 98790946,
+    "node_id": "U_kgDOBeNuIg",
+    "avatar_url": "https://avatars.githubusercontent.com/u/98790946?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/saucepoint",
+    "html_url": "https://github.com/saucepoint",
+    "followers_url": "https://api.github.com/users/saucepoint/followers",
+    "following_url": "https://api.github.com/users/saucepoint/following{/other_user}",
+    "gists_url": "https://api.github.com/users/saucepoint/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/saucepoint/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/saucepoint/subscriptions",
+    "organizations_url": "https://api.github.com/users/saucepoint/orgs",
+    "repos_url": "https://api.github.com/users/saucepoint/repos",
+    "events_url": "https://api.github.com/users/saucepoint/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/saucepoint/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "saucepoint",
+    "id": 98790946,
+    "node_id": "U_kgDOBeNuIg",
+    "avatar_url": "https://avatars.githubusercontent.com/u/98790946?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/saucepoint",
+    "html_url": "https://github.com/saucepoint",
+    "followers_url": "https://api.github.com/users/saucepoint/followers",
+    "following_url": "https://api.github.com/users/saucepoint/following{/other_user}",
+    "gists_url": "https://api.github.com/users/saucepoint/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/saucepoint/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/saucepoint/subscriptions",
+    "organizations_url": "https://api.github.com/users/saucepoint/orgs",
+    "repos_url": "https://api.github.com/users/saucepoint/repos",
+    "events_url": "https://api.github.com/users/saucepoint/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/saucepoint/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "html_url": "https://github.com/Uniswap/universal-router/commit/6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f"
+    }
+  ],
+  "stats": {
+    "total": 4,
+    "additions": 2,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "56f5111a78831466313fd446ab61a22df65b3554",
+      "filename": "deploy-addresses/base-sepolia.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/Uniswap/universal-router/blob/34d0c4fda086c12acc15165dec58415bfc86848f/deploy-addresses%2Fbase-sepolia.json",
+      "raw_url": "https://github.com/Uniswap/universal-router/raw/34d0c4fda086c12acc15165dec58415bfc86848f/deploy-addresses%2Fbase-sepolia.json",
+      "contents_url": "https://api.github.com/repos/Uniswap/universal-router/contents/deploy-addresses%2Fbase-sepolia.json?ref=34d0c4fda086c12acc15165dec58415bfc86848f",
+      "patch": "@@ -1,4 +1,4 @@\n {\n-  \"UniversalRouter\": \"0x3e0267c1ea01a6e89b01c105a7d235b134fd1df4\",\n+  \"UniversalRouter\": \"0x492e6456d9528771018deb9e87ef7750ef184104\",\n   \"UnsupportedProtocol\": \"0x7B46ee9BaB49bd5b37117494689A035b0F187B59\"\n }"
+    },
+    {
+      "sha": "80e8d1a0275e3de873bbac378a907871138f0993",
+      "filename": "script/deployParameters/DeployBaseSepolia.s.sol",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/Uniswap/universal-router/blob/34d0c4fda086c12acc15165dec58415bfc86848f/script%2FdeployParameters%2FDeployBaseSepolia.s.sol",
+      "raw_url": "https://github.com/Uniswap/universal-router/raw/34d0c4fda086c12acc15165dec58415bfc86848f/script%2FdeployParameters%2FDeployBaseSepolia.s.sol",
+      "contents_url": "https://api.github.com/repos/Uniswap/universal-router/contents/script%2FdeployParameters%2FDeployBaseSepolia.s.sol?ref=34d0c4fda086c12acc15165dec58415bfc86848f",
+      "patch": "@@ -15,7 +15,7 @@ contract DeployBaseSepolia is DeployUniversalRouter {\n             poolInitCodeHash: 0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54,\n             v4PoolManager: 0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408,\n             v3NFTPositionManager: 0x27F971cb582BF9E50F397e4d29a5C7A34f11faA2,\n-            v4PositionManager: 0xda4910cdbbBe7894DE9f62245a6D4e2875671Ef3\n+            v4PositionManager: 0x4B2C77d209D3405F41a037Ec6c77F7F5b8e2ca80\n         });\n \n         unsupported = 0x76870DEbef0BE25589A5CddCe9B1D99276C73B4e;"
+    }
+  ]
+}

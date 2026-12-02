@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://atrium.academy/uniswap",
+      "title": "Uniswap Hook Incubator",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 2,
+      "url": "https://atriumacademy.notion.site/atrium-academy-request-for-hooks",
+      "title": "Request for Hooks",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 3,
+      "url": "https://atrium.academy/sponsors",
+      "title": "UHI Sponsor Information",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 320,
+      "url": "https://github.com/ethereum/ERCs/blob/10eca3cea34986aeeac0af98ad061ab8928dc15d/ERCS/erc-4626.md",
+      "title": "ERC-4626 canonical text; malformed 38-hex source URL corrected after exact GitHub commit and retained text verification",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Tokenized Vaults with a single underlying EIP-20 token.",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

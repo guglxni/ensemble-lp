@@ -1,0 +1,53 @@
+{
+  "capture": {
+    "capturedAt": "2026-12-02T09:18:50Z",
+    "transport": "native Hermes MCP tool_call",
+    "tool": "mcp__reactive_mcp__estimate_cost",
+    "arguments": {
+      "eventsPerDay": 0,
+      "reactGas": 200000,
+      "cronTier": "Cron100",
+      "callbacks": [{"chainId": 11155111, "perDay": 720, "gasLimit": 600000}],
+      "network": "lasna"
+    },
+    "planningAssumptionsNotMeasurements": ["reactGas=200000", "callbacks perDay=720"],
+    "secretsSent": false
+  },
+  "output": {
+    "tool": "estimate_cost",
+    "network": "lasna",
+    "verdict": "ESTIMATE",
+    "confidence": "likely",
+    "summary": "About 0.03 REACT per reaction; 797 reaction(s)/day ≈ 23.91144 REACT/day plus 1 callback stream(s) in destination native tokens.",
+    "findings": [],
+    "fix": [],
+    "limits": ["USD values are shown only when prices are passed; the platform publishes no USD price."],
+    "data": {
+      "reactive": {
+        "formula": "(extraGas + reactGas) * baseFee * coeffPer1000 / 1000",
+        "extraGas": "100000",
+        "coeffPer1000": "1000",
+        "baseFeeWei": "100000000000",
+        "reactGas": "200000",
+        "feeParamsLive": true,
+        "perReaction": "0.03 REACT",
+        "blockTimeSeconds": 1.084,
+        "cron": {"tier": "Cron100", "ticksPerDay": 797},
+        "reactionsPerDay": 797,
+        "perDay": "23.91144 REACT"
+      },
+      "callbacks": [
+        {
+          "chain": "Ethereum Sepolia (11155111)",
+          "proxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+          "gasPriceGwei": 1e-08,
+          "proxyExtraGas": "150000",
+          "perCallback": "0.00000000000825 native",
+          "perDay": "0.00000000594 native",
+          "upperBound": true
+        }
+      ],
+      "rpcRequests": 11
+    }
+  }
+}

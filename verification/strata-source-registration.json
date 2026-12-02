@@ -1,0 +1,22 @@
+{
+  "before_file": "citations-before-strata-pin.json",
+  "before_sha256": "124166b0545f0452623a1d5f0f3c6cd4814f8c65c04a8e1232fb3900b07b654d",
+  "after_file": "citations.json",
+  "after_sha256": "686824099fcb9f7d9a9c0d14180dce5f5ff2409d8fae298aedb585546fe0dea8",
+  "previous_source_count": 321,
+  "current_source_count": 323,
+  "all_previous_source_records_preserved": true,
+  "added": [
+    {
+      "id": 322,
+      "url": "https://github.com/Mattboss10/Strata/blob/f8ea84a72bebbff0a92239a86022bb9c89bdc757/README.md",
+      "quotes": 3
+    },
+    {
+      "id": 323,
+      "url": "https://github.com/Mattboss10/Strata/blob/f8ea84a72bebbff0a92239a86022bb9c89bdc757/LICENSE",
+      "quotes": 1
+    }
+  ],
+  "boundary": "Verified exact-repository path and blob evidence; license/adoption closure and product/security/performance claims are not established."
+}

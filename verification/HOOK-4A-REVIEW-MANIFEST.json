@@ -1,0 +1,39 @@
+{
+  "schema": "ensemblelp.hook4a-review-manifest.v1",
+  "scope": "HOOK-4A real five-bin tick-time occupancy and close/finalization flushing",
+  "root_git": false,
+  "coordinator_verification": {
+    "full_suite": "93 passed; 0 failed; 0 skipped across six suites",
+    "split": {"integration_direct_position": 26, "integration_occupancy": 10, "unit_occupancy": 4, "unit_lifecycle": 32, "unit_forecast": 19, "toolchain": 2},
+    "fmt": "pass",
+    "forced_build": "pass; 82 files",
+    "runtime_sizes": {"EnsembleHook": 21504, "EnsembleRouter": 6893, "EnsembleEpochController": 11274},
+    "intentional_test_rename": "test_twoRealSwapsChainPreviousTickWithoutOccupancyAccounting -> test_twoRealSwapsChainPreviousTickAndAccrueOccupancy; other 78 baseline identities preserved"
+  },
+  "files": [
+    {"path": "protocol/src/libraries/OccupancyMath.sol", "sha256": "787875f6fc969498171c094e22e1e108ad8aace03dc416238a28db4845cdbaa6"},
+    {"path": "protocol/src/libraries/DirectPositionRegistry.sol", "sha256": "454d012d394a8c46676b6ac7f7670bf844e08ab403fa0f822698ba59158d4525"},
+    {"path": "protocol/src/EnsembleHook.sol", "sha256": "3fd19cc1dab24231d7af4f10fdb46e498fff774afce5535883190b618e96382c"},
+    {"path": "protocol/src/EnsembleEpochController.sol", "sha256": "640c1b964e5653206bdfb2190a8101a28b8a2cc2fff3a71f4ce5b4b13dab409e"},
+    {"path": "protocol/test/unit/OccupancyMath.t.sol", "sha256": "7e6878780e53dc7cd70403198604b910316f068e904fa984a3906faa53142c0d"},
+    {"path": "protocol/test/integration/OccupancyLifecycle.t.sol", "sha256": "fb9d6d0706e5cedb4143d8bd27ce72d7b8eadfb509fc14b9535953402e44d329"},
+    {"path": "protocol/test/integration/DirectPositionLifecycle.t.sol", "sha256": "d38c082b52f22d71a4618764ef1ca30a7c3e3472d4615e349fda368a696c72e2"},
+    {"path": "protocol/test/integration/V4HarnessBase.t.sol", "sha256": "117df11c787606541c2e4b0c959359e3cef16ff707131ec3d8d4c740fb5ebd65"},
+    {"path": "protocol/src/EnsembleRouter.sol", "sha256": "fb552949a65bcdb33f96d02159554aca17a2e1ec10d9fbaeb5c9a2d410512d23"},
+    {"path": "protocol/src/types/EnsembleTypes.sol", "sha256": "167eb566fd608d81c986e00621a6bc3b14e1248f435624f926ef6f7021a09b36"},
+    {"path": "protocol/src/libraries/CommitReveal.sol", "sha256": "b1e57712e25165cd45ebf48311206a65e828f3e60206cc8ef2432edc85c210a2"},
+    {"path": "protocol/src/libraries/ForecastValidation.sol", "sha256": "3b7f705f3ae4e66dd8e31ccf91b1a0951c88488e5d1d3af7c7f3ebff664992ce"},
+    {"path": "protocol/test/unit/EpochLifecycle.t.sol", "sha256": "fabf17b2294b01775f8691865f079618b39c87fe8b0ac0da0126440b1ca0f491"},
+    {"path": "protocol/test/unit/ForecastValidation.t.sol", "sha256": "96e98d69274a5e9f2ec9e235409f51865e4bb778b9e61d245810edf13fc9fe94"},
+    {"path": "protocol/test/Toolchain.t.sol", "sha256": "bfbd0cb2fc15136ba607c72d9f27d1c5d1ad994f3ea1e648846edc3bcecf25bd"},
+    {"path": "protocol/foundry.toml", "sha256": "75f414b8f9fcde2d1a6dd917477c9cd462ccf7abb325ced83f324638e6f8ba39"},
+    {"path": "protocol/remappings.txt", "sha256": "f3e3cd37968dd4361dc707e5e26bb942476f278f5be6bdcc5dcfc5f05c798f46"},
+    {"path": "protocol/dependencies.lock.json", "sha256": "a86b86bc8faf08cb2860cc3a6f2c633deab3f47cebaa3967a91d6ecf247a935c"}
+  ],
+  "intentional_boundaries": [
+    "occupancy elapsed seconds only; no normalized y, score or weight update yet",
+    "existing K=1 center allocation remains; five-range execution is HOOK-4C",
+    "grid hash semantics unchanged; full five-bin geometry is validated before COMMIT",
+    "local pinned-v4 execution only; no deployment, publication or submission"
+  ]
+}

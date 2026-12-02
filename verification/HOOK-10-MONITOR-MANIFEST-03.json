@@ -1,0 +1,42 @@
+{
+  "deterministic_cli": {
+    "aggregate_runs": 2,
+    "components": 7,
+    "report_sha256": "920bd50d8b4cbaa553fe5e2aaee7491a761a6301333c544d3efdaac50fad364b",
+    "summary_sha256": "b80451905de9f59d07438b58ec11e4d5432668f3b9f2a15777cad6974a3d17c2"
+  },
+  "files": {
+    "tools/reactive/README.md": "02cbcecbb3fc763f77dc45c0fd58942df518e5c05267305664c5e63eb0df08b3",
+    "tools/reactive/__init__.py": "802472035bbdcf2a29d8c2bbc4ee3aa368aaf3bac4986bd7cab9bd36a28b9b08",
+    "tools/reactive/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "tools/reactive/canonical.py": "86f42acb4c343b74441bcf741ef0187d01520a7f1366645925388eb36104d395",
+    "tools/reactive/cli.py": "69aa98d2bf00d88580a820774219d095b54a150b640c3de7500c3e9436f4d3e1",
+    "tools/reactive/evidence.py": "9bca14a531473887354187b6063e3ab04faa2590d4763c21e7421d1dd78c331b",
+    "tools/reactive/monitor.py": "e103cf3e893b973b59bc94a4fbdf2b535f3eaf09523db95ebc290691ba37fd6a",
+    "tools/reactive/report.py": "3022f745cf3ce646918bb1fb7560d570961f0d34c25c59e616a7b68e5151d9b0",
+    "tools/reactive/tests/test_canonical_evidence.py": "b8095467961b7f56627fe64c5babb15bab873fce2c2f32182273a5231a53eea6",
+    "tools/reactive/tests/test_cli_report.py": "87fdb62706ea7e4bf92b08e635608c9417bf08ad946dd77468dc4de60b95dc20",
+    "tools/reactive/tests/test_monitor.py": "7775fa216ce7199bc5df324ccf033cd856b49d1ffac8642bcff5936b5541f31a",
+    "tools/reactive/tests/test_monitor_repair.py": "adc6643b8c8f52b496d7d6d3a286f471c0ed48e59da8b5704c3c48d5ac1bb9f0",
+    "tools/reactive/tests/test_regressions.py": "6f14aa737bab1291cee4f9a78927669753b729c7021e4c512925753f6c853480",
+    "tools/reactive/tests/test_transport.py": "d6311cd83e2a1f86f6cc5a297aef01609bd64effabd7a44923f1403c9e4ea236",
+    "tools/reactive/transport.py": "ee0fbd8069eb492ad52fefe4029e25d67d8e8f7cda70bea73a7c27e6bec9f6af"
+  },
+  "independent_probe_replay": {
+    "missing_debt_fields": "UNAVAILABLE both source modes and aggregate",
+    "missing_or_wrong_signature": "rejected",
+    "path": "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/hook10-independent-review02/probe-results.json",
+    "sha256": "79173363d6890a8be87e222270c9ef971496b63240a35eec913090c3a02b51c1"
+  },
+  "live_authentication": "UNAVAILABLE_NO_RC_OR_CALLBACK_DEPLOYED",
+  "prior_review": "verification/HOOK-10-MONITOR-SPEC-REVIEW-02.md",
+  "root": "/Users/aaryanguglani/Projects/ensemble-lp",
+  "slice": "HOOK-10 Reactive read-only monitor repair02",
+  "status": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+  "tests": {
+    "command": "/usr/local/bin/python3 -m unittest discover -s tools/reactive/tests -v",
+    "coordinator_rerun": true,
+    "passed": 82,
+    "skipped": 0
+  }
+}

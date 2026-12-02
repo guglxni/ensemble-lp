@@ -1,0 +1,12 @@
+{
+  "url": "https://developers.uniswap.org/docs/protocols/v4/deployments",
+  "title": "Uniswap v4 Deployments | Uniswap Developers",
+  "retrieved_at": "2026-12-01T20:24:53.689598+00:00",
+  "raw_capture": "captures/uniswap-deployments.html",
+  "raw_sha256": "aa5dab814b7e0210689f594ac0be13f3d02e7b105fb654910a7df980c0100d10",
+  "text_capture": "captures/uniswap-deployments.txt",
+  "text_sha256": "9390f0e33487c1639fb7d5b3e44c1491826501d6c37e473471d53cad51c5a7fa",
+  "raw_bytes": 434496,
+  "text_chars": 17695,
+  "http_status": 200
+}

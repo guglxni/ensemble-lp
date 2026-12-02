@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_IMPLEMENTATION",
+  "upstream": ["PRD.md", "MATH.md", "docs/CONTRACTS.md", "docs/development/API-CONTRACT.md"],
+  "requirements": {
+    "FR-01": {"target": "U1", "status": "PENDING"},
+    "FR-02": {"target": "U1", "status": "PENDING"},
+    "FR-03": {"target": "U1", "status": "PENDING"},
+    "FR-04": {"target": "U1", "status": "PENDING"},
+    "FR-05": {"target": "U1", "status": "PENDING"},
+    "FR-06": {"target": "U2-U3", "status": "PENDING"},
+    "FR-07": {"target": "U2-U3", "status": "PENDING"}
+  }
+}

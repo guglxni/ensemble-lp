@@ -1,0 +1,293 @@
+{
+  "copy_root": "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/ensemblelp-kimi-review-baseline",
+  "files": [
+    {
+      "bytes": 15771,
+      "path": "backend/README.md",
+      "sha256": "46390840d9ff72d9b74b903f592ecb2c01a7cb337e24d01b7c79b7e3d3e2bbf7"
+    },
+    {
+      "bytes": 0,
+      "path": "backend/ensemblelp/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5076,
+      "path": "backend/ensemblelp/api.py",
+      "sha256": "e1212661b1dd1cab2352636610dd0f639bc6d07c750714b8dee3f68d65d986d1"
+    },
+    {
+      "bytes": 8295,
+      "path": "backend/ensemblelp/calibration.py",
+      "sha256": "56859615e8f706a15bc8174bcbfe7539738a718633708fb5d86dc7fd0e46fce9"
+    },
+    {
+      "bytes": 7003,
+      "path": "backend/ensemblelp/domain.py",
+      "sha256": "76d6f32b21c04f1647b69b670d33a5f37e25d9ec7e632c6b508881b2bcea1221"
+    },
+    {
+      "bytes": 226,
+      "path": "backend/ensemblelp/fixtures.py",
+      "sha256": "fa85500d6155893f8b55036453e798ffc916e5a328e0c8c125c53c3aabe192e4"
+    },
+    {
+      "bytes": 415,
+      "path": "backend/requirements.lock.txt",
+      "sha256": "a85c3e1ffd9aeff7047c8e5e4d8d08a80cad5a6eaf30ffa24ff7b5ee6a1d8088"
+    },
+    {
+      "bytes": 169,
+      "path": "backend/requirements.txt",
+      "sha256": "dae09064c0a1684b58e47a2cae40b36f7d7e66a113dc7f974082006e47901bf0"
+    },
+    {
+      "bytes": 4267,
+      "path": "backend/tests/test_api.py",
+      "sha256": "6b5975d33c90046dd6e63f0e630db9727ca2f29a855763c7c9b499bf3288fbe8"
+    },
+    {
+      "bytes": 1985,
+      "path": "backend/tests/test_calibration.py",
+      "sha256": "700495bd0feba586d7bd618774508d66a92dcbaad9ad6bc51805fbb950beaa4c"
+    },
+    {
+      "bytes": 7527,
+      "path": "backend/tests/test_calibration_boundaries.py",
+      "sha256": "9e75515fa0c14b5103a0dbcaab6c7d472b3b7337c6a6d69dc84d1540a2d45c8b"
+    },
+    {
+      "bytes": 1365,
+      "path": "backend/tests/test_calibration_fixture.py",
+      "sha256": "9a1ee0be626d44de88c9cf2ba9e394a432239440f289fd68af00a1d8d28896f2"
+    },
+    {
+      "bytes": 6221,
+      "path": "backend/tests/test_calibration_validation.py",
+      "sha256": "906ba5853e3ed7697b1b7e6ac4425a6d5dbb64d12d5afd8dd5b70ff96fe28ccc"
+    },
+    {
+      "bytes": 534,
+      "path": "backend/tests/test_fixture.py",
+      "sha256": "67af1f2e60630addd0c05d58485e2857d5d96f02b42d81a727e0294970cfeb34"
+    },
+    {
+      "bytes": 10457,
+      "path": "backend/tests/test_forecast.py",
+      "sha256": "6ec12e578aff39438ddf5965d717dcbc20e864929ee5b73db9c1cc24acccbe11"
+    },
+    {
+      "bytes": 3757,
+      "path": "backend/tests/test_forecast_validation.py",
+      "sha256": "de85bd7521fe34d0f7eba3ca10a9e7bdbef4269a81a856a6ca9d4b361a2e2d27"
+    },
+    {
+      "bytes": 25482,
+      "path": "tools/audit_docs.py",
+      "sha256": "d6e81c365d4f3921a85ba0172c4de2bb2d7ffddda2e20818903bf7924ef50c29"
+    },
+    {
+      "bytes": 8345,
+      "path": "tools/math_fixture.py",
+      "sha256": "5280a02dfe615ac1c906ab1ff2762d66c244eaaf011fbc121977d6bab83ab315"
+    },
+    {
+      "bytes": 39667,
+      "path": "tools/tests/test_audit_docs.py",
+      "sha256": "507054e92919b605fe572b51647c5d8b29d0d826f25daf40fd295352bd3d17d3"
+    },
+    {
+      "bytes": 8485,
+      "path": "tools/tests/test_math_fixture.py",
+      "sha256": "ced9e02084c7b21e3f7670ea0aa701558791a35b531a7621c434ee0ba0576ee0"
+    },
+    {
+      "bytes": 2288,
+      "path": "frontend/.demo.json",
+      "sha256": "5d49e87b7acd54642801d635363d8c9c73e9fafd29b1324dbee3402cb37f1454"
+    },
+    {
+      "bytes": 458,
+      "path": "frontend/index.html",
+      "sha256": "d3056083ba322bc8ae9962ea54072cd077de5c098dc6a7d2fc76d80b0cfcbcd3"
+    },
+    {
+      "bytes": 76443,
+      "path": "frontend/package-lock.json",
+      "sha256": "e370d28a56955daac92c3229c12ea8633c74bc6c2ac94e0717fc6548b2b25a7f"
+    },
+    {
+      "bytes": 714,
+      "path": "frontend/package.json",
+      "sha256": "8b2651593f3bcb93eb07d2f87e5eacb54dd931b1643a85cb9c0aaf87d8613cfd"
+    },
+    {
+      "bytes": 8772,
+      "path": "frontend/src/App.js",
+      "sha256": "4a1d0021e40d6ece273100df25b4581e797b221ac0ec03b2d3e2f58eca276c46"
+    },
+    {
+      "bytes": 7734,
+      "path": "frontend/src/App.tsx",
+      "sha256": "88376def72eac317f853ce4c045e209139a55703af159669e6c010953ff7b1c7"
+    },
+    {
+      "bytes": 2260,
+      "path": "frontend/src/api/client.js",
+      "sha256": "c47e26b36c65ccd868d7e36e9e3eaf2bc2819f8004073e17087ec0fcd019a261"
+    },
+    {
+      "bytes": 2683,
+      "path": "frontend/src/api/client.ts",
+      "sha256": "d2a6fd67b695e077fa16d9c371884e746df9928a4e676bbe47a3e50667c7da61"
+    },
+    {
+      "bytes": 1447,
+      "path": "frontend/src/components/AppShell.js",
+      "sha256": "21cf2904f759fc7ae2b023b11264c7a13e1e0d4a600d01e4db930733ae764530"
+    },
+    {
+      "bytes": 1212,
+      "path": "frontend/src/components/AppShell.tsx",
+      "sha256": "fd1631b003fa1775994f947e77f02c8ff3e3ac8fa8af23e50f645b2df536bf8e"
+    },
+    {
+      "bytes": 5194,
+      "path": "frontend/src/components/DistributionChart.js",
+      "sha256": "e46e7859475dc278bac5efec0f6e4fd1cf31cc5c0c6ca0f803d7e555f3d41418"
+    },
+    {
+      "bytes": 4439,
+      "path": "frontend/src/components/DistributionChart.tsx",
+      "sha256": "daf81125ffbf5806f76db1d188975a2d90e292b9e830a919184fe86b3a98e1c2"
+    },
+    {
+      "bytes": 2191,
+      "path": "frontend/src/components/ExecutionPanel.js",
+      "sha256": "00856d095bab5f967840101f9cf249772af48bd8b3585eda74348d280f072818"
+    },
+    {
+      "bytes": 1693,
+      "path": "frontend/src/components/ExecutionPanel.tsx",
+      "sha256": "cca993b7627b5f6118d8da2cfa6f78c0126c7b8c14b27c0846df8c424d88b64a"
+    },
+    {
+      "bytes": 9968,
+      "path": "frontend/src/components/ForecastEditor.js",
+      "sha256": "3111a745629aba1faa433be3d1a842d3cfc975dd5e6e0dcc48febf094db72c16"
+    },
+    {
+      "bytes": 9668,
+      "path": "frontend/src/components/ForecastEditor.tsx",
+      "sha256": "e1f6b5907116f214348d1452cfed1f1eca0ea1cc196688795b248d155864598f"
+    },
+    {
+      "bytes": 339,
+      "path": "frontend/src/components/Notice.js",
+      "sha256": "ed550c80ff140f7a940070a86ffdcb6bc0c5154467d50c854d99fbc9953e6c52"
+    },
+    {
+      "bytes": 346,
+      "path": "frontend/src/components/Notice.tsx",
+      "sha256": "8dd972ffcb07bd0a19571a7dccb33c766384a24f53d7960732701c8a39cfa3cb"
+    },
+    {
+      "bytes": 286,
+      "path": "frontend/src/components/StatusBadge.js",
+      "sha256": "8e3f2544e48dc7762b4cdfc91bff659e774cc72dc9e9bd4e0d20eb396c01d56a"
+    },
+    {
+      "bytes": 321,
+      "path": "frontend/src/components/StatusBadge.tsx",
+      "sha256": "e5f9edb72257eb417729ec1b66039b09ab1d1f6b74d07a89d03534a971fbeef3"
+    },
+    {
+      "bytes": 362,
+      "path": "frontend/src/main.js",
+      "sha256": "1c670f723eef524965713d19d404391a5e41a9b7ef0e3bfe0e8fc17acf6674f8"
+    },
+    {
+      "bytes": 297,
+      "path": "frontend/src/main.tsx",
+      "sha256": "54758a77c219be720523d1679f3434a1b9fd40a8971d586d73215d18a4e531e5"
+    },
+    {
+      "bytes": 13716,
+      "path": "frontend/src/styles/app.css",
+      "sha256": "a82933ac852f3e30bf64750e333bdc013c250dced477aae6d9e8150a843b38a4"
+    },
+    {
+      "bytes": 545,
+      "path": "frontend/src/styles/tokens.css",
+      "sha256": "d0fdfcea89970250cc749c04d75a9e094c2283146b9674cd0219ff642ae6ea43"
+    },
+    {
+      "bytes": 9831,
+      "path": "frontend/src/test/App.test.js",
+      "sha256": "2d650e5205a18e042f9b8d9666264d4f39cd090dc22c9b6ecfbbf3f4c9595c41"
+    },
+    {
+      "bytes": 9454,
+      "path": "frontend/src/test/App.test.tsx",
+      "sha256": "60f957416ad2e8151a8f1defc096fb5b3175e6c8592566b87e2caaf9f63260aa"
+    },
+    {
+      "bytes": 2056,
+      "path": "frontend/src/test/fixtures.js",
+      "sha256": "cb03022d7876ef0bec46b808b8e67bca3862e7d2a6a95586076a94f81b83190d"
+    },
+    {
+      "bytes": 1964,
+      "path": "frontend/src/test/fixtures.ts",
+      "sha256": "07490124789b2f2c0eeecce97b95ed4bb082c0d1267217c1ad804c6207f3574f"
+    },
+    {
+      "bytes": 43,
+      "path": "frontend/src/test/setup.js",
+      "sha256": "91a3c8962a0edcb956206a501d943fe99e1c78c6d4d8b5c9a948a3362c75978c"
+    },
+    {
+      "bytes": 43,
+      "path": "frontend/src/test/setup.ts",
+      "sha256": "91a3c8962a0edcb956206a501d943fe99e1c78c6d4d8b5c9a948a3362c75978c"
+    },
+    {
+      "bytes": 76,
+      "path": "frontend/src/types/api.js",
+      "sha256": "35aad4a62a4a65c7171ff3e0839e191be9d925593aafe2cf8496659e285595bf"
+    },
+    {
+      "bytes": 2068,
+      "path": "frontend/src/types/api.ts",
+      "sha256": "2668b42167255bf29988fc2bb33ca84fbe2510cb75c3f0887771661d63041819"
+    },
+    {
+      "bytes": 528,
+      "path": "frontend/tsconfig.json",
+      "sha256": "e68d7583579b1381dad4dafb2f7c00be1205316553ef1a2c6fc647a630e3cb23"
+    },
+    {
+      "bytes": 284,
+      "path": "frontend/tsconfig.node.json",
+      "sha256": "20e5215fcb5864043627eef3f75a5b300d32334e18aa72dfb4de3bf90a3cf004"
+    },
+    {
+      "bytes": 76,
+      "path": "frontend/vite.config.d.ts",
+      "sha256": "4b96dd19fd2949d28ce80e913412b0026dc421e5bf6c31d87c7b5eb11b5753b4"
+    },
+    {
+      "bytes": 394,
+      "path": "frontend/vite.config.js",
+      "sha256": "6ba10b06a972b3b3e1002ff88f734a88acad90236e55ca8e31281aec4cee080e"
+    },
+    {
+      "bytes": 361,
+      "path": "frontend/vite.config.ts",
+      "sha256": "392cd6101ed76f524e0d27f1557f019e1363e79bda5f93c28b8ec4dc78f37079"
+    }
+  ],
+  "purpose": "immutable pre-Kimi-review baseline; not acceptance",
+  "root": "/Users/aaryanguglani/Projects/ensemble-lp",
+  "schema_version": 1
+}

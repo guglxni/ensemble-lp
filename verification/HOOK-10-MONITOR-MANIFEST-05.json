@@ -1,0 +1,39 @@
+{
+  "deterministic_reports": {
+    "lasna_to_ethereum": "OK synthetic twice delay_seconds=10",
+    "same_chain": "OK synthetic twice"
+  },
+  "files": {
+    "tools/reactive/README.md": "602d08076782422d8b382aaf9df22f3f7c9ce1f43f713f1c3dd49df8bafdf6cd",
+    "tools/reactive/__init__.py": "802472035bbdcf2a29d8c2bbc4ee3aa368aaf3bac4986bd7cab9bd36a28b9b08",
+    "tools/reactive/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "tools/reactive/canonical.py": "21eef5583a2849492b2cb4ab2ece17e7409ca5e957b7f47834db24a983d25a0e",
+    "tools/reactive/cli.py": "233702a3dd5f25cd450908de03abff1c87eddd9ca699c49e00175d471324b913",
+    "tools/reactive/evidence.py": "1a7b88448bcb481d93fb837c2f809954b4b653d87994e358d7cbe2b731f9a6e0",
+    "tools/reactive/monitor.py": "6237c42013531680aa2f9ef2970063a3f8ca95e2ecd846d36bc558ecb1d1ffee",
+    "tools/reactive/report.py": "98cd848ba6ea61f295dcfe0955f09de665e03d9ea88cb7cd25be65c3bb7597cb",
+    "tools/reactive/tests/test_canonical_evidence.py": "b8095467961b7f56627fe64c5babb15bab873fce2c2f32182273a5231a53eea6",
+    "tools/reactive/tests/test_cli_report.py": "949e33fe62b2ac5560e60ff18e95efc589bfb517d53ca26e5d7284dbb6ef3ff5",
+    "tools/reactive/tests/test_monitor.py": "7775fa216ce7199bc5df324ccf033cd856b49d1ffac8642bcff5936b5541f31a",
+    "tools/reactive/tests/test_monitor_repair.py": "0f714b01eb8a74f494699a5bffafad9004d4dbbfb4c4e80b22fb10d6309eabdc",
+    "tools/reactive/tests/test_monitor_repair03.py": "fc9bb43a627d494cba6fb18a5cf064b47ef1eb49c8fff8a6280c350571329397",
+    "tools/reactive/tests/test_regressions.py": "6f14aa737bab1291cee4f9a78927669753b729c7021e4c512925753f6c853480",
+    "tools/reactive/tests/test_transport.py": "d6311cd83e2a1f86f6cc5a297aef01609bd64effabd7a44923f1403c9e4ea236",
+    "tools/reactive/transport.py": "a0f5d2a8bc72c20410a7dd1929aed4c3a323e97815255085697617e5299a9e97"
+  },
+  "focused_repair04_tests": 10,
+  "inverted_quality_probe_groups": 16,
+  "live_acceptance": "UNAVAILABLE_NO_TRUSTED_LIVE_COLLECTION_OR_DEPLOYMENT_AUTHENTICATION",
+  "prior_quality_review": "verification/HOOK-10-MONITOR-QUALITY-REVIEW-02.md",
+  "prior_quality_verdict": "NOT_APPROVED_0_CRITICAL_0_IMPORTANT_2_MINOR",
+  "repair_receipt": "verification/HOOK-10-MONITOR-REPAIR-04.md",
+  "root": "/Users/aaryanguglani/Projects/ensemble-lp",
+  "slice": "HOOK-10 Reactive monitor repair04",
+  "status": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+  "tests": {
+    "command": "/usr/local/bin/python3 -m unittest discover -s tools/reactive/tests -v",
+    "coordinator_rerun": true,
+    "passed": 121,
+    "skipped": 0
+  }
+}

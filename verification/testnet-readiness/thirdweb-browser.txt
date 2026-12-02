@@ -1,0 +1,62 @@
+Connect Wallet
+Chainlist
+Testnets
+Unichain Sepolia Testnet
+Unichain Sepolia Testnet
+
+A Layer 2 OP Stack rollup, Unichain Sepolia Testnet provides EVM compatibility, ETH gas, and Superchain interoperability for testing Uniswap-focused DeFi and liquidity apps.
+
+Faucet
+Unichain Sepolia Testnet Faucet
+
+Get free ETH fast and reliably. 0.01 ETH/day.
+
+Checking Faucet
+Chain Overview
+Chain ID
+1301
+Native Token
+Ether (ETH)
+RPC
+https://1301.rpc.thirdweb.com
+RPC Latency
+Latest Block
+EIP-7702
+Explorers
+Unichain Sepolia Blockscout
+https://unichain-sepolia.blockscout.com
+thirdweb Products
+Wallets
+
+Create wallets to read and transact
+
+Tokens
+
+Launch tokens and markets
+
+AI
+
+Read and write onchain via natural language
+
+HTTP API
+
+Build products with our HTTP API
+
+Frequently asked questions
+What is Unichain Sepolia Testnet and what are its primary use cases?
+What makes Unichain Sepolia Testnet unique compared to other blockchain networks?
+What is the gas token used for Unichain Sepolia Testnet, and how to get it?
+How to bridge to Unichain Sepolia Testnet network?
+How to build on Unichain Sepolia Testnet network?
+How to add Unichain Sepolia Testnet network to wallet?
+How to send or receive ETH on the Unichain Sepolia Testnet network?
+
+© 2026 thirdweb
+
+Home
+Blog
+Changelog
+Feedback
+Privacy Policy
+Terms of Service
+Chainlist

@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://atrium.academy/uniswap",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Uniswap Foundation’s grant will cover tuition. Applications are currently closed.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Uniswap Foundation is the title sponsor for the hookathon prize pool",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Design a custom hook with your own idea or seek inspiration from a “Request for Hooks” page. You’ll hack solo or in pairs and present your project in a demo day to a panel of investors & researchers. Top hooks will win prizes.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Top crypto VCs (Variant Fund, a16z, Dragonfly Capital, USV) judge the projects.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Learn the evolution of Uniswap from v1 to v4, including architectural decisions and the problems hooks solve. Understand the mathematics behind Ticks & token pair prices. Deploy your first (Memecoin points) hook to Sepolia testnet.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://atrium.academy/sponsors",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "UHI11\nActive Management and Curation\nORIENTATION\nThursday October 1, 2026\nHOOKATHON\nMonday November 16 to Thursday December 3, 2026\nDEMO DAY\nFriday December 11, 2026",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Judging slot for your tech integrations",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "The UHI Hookathon is a 3-week online hackathon that is the culminating experience for 100+ experienced Solidity developers focused on building Uniswap v4 hooks.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "UHI8\nAsset-Class Specific Liquidity\nORIENTATION\nThursday January 15, 2026\nHOOKATHON\nMonday March 2 to Thursday March 19, 2026\nDEMO DAY\nFriday March 27, 2026",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "UHI9\nImpermanent Loss and Yield Systems\nORIENTATION\nThursday April 9, 2026\nHOOKATHON\nMonday May 25 to Thursday June 11, 2026\nDEMO DAY\nFriday June 19, 2026",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://atriumacademy.notion.site/atrium-academy-request-for-hooks",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Open proposals for high-impact hooks waiting to be built.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://luma.com/atrium-pu5d",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The 11th iteration of the Uniswap Hook Incubator's Demo Day!",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "UHI11 Demo Day - Uniswap Hook Incubator\n\"startDate\":\"2026-12-11T11:00:00.000-05:00\",\"endDate\":\"2026-12-11T12:30:00.000-05:00\",\"organizer\"",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://blog.atrium.academy/uniswap-hook-incubator-2025-wrapped",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "UHI11 (October - December 2026): Curated Liquidity\nFocus: Active Management & Curation",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "The final Hookathon of 2026 bridges DeFi asset management with Uniswap liquidity. Hooks enable curators and automated strategies to manage positions directly, bringing Wall Street-caliber portfolio management onchain.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "YOLO Protocol\n(UHI5, Across Prize, Circle Prize, Ink Prize, Uniswap Prize)",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://atriumacademy.notion.site/Request-for-Hooks-20f5f0444abe80588371e59b27a3e714",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The goal here is to empower curators and automated strategies to actively manage and rebalance liquidity positions directly through Hooks — pushing hook innovation toward curated, professionally managed liquidity that drives the next stage of on-chain capital allocation.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Reactive Network doesn’t have specific hook requests for this hackathon. Instead, they are excited to provide the infrastructure that can help you implement a range of ecosystem and sponsor hook ideas listed below, but not limited to just this list.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Ultimately, the Unichain prize track will reward the best innovation of any kind from builders in the Hookathon.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Note: Valid submissions must use operations from the Fhenix FHE library in your smart contracts. (E.g. FHE.add() sub()...)",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "AVS or App: for the EigenLayer sponsor track, choose to either implement an AVS integration with Uniswap v4 hooks (aka AVS Builder) or leverage an existing mainnet AVS as part of your solution (aka AVS Consumer App).",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://atriumacademy.notion.site/graduation-pathways",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Start with Testnet: Deploy first to testnet to gather feedback, enable forks, and show momentum while thoroughly testing your code.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Deploy to Unichain:",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Required to be eligible for most Uniswap Foundation grants",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/deployments.md",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Integrators should **no longer assume that they are deployed to the same addresses across chains** and be extremely careful to confirm mappings below.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "### Unichain Sepolia: 1301",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "| [PoolManager](https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol) | [`0x00b036b58a818b1bc34d502d3fe730db729e62ac`](https://sepolia.uniscan.xyz/address/0x00b036b58a818b1bc34d502d3fe730db729e62ac#code) |",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks.md",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Hook contracts specify the permissions that determine which hook functions they implement, which is encoded in the address of the contract.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "A hook contract must be deployed to an address whose low bits encode exactly the permissions it implements.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "just because you made a hook, that does not mean you will get liquidity routed to your hook from the Uniswap frontend.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://developers.uniswap.org/docs/liquidity/liquidity-provisioning-api/integration-guide.md",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The Uniswap API lp endpoints are a transaction-building service for liquidity provisioning operations.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Store your Uniswap API key server-side and attach it to requests over HTTPS. Do not ship it in front-end code; proxy calls through your own backend so the key is never exposed to users.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Uniswap v4: Generates a zero-liquidity decrease via the v4 `PositionManager` followed by `TAKE_PAIR` to sweep all collected fees.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://developers.uniswap.org/docs/sdks/v4/overview.md",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The Uniswap v4 SDK provides abstractions to assist you with interacting with the Uniswap v4 smart contracts in a TypeScript/JavaScript environment (for example websites and node scripts).",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://developers.uniswap.org/docs/unichain/technical-information/network-information.md",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "**Chain ID**           | 1301",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "**Public RPC URL**     | [https://sepolia.unichain.org](https://sepolia.unichain.org) (Not for production use)",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://dev.reactive.network/reactive-contracts",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Implement react() with onlySystem.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Reactive Network replaces the first 160 bits of the payload with the address of the reactive contract that requested the callback, so the destination can authenticate the sender.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Cron subscriptions bill on every tick whether or not your react() does anything.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://dev.reactive.network/origins-and-destinations",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Mainnets and testnets must not be mixed: if the origin is a testnet, the destination must also be a testnet.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Unichain Sepolia\n✅\n1301\n0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://dev.reactive.network/callback-contracts",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Together they establish that the call came through the network and originated from the contract you trust. Use both, always.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "A failed callback still costs you. The proxy charges after the call regardless of the outcome, so a reverting callback method burns gas, emits CallbackFailure, and bills you for the attempt.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Getting callbackSender_ wrong is unrecoverable. There’s no setter, so a mismatched address means redeploying.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://dev.reactive.network/economy",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Execution stops whenever debt is greater than zero, not merely when a contract is underfunded.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "The maximum gas limit for reactive transactions is 900,000 units.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Reactive Network enforces a minimum callback gas limit of 100,000 gas.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Validators write these records after delivery, so an empty array means no callback has been recorded yet rather than that one failed.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://coprocessor-docs.brevis.network",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Data Access: Smart contracts, through Brevis’s APIs, can trustlessly access the full historical on-chain data, such as states, transactions, and events, from Ethereum and other chains.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Computation: Developers then can build and deploy their customized business logic as application circuits without any prior knowledge of ZK using Brevis’s SDK. Brevis runs the computation and generates a ZK proof off-chain for the results.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Using the Results: The computation results, along with the ZK proof, are submitted back on-chain for application smart contracts to seamlessly verify and consume.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://cofhe-docs.fhenix.zone/cofhe/get-started/introduction/compatibility",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Every `@cofhe/*` package is released from the same monorepo at the same version, and each one pins the others exactly. Keep them all on the same version.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "The SDK ships chain definitions for these networks, exported from `@cofhe/sdk/chains`:",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Ethereum Sepolia | `11155111`",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Arbitrum Sepolia | `421614`",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Base Sepolia | `84532`",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://docs.across.to/introduction",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Across moves money between chains. You tell it what you want to move and where it should land; it prices that transfer, tells you what the user has to authorize, and reports what happened to the funds until the outcome is settled.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Poll the transfer until\nstatus.isTerminal is true rather than assuming a successful submission means delivered\nfunds.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://developers.circle.com/cctp",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "CCTP natively transfers USDC across\nblockchains using burn-and-mint, and extends to EURC and registered third-party\nassets through [CCTP for non-USDC](https://developers.circle.com/cctp/expanded-assets.md), all without\ntraditional bridge liquidity pools.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Trigger automated actions on the destination blockchain after assets arrive",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://docs.inkonchain.com/faq",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Ink is an OP Stack Layer 2 launched with 1-second blocktimes.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://docs.arbitrum.io/notices/stylus-activation-pause-notice",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "You cannot activate new or expired Stylus contracts on Arbitrum One or Arbitrum Nova while the pause is in effect.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Solidity and EVM contract deployment and execution are unaffected.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://docs.flaunch.gg/for-builders/manager-types",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The URL `for-builders/manager-types` does not exist. This page may have been moved, renamed, or deleted.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://arxiv.org/abs/2410.02029",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "It operates in three main phases: (1) decoding events and transactions from multiple blockchains, (2) building logic relations from the extracted data, and (3) evaluating these relations against a set of detection rules.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "https://arxiv.org/abs/2410.01107",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "We show that a simple invariant that balances cross-chain inflows and outflows is compatible with legitimate use, yet precisely identifies every known attack (and several likely attacks) in this data.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "url": "https://arxiv.org/abs/2609.12197",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "A conditional transaction mechanism (CTM) decides which pending conditions to evaluate first because each evaluation delays the eventual write.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "https://arxiv.org/abs/2609.20010",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "This representation binds an application message to an ordered record of authenticated cross-chain protocol deliveries, preserving message identity and verification history across protocol boundaries.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "https://dev.reactive.network/reactive-mcp",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Reactive MCP never asks for private keys and never sends transactions. It reads chain data and generates code, and you deploy that code yourself. The endpoint is public and needs no authentication. Reactive MCP is an early release (v0.1), so expect tools and report formats to evolve.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Plan. plan_rc turns your description into exact parameters:",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Start from a template. get_rc_template returns a standalone reactive contract, or a pair if the RC sends callbacks to a contract of yours.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Check the source. check_rc_source checks the result against common mistakes. Run it again after every change.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Generated code can be wrong. Read it before it goes on-chain, especially the parts that move funds.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "HTTP 429 or 503: too many requests. Retry shortly.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "SERVER_BUSY: the tool call wasn’t run. The result includes a retry hint.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "RPC_LIMIT_REACHED: the server couldn’t get an RPC slot within the call’s deadline. Retry shortly.",
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "url": "https://arxiv.org/pdf/2410.01107",
+  "retrieved_at": "2026-12-01T20:35:32.166505+00:00",
+  "http_status": "200",
+  "final_url": "https://arxiv.org/pdf/2410.01107",
+  "content_type": "application/pdf",
+  "raw_capture": "captures/arxiv-2410.01107.pdf",
+  "raw_sha256": "fb046992680184bdf4b23fe51a3b6424a7e7d869b6d5e396f2ef325ffa69d306",
+  "raw_bytes": 1642148,
+  "pdfinfo_exit": 0,
+  "pdfinfo": "Title:           Count of Monte Crypto: Accounting-based Defenses for Cross-Chain Bridges\nKeywords:        \nAuthor:          Enze Liu; Elisa Luo; Jian Chen Yan; Katherine Izhikevich; Stewart Grant; Deian Stefan; Geoffrey M Voelker; Stefan Savage\nCreator:         arXiv GenPDF (tex2pdf:a6404ea)\nProducer:        pikepdf 8.15.1\nCreationDate:    Tue Apr 21 07:08:59 2026 IST\nModDate:         Tue Apr 21 07:08:59 2026 IST\nCustom Metadata: yes\nMetadata Stream: yes\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           18\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       1642148 bytes\nOptimized:       no\nPDF version:     1.7\n",
+  "pdftotext_exit": 0,
+  "text_capture": "captures/arxiv-2410.01107.pdf.txt",
+  "text_sha256": "bc80d489992e3a6913e49b440195a7cdbbdc6706d08c74828db4a542534b44ba",
+  "text_chars": 133234,
+  "pdf_magic": "%PDF-",
+  "pdf_trailer_present": true
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 16,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The hook contract is specified when creating a new pool in the `PoolManager.initialize` function.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "url": "https://github.com/AtriumAcademy/UHI-Hook-Data/blob/main/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 230,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/Position.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "// SPDX-License-Identifier: BUSL-1.1",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "Credits accumulated fees to a user's position",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

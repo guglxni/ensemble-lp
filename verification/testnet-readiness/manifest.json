@@ -1,0 +1,26 @@
+{
+  "source_report": "../HOOK-7-TESTNET-READINESS.md",
+  "source_report_sha256": "22cfb4d6d1830b0f4a7939bbdabffad391f60c619cd8f0def215e9715622ae3d",
+  "preserved_from_temporary_scratch": true,
+  "external_actions": "read-only HTTP/RPC only; no transactions, credentials, faucet claims or wallet operations",
+  "files": {
+    "uniswap-v4-deployments.txt": "2fc566fefe6a378cea1c3ee7d6204d6db809efb2a0898e926e24f375f168b7d0",
+    "uniswap-contract-addresses.txt": "c3f09445c8a49fb9caa3327330f11b9201dc925402bc29dd519d684b230ecd77",
+    "network-information-current.txt": "cab7d2ecad7c469e0886cbf71380e5caef7b6fc855dc090fc1265c69ba46f753",
+    "evm-equivalence-current.txt": "1c2eb08831f4f967725474d81a2ab04fe27d4ba329dabe792986e27d990d2977",
+    "faucets-current.txt": "8e4f0bf656e9b6f0e9ea770c7bdb2e7c58065d426aef1691f7d1039df3ac635e",
+    "hook-deployment.txt": "97d00922b9a69bdf056a58e31de38161114f8749c642ceeee8a40ceb8e2e0421",
+    "faucet-browser-capture.json": "9792e090ba00747600bc609cd12eaaf61931aaf304e18b28d324669b1310d28e",
+    "superchain-browser.txt": "70573db1e73d42ceb670a9a81b912104be55dcf4cb0481d50b48b183e1d16e0d",
+    "circle-browser.txt": "3115ed63446d8e02435e887e3a1093bd5dfc8baac859491087591c00eb0b86f7",
+    "quicknode-browser.txt": "4dd5cff40faa1ee191ebc44e105e9bec56b0bbcf9ac0fde9f608b31e7b95b879",
+    "thirdweb-browser.txt": "8bd9837d6a6a8016b1b40410ae3eefcf8821cbf7017b2c28374322ef94db91ce",
+    "optimism-faucets.txt": "8d4cc9bab1a72c5dd3527b93a2d1be6d246a96b260fc0ff2f5af9247cc793560",
+    "circle-usdc-addresses.txt": "993ced64d29c9374d4494fdedfafa70bf9237d1d7d6be995ad18ed7de3009203",
+    "deploy-contract-guide.txt": "63d7da05ed6ad4faf1ae2c17811f08bbcf6343e2f73345e0de631c994fd08283",
+    "block-explorers.txt": "3288974e4b3f50ba72f8025b53eec30e549d9fe442f60426f25d208705eb580d",
+    "rpc-readonly-capture.json": "ce4b4dfee0cf49a999593bb1e9de1b6e7c4bfa1a3142180a46b43e483dea6c43",
+    "ledger.json": "d2770d138128c55bfd07f1f800d217566f0639a978752bc0531d1b1c18dbb470",
+    "unichain-sepolia-deployments.json": "1ce994239298b75a8614d989d996e0e41d4b3c4ebef37e0d8bf97ca524b0d382"
+  }
+}

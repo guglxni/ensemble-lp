@@ -1,0 +1,16 @@
+{
+  "url": "https://github.com/Hijanhv/lambda-protocol",
+  "final_url": "https://github.com/Hijanhv/lambda-protocol",
+  "http_status": "404",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:29:17.157817+00:00",
+  "raw_capture": "captures/github-com-hijanhv-lambda-protocol.raw",
+  "raw_sha256": "be743c7c1c441ffb7a312e25ea14fa4fc27330ac9703e8578d35428ad79d39b1",
+  "raw_bytes": 223930,
+  "text_capture": "captures/github-com-hijanhv-lambda-protocol.txt",
+  "text_sha256": "93dc1e455d85d725256edd58bb5c53dbaf07db46e71c931f28dfd80e5a7df492",
+  "text_chars": 2183,
+  "title": "Page not found \u00b7 GitHub \u00b7 GitHub",
+  "curl_stderr": "",
+  "parse_error": null
+}

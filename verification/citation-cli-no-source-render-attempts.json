@@ -1,0 +1,370 @@
+{
+  "scope": "Current document-bound public helper CLI checks; structure/source identities/projection, not semantic source verification or product validation.",
+  "master_count": 323,
+  "count": 34,
+  "passed_count": 32,
+  "failed_count": 2,
+  "legacy_duplicate_warning_records": [
+    {
+      "stream": "reuse-toolchain",
+      "duplicate_id": 77,
+      "known_child_urls": [
+        "https://docs.chain.link/data-feeds/using-data-feeds",
+        "https://github.com/KaushalGoud/curator-vault/tree/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c"
+      ],
+      "reported_url": "https://docs.chain.link/data-feeds/using-data-feeds",
+      "status": "legacy_ambiguity_retained_and_disclosed_in_source_map"
+    }
+  ],
+  "negative_control_from_current_harness": {
+    "removed_quote_rejected": true,
+    "unchanged_control_matches": true,
+    "using_evidence_render": true
+  },
+  "harness_path": "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/ensemblelp-citation-workspace-v2.py",
+  "harness_sha256": "30a826179337e5d415ac3d6ddb6dfc730ad305ba5ea37ff118136c9955854662",
+  "documents": [
+    {
+      "document": "README.md",
+      "document_sha256": "1c294d3bbe091a5d6c09359c49500c0f0a2d6f83cf75ee986f1ca8cbe5fd3a33",
+      "scoped_ledger": "verification/ledgers/master/master__README.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 86 prose sentence(s), 7 with declared provenance (8%) \u2014 7 cited, 0 marked [unverified] (a sentence may be both); 12 distinct source(s) cited, 12 in ledger (7 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "PRD.md",
+      "document_sha256": "7dbca84c16a803588b2afd6c872b649ce04a0b224a8ff500fd51dee808db400c",
+      "scoped_ledger": "verification/ledgers/master/master__PRD.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 144 prose sentence(s), 16 with declared provenance (11%) \u2014 16 cited, 0 marked [unverified] (a sentence may be both); 22 distinct source(s) cited, 22 in ledger (10 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "PROPOSAL.md",
+      "document_sha256": "2b69eb3b0707842d49ff2ebde2a7c3823f03d4c0d42dffc64d342fa41efcaf3e",
+      "scoped_ledger": "verification/ledgers/master/master__PROPOSAL.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 115 prose sentence(s), 23 with declared provenance (20%) \u2014 23 cited, 0 marked [unverified] (a sentence may be both); 55 distinct source(s) cited, 55 in ledger (30 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "ARCHITECTURE.md",
+      "document_sha256": "a648de8f809c107038c7ce2cc27e42cab946e01ba124517083a5576f0da3a414",
+      "scoped_ledger": "verification/ledgers/master/master__ARCHITECTURE.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 124 prose sentence(s), 11 with declared provenance (9%) \u2014 11 cited, 0 marked [unverified] (a sentence may be both); 16 distinct source(s) cited, 16 in ledger (10 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "MATH.md",
+      "document_sha256": "7a20dfb6c08c7a6af7e4d6d799eedc7fe0f9f0401be480b61d8b97f4caec468f",
+      "scoped_ledger": "verification/ledgers/master/master__MATH.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 248 prose sentence(s), 11 with declared provenance (4%) \u2014 11 cited, 0 marked [unverified] (a sentence may be both); 20 distinct source(s) cited, 20 in ledger (20 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "REQUIREMENTS.md",
+      "document_sha256": "f0fe510ca6e7014d9a132405dc5259be9c8c76c9139695388b7d712ceb0250ac",
+      "scoped_ledger": "verification/ledgers/master/master__REQUIREMENTS.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 22 prose sentence(s), 1 with declared provenance (5%) \u2014 1 cited, 0 marked [unverified] (a sentence may be both); 19 distinct source(s) cited, 19 in ledger (10 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "TESTING.md",
+      "document_sha256": "1650fee126aa2e59df3790bdaa24fc3ffc7bebffcf98f177ed86a5884e55badd",
+      "scoped_ledger": "verification/ledgers/master/master__TESTING.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 166 prose sentence(s), 6 with declared provenance (4%) \u2014 6 cited, 0 marked [unverified] (a sentence may be both); 8 distinct source(s) cited, 8 in ledger (3 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "PLAN.md",
+      "document_sha256": "f1ab4f80c2dad2758542b48313d45597fd4dd8cf55c91b622cdb42d17501ff81",
+      "scoped_ledger": "verification/ledgers/master/master__PLAN.json",
+      "namespace": "master",
+      "verify_exit": null,
+      "verify_stdout": "",
+      "harness_error": "CalledProcessError(1, ['/Users/aaryanguglani/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3', '/Volumes/MacExt/Backups/dotfiles/hermes/skills/research/grounded-citations/scripts/sources.py', '--ledger', '/Users/aaryanguglani/Projects/ensemble-lp/verification/ledgers/master/master__PLAN.json', 'render', '--style', 'evidence', '--cited-in', '/Users/aaryanguglani/Projects/ensemble-lp/PLAN.md'])",
+      "rendered_evidence_exact": false,
+      "passes": false
+    },
+    {
+      "document": "DESIGN.md",
+      "document_sha256": "8a14f9ec126664a7b39633867eea50ad86ca72ec691a397f1fa25cf2e736677a",
+      "scoped_ledger": "verification/ledgers/master/master__DESIGN.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 92 prose sentence(s), 4 with declared provenance (4%) \u2014 4 cited, 0 marked [unverified] (a sentence may be both); 6 distinct source(s) cited, 6 in ledger (5 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "SECURITY.md",
+      "document_sha256": "df2106e70f97da0123ab836b4d82cd1f79beae4c4719238ec3afdb04e0442909",
+      "scoped_ledger": "verification/ledgers/master/master__SECURITY.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 123 prose sentence(s), 7 with declared provenance (6%) \u2014 7 cited, 0 marked [unverified] (a sentence may be both); 11 distinct source(s) cited, 11 in ledger (8 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "CONTRIBUTING.md",
+      "document_sha256": "cfc21c1b75ef2f6057dd2cf35c59169d664f54c595749d10a0c183920e9ded84",
+      "scoped_ledger": "verification/ledgers/master/master__CONTRIBUTING.json",
+      "namespace": "master",
+      "verify_exit": null,
+      "verify_stdout": "",
+      "harness_error": "CalledProcessError(1, ['/Users/aaryanguglani/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3', '/Volumes/MacExt/Backups/dotfiles/hermes/skills/research/grounded-citations/scripts/sources.py', '--ledger', '/Users/aaryanguglani/Projects/ensemble-lp/verification/ledgers/master/master__CONTRIBUTING.json', 'render', '--style', 'evidence', '--cited-in', '/Users/aaryanguglani/Projects/ensemble-lp/CONTRIBUTING.md'])",
+      "rendered_evidence_exact": false,
+      "passes": false
+    },
+    {
+      "document": "docs/ALLOCATION.md",
+      "document_sha256": "3c74729f13b61d521bdbb029c7098537825d64f157e45b7af9bf32487fc2f72b",
+      "scoped_ledger": "verification/ledgers/master/master__docs__ALLOCATION.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 114 prose sentence(s), 1 with declared provenance (1%) \u2014 1 cited, 0 marked [unverified] (a sentence may be both); 1 distinct source(s) cited, 1 in ledger (1 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/API-INTEGRATIONS.md",
+      "document_sha256": "e86a0c6e7b1d37842ac6667c1d0a693bf334f71a042f59bb0e16b24bb09d8bc3",
+      "scoped_ledger": "verification/ledgers/master/master__docs__API-INTEGRATIONS.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 135 prose sentence(s), 14 with declared provenance (10%) \u2014 14 cited, 0 marked [unverified] (a sentence may be both); 14 distinct source(s) cited, 14 in ledger (6 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/CONTRACTS.md",
+      "document_sha256": "d7cee747fc93f0e02e8ed04847433d48c96242e4a15e8c9ffe0e011b4a992ab8",
+      "scoped_ledger": "verification/ledgers/master/master__docs__CONTRACTS.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 193 prose sentence(s), 5 with declared provenance (3%) \u2014 5 cited, 0 marked [unverified] (a sentence may be both); 6 distinct source(s) cited, 6 in ledger (3 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/DECISIONS.md",
+      "document_sha256": "c73ce4bd93d3de02d4f0e335ff23099cb764058f7cdae0d533f35becd5a8423b",
+      "scoped_ledger": "verification/ledgers/master/master__docs__DECISIONS.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 88 prose sentence(s), 5 with declared provenance (6%) \u2014 5 cited, 0 marked [unverified] (a sentence may be both); 9 distinct source(s) cited, 9 in ledger (2 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/DEMO.md",
+      "document_sha256": "aea7054a93190c6a142d7675a61a062a7e1c888fd77111f39373a483fc659fe6",
+      "scoped_ledger": "verification/ledgers/master/master__docs__DEMO.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 62 prose sentence(s), 0 with declared provenance (0%) \u2014 0 cited, 0 marked [unverified] (a sentence may be both); 2 distinct source(s) cited, 2 in ledger (0 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/DEPENDENCIES.md",
+      "document_sha256": "493ccc1e092716d91a1b9673e88cd59d2d9e62aca327977e8820e3f3d66d3b22",
+      "scoped_ledger": "verification/ledgers/master/master__docs__DEPENDENCIES.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 54 prose sentence(s), 2 with declared provenance (4%) \u2014 2 cited, 0 marked [unverified] (a sentence may be both); 8 distinct source(s) cited, 8 in ledger (0 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/ENTRY-GATE.md",
+      "document_sha256": "0566d6727694a80dc5477adaf3e8ac569df0efa4d73a84426c254acaff3dd548",
+      "scoped_ledger": "verification/ledgers/master/master__docs__ENTRY-GATE.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 37 prose sentence(s), 3 with declared provenance (8%) \u2014 3 cited, 0 marked [unverified] (a sentence may be both); 4 distinct source(s) cited, 4 in ledger (1 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/EVALUATION.md",
+      "document_sha256": "a0bf2a8883de12f3cc2a27a8040734d28c7758751ec07d5ba8cd76badc123d86",
+      "scoped_ledger": "verification/ledgers/master/master__docs__EVALUATION.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 94 prose sentence(s), 2 with declared provenance (2%) \u2014 2 cited, 0 marked [unverified] (a sentence may be both); 2 distinct source(s) cited, 2 in ledger (0 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/EVIDENCE.md",
+      "document_sha256": "56dadd2d3fda360d18dd1a52fc2a3cf9655a48e52fa4cc3f410f6ab79166787c",
+      "scoped_ledger": "verification/ledgers/master/master__docs__EVIDENCE.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 47 prose sentence(s), 1 with declared provenance (2%) \u2014 1 cited, 0 marked [unverified] (a sentence may be both); 2 distinct source(s) cited, 2 in ledger (1 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/FIXTURES.md",
+      "document_sha256": "12cac94df13d4518a7a4dba015a9cd0670060cd5a720780531cca125ab261017",
+      "scoped_ledger": "verification/ledgers/master/master__docs__FIXTURES.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 37 prose sentence(s), 2 with declared provenance (5%) \u2014 2 cited, 0 marked [unverified] (a sentence may be both); 1 distinct source(s) cited, 1 in ledger (1 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/INTEGRATIONS.md",
+      "document_sha256": "04405827ae9989e0a6c9cafbd67d42cf37fd1e3f1a74b6d5f161a46eaf152cf3",
+      "scoped_ledger": "verification/ledgers/master/master__docs__INTEGRATIONS.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 40 prose sentence(s), 4 with declared provenance (10%) \u2014 4 cited, 0 marked [unverified] (a sentence may be both); 44 distinct source(s) cited, 44 in ledger (16 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/REPO-INTEGRATIONS.md",
+      "document_sha256": "daf0e7bccfaa620331d4d2d566bde74fc0402381c0cb5b74fed68ca9335e09f3",
+      "scoped_ledger": "verification/ledgers/master/master__docs__REPO-INTEGRATIONS.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 130 prose sentence(s), 22 with declared provenance (17%) \u2014 22 cited, 0 marked [unverified] (a sentence may be both); 91 distinct source(s) cited, 91 in ledger (14 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "docs/SUBMISSION-FORM.md",
+      "document_sha256": "a4c3212a180a7384b6d503ac674249c4f2dd17727c7545370e59d89cb4f8c744",
+      "scoped_ledger": "verification/ledgers/master/master__docs__SUBMISSION-FORM.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 24 prose sentence(s), 3 with declared provenance (12%) \u2014 3 cited, 0 marked [unverified] (a sentence may be both); 4 distinct source(s) cited, 4 in ledger (1 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "research/PAPERS.md",
+      "document_sha256": "7c466a92f624e95162efcd746380653fb3810e2dc20cddde00c8f1755505eef1",
+      "scoped_ledger": "verification/ledgers/master/master__research__PAPERS.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 35 prose sentence(s), 7 with declared provenance (20%) \u2014 7 cited, 0 marked [unverified] (a sentence may be both); 19 distinct source(s) cited, 19 in ledger (17 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "research/README.md",
+      "document_sha256": "4894bfd7b2b8fda073af8ba9936ddfbe30c7a61f3228041e381d1e94edd07ccd",
+      "scoped_ledger": "verification/ledgers/master/master__research__README.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 31 prose sentence(s), 1 with declared provenance (3%) \u2014 1 cited, 0 marked [unverified] (a sentence may be both); 5 distinct source(s) cited, 5 in ledger (1 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "research/NOVELTY.md",
+      "document_sha256": "0cd4a165dcd40ea6b06c4dbf864798a6d6a3f223f55e52729c14cbbfa221e2a4",
+      "scoped_ledger": "verification/ledgers/master/master__research__NOVELTY.json",
+      "namespace": "master",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 48 prose sentence(s), 1 with declared provenance (2%) \u2014 1 cited, 0 marked [unverified] (a sentence may be both); 7 distinct source(s) cited, 7 in ledger (3 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "research/uniswap-stack/RESEARCH.md",
+      "document_sha256": "466c3f72a123655c143a5eaa46d592d8da3ab1685021bd2667fdcf438e1ad8f4",
+      "scoped_ledger": "verification/ledgers/child/child__research__uniswap-stack__RESEARCH.json",
+      "namespace": "child",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 128 prose sentence(s), 23 with declared provenance (18%) \u2014 23 cited, 0 marked [unverified] (a sentence may be both); 36 distinct source(s) cited, 36 in ledger (36 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "research/uhi-sponsors/RESEARCH.md",
+      "document_sha256": "fc27df4fcd0dbda437f7cee76c5dc4235b18983608fea45032d8576be106c7a9",
+      "scoped_ledger": "verification/ledgers/child/child__research__uhi-sponsors__RESEARCH.json",
+      "namespace": "child",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 48 prose sentence(s), 48 with declared provenance (100%) \u2014 34 cited, 14 marked [unverified] (a sentence may be both); 48 distinct source(s) cited, 48 in ledger (2 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "research/ethglobal-winners/RESEARCH.md",
+      "document_sha256": "10f41bd0c3e646d2fb4ea05dd943f2ebfbc915a49606d8a6998e583a34b0f4db",
+      "scoped_ledger": "verification/ledgers/child/child__research__ethglobal-winners__RESEARCH.json",
+      "namespace": "child",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 123 prose sentence(s), 121 with declared provenance (98%) \u2014 121 cited, 0 marked [unverified] (a sentence may be both); 87 distinct source(s) cited, 87 in ledger (0 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "research/research-tradfi/RESEARCH.md",
+      "document_sha256": "1029d7a79a51bd8a85b3520937281525d537e33a4108d35c6af2d3e92bfdd1bb",
+      "scoped_ledger": "verification/ledgers/child/child__research__research-tradfi__RESEARCH.json",
+      "namespace": "child",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 89 prose sentence(s), 45 with declared provenance (51%) \u2014 45 cited, 0 marked [unverified] (a sentence may be both); 20 distinct source(s) cited, 20 in ledger (20 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "research/competitor-security/RESEARCH.md",
+      "document_sha256": "a88a09c4c8c2ce0110da3c3da9d3898df0725606233ec04fddf6b5ad12920f77",
+      "scoped_ledger": "verification/ledgers/child/child__research__competitor-security__RESEARCH.json",
+      "namespace": "child",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 67 prose sentence(s), 12 with declared provenance (18%) \u2014 10 cited, 2 marked [unverified] (a sentence may be both); 16 distinct source(s) cited, 16 in ledger (16 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "research/reuse-toolchain/RESEARCH.md",
+      "document_sha256": "4f9ce02f676ed4c361b5f9852bade30c46e15d56797e36500ab5a9923d86e497",
+      "scoped_ledger": "verification/ledgers/child/child__research__reuse-toolchain__RESEARCH.json",
+      "namespace": "child",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 41 prose sentence(s), 2 with declared provenance (5%) \u2014 1 cited, 1 marked [unverified] (a sentence may be both); 76 distinct source(s) cited, 76 in ledger (0 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    },
+    {
+      "document": "research/developer-api/RESEARCH.md",
+      "document_sha256": "16b5a3fde1442a47f9eed40bba57567c82fa9b64add29d86171db60dbdba2630",
+      "scoped_ledger": "verification/ledgers/child/child__research__developer-api__RESEARCH.json",
+      "namespace": "child",
+      "verify_exit": 0,
+      "verify_stdout": "info: stats: 70 prose sentence(s), 31 with declared provenance (44%) \u2014 27 cited, 4 marked [unverified] (a sentence may be both); 44 distinct source(s) cited, 44 in ledger (0 with evidence quotes)\ncitations OK\n",
+      "rendered_evidence_exact": true,
+      "passes": true
+    }
+  ]
+}

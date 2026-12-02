@@ -1,0 +1,16 @@
+{
+  "url": "https://ethereum.org/developers/docs/networks/",
+  "final_url": "https://ethereum.org/developers/docs/networks/",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:30:57.656423+00:00",
+  "raw_capture": "captures/ethereum-org-developers-docs-networks.raw",
+  "raw_sha256": "835711ee4021bcac282813c361cb45cf980ef0112c4e4bfc28d4f9157e38c6b8",
+  "raw_bytes": 444383,
+  "text_capture": "captures/ethereum-org-developers-docs-networks.txt",
+  "text_sha256": "33ec1be6f03c32f4a49e99732835634f53b0b1045ed88c39781b732fdfe3e9f0",
+  "text_chars": 13590,
+  "title": "Networks | ethereum.org",
+  "curl_stderr": "",
+  "parse_error": null
+}

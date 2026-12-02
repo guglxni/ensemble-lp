@@ -1,0 +1,16 @@
+{
+  "url": "https://arxiv.org/abs/2609.12197",
+  "final_url": "https://arxiv.org/abs/2609.12197",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:34:33.165418+00:00",
+  "raw_capture": "captures/arxiv-org-abs-2609-12197.raw",
+  "raw_sha256": "b4495dfda6d311f885e40f34d14d5a1e226ebaa85dd387521fb5fb0682027573",
+  "raw_bytes": 39667,
+  "text_capture": "captures/arxiv-org-abs-2609-12197.txt",
+  "text_sha256": "2a19dbf59db170ff472c367d35fed0f587497c9754a47341765473552590c4e0",
+  "text_chars": 1315,
+  "title": "[2609.12197] Opening the Strategic Pandora Box: Conditional Transaction Mechanisms",
+  "curl_stderr": "",
+  "parse_error": null
+}

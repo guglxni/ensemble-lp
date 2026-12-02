@@ -1,0 +1,16 @@
+{
+  "url": "https://arxiv.org/abs/2609.20010",
+  "final_url": "https://arxiv.org/abs/2609.20010",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:34:32.560773+00:00",
+  "raw_capture": "captures/arxiv-org-abs-2609-20010.raw",
+  "raw_sha256": "52965ba5d8af1388c1cb563a26882d2056bf54ba47a584626d03f0837399f421",
+  "raw_bytes": 43884,
+  "text_capture": "captures/arxiv-org-abs-2609-20010.txt",
+  "text_sha256": "ce4f90d6433a614bacc2b1d6210bc8e6fb9bfefc0d735930b74e06a687e10e5c",
+  "text_chars": 1465,
+  "title": "[2609.20010] XIR: A Framework for Interoperability across Cross-Chain Protocols Based on a Verifiable Intermediate Representation",
+  "curl_stderr": "",
+  "parse_error": null
+}

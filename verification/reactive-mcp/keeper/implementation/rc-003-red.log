@@ -1,0 +1,8 @@
+Compiler run failed:
+Error (9582): Member "setCallback" not found or not visible after argument-dependent lookup in contract EnsembleEpochReactive.
+  --> test/reactive/EnsembleEpochReactive.t.sol:83:9:
+   |
+83 |         keeper.setCallback(recipient);
+   |         ^^^^^^^^^^^^^^^^^^
+
+Error: Compilation failed

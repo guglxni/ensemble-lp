@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "adapter_fixed_hook_target": true,
+    "adapter_two_protocol_writes_only": true,
+    "adapter_two_sided_auth_order": true,
+    "callback_selector": true,
+    "exact_pragma": true,
+    "no_delegatecall": true,
+    "no_legacy_rvm": true,
+    "no_secret_material": true,
+    "rc_canonical_cron_subscription": true,
+    "rc_only_system_react": true
+  },
+  "files": [
+    {
+      "path": "protocol/src/reactive/EnsembleEpochReactive.sol",
+      "sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd"
+    },
+    {
+      "path": "protocol/src/reactive/EnsembleReactiveAdapter.sol",
+      "sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab"
+    },
+    {
+      "path": "protocol/src/reactive/interfaces/IEnsembleEpochKeeperHook.sol",
+      "sha256": "01bd38343e951f23bc770cbb3368c972ed97613402d2a8b47c65a53b2bd0f085"
+    },
+    {
+      "path": "protocol/src/reactive/interfaces/IOmniReactiveMinimal.sol",
+      "sha256": "17a003165fa1c0e02a7f4a554715fba98cfbebd4d98978f35bc972ceb56914ed"
+    },
+    {
+      "path": "protocol/src/reactive/types/ReactiveKeeperTypes.sol",
+      "sha256": "362ebc68b6d8169b92529a6a34c9297f37545b6e690b790318a811b73dac64a6"
+    }
+  ],
+  "passed": true,
+  "selector": "0xeecbeb07"
+}

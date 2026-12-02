@@ -1,0 +1,247 @@
+{
+  "baseFeePerGasWei": 100000000000,
+  "blockHash": "0x9cde0a53a92f5f687e3ab2cbd6f330e5c404571a11d9bd6772ab86af24a66c22",
+  "blockTimestampUnix": 1796203055,
+  "blockTimestampUtc": "2026-12-02T09:17:35Z",
+  "callCount": 28,
+  "capturedThrough": "2026-12-02T09:18:04.292607+00:00",
+  "chainId": 5318007,
+  "chainIdHex": "0x512577",
+  "clientVersion": "erpc/0.5.0/linux-amd64/go1.26.5",
+  "contracts": {
+    "CronEmitter": {
+      "address": "0x0000000000000000000000000000000000fffFfF",
+      "blockTag": "0x94fc54",
+      "nonempty": true,
+      "runtimeBytes": 22151,
+      "runtimeSha256": "8b755716bee572efff431aaa729c75da94ac4aa8bc4a1bef0ceb247794638704"
+    },
+    "ReactiveSystemContract": {
+      "address": "0x8888888888888888888888888888888888888888",
+      "blockTag": "0x94fc54",
+      "nonempty": true,
+      "runtimeBytes": 239,
+      "runtimeSha256": "c345f97abac5c88b4dc0ee59ba61763839236e8eb049fca93c0aabe04e6c71ab"
+    }
+  },
+  "feeHistory": {
+    "baseFeePerBlobGas": [
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "baseFeePerGas": [
+      "0x174876e800",
+      "0x145f70b543",
+      "0x145f70b543",
+      "0x174876e800",
+      "0x174876e800",
+      "0x145f70b543",
+      "0x174876e800",
+      "0x145f70b543",
+      "0x174876e800",
+      "0x145f70b543",
+      "0x174876e800",
+      "0x174876e800",
+      "0x174876e800",
+      "0x174876e800",
+      "0x174876e800",
+      "0x174876e800",
+      "0x174876e800",
+      "0x174876e800",
+      "0x145f70b543",
+      "0x174876e800",
+      "0x145f70b543"
+    ],
+    "blobGasUsedRatio": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "gasUsedRatio": [
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.407e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.407e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05,
+      2.2715e-05
+    ],
+    "oldestBlock": "0x94fc41",
+    "reward": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  "feeHistoryError": null,
+  "finalizedBlock": 9763930,
+  "finalizedBlockHash": "0xd7532b171e7028821e42ff139d8171bf104dc52bf3763f2be0bb5d16dd5cefb2",
+  "finalizedError": null,
+  "gasLimit": 1000000000,
+  "gasPriceWei": 100000000000,
+  "gasUsed": 22715,
+  "lane": "reactive-lasna",
+  "latestMinusFinalized": -6,
+  "latestMinusSafe": -5,
+  "maxPriorityFeePerGasWei": 12000000000,
+  "observedBlock": 9763924,
+  "observedBlockHex": "0x94fc54",
+  "recentBlockIntervals": [
+    {
+      "fromBlock": 9763914,
+      "seconds": 1,
+      "toBlock": 9763915
+    },
+    {
+      "fromBlock": 9763915,
+      "seconds": 1,
+      "toBlock": 9763916
+    },
+    {
+      "fromBlock": 9763916,
+      "seconds": 1,
+      "toBlock": 9763917
+    },
+    {
+      "fromBlock": 9763917,
+      "seconds": 1,
+      "toBlock": 9763918
+    },
+    {
+      "fromBlock": 9763918,
+      "seconds": 1,
+      "toBlock": 9763919
+    },
+    {
+      "fromBlock": 9763919,
+      "seconds": 1,
+      "toBlock": 9763920
+    },
+    {
+      "fromBlock": 9763920,
+      "seconds": 1,
+      "toBlock": 9763921
+    },
+    {
+      "fromBlock": 9763921,
+      "seconds": 1,
+      "toBlock": 9763922
+    },
+    {
+      "fromBlock": 9763922,
+      "seconds": 1,
+      "toBlock": 9763923
+    },
+    {
+      "fromBlock": 9763923,
+      "seconds": 2,
+      "toBlock": 9763924
+    }
+  ],
+  "recentBlockSeconds": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+  ],
+  "roles": {
+    "curatorA": {
+      "address": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC",
+      "balanceLREACT": "0.000000000000000000",
+      "balanceWei": "0",
+      "blockTag": "0x94fc54",
+      "transactionCount": 0
+    },
+    "curatorB": {
+      "address": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F",
+      "balanceLREACT": "0.000000000000000000",
+      "balanceWei": "0",
+      "blockTag": "0x94fc54",
+      "transactionCount": 0
+    },
+    "deployer": {
+      "address": "0x503906a0743D146cb0202b7De09e1218bd05285d",
+      "balanceLREACT": "0.000000000000000000",
+      "balanceWei": "0",
+      "blockTag": "0x94fc54",
+      "transactionCount": 0
+    }
+  },
+  "rpcUrl": "https://lasna-rpc.rnk.dev/",
+  "safeBlock": 9763929,
+  "safeBlockHash": "0x55ac7026b4dd862717b2e83d57ed1cacb5d9b1651ac9f1fdf10821774c7bb6a7",
+  "safeError": null,
+  "schema": "ensemblelp.multilane.rpc-summary.v1"
+}

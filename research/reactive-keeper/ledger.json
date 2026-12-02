@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://dev.reactive.network/reactive-contracts",
+      "title": "Reactive Contracts",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Cron subscriptions bill on every tick whether or not your react() does anything.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Reactive Network replaces the first 160 bits of the payload with the address of the reactive contract that requested the callback, so the destination can authenticate the sender.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Either method causes the system contract to emit CallbackRequest, which the network picks up to submit the destination transaction.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://dev.reactive.network/callback-contracts",
+      "title": "Callback Contracts",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Together they establish that the call came through the network and originated from the contract you trust. Use both, always.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "A failed callback still costs you.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Getting callbackSender_ wrong is unrecoverable.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://dev.reactive.network/economy",
+      "title": "Economy & System Interactions",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Execution stops whenever debt is greater than zero, not merely when a contract is underfunded.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "The maximum gas limit for reactive transactions is 900,000 units.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Reactive Network enforces a minimum callback gas limit of 100,000 gas.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Validators write these records after delivery, so an empty array means no callback has been recorded yet rather than that one failed.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://dev.reactive.network/origins-and-destinations",
+      "title": "Origins & Destinations",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Mainnets and testnets must not be mixed: if the origin is a testnet, the destination must also be a testnet.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Ethereum Sepolia✅11155111 0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Unichain Sepolia✅1301 0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://dev.reactive.network/reactive-mcp",
+      "title": "Reactive MCP",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Generated code can be wrong. Read it before it goes on-chain, especially the parts that move funds.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "check_rc_source checks the result against common mistakes. Run it again after every change.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Reactive MCP never asks for private keys and never sends transactions.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://raw.githubusercontent.com/Reactive-Network/reactive-lib-omni/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/base/AbstractCallback.sol",
+      "title": "Omni AbstractCallback",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "if (callbackSender_ != _CALLBACK_SENDER) {",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "address public immutable _CALLBACK_SENDER;",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://raw.githubusercontent.com/Reactive-Network/reactive-lib-omni/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/base/AbstractReactive.sol",
+      "title": "Omni AbstractReactive",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "ISystemContract internal constant SYSTEM = ISystemContract(payable(0x8888888888888888888888888888888888888888));",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "uint256 internal constant REACTIVE_IGNORE = 0xa65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ad;",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://raw.githubusercontent.com/Reactive-Network/reactive-lib-omni/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/interfaces/IReactive.sol",
+      "title": "Omni IReactive",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "uint256 blockHash; uint256 txHash; uint256 logIndex;",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/deployments.md",
+      "title": "Uniswap v4 Deployments",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Integrators should **no longer assume that they are deployed to the same addresses across chains** and be extremely careful to confirm mappings below.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "### Sepolia: 11155111",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "### Unichain Sepolia: 1301",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "### Base Sepolia: 84532",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://developers.uniswap.org/deployments",
+      "title": "Uniswap Unified Deployments",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "All Uniswap smart contract deployment addresses, covering every protocol and network.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "PoolManager 26 networks",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Unichain SepoliaTestnet 0x00B036B58a818B1BC34d502D3fE730Db729e62AC",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://arxiv.org/abs/2410.02029",
+      "title": "XChainWatcher",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "It operates in three main phases: (1) decoding events and transactions from multiple blockchains, (2) building logic relations from the extracted data, and (3) evaluating these relations against a set of detection rules.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://arxiv.org/abs/2609.12197",
+      "title": "Conditional Transaction Mechanisms",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "A conditional transaction mechanism (CTM) decides which pending conditions to evaluate first because each evaluation delays the eventual write.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://arxiv.org/abs/2609.20010",
+      "title": "XIR",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "This representation binds an application message to an ordered record of authenticated cross-chain protocol deliveries, preserving message identity and verification history across protocol boundaries.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://arxiv.org/abs/2410.01107",
+      "title": "Count of Monte Crypto",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "We show that a simple invariant that balances cross-chain inflows and outflows is compatible with legitimate use, yet precisely identifies every known attack (and several likely attacks) in this data.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://x.com/AtriumAcademy/status/2037567254955802878",
+      "title": "Atrium UHI8 Reactive winners",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "UHI8 hookathon results are in!",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Congratulations to these devs for winning the @0xReactive prize",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://x.com/AtriumAcademy/status/2068004606781862237",
+      "title": "Atrium UHI9 Reactive winners",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "UHI9 hookathon results are in!",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Congratulations to these devs for winning the @0xReactive prize",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://blog.reactive.network/reactive-contracts-uniswap-hooks-the-first-wave-from-the-uhi9-hookathon",
+      "title": "Reactive UHI9 usage retrospective",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The judges did something more useful than count claims: they checked whether each project's reactive contract actually fired a callback on-chain.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Unistrata settles when the epoch closes.",
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}

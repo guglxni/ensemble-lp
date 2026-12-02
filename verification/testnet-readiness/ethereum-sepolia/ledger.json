@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/deployments",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "### Sepolia: 11155111\n\n| Contract                                                                                                     | Address                                                                                                                              |\n| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |\n| [PoolManager](https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol)                              | [`0xE03A1074c86CFeDd5C142C4F04F1a1536e203543`](https://sepolia.etherscan.io/address/0xE03A1074c86CFeDd5C142C4F04F1a1536e203543#code) |\n| [Universal Router](https://github.com/Uniswap/universal-router/blob/dev/contracts/UniversalRouter.sol)       | [`0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b`](https://sepolia.etherscan.io/address/0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b#code) |\n| [Universal Router 2.1.1](https://github.com/Uniswap/universal-router/blob/dev/contracts/UniversalRouter.sol) | [`0x7dfd4f31be6814d2906bde155c3e1b146eac1468`](https://sepolia.etherscan.io/address/0x7dfd4f31be6814d2906bde155c3e1b146eac1468#code) |\n| [Universal Router 2.1.2](https://github.com/Uniswap/universal-router/blob/dev/contracts/UniversalRouter.sol) | [`0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3`](https://sepolia.etherscan.io/address/0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3)      |\n| [PositionManager](https://github.com/Uniswap/v4-periphery/blob/main/src/PositionManager.sol)                 | [`0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4`](https://sepolia.etherscan.io/address/0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4#code) |\n| [StateView](https://github.com/Uniswap/v4-periphery/blob/main/src/lens/StateView.sol)                        | [`0xe1dd9c3fa50edb962e442f60dfbc432e24537e4c`](https://sepolia.etherscan.io/address/0xe1dd9c3fa50edb962e442f60dfbc432e24537e4c#code) |\n| [ReservesLens](https://github.com/Uniswap/v4-periphery/blob/main/src/lens/ReservesLens.sol)                  | [`0x0000001b173C3bbF3984D417d8614E3eed34865B`](https://sepolia.etherscan.io/address/0x0000001b173C3bbF3984D417d8614E3eed34865B#code) |\n| [Quoter](https://github.com/Uniswap/v4-periphery/blob/main/src/lens/V4Quoter.sol)                            | [`0x68aFa8b853cAa7a2D40B0F6AEE5C4DbC147C8244`](https://sepolia.etherscan.io/address/0x68aFa8b853cAa7a2D40B0F6AEE5C4DbC147C8244#code) |\n| [PoolSwapTest](https://github.com/Uniswap/v4-core/blob/main/src/test/PoolSwapTest.sol)                       | [`0x9b6b46e2c869aa39918db7f52f5557fe577b6eee`](https://sepolia.etherscan.io/address/0x9b6b46e2c869aa39918db7f52f5557fe577b6eee#code) |\n| [PoolModifyLiquidityTest](https://github.com/Uniswap/v4-core/blob/main/src/test/PoolModifyLiquidityTest.sol) | [`0x0c478023803a644c94c4ce1c1e7b9a087e411b0a`](https://sepolia.etherscan.io/address/0x0c478023803a644c94c4ce1c1e7b9a087e411b0a#code) |\n| [Permit2](https://github.com/Uniswap/permit2)                                                                | [`0x000000000022D473030F116dDEE9F6B43aC78BA3`](https://sepolia.etherscan.io/address/0x000000000022D473030F116dDEE9F6B43aC78BA3#code) |",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/hook-deployment",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Mine the address by finding a `salt` that produces a hook address with the desired `flags`, use the Foundry deterministic deployer when deploying via Foundry script. For most chains, CREATE2\\_DEPLOYER contract address is [0x4e59b44847b379578588920ca78fbf26c0b4956c](https://book.getfoundry.sh/guides/deterministic-deployments-using-create2#getting-started).",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Deploy the hook using CREATE2 with the `salt`, and compare the deployed address with the address mined:",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://getfoundry.sh/guides/deterministic-deployments-using-create2",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "At a script's broadcast depth, Forge routes `new Counter{salt: salt}(){:solidity}` through the deterministic deployer at [`0x4e59b44847b379578588920ca78fbf26c0b4956c`](https://github.com/Arachnid/deterministic-deployment-proxy) by default. The wallet sends a transaction to the factory, which executes CREATE2. The constructor's `msg.sender` is therefore the factory.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://ethereum.org/en/developers/docs/networks",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "**Sepolia is the recommended default testnet for application development**. The Sepolia network uses a permissioned validator set controlled by client & testing teams.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://ethereum.org/en/developers/docs/gas",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The price you pay per unit of gas is divided into two components: the `base fee` and the `priority fee` (tip).\n\nThe `base fee` is set by the protocol—you have to pay at least this amount for your transaction to be considered valid. The `priority fee` is a tip that you add to the base fee to make your transaction attractive to validators so that they choose it for inclusion in the next block.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "The amount by which the base fee is adjusted is proportional to how far the current block size is from the target. This is a linear calculation from -12.5% for an empty block, 0% at the target size, up to +12.5% for a block reaching the gas limit. The gas limit can fluctuate over time based on validator signalling, as well as via network upgrades. You can [view the changes in gas limit over time here](https://eth.blockscout.com/stats/averageGasLimit?interval=threeMonths).",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://ethereum.org/en/developers/docs/consensus-mechanisms/pos",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Whereas under proof-of-work, the timing of blocks is determined by the mining difficulty, in proof-of-stake, the tempo is fixed. Time in proof-of-stake Ethereum is divided into slots (12 seconds) and epochs (32 slots). One validator is randomly selected to be a block proposer in every slot. This validator is responsible for creating a new block and sending it out to other nodes on the network. Also in every slot, a committee of validators is randomly chosen, whose votes are used to determine the validity of the block being proposed. Dividing the validator set up into committees is important for keeping the network load manageable. Committees divide up the validator set so that every active validator attests in every epoch, but not in every slot.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "A transaction has \"finality\" in distributed networks when it is part of a block that can't change without a large amount of ETH getting burned. On proof-of-stake Ethereum, this is managed using \"checkpoint\" blocks. The first block in each epoch is a checkpoint. Validators vote for pairs of checkpoints that it considers to be valid. If a pair of checkpoints attracts votes representing at least two-thirds of the total staked ETH, the checkpoints are upgraded. The more recent of the two (target) becomes \"justified\". The earlier of the two is already justified because it was the \"target\" in the previous epoch. Now it is upgraded to \"finalized\". This process of upgrading the checkpoints is handled by **[Casper the Friendly Finality Gadget (Casper-FFG)](https://arxiv.org/pdf/1710.09437)**. Casper-FFG is a block finality tool for consensus. Once a block is finalized, it cannot be reverted or changed without a majority slashing of stakers, making it economically inviable.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/swapping/routing",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Here, we're using `V4_SWAP`, which tells the Universal Router that we want to perform a swap on a Uniswap v4 pool. The specific type of swap (exact input or exact output) will be determined by the V4Router actions we encode later. As we saw earlier, we encode this as a single byte, which is how the Universal Router expects to receive commands.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "```solidity\n// Encode V4Router actions\nbytes memory actions = abi.encodePacked(\n    uint8(Actions.SWAP_EXACT_IN_SINGLE),\n    uint8(Actions.SETTLE_ALL),\n    uint8(Actions.TAKE_ALL)\n);\n```\n\nThese actions define the sequence of operations that will be performed in our v4 swap:\n\n1. `SWAP_EXACT_IN_SINGLE`: This action specifies that we want to perform an exact input swap using a single pool.\n2. `SETTLE_ALL`: This action ensures all input tokens involved in the swap are properly paid. This is part of v4's settlement pattern for handling token transfers.\n3. `TAKE_ALL`: This final action collects all output tokens after the swap is complete.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://docs.etherscan.io/supported-chains",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "| Sepolia Testnet | 11155111 | Testnet | Free tier available |",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://docs.etherscan.io/contract-verification/verify-with-api",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Verifying a contract publishes its source code on the Etherscan-run explorer for that chain, so anyone can read it and confirm it matches the bytecode deployed on chain. You can verify from the explorer's [verify page](https://etherscan.io/verifyContract) in the browser, or programmatically through the API. This guide covers the API: submit the source, get a request ID, and poll for the result.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Standard JSON input is the more reliable choice, since the settings travel with the source instead of being restated by hand.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://dev.reactive.network/origins-and-destinations",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "| Ethereum Sepolia | ✅ | 11155111 |",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "| Chain | Origin / Destination | Chain ID | Callback Proxy | RPC\n| Base Sepolia | ✅ | 84532 |\n0x476F44b11F5C942c58f4c8E3d0300E5710743585 | Chainlist\n| Ethereum Sepolia | ✅ | 11155111 |\n0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4 | Chainlist\n| Reactive Lasna | ✅ | 5318007 |\n0x8888888888888888888888888888888888888888 |\nhttps://lasna-rpc.rnk.dev/",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://dev.reactive.network/callback-contracts",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "A callback contract lives on a destination chain and receives calls triggered by a reactive contract. When a reactive contract requests a callback, Reactive Network submits a transaction on the destination chain through a callback proxy, and that proxy calls your contract. From your contract’s side, nothing exotic happens: it’s an ordinary function call from an ordinary address. There’s no",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "callbackProxy_ is the callback proxy on the chosen chain, which becomes the contract’s service provider for payment.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://ethereum-sepolia-rpc.publicnode.com",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "\"chain_id_hex\": \"0xaa36a7\",\n  \"chain_id\": 11155111,\n  \"observed_block\": 12252941,\n  \"observed_block_hex\": \"0xbaf70d\",\n  \"block_hash\": \"0x86f472442dc0c6e20e1ae3da826d6d568e957b5a143091f6ff86ff00c043012e\",\n  \"block_timestamp_unix\": 1796163216,\n  \"block_timestamp_utc\": \"2026-12-01T22:13:36Z\",\n  \"gas_limit\": 199609569,\n  \"gas_used\": 24567210,\n  \"base_fee_per_gas_wei\": \"8\",\n  \"gas_price_wei\": \"10\",\n  \"gas_price_gwei\": \"0.00000001\",\n  \"max_priority_fee_per_gas_wei\": \"2\",\n  \"safe_block\": 12252907,\n  \"finalized_block\": 12252877,\n  \"latest_minus_finalized\": 64,",
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}

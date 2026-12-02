@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://atriumacademy.notion.site/atrium-academy-request-for-hooks",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 2,
+      "url": "https://blog.atrium.academy/uniswap-hook-incubator-2025-wrapped",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 3,
+      "url": "https://atrium.academy/sponsors",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 4,
+      "url": "https://raw.githubusercontent.com/AtriumAcademy/UHI-Hook-Data/main/hook_directory.csv",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/AtriumAcademy/UHI-Hook-Data/blob/main/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 6,
+      "url": "https://atriumacademy.notion.site/AlphaEngineHook-2735f0444abe81a78abde6a3f40efd99",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/Nilay27/AlphaEngineHook",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 8,
+      "url": "https://atriumacademy.notion.site/Liquidity-Oracle-1c65f0444abe81e9a257c19f2c076515",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/Suryansh-23/liquidity-oracle",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 10,
+      "url": "https://atriumacademy.notion.site/YOLO-Protocol-21f5f0444abe817eb7aac9e169b227ff",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/Hijanhv/lambda-protocol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 12,
+      "url": "https://x.com/AtriumAcademy/status/2068004764143751450",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 13,
+      "url": "https://x.com/AtriumAcademy/status/2068004606781862237",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/OoJae/hindsight-hook",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 15,
+      "url": "https://x.com/AtriumAcademy/status/2098139300336640148",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 16,
+      "url": "https://atriumacademy.notion.site/QUEUE-Uniswap-LPs-fill-queue-3d15f0444abe8188bc5beb03c7d7449a",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/Manuel-dev01/darwin",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/KaushalGoud/curator-vault",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/Manuel-dev01/darwin/blob/main/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/Suryansh-23/liquidity-oracle/blob/main/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 21,
+      "url": "https://github.com/OoJae/hindsight-hook/blob/main/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/Hijanhv/lambda-protocol/blob/main/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/Reactive-Network/reactive-smart-contract-demos",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 24,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 25,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/architecture",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 26,
+      "url": "https://developers.uniswap.org/docs/unichain",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 27,
+      "url": "https://dev.reactive.network/reactive-contracts",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 28,
+      "url": "https://dev.reactive.network/origins-and-destinations",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 29,
+      "url": "https://docs.chain.link/data-feeds",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 30,
+      "url": "https://docs.chain.link/data-feeds/price-feeds/addresses",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 31,
+      "url": "https://docs.chain.link/chainlink-automation/guides/compatible-contracts",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 32,
+      "url": "https://docs.chain.link/chainlink-functions",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 33,
+      "url": "https://docs.chain.link/cre/overview",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 34,
+      "url": "https://docs.chain.link/cre/supported-networks-ts",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 35,
+      "url": "https://coprocessor-docs.brevis.network",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 36,
+      "url": "https://docs.eigenlayer.xyz/developers/Concepts/avs-developer-guide",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 37,
+      "url": "https://cofhe-docs.fhenix.zone/cofhe/get-started/introduction/compatibility",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 38,
+      "url": "https://docs.across.to/guides/concepts/across-v4",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 39,
+      "url": "https://docs.across.to/chains-and-contracts",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 40,
+      "url": "https://developers.circle.com/stablecoins/cctp-getting-started",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 41,
+      "url": "https://developers.circle.com/cctp",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 42,
+      "url": "https://docs.inkonchain.com/faq",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 43,
+      "url": "https://docs.arbitrum.io/stylus/quickstart",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 44,
+      "url": "https://docs.arbitrum.io/notices/stylus-activation-pause-notice",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 45,
+      "url": "https://docs.flaunch.gg/for-builders/manager-types",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 46,
+      "url": "https://github.com/uniswapfoundation/v4-template",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 47,
+      "url": "https://github.com/Uniswap/v4-core",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 48,
+      "url": "https://github.com/Manuel-dev01/darwin/blob/main/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    }
+  ]
+}

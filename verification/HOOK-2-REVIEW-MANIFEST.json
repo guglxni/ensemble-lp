@@ -1,0 +1,37 @@
+{
+  "schema": "ensemblelp.hook2-review-manifest.v1",
+  "scope": "HOOK-2 two-curator epoch lifecycle, commit/reveal, cohort lock and observation origin",
+  "root_git": false,
+  "toolchain": {"forge": "1.5.0-stable", "solc": "0.8.26", "evm_version": "cancun"},
+  "coordinator_verification": {
+    "forge_fmt_check": "pass",
+    "forge_lint_owned_sources": "pass",
+    "forge_test": "53 passed; 0 failed; 0 skipped after repair 01",
+    "forge_build_sizes_force": "pass; 71 files; repaired controller builds below size limit",
+    "dependency_heads_and_clean_status": "pass",
+    "worker_path_warning": "one failed patch targeted nonexistent /Projects/Projects path; actual authorized files exist and match receipt hashes"
+  },
+  "files": [
+    {"path": "protocol/src/types/EnsembleTypes.sol", "sha256": "daddcdd87bf79890f2871303b31f8bb51c89036399eb4fc7988052e5012aad7d"},
+    {"path": "protocol/src/libraries/CommitReveal.sol", "sha256": "b1e57712e25165cd45ebf48311206a65e828f3e60206cc8ef2432edc85c210a2"},
+    {"path": "protocol/src/EnsembleEpochController.sol", "sha256": "77373492f5b454c2ae28b4e59eceb4737990fc7358d619b55b14b7e1911dcefa"},
+    {"path": "protocol/test/unit/EpochLifecycle.t.sol", "sha256": "fabf17b2294b01775f8691865f079618b39c87fe8b0ac0da0126440b1ca0f491"},
+    {"path": "protocol/src/libraries/ForecastValidation.sol", "sha256": "3b7f705f3ae4e66dd8e31ccf91b1a0951c88488e5d1d3af7c7f3ebff664992ce"},
+    {"path": "protocol/test/unit/ForecastValidation.t.sol", "sha256": "96e98d69274a5e9f2ec9e235409f51865e4bb778b9e61d245810edf13fc9fe94"},
+    {"path": "protocol/test/Toolchain.t.sol", "sha256": "bfbd0cb2fc15136ba607c72d9f27d1c5d1ad994f3ea1e648846edc3bcecf25bd"},
+    {"path": "protocol/foundry.toml", "sha256": "75f414b8f9fcde2d1a6dd917477c9cd462ccf7abb325ced83f324638e6f8ba39"},
+    {"path": "protocol/remappings.txt", "sha256": "f3e3cd37968dd4361dc707e5e26bb942476f278f5be6bdcc5dcfc5f05c798f46"},
+    {"path": "protocol/dependencies.lock.json", "sha256": "a86b86bc8faf08cb2860cc3a6f2c633deab3f47cebaa3967a91d6ecf247a935c"}
+  ],
+  "dependencies": {
+    "v4-core": "bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6",
+    "forge-std": "15b2df92a05d4d2f76a06653872fefb287e0e01c"
+  },
+  "intentional_boundaries": [
+    "fixed two-curator demo roster only; no C=8 implementation claim",
+    "router callback is an authorization boundary, not actual PoolManager integration",
+    "occupancy flushing, scoring, weight updates, allocation geometry and vault are later units",
+    "transaction hash and log index are offchain receipt fields because the EVM cannot read them",
+    "no deployment, transaction, publication or submission"
+  ]
+}

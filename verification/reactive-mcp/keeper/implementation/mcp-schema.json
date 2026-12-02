@@ -1,0 +1,834 @@
+reactive-mcp
+  Instructions: Reactive Contracts on Reactive Network (Omni). Before writing or changing a reactive or callback contract, call plan_rc, then get_rc_template; afterwards run check_rc_source. Answer platform questions from search_docs, not from memory. Never use Legacy APIs (vmOnly, service.subscribe, emit Callback). To debug a deployed contract, start with get_rc_health or trace_origin_event.
+
+  /**
+   * Reactive network registry and node health: chain id, system contract, cron emitter,
+   * origin/destination chains with callback proxies, node capabilities (archive, rpc modules), fee
+   * parameters, and whether the sequencer is ingesting origin events right now.
+   *
+   * @param network? Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)
+   */
+  function get_network_info(network?: "lasna" | "mainnet"): object;
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "network": {
+            "description": "Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)",
+            "type": "string",
+            "enum": [
+              "lasna",
+              "mainnet"
+            ]
+          }
+        }
+      }
+
+  /**
+   * What a reactive contract (RC) is subscribed to, and whether each subscription is active. Reads the
+   * live filter index (rnk_getFilters) and the Subscribe/Unsubscribe history. Pass the deployer address
+   * to detect subscriptions mistakenly made from the deployer EOA.
+   *
+   * @param rc Reactive contract address on the Reactive network
+   * @param deployer? Deployer EOA, to detect subscriptions made from it
+   * @param lookbackBlocks? Reactive blocks of Subscribe history to scan (default 200000)
+   * @param network? Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)
+   */
+  function list_subscriptions(rc: string, deployer?: string, lookbackBlocks?: number, network?: "lasna" | "mainnet"): object;
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "rc": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "Reactive contract address on the Reactive network"
+          },
+          "deployer": {
+            "description": "Deployer EOA, to detect subscriptions made from it",
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$"
+          },
+          "lookbackBlocks": {
+            "description": "Reactive blocks of Subscribe history to scan (default 200000)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2000000
+          },
+          "network": {
+            "description": "Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)",
+            "type": "string",
+            "enum": [
+              "lasna",
+              "mainnet"
+            ]
+          }
+        },
+        "required": [
+          "rc"
+        ]
+      }
+
+  /**
+   * Check subscribe() criteria before or after deploying: chain support and mainnet/testnet pairing,
+   * topic0 versus the event signature (uint vs uint256 mistakes), topics beyond the indexed parameters,
+   * zero topic used as a wildcard, origin contract code, recent matching events per day, and whether the
+   * exact filter is registered for the RC.
+   *
+   * @param chainId Origin chain id, or "any"
+   * @param contract Origin contract, or "any"
+   * @param eventSignature? e.g. "Transfer(address indexed from, address indexed to, uint256 value)"
+   * @param rc? Reactive contract expected to hold this subscription
+   * @param sampleBlocks? Origin blocks to sample for matching events (default 5000)
+   * @param network? Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)
+   */
+  function validate_subscription(chainId: unknown, contract: unknown, topic0?: unknown, topic1?: unknown, topic2?: unknown): object;
+  // optional (5): topic3, eventSignature, rc, sampleBlocks, network
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "chainId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "const": "any"
+              }
+            ],
+            "description": "Origin chain id, or \"any\""
+          },
+          "contract": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{40}$"
+              },
+              {
+                "type": "string",
+                "const": "any"
+              }
+            ],
+            "description": "Origin contract, or \"any\""
+          },
+          "topic0": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{1,64}$"
+              },
+              {
+                "type": "string",
+                "const": "any"
+              }
+            ]
+          },
+          "topic1": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{1,64}$"
+              },
+              {
+                "type": "string",
+                "const": "any"
+              }
+            ]
+          },
+          "topic2": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{1,64}$"
+              },
+              {
+                "type": "string",
+                "const": "any"
+              }
+            ]
+          },
+          "topic3": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{1,64}$"
+              },
+              {
+                "type": "string",
+                "const": "any"
+              }
+            ]
+          },
+          "eventSignature": {
+            "description": "e.g. \"Transfer(address indexed from, address indexed to, uint256 value)\"",
+            "type": "string",
+            "maxLength": 400
+          },
+          "rc": {
+            "description": "Reactive contract expected to hold this subscription",
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$"
+          },
+          "sampleBlocks": {
+            "description": "Origin blocks to sample for matching events (default 5000)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 50000
+          },
+          "network": {
+            "description": "Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)",
+            "type": "string",
+            "enum": [
+              "lasna",
+              "mainnet"
+            ]
+          }
+        },
+        "required": [
+          "chainId",
+          "contract"
+        ]
+      }
+
+  /**
+   * Can the reactive contract react and pay right now: debt, reserves and balance on the system
+   * contract, active subscriptions, recent Blacklist/Whitelist/PaymentFailure events and react() reverts
+   * with decoded errors.
+   *
+   * @param lookbackBlocks? Reactive blocks to scan for events (default 20000)
+   * @param network? Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)
+   */
+  function get_rc_health(rc: string, lookbackBlocks?: number, network?: "lasna" | "mainnet"): object;
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "rc": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$"
+          },
+          "lookbackBlocks": {
+            "description": "Reactive blocks to scan for events (default 20000)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 200000
+          },
+          "network": {
+            "description": "Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)",
+            "type": "string",
+            "enum": [
+              "lasna",
+              "mainnet"
+            ]
+          }
+        },
+        "required": [
+          "rc"
+        ]
+      }
+
+  /**
+   * Why did (or didn't) a reactive contract react to this origin-chain transaction? Follows origin
+   * receipt -> filter match -> sequencer -> reactive tx -> callback request -> delivery, and stops at
+   * the stage that broke, with evidence.
+   *
+   * @param txHash Origin-chain transaction hash
+   * @param rc? Reactive contract expected to react
+   * @param maxScanBlocks? Reactive blocks to scan after the origin block time (default 240)
+   * @param functionSignature? Destination callback function, e.g. "callback(address sender, uint256
+   *                           amount)"
+   * @param network? Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)
+   */
+  function trace_origin_event(originChainId: number, txHash: string, logIndex?: number, rc?: string, maxScanBlocks?: number): object;
+  // optional (2): functionSignature, network
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "originChainId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "txHash": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{64}$",
+            "description": "Origin-chain transaction hash"
+          },
+          "logIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "rc": {
+            "description": "Reactive contract expected to react",
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$"
+          },
+          "maxScanBlocks": {
+            "description": "Reactive blocks to scan after the origin block time (default 240)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 900
+          },
+          "functionSignature": {
+            "description": "Destination callback function, e.g. \"callback(address sender, uint256 amount)\"",
+            "type": "string",
+            "maxLength": 400
+          },
+          "network": {
+            "description": "Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)",
+            "type": "string",
+            "enum": [
+              "lasna",
+              "mainnet"
+            ]
+          }
+        },
+        "required": [
+          "originChainId",
+          "txHash"
+        ]
+      }
+
+  /**
+   * Explain a Reactive transaction (for example one seen on Reactscan): which origin log triggered it,
+   * whether react() reverted, which callbacks it requested, and what is known about their delivery.
+   *
+   * @param txHash Reactive transaction hash
+   * @param network? Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)
+   */
+  function trace_reactive_tx(txHash: string, functionSignature?: string, network?: "lasna" | "mainnet"): object;
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "txHash": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{64}$",
+            "description": "Reactive transaction hash"
+          },
+          "functionSignature": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "network": {
+            "description": "Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)",
+            "type": "string",
+            "enum": [
+              "lasna",
+              "mainnet"
+            ]
+          }
+        },
+        "required": [
+          "txHash"
+        ]
+      }
+
+  /**
+   * Static and destination-side checks of a callback request: first argument is an address slot, gas
+   * limit within bounds and above the proxy overhead, recipient has code, _CALLBACK_SENDER matches the
+   * RC, recipient not in debt. Input either a Reactive tx hash or a raw payload.
+   *
+   * @param network? Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)
+   */
+  function decode_callback(reactiveTxHash?: string, payload?: string, destinationChainId?: number, recipient?: string, gasLimit?: number): object;
+  // optional (3): rc, functionSignature, network
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "reactiveTxHash": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{64}$"
+          },
+          "payload": {
+            "type": "string",
+            "maxLength": 200000,
+            "pattern": "^0x[0-9a-fA-F]*$"
+          },
+          "destinationChainId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "recipient": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$"
+          },
+          "gasLimit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "rc": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$"
+          },
+          "functionSignature": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "network": {
+            "description": "Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)",
+            "type": "string",
+            "enum": [
+              "lasna",
+              "mainnet"
+            ]
+          }
+        }
+      }
+
+  /**
+   * Estimate REACT per reaction and per day (events and cron ticks) from live fee parameters, plus
+   * destination-chain callback costs. USD only when prices are passed.
+   *
+   * @param reactGas? Gas used by react() (default 60000)
+   * @param network? Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)
+   */
+  function estimate_cost(eventsPerDay?: number, reactGas?: number, cronTier?: "Cron1" | "Cron10" | "Cron100" | "Cron1000" | "Cron10000", callbacks?: Record<string, unknown>[], reactPriceUsd?: number): object;
+  // optional (1): network
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "eventsPerDay": {
+            "type": "number",
+            "minimum": 0
+          },
+          "reactGas": {
+            "description": "Gas used by react() (default 60000)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 900000
+          },
+          "cronTier": {
+            "type": "string",
+            "enum": [
+              "Cron1",
+              "Cron10",
+              "Cron100",
+              "Cron1000",
+              "Cron10000"
+            ]
+          },
+          "callbacks": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "chainId": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "perDay": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "gasLimit": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "gasUsed": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "chainId",
+                "perDay",
+                "gasLimit"
+              ]
+            }
+          },
+          "reactPriceUsd": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "network": {
+            "description": "Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)",
+            "type": "string",
+            "enum": [
+              "lasna",
+              "mainnet"
+            ]
+          }
+        }
+      }
+
+  /**
+   * Decode revert data or explain an error name/selector: InDebt, NotAuthorized, CallbackNotAuthorized,
+   * NotAContract, InsufficientGas, InvalidCallbackVersion, OnlyInjected, Error(string), Panic, and
+   * legacy revert strings. Offline.
+   *
+   * @param data? Revert data
+   * @param message? Revert string or err field
+   */
+  function explain_error(data?: string, selector?: string, name?: string, message?: string): object;
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "data": {
+            "description": "Revert data",
+            "type": "string",
+            "maxLength": 20000,
+            "pattern": "^0x[0-9a-fA-F]*$"
+          },
+          "selector": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{8}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "message": {
+            "description": "Revert string or err field",
+            "type": "string",
+            "maxLength": 400
+          }
+        }
+      }
+
+  /**
+   * Call before writing a Reactive Contract (RC) or its callback contract. Turns "react to event E on
+   * chain A (or on a cron schedule), then call function F on chain B" into exact values: the
+   * SYSTEM.subscribe(...) call with the canonical topic0, how each event parameter arrives in LogRecord
+   * (topic1..3 or abi.decode of data), the requestCallbackV_1_0 struct, the callback proxy for the
+   * destination, the guarded receiver function, deployment order and funding commands, and the pitfalls
+   * that apply. Omni API only. Offline.
+   *
+   * @param originChainId? Chain id where the event is emitted (0 = any chain)
+   * @param originContract? Contract that emits the event; "any" or omit for every contract
+   * @param eventSignature? Solidity event, ideally with indexed markers: "event Transfer(address indexed
+   *                        from, address indexed to, uint256 value)"
+   * @param topic1? Value to match in topic1 (an indexed parameter), or "any"
+   * @param topic2? Value to match in topic2, or "any"
+   * @param topic3? Value to match in topic3, or "any"
+   * @param cron? Cron trigger instead of an event
+   * @param everySeconds? Cron trigger by period; the nearest tier that fires at least this often is
+   *                      chosen
+   * @param destinationChainId? Chain where the callback runs; omit if the RC only reacts
+   * @param callbackFunction? Callback function on the destination, e.g. "onTransfer(address rc, address
+   *                          from, uint256 value)"; the first parameter must be address
+   * @param gasLimit? Callback gas limit (default 1000000)
+   * @param network? Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)
+   */
+  function plan_rc(originChainId?: number, originContract?: unknown, eventSignature?: string, topic1?: string, topic2?: string): object;
+  // optional (7): topic3, cron, everySeconds, destinationChainId, callbackFunction, ...
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "originChainId": {
+            "description": "Chain id where the event is emitted (0 = any chain)",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "originContract": {
+            "description": "Contract that emits the event; \"any\" or omit for every contract",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "any"
+              },
+              {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{40}$"
+              }
+            ]
+          },
+          "eventSignature": {
+            "description": "Solidity event, ideally with indexed markers: \"event Transfer(address indexed from, address indexed to, uint256 value)\"",
+            "type": "string",
+            "maxLength": 500
+          },
+          "topic1": {
+            "description": "Value to match in topic1 (an indexed parameter), or \"any\"",
+            "type": "string",
+            "pattern": "^(any|0x[0-9a-fA-F]{1,64}|\\d{1,78})$"
+          },
+          "topic2": {
+            "description": "Value to match in topic2, or \"any\"",
+            "type": "string",
+            "pattern": "^(any|0x[0-9a-fA-F]{1,64}|\\d{1,78})$"
+          },
+          "topic3": {
+            "description": "Value to match in topic3, or \"any\"",
+            "type": "string",
+            "pattern": "^(any|0x[0-9a-fA-F]{1,64}|\\d{1,78})$"
+          },
+          "cron": {
+            "description": "Cron trigger instead of an event",
+            "type": "string",
+            "enum": [
+              "Cron1",
+              "Cron10",
+              "Cron100",
+              "Cron1000",
+              "Cron10000"
+            ]
+          },
+          "everySeconds": {
+            "description": "Cron trigger by period; the nearest tier that fires at least this often is chosen",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000
+          },
+          "destinationChainId": {
+            "description": "Chain where the callback runs; omit if the RC only reacts",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "callbackFunction": {
+            "description": "Callback function on the destination, e.g. \"onTransfer(address rc, address from, uint256 value)\"; the first parameter must be address",
+            "type": "string",
+            "maxLength": 500
+          },
+          "gasLimit": {
+            "description": "Callback gas limit (default 1000000)",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "network": {
+            "description": "Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)",
+            "type": "string",
+            "enum": [
+              "lasna",
+              "mainnet"
+            ]
+          }
+        }
+      }
+
+  /**
+   * Call after writing or changing a Reactive Contract or callback contract, before deploying. Static
+   * check of Solidity source against the Reactive pitfalls: Legacy API (vmOnly, service.subscribe, emit
+   * Callback), react() without onlySystem, non-canonical topic0 or payload signatures, zero topic
+   * instead of REACTIVE_IGNORE, unsubscribe drift, callback first parameter not address, gas limit out
+   * of range, callback functions without onlyServiceProvider/onlyCallbackSender, cron cost. Offline;
+   * findings are "likely", not proof.
+   *
+   * @param source Solidity source of one or more contracts
+   * @param kind? Force the contract kind when the file holds a single contract (default auto)
+   */
+  function check_rc_source(source: string, kind?: "reactive" | "callback" | "auto"): object;
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 200000,
+            "description": "Solidity source of one or more contracts"
+          },
+          "kind": {
+            "description": "Force the contract kind when the file holds a single contract (default auto)",
+            "type": "string",
+            "enum": [
+              "reactive",
+              "callback",
+              "auto"
+            ]
+          }
+        },
+        "required": [
+          "source"
+        ]
+      }
+
+  /**
+   * Call after plan_rc, with the same arguments, to get compilable Omni contracts (reactive-lib-omni):
+   * the reactive contract (constructor subscription, react() with onlySystem, decode lines, callback
+   * request, owner-only setCallback, pause/resume) and the callback contract (AbstractCallback,
+   * onlyServiceProvider + onlyCallbackSender), plus foundry.toml, remappings, install and forge create
+   * commands. Without trigger arguments it returns the generic documentation shape. Offline.
+   *
+   * @param kind? Which contracts; default pair when a destination is given, else reactive
+   * @param reactiveName? Contract name, PascalCase (default MyReactive)
+   * @param callbackName? Contract name, PascalCase (default MyCallback)
+   * @param network? Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)
+   */
+  function get_rc_template(kind?: "reactive" | "callback" | "pair", reactiveName?: string, callbackName?: string, originChainId?: number, originContract?: unknown): object;
+  // optional (10): eventSignature, topic1, topic2, topic3, cron, ...
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "Which contracts; default pair when a destination is given, else reactive",
+            "type": "string",
+            "enum": [
+              "reactive",
+              "callback",
+              "pair"
+            ]
+          },
+          "reactiveName": {
+            "description": "Contract name, PascalCase (default MyReactive)",
+            "type": "string",
+            "maxLength": 64
+          },
+          "callbackName": {
+            "description": "Contract name, PascalCase (default MyCallback)",
+            "type": "string",
+            "maxLength": 64
+          },
+          "originChainId": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "originContract": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "any"
+              },
+              {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{40}$"
+              }
+            ]
+          },
+          "eventSignature": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "topic1": {
+            "type": "string",
+            "pattern": "^(any|0x[0-9a-fA-F]{1,64}|\\d{1,78})$"
+          },
+          "topic2": {
+            "type": "string",
+            "pattern": "^(any|0x[0-9a-fA-F]{1,64}|\\d{1,78})$"
+          },
+          "topic3": {
+            "type": "string",
+            "pattern": "^(any|0x[0-9a-fA-F]{1,64}|\\d{1,78})$"
+          },
+          "cron": {
+            "type": "string",
+            "enum": [
+              "Cron1",
+              "Cron10",
+              "Cron100",
+              "Cron1000",
+              "Cron10000"
+            ]
+          },
+          "everySeconds": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000
+          },
+          "destinationChainId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "callbackFunction": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "gasLimit": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "network": {
+            "description": "Reactive network; defaults to the server setting (lasna unless RNK_NETWORK=mainnet)",
+            "type": "string",
+            "enum": [
+              "lasna",
+              "mainnet"
+            ]
+          }
+        }
+      }
+
+  /**
+   * Search the current Reactive Network documentation (dev.reactive.network, Omni pages; bundled, so it
+   * works offline). Use it instead of answering Reactive questions from memory: subscriptions, react(),
+   * callbacks and proxies, economy (fees, reserves, debt, depositTo, coverDebt), cron, RNK RPC methods,
+   * networks and chain ids, debugging. Returns the best sections with URLs.
+   *
+   * @param query Words or identifiers to look for, e.g. "callback gas limit proxy overhead"
+   * @param limit? Sections to return (default 5)
+   */
+  function search_docs(query: string, limit?: number): object;
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Words or identifiers to look for, e.g. \"callback gas limit proxy overhead\""
+          },
+          "limit": {
+            "description": "Sections to return (default 5)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+
+  /**
+   * One page or section of the bundled Reactive documentation in full. Slugs: index, reactive-mcp,
+   * origins-and-destinations, reactive-contracts, callback-contracts, economy, reactive-mainnet,
+   * rnk-rpc-methods, debugging. Pass an anchor (from search_docs results or the page's section list) for
+   * one section and its subsections.
+   *
+   * @param slug Page slug or URL, e.g. "economy" or
+   *             "https://dev.reactive.network/economy#funding-callback-contracts"
+   * @param anchor? Section anchor, e.g. "funding-callback-contracts"
+   */
+  function get_doc(slug: string, anchor?: string): object;
+      {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Page slug or URL, e.g. \"economy\" or \"https://dev.reactive.network/economy#funding-callback-contracts\""
+          },
+          "anchor": {
+            "description": "Section anchor, e.g. \"funding-callback-contracts\"",
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "slug"
+        ]
+      }
+
+  Examples:
+    mcporter call 'https://mcp.rnk.dev/mcp.get_network_info(network: "lasna")'
+
+  Optional parameters hidden; run with --all-parameters to view all fields.
+
+  14 tools · 6585ms · HTTP https://mcp.rnk.dev/mcp
+

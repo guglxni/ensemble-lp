@@ -1,0 +1,16 @@
+{
+  "url": "https://dev.reactive.network/economy",
+  "final_url": "https://dev.reactive.network/economy",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:25:14.407666+00:00",
+  "raw_capture": "captures/dev-reactive-network-economy.html",
+  "raw_sha256": "d42f28e8f0b98dffa96b0f6a69205b6490bf247062e886ed21a9c70240db1dc7",
+  "raw_bytes": 279556,
+  "text_capture": "captures/dev-reactive-network-economy.txt",
+  "text_sha256": "35817a649acfc110baf979ba6cc00c3e823da4a2ecd30909818affd5d1b79cd3",
+  "text_chars": 13193,
+  "title": "Economy & System Interactions | Reactive Network",
+  "curl_stderr": "",
+  "parse_error": null
+}

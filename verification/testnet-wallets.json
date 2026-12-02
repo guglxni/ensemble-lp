@@ -1,0 +1,39 @@
+{
+  "scope": "TESTNET_ONLY_NO_MAINNET_VALUE",
+  "chains": [
+    1301,
+    84532,
+    11155111,
+    5318007
+  ],
+  "credentials": "Encrypted Foundry JSON keystores; unique random passwords verified in macOS Keychain; no private key or password recorded here",
+  "wallets": [
+    {
+      "role": "deployer",
+      "name": "ensemblelp-testnet-deployer",
+      "address": "0x503906a0743D146cb0202b7De09e1218bd05285d",
+      "keystore": "/Users/aaryanguglani/.foundry/keystores/ensemblelp-testnet-deployer",
+      "keychainService": "ensemblelp-testnet",
+      "keychainAccount": "ensemblelp-testnet-deployer",
+      "permissions": "0o600"
+    },
+    {
+      "role": "curatorA",
+      "name": "ensemblelp-testnet-curator-a",
+      "address": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC",
+      "keystore": "/Users/aaryanguglani/.foundry/keystores/ensemblelp-testnet-curator-a",
+      "keychainService": "ensemblelp-testnet",
+      "keychainAccount": "ensemblelp-testnet-curator-a",
+      "permissions": "0o600"
+    },
+    {
+      "role": "curatorB",
+      "name": "ensemblelp-testnet-curator-b",
+      "address": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F",
+      "keystore": "/Users/aaryanguglani/.foundry/keystores/ensemblelp-testnet-curator-b",
+      "keychainService": "ensemblelp-testnet",
+      "keychainAccount": "ensemblelp-testnet-curator-b",
+      "permissions": "0o600"
+    }
+  ]
+}

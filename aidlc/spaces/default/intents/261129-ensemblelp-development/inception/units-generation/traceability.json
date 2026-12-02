@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_IMPLEMENTATION",
+  "units": {
+    "U0": {"depends_on": [], "status": "ACCEPTED_LOCAL_DESIGN"},
+    "U1": {"depends_on": ["U0"], "status": "IN_PROGRESS"},
+    "U2": {"depends_on": ["U1"], "status": "PENDING"},
+    "U3": {"depends_on": ["U2"], "status": "PENDING"},
+    "U4": {"depends_on": ["U3"], "status": "PENDING"},
+    "U5": {"depends_on": ["U4", "SOURCE_LICENSE_COMPILER_GATE"], "status": "CLOSED_GATE"},
+    "U6": {"depends_on": ["U5", "EXPLICIT_EXTERNAL_AUTHORIZATION"], "status": "CLOSED_GATE"}
+  }
+}

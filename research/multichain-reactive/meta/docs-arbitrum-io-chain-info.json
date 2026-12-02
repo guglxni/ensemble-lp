@@ -1,0 +1,16 @@
+{
+  "url": "https://docs.arbitrum.io/chain-info",
+  "final_url": "https://docs.arbitrum.io/chain-info",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:30:55.294474+00:00",
+  "raw_capture": "captures/docs-arbitrum-io-chain-info.raw",
+  "raw_sha256": "7ac45dbdbdfc22818128061832261937db1ae3c596b6e63a03ec130a0ea822b1",
+  "raw_bytes": 467785,
+  "text_capture": "captures/docs-arbitrum-io-chain-info.txt",
+  "text_sha256": "8d1297bfdf016781091d73092d42f4d44c07e2738b148d7ff5c62ae7c2ff5179",
+  "text_chars": 14176,
+  "title": "Arbitrum chain information",
+  "curl_stderr": "",
+  "parse_error": null
+}

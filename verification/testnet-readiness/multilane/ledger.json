@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/deployments",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The latest version of `@uniswap/v4-core`, `@uniswap/v4-periphery`, and `@uniswap/universal-router` are deployed at the addresses listed below. Integrators should **no longer assume that they are deployed to the same addresses across chains** and be extremely careful to confirm mappings below.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "| [PoolManager](https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol)                              | [`0x00b036b58a818b1bc34d502d3fe730db729e62ac`](https://sepolia.uniscan.xyz/address/0x00b036b58a818b1bc34d502d3fe730db729e62ac#code) |",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "| [Universal Router](https://github.com/Uniswap/universal-router/blob/dev/contracts/UniversalRouter.sol)       | [`0xf70536b3bcc1bd1a972dc186a2cf84cc6da6be5d`](https://sepolia.uniscan.xyz/address/0xf70536b3bcc1bd1a972dc186a2cf84cc6da6be5d#code) |",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "| [PoolManager](https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol)                              | [`0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408`](https://sepolia.basescan.org/address/0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408#code) |",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "| [Universal Router](https://github.com/Uniswap/universal-router/blob/dev/contracts/UniversalRouter.sol)       | [`0x492e6456d9528771018deb9e87ef7750ef184104`](https://sepolia.basescan.org/address/0x492e6456d9528771018deb9e87ef7750ef184104#code) |",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://developers.uniswap.org/deployments.json",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "\"generatedAt\": \"2026-11-09T21:49:59.000Z\",\n  \"source\": {\n    \"repo\": \"https://github.com/Uniswap/contracts\",\n    \"commit\": \"3b872969fff4f5d807db916564f79843d722af36\"",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://developers.uniswap.org/docs/unichain/technical-information/network-information",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "| **Chain ID**           | 1301                                                                                  |",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "| **Public RPC URL**     | [https://sepolia.unichain.org](https://sepolia.unichain.org) (Not for production use) |",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://developers.uniswap.org/docs/unichain/technical-information/evm-equivalence",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "| Block time in seconds          | 1          | 2          | 12             |",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "These values can change through network upgrades and chain configuration updates. To read the current values, query the latest block with `eth_getBlockByNumber`: the block gas limit is in `gasLimit`, and on OP Stack chains the EIP-1559 denominator and elasticity are encoded in `extraData`.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/hook-deployment",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Mine the address by finding a `salt` that produces a hook address with the desired `flags`, use the Foundry deterministic deployer when deploying via Foundry script. For most chains, CREATE2\\_DEPLOYER contract address is [0x4e59b44847b379578588920ca78fbf26c0b4956c](https://book.getfoundry.sh/guides/deterministic-deployments-using-create2#getting-started).",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/swapping/routing",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Here, we're using `V4_SWAP`, which tells the Universal Router that we want to perform a swap on a Uniswap v4 pool.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "bytes memory actions = abi.encodePacked(\n    uint8(Actions.SWAP_EXACT_IN_SINGLE),\n    uint8(Actions.SETTLE_ALL),\n    uint8(Actions.TAKE_ALL)\n);",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://getfoundry.sh/guides/deterministic-deployments-using-create2",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "To reliably deploy to deterministic addresses, your bytecode must be identical across all environments.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://docs.base.org/specifications/transactions/throughput-and-limits",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Base produces a canonical block every 200ms. Each block has its own hash, state root, receipts, and unsafe, safe, and finalized lifecycle.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "| Base Sepolia | 120,000,000 gas | 600,000,000 gas |",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "As of the [Azul hardfork](https://docs.base.org/upgrades/azul/exec-engine.md#transaction-gas-limit-cap), Base enforces a protocol-level per-transaction gas maximum of **16,777,216 gas (2^24)** via [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825).",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://docs.base.org/specifications/transactions/transaction-finality",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "For transactions on Base, finality is not a single time to wait for. Instead, there are 3 stages in time that each provide increasing security guarantees.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "The Ethereum L1 batch containing the transaction is older than 2 epochs, or 64 L1 blocks.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://docs.base.org/upgrades/denim/200ms-blocks",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Denim activated on Base Sepolia on October 21, 2026 at 18:00 UTC and on Base Mainnet on November 5, 2026 at 18:00 UTC, so 200ms native blocks are live on both networks and Flashblocks are retired.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Denim keeps the Ethereum block header and its seconds-based `timestamp` unchanged. A BaseTime metadata deposit supplies the sub-second component.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Logic that measures time with `block.timestamp` is unaffected.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://docs.base.org/get-started/get-funds",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Get free test ETH from one of these faucets. Each one rate-limits claims, usually to one per 24 hours.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://dev.reactive.network/origins-and-destinations",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Origin is the chain where events originate (and are read from). Destination is the chain where callbacks are delivered in response to those events. Mainnets and testnets must not be mixed: if the origin is a testnet, the destination must also be a testnet.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "| Base Sepolia | ✅ | 84532 |\n0x476F44b11F5C942c58f4c8E3d0300E5710743585 | Chainlist",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "| Unichain Sepolia | ✅ | 1301 |\n0x775c9B990ADe401060B78D0e98684eEf8d2466C1 | Chainlist",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://dev.reactive.network",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Reactive Network is an EVM automation layer built around reactive contracts, event-driven smart contracts for cross-chain, on-chain automation. It runs on CometBFT consensus, providing instant finality and roughly 1-second block times while maintaining full EVM compatibility.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://dev.reactive.network/reactive-mainnet",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Network Name: Reactive Lasna",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "RPC URL: https://lasna-rpc.rnk.dev/",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Chain ID: 5318007",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Currency Symbol: lREACT",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Exchange rate: 1 ETH → 100 lREACT.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://dev.reactive.network/reactive-mcp",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "get_network_info | Chain ID, system contract, cron emitter, supported origin and destination chains with their callback proxies, node capabilities, fee parameters, and whether the sequencer is ingesting origin-chain events right now.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://dev.reactive.network/callback-contracts",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "callbackProxy_ is the callback proxy on the chosen chain, which becomes the contract’s service provider for payment.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "callbackSender_ is the reactive contract you’re authorizing. Both are stored immutably, so neither can be changed after deployment.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://docs.base.org/get-started/connect-to-base",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "| RPC endpoint | `https://mainnet.base.org` | `https://sepolia.base.org` |",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "| Chain ID | `8453` | `84532` |",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://docs.optimism.io/op-stack/transactions/transaction-finality",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Under the hood, OP Stack nodes track three states: **unsafe**, **safe**, and **finalized**.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Exchanges, bridges, and any service that takes an off-chain action based on a transaction should wait for at least the safe stage.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://developers.uniswap.org/docs/unichain",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Unichain supports 1-second block times, with 200 ms preconfirmations available through Flashblocks.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "You can bridge ETH and other supported assets from Ethereum L1 to Unichain through [Superbridge](https://superbridge.app), which supports both [Unichain Mainnet](https://superbridge.app/unichain) and [Unichain Sepolia](https://superbridge.app/unichain-sepolia).",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://docs.base.org/specifications/transactions/network-fees",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Every Base transaction consists of two costs: an L2 (execution) fee and an L1\n(security) fee.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://docs.optimism.io/op-stack/transactions/fees",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "OP Mainnet transaction fees are composed of an [Execution gas fee](#execution-gas-fee), an [L1 data fee](#l1-data-fee), and after the [Isthmus upgrade](https://docs.optimism.io/notices/upgrade-14#operator-fee), an [operator fee](#operator-fee).",
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}

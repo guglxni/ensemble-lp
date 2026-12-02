@@ -1,0 +1,16 @@
+{
+  "url": "https://dev.reactive.network/reactive-mainnet",
+  "final_url": "https://dev.reactive.network/reactive-mainnet",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:27:09.424583+00:00",
+  "raw_capture": "captures/dev-reactive-network-reactive-mainnet.raw",
+  "raw_sha256": "a58b3cf98ce8b9da8c09f6413d2f24f7c2c2b392a862788e0fc93d2002b8b1e1",
+  "raw_bytes": 108695,
+  "text_capture": "captures/dev-reactive-network-reactive-mainnet.txt",
+  "text_sha256": "18b5eaa41c3aa1ba748e5abbb42c2f34dda6c5a0607875ff20ccf5d5860390a7",
+  "text_chars": 2400,
+  "title": "Reactive Mainnet / Lasna Testnet | Reactive Network",
+  "curl_stderr": "",
+  "parse_error": null
+}

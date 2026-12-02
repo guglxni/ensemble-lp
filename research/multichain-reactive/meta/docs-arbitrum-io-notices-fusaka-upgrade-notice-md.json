@@ -1,0 +1,16 @@
+{
+  "url": "https://docs.arbitrum.io/notices/fusaka-upgrade-notice.md",
+  "final_url": "https://docs.arbitrum.io/notices/fusaka-upgrade-notice.md",
+  "http_status": "200",
+  "content_type": "text/markdown; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:30:56.584171+00:00",
+  "raw_capture": "captures/docs-arbitrum-io-notices-fusaka-upgrade-notice-md.raw",
+  "raw_sha256": "cb0c4f6b587dfe9729ee5c244b87ffcee94429ed36813cfeefca2ad12de16175",
+  "raw_bytes": 8640,
+  "text_capture": "captures/docs-arbitrum-io-notices-fusaka-upgrade-notice-md.txt",
+  "text_sha256": "cb0c4f6b587dfe9729ee5c244b87ffcee94429ed36813cfeefca2ad12de16175",
+  "text_chars": 8626,
+  "title": "",
+  "curl_stderr": "",
+  "parse_error": null
+}

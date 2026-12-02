@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 16,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The hook contract is specified when creating a new pool in the `PoolManager.initialize` function.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "url": "https://developers.uniswap.org/docs/api-reference/claim_fees",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 59,
+      "url": "https://developers.uniswap.org/docs/liquidity/overview",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Filling is a fundamentally different activity from LP provisioning.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/state-view",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Use StateLibrary within onchain contracts and use StateView with an RPC for frontends and analytics.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 239,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/PositionManager.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "function modifyLiquidities(bytes calldata unlockData, uint256 deadline)",
+          "added": "2026-11-19"
+        },
+        {
+          "text": ") internal virtual onlyIfApproved(msgSender(), tokenId) {",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 320,
+      "url": "https://github.com/ethereum/ERCs/blob/10eca3cea34986aeeac0af98ad061ab8928dc15d/ERCS/erc-4626.md",
+      "title": "ERC-4626 canonical text; malformed 38-hex source URL corrected after exact GitHub commit and retained text verification",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Tokenized Vaults with a single underlying EIP-20 token.",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

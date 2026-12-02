@@ -1,0 +1,173 @@
+{
+  "all_failed_for_intended_test_reason": true,
+  "all_restored_exactly": true,
+  "records": [
+    {
+      "before_sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleEpochReactive.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "710a2626bcb5695aa66c5beaa89eb603661ab1d33c6f65e65073377a0d53dc52",
+      "mutation": "remove-only-system",
+      "restored_exactly": true,
+      "restored_sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd",
+      "test": "test_reactRejectsNonSystemCaller"
+    },
+    {
+      "before_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleReactiveAdapter.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "eac99fe51f1583344a2bf77ffdafa86c2e6a32dbff2fab4e63f8801ece035479",
+      "mutation": "remove-only-service-provider",
+      "restored_exactly": true,
+      "restored_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "test": "test_directEoaCannotForgeReactive"
+    },
+    {
+      "before_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleReactiveAdapter.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "c9f9418182947a17d8448862d79b4e31dff0b3310bfaad9f0302e27c3debb808",
+      "mutation": "remove-only-callback-sender",
+      "restored_exactly": true,
+      "restored_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "test": "test_callbackRequiresExactInjectedReactive"
+    },
+    {
+      "before_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleReactiveAdapter.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "4bdba068b0a2c7443943d2da92cfe8f6a07bf94c78c9a6a345f7ad0bd4af0dfc",
+      "mutation": "remove-pool-id-check",
+      "restored_exactly": true,
+      "restored_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "test": "test_callbackRejectsEveryDomainMismatch"
+    },
+    {
+      "before_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleReactiveAdapter.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "4928ac1109e431ca63d04d70562055efebc46f829fc7be100334a03372efaec4",
+      "mutation": "remove-epoch-check",
+      "restored_exactly": true,
+      "restored_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "test": "test_callbackRejectsEveryDomainMismatch"
+    },
+    {
+      "before_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleReactiveAdapter.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "94be9a69e603d082e505660f6fb113af72535a6fe6675dfa5a6b03372d2e1423",
+      "mutation": "remove-config-check",
+      "restored_exactly": true,
+      "restored_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "test": "test_callbackRejectsEveryDomainMismatch"
+    },
+    {
+      "before_sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleEpochReactive.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "a0c7e55e2b9b8330177529ce090e1b8542ab268cd7399002e6db04e01851548c",
+      "mutation": "omit-tx-and-log-identity",
+      "restored_exactly": true,
+      "restored_sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd",
+      "test": "test_requestKeyBindsCronIdentityAndExactDuplicate"
+    },
+    {
+      "before_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleReactiveAdapter.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "83d52f7ce55b01b7fe45f280a58f0d0049da2124bb7a8656b8101bbbe9e15b97",
+      "mutation": "consume-on-not-due",
+      "restored_exactly": true,
+      "restored_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "test": "test_nonActionablePhasesAndEarlyCallsDoNotConsume"
+    },
+    {
+      "before_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleReactiveAdapter.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "7a7ec08420322b47b9d7119a86962920f7301a3870e432a2c0e73de4fdc11a24",
+      "mutation": "remove-close-postcondition",
+      "restored_exactly": true,
+      "restored_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "test": "test_postTransitionMismatchAndHookRevertRollBackConsumption"
+    },
+    {
+      "before_sha256": "17a003165fa1c0e02a7f4a554715fba98cfbebd4d98978f35bc972ceb56914ed",
+      "exit_code": 1,
+      "file": "src/reactive/interfaces/IOmniReactiveMinimal.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "0b30b174d6004705ee09037453b0f0321a153a298d387107aac1a032784c965f",
+      "mutation": "callback-type-alias",
+      "restored_exactly": true,
+      "restored_sha256": "17a003165fa1c0e02a7f4a554715fba98cfbebd4d98978f35bc972ceb56914ed",
+      "test": "test_exactTickRequestsCanonicalBoundedCallback"
+    },
+    {
+      "before_sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleEpochReactive.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "0f63fc1bfca43eee632fa199890ff383d5c436f892ef40bb25afe8ee96a1018e",
+      "mutation": "drift-unsubscribe-emitter",
+      "restored_exactly": true,
+      "restored_sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd",
+      "test": "test_pauseUnsubscribesAndStopsCallbacks"
+    },
+    {
+      "before_sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleEpochReactive.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "768324ae29a9926a54c2d203543a9ef3853f26de1f4fd228bb030029141587d7",
+      "mutation": "reset-budget-on-resume",
+      "restored_exactly": true,
+      "restored_sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd",
+      "test": "test_resumeCoversDebtAndPreservesRequestBudget"
+    },
+    {
+      "before_sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleEpochReactive.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "2bcb245bbf0e855fd51ef3dfc3659773a49e9bc294a7ef6e9f344859bf027e9c",
+      "mutation": "skip-debt-cover-on-resume",
+      "restored_exactly": true,
+      "restored_sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd",
+      "test": "test_resumeCoversDebtAndPreservesRequestBudget"
+    },
+    {
+      "before_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "exit_code": 1,
+      "file": "src/reactive/EnsembleReactiveAdapter.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "a1210f87692cb6626e97ec7c1d3a49eb20db334bc3eb6a94be7593a16eefc32a",
+      "mutation": "caller-supplied-target",
+      "restored_exactly": true,
+      "restored_sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+      "test": "test_callbackRejectsEveryDomainMismatch"
+    },
+    {
+      "before_sha256": "141d85abb26fd632247d6f71f6e5c14eca04a45c1e67d9cb3de256910b0f251e",
+      "exit_code": 1,
+      "file": "test/reactive/mocks/MockKeeperHook.sol",
+      "intended_test_failure": true,
+      "mutated_sha256": "d5d37414ed1ba4c9ff62aa7751160fd3cb990ba45faf401ef19572eafcd5fcee",
+      "mutation": "malicious-mock-value-transfer",
+      "restored_exactly": true,
+      "restored_sha256": "141d85abb26fd632247d6f71f6e5c14eca04a45c1e67d9cb3de256910b0f251e",
+      "test": "test_callbackConservesTokenAndNativeValue"
+    }
+  ],
+  "scratch": "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/reactive-writera-JSSjSNgD/protocol",
+  "timestamp_utc": "2026-12-02T14:10:09.929848+00:00"
+}

@@ -1,0 +1,249 @@
+Reactive MCP | Reactive Network
+Skip to Content
+Docs
+DocsLegacyContact UsResources
+CTRL K
+CTRL K
+Docs
+Getting Started
+Reactive MCP
+Origins & Destinations
+Reactive Contracts
+Callback Contracts
+Economy & System Interactions
+Reactive Mainnet / Lasna Testnet
+RNK RPC Methods
+Reactscan
+Token Portal
+Debugging
+Legacy
+Legacy Docs
+Origins & Destinations
+Reactive Library
+Events & Callbacks
+Subscriptions
+Demos
+Testing with Foundry
+Contact Us
+Resources
+Reactscan
+GitHub
+Telegram
+Getting Started
+Reactive MCP
+Origins & Destinations
+Reactive Contracts
+Callback Contracts
+Economy & System Interactions
+Reactive Mainnet / Lasna Testnet
+RNK RPC Methods
+Reactscan
+Token Portal
+Debugging
+// On This Page
+Connecting
+Networks
+Tools
+Diagnosing Contracts
+Writing Contracts
+Writing a Contract
+Resources and Prompts
+Reading the Reports
+Example Questions
+Rate Limits
+Question? Give us feedback Edit this page Scroll to top
+Reactive MCP
+Copy page
+Reactive MCP is a Model Context Protocol  server that answers questions about reactive contracts (RCs) using live chain data. Connect it to Claude, Cursor, VS Code, or ChatGPT, then ask in plain language: why a contract didn’t react, whether its subscriptions are active, whether it’s in debt, why a callback never arrived, and what it will cost to run.
+It also helps agents write reactive contracts in the first place: exact subscription and callback parameters for your case, compilable templates, answers from this documentation, and a check of the finished source against common mistakes.
+Reactive MCP never asks for private keys and never sends transactions. It reads chain data and generates code, and you deploy that code yourself. The endpoint is public and needs no authentication. Reactive MCP is an early release (v0.1), so expect tools and report formats to evolve.
+https://mcp.rnk.dev/mcp
+Connecting
+Claude CodeCursorVS Codeclaude.ai / ChatGPT
+Claude Code
+claude mcp add --transport http reactive-mcp https://mcp.rnk.dev/mcp
+Cursor
+Add to
+.cursor/mcp.json:
+{
+"mcpServers": {
+"reactive-mcp": {
+"url": "https://mcp.rnk.dev/mcp"
+}
+}
+}
+VS Code
+Add to
+.vscode/mcp.json:
+{
+"servers": {
+"reactive-mcp": {
+"type": "http",
+"url": "https://mcp.rnk.dev/mcp"
+}
+}
+}
+claude.ai / ChatGPT
+Add a custom connector and paste
+https://mcp.rnk.dev/mcp as the server URL.
+Networks
+Every tool that depends on the network takes an optional
+network parameter:
+lasna (default) or
+mainnet. Aliases work too:
+testnet or
+5318007 for Lasna,
+1597 for mainnet. In practice, just name the network in your question, as in “check
+0x… on mainnet”.
+Tools
+Diagnosing Contracts
+ToolWhat It Answers
+get_network_infoChain ID, system contract, cron emitter, supported origin and destination chains with their callback proxies, node capabilities, fee parameters, and whether the sequencer is ingesting origin-chain events right now.
+list_subscriptionsWhat an RC is subscribed to and whether each subscription is active, from the live filter index and
+Subscribe/
+Unsubscribe history. Pass the deployer address to catch subscriptions made from the deployer EOA by mistake.
+validate_subscriptionChecks
+subscribe() criteria before or after deployment: chain support, mainnet/testnet mixing,
+topic0 vs. event signature (
+uint instead of
+uint256 is the classic), topics beyond the event’s indexed parameters, zero topics used as wildcards instead of
+REACTIVE_IGNORE, origin contract code, matching events per day, and whether the filter is registered.
+get_rc_healthWhether the RC can react and pay right now: debt, reserves, balance, active subscriptions, recent
+Blacklist/
+Whitelist/
+PaymentFailure events, and
+react() reverts with decoded errors.
+trace_origin_eventWhy an RC did or didn’t react to an origin-chain transaction. Walks origin receipt → filter match → sequencer → reactive transaction → callback request → delivery, and stops at the stage that broke.
+trace_reactive_txExplains a Reactive transaction (for example, one found on Reactscan): which origin log triggered it, whether
+react() reverted, which callbacks it requested, and what’s known about their delivery.
+decode_callbackChecks a callback request from a reactive transaction hash or a raw payload: the address slot in the first argument, gas limit against the callback proxy’s overhead, recipient code,
+_CALLBACK_SENDER, and destination debt.
+estimate_costREACT per reaction and per day (events and cron ticks), plus destination-chain callback cost. Returns USD figures only if you pass prices.
+explain_errorDecodes revert data or an error name/selector (
+InDebt,
+NotAuthorized,
+CallbackNotAuthorized,
+InsufficientGas,
+Panic, and others). Works offline.
+Writing Contracts
+These tools work offline. They read no chain data, so they answer instantly.
+ToolWhat It Answers
+plan_rcThe exact parameters for a new RC before any code is written: the
+subscribe() call with the canonical
+topic0, where each event parameter arrives in
+LogRecord, the CRON event for a schedule, the
+requestCallbackV_1_0() struct, the destination’s callback proxy, the deployment order, and the funding commands.
+get_rc_templateA compilable starting point, either a standalone reactive contract or a reactive contract paired with its callback contract, built on reactive-lib-omni , filled in from the same parameters as
+plan_rc, plus the Foundry setup and the
+forge create commands in deployment order.
+check_rc_sourceChecks Solidity source against common mistakes: Legacy APIs (
+vmOnly,
+service.subscribe,
+emit Callback),
+react() without
+onlySystem, a non-canonical
+topic0 or callback signature, zero topics instead of
+REACTIVE_IGNORE, a callback whose first parameter isn’t an
+address, gas limits out of range, and callback functions missing
+onlyServiceProvider or
+onlyCallbackSender.
+search_docsSearches this documentation and returns the matching sections with links.
+get_docReturns a full page or section of this documentation.
+search_docs and
+get_doc read a copy of this documentation bundled with the server, so the agent quotes the docs instead of answering from memory. A change here reaches them with the next server release.
+Writing a Contract
+Describe what you want to automate: which event on which chain, or which schedule, and what should happen on which destination chain. The agent usually works through these steps:
+Plan.
+plan_rc turns your description into exact parameters: the
+subscribe() call with the canonical
+topic0 (or the CRON event for a schedule), where each event parameter lands in
+LogRecord, the
+requestCallbackV_1_0() struct, the destination’s callback proxy, the deployment order, and the funding commands. If the event signature has no
+indexed markers and isn’t a well-known event,
+plan_rc asks for them instead of guessing.
+Start from a template.
+get_rc_template returns a standalone reactive contract, or a pair if the RC sends callbacks to a contract of yours. The template is filled in from the plan and compiles as it is, with
+TODO comments where your own logic goes. It comes with the Foundry setup and the
+forge create commands in deployment order.
+Fill in the logic. The agent writes your logic into the
+TODOs, using
+search_docs and
+get_doc when it needs details from Reactive Contracts, Callback Contracts, or Economy.
+Check the source.
+check_rc_source checks the result against common mistakes. Run it again after every change. The
+review_rc_source prompt runs the same check and then reviews the code against a checklist of common mistakes.
+Deploy and fund it yourself. Reactive MCP never deploys anything. The deploy commands use a Foundry keystore account (
+--account), so no private key appears in them and your key stays in your keystore. Fund the RC and the callback contract as described in Funding Reactive Contracts and Funding Callback Contracts.
+The writing tools read no chain data, so you can draft and check a contract before you’ve funded anything. The
+create_rc prompt packages steps 1, 2, and 4.
+Generated code can be wrong. Read it before it goes on-chain, especially the parts that move funds. Once the contract is deployed, use the diagnosing tools to confirm that its subscriptions are active and that it reacts.
+Resources and Prompts
+The server also exposes reference resources the tools draw on:
+ResourceContents
+rnk://pitfallsCommon reactive contract mistakes
+rnk://errorsError names, selectors, and meanings
+rnk://eventsReactive Network system events
+rnk://networksSupported networks and their parameters
+rnk://docs/<page>A page of this documentation, such as
+rnk://docs/economy
+rnk://templates/reactiveStarter template: a reactive contract
+rnk://templates/pairStarter template: a reactive contract and its callback contract
+Three prompts package common workflows:
+diagnose_rc runs a step-by-step diagnosis: health → subscriptions → trace.
+create_rc writes a new RC: plan → template → check.
+review_rc_source runs
+check_rc_source, then reviews RC source code against a checklist of common mistakes.
+Reading the Reports
+Every tool answer is a report with the same structure:
+Verdict: a short code such as
+OK_SUBSCRIBED,
+LOW_RESERVES,
+TOPIC0_MISMATCH, or
+DEST_IN_DEBT.
+Confidence:
+proven (backed directly by chain data),
+likely (strongly indicated but not conclusive), or
+cannot_prove (the data available can’t settle it).
+Findings: the evidence, with transaction hashes, block numbers, and explorer links.
+Fix: what to change.
+Limits: what the tool couldn’t check.
+get_rc_template,
+search_docs, and
+get_doc return the contract files or the documentation text alongside the report.
+Example Questions
+You don’t need to name tools. The agent picks them. Questions like these work well:
+“Why isn’t my contract at
+0x… reacting to Transfer events on Sepolia?”
+“Is my subscription correct for
+Swap(address,address,int256,int256,uint160,uint128,int24)?”
+“Why did callbacks to Sepolia stop arriving?”
+“How much REACT will this contract burn per day?”
+“What does revert data
+0x… mean?”
+“Write a reactive contract that watches USDC transfers on Sepolia and calls my contract on Base Sepolia.”
+“Run my contract every 10 minutes on Lasna.”
+“Check this contract before I deploy it.”
+“How do I fund a callback contract?”
+A question like “why no callbacks on Sepolia?” typically chains
+list_subscriptions,
+get_rc_health, and
+trace_reactive_tx. A common answer: the RC reacts fine, but the callback recipient owes debt at the Sepolia callback proxy.
+A request to write a contract typically chains
+plan_rc,
+get_rc_template, and
+check_rc_source, as described in Writing a Contract.
+Rate Limits
+The endpoint is shared and rate-limited. When it’s busy, you’ll see one of these:
+HTTP
+429 or
+503: too many requests. Retry shortly.
+SERVER_BUSY: the tool call wasn’t run. The result includes a retry hint.
+RPC_LIMIT_REACHED: the server couldn’t get an RPC slot within the call’s deadline. Retry shortly.
+The writing tools read no chain data, so only the HTTP limits apply to them.
+Getting StartedOrigins & Destinations
+Docs
+On-chain if-this-then-that for smart contracts.
+reactive|DocsGetting StartedLegacy DocsContact Us
+reactiveNetwork ProtocolReactscanToken Portal
+SocialX (Twitter)TelegramGitHubBlog
+Copyright © 2026 Reactive Network. All rights reserved.

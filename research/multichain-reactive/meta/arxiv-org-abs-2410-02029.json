@@ -1,0 +1,16 @@
+{
+  "url": "https://arxiv.org/abs/2410.02029",
+  "final_url": "https://arxiv.org/abs/2410.02029",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:34:33.570347+00:00",
+  "raw_capture": "captures/arxiv-org-abs-2410-02029.raw",
+  "raw_sha256": "8bb9e11397bbb187c2fd8b77bba577c39e2e5eee4bd15ddb92c32f88a97cdaf2",
+  "raw_bytes": 43562,
+  "text_capture": "captures/arxiv-org-abs-2410-02029.txt",
+  "text_sha256": "e167118f5880e962fc1c98f90fd9ec7acd9c065fa983a821d89f6c4e570a9b2e",
+  "text_chars": 1320,
+  "title": "[2410.02029] XChainWatcher: Monitoring and Identifying Attacks in Cross-Chain Bridges",
+  "curl_stderr": "",
+  "parse_error": null
+}

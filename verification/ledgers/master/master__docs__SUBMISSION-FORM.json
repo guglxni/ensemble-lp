@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 8,
+      "url": "https://github.com/KaushalGoud/curator-vault",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 45,
+      "url": "https://developers.uniswap.org/docs/api-reference/create_position",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 58,
+      "url": "https://developers.uniswap.org/docs/liquidity/liquidity-provisioning-api/integration-guide",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 320,
+      "url": "https://github.com/ethereum/ERCs/blob/10eca3cea34986aeeac0af98ad061ab8928dc15d/ERCS/erc-4626.md",
+      "title": "ERC-4626 canonical text; malformed 38-hex source URL corrected after exact GitHub commit and retained text verification",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Tokenized Vaults with a single underlying EIP-20 token.",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

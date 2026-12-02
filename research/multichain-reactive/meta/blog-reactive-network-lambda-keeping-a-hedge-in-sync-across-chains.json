@@ -1,0 +1,16 @@
+{
+  "url": "https://blog.reactive.network/lambda-keeping-a-hedge-in-sync-across-chains/",
+  "final_url": "https://blog.reactive.network/lambda-keeping-a-hedge-in-sync-across-chains/",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:27:16.454104+00:00",
+  "raw_capture": "captures/blog-reactive-network-lambda-keeping-a-hedge-in-sync-across-chains.raw",
+  "raw_sha256": "a941fb38735e02ddba5f4ff0d9d15371b13f540bf470930928cb72922a5450da",
+  "raw_bytes": 40863,
+  "text_capture": "captures/blog-reactive-network-lambda-keeping-a-hedge-in-sync-across-chains.txt",
+  "text_sha256": "2ce58a5574da6e376c05489ed07baf8e4c2af74393c3094faefd3523dce03a3e",
+  "text_chars": 10392,
+  "title": "Lambda: Keeping A Hedge In Sync Across Chains",
+  "curl_stderr": "",
+  "parse_error": null
+}

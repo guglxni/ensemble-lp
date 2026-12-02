@@ -1,0 +1,84 @@
+{
+  "diagnostic_only": true,
+  "exit_code": 0,
+  "files": [
+    {
+      "path": "protocol/src/reactive/EnsembleReactiveAdapter.sol",
+      "sha256": "ba1e1104d6b2eb78586e306579c36a7f789b67148c719de4ae5650a0a6d1227c"
+    },
+    {
+      "path": "protocol/src/reactive/types/ReactiveKeeperTypes.sol",
+      "sha256": "362ebc68b6d8169b92529a6a34c9297f37545b6e690b790318a811b73dac64a6"
+    },
+    {
+      "path": "protocol/src/reactive/interfaces/IEnsembleEpochKeeperHook.sol",
+      "sha256": "01bd38343e951f23bc770cbb3368c972ed97613402d2a8b47c65a53b2bd0f085"
+    },
+    {
+      "path": "protocol/src/reactive/interfaces/IOmniReactiveMinimal.sol",
+      "sha256": "17a003165fa1c0e02a7f4a554715fba98cfbebd4d98978f35bc972ceb56914ed"
+    }
+  ],
+  "kind": "callback",
+  "parsed_stdout": {
+    "confidence": "likely",
+    "data": {
+      "contracts": [
+        {
+          "bases": [],
+          "kind": "callback",
+          "line": 10,
+          "name": "EnsembleReactiveAdapter"
+        }
+      ],
+      "summary": {
+        "defects": 0,
+        "findings": 1,
+        "pitfallsChecked": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          15
+        ]
+      }
+    },
+    "findings": [
+      {
+        "confidence": "likely",
+        "evidence": [
+          {
+            "kind": "source",
+            "note": "\"address constant CRON_EMITTER = 0x0000000000000000000000000000000000fffFfF;\"",
+            "ref": "line 225"
+          }
+        ],
+        "stage": "source",
+        "summary": "Cron subscription: every tick is a charged reaction, whether react() does anything or not.",
+        "verdict": "CRON_COST"
+      }
+    ],
+    "fix": [
+      "Pick the longest interval that works, add a way to unsubscribe, and size the funding with estimate_cost (pitfall 11)."
+    ],
+    "limits": [
+      "Static pattern check without a compiler: it reads text, not types or inheritance from imported files, so a clean result is not a proof. Compile and test before deploying."
+    ],
+    "network": "lasna",
+    "summary": "No pitfall patterns found in 1 contract(s) (informational notes below).",
+    "tool": "check_rc_source",
+    "verdict": "OK_SOURCE"
+  },
+  "raw_stderr": "",
+  "raw_stdout": "{\n  \"tool\": \"check_rc_source\",\n  \"network\": \"lasna\",\n  \"verdict\": \"OK_SOURCE\",\n  \"confidence\": \"likely\",\n  \"summary\": \"No pitfall patterns found in 1 contract(s) (informational notes below).\",\n  \"findings\": [\n    {\n      \"stage\": \"source\",\n      \"verdict\": \"CRON_COST\",\n      \"confidence\": \"likely\",\n      \"summary\": \"Cron subscription: every tick is a charged reaction, whether react() does anything or not.\",\n      \"evidence\": [\n        {\n          \"kind\": \"source\",\n          \"ref\": \"line 225\",\n          \"note\": \"\\\"address constant CRON_EMITTER = 0x0000000000000000000000000000000000fffFfF;\\\"\"\n        }\n      ]\n    }\n  ],\n  \"fix\": [\n    \"Pick the longest interval that works, add a way to unsubscribe, and size the funding with estimate_cost (pitfall 11).\"\n  ],\n  \"limits\": [\n    \"Static pattern check without a compiler: it reads text, not types or inheritance from imported files, so a clean result is not a proof. Compile and test before deploying.\"\n  ],\n  \"data\": {\n    \"contracts\": [\n      {\n        \"name\": \"EnsembleReactiveAdapter\",\n        \"kind\": \"callback\",\n        \"line\": 10,\n        \"bases\": []\n      }\n    ],\n    \"summary\": {\n      \"findings\": 1,\n      \"defects\": 0,\n      \"pitfallsChecked\": [\n        1,\n        3,\n        4,\n        5,\n        7,\n        8,\n        10,\n        11,\n        15\n      ]\n    }\n  }\n}\n",
+  "revision": "rc-006",
+  "secrets_sent": false,
+  "source_sha256": "674f13caf4c31397a3000aed0df52d8d406af1697a5799134640da3dbbfc40d4",
+  "timestamp_utc": "2026-12-02T13:20:02.463743+00:00",
+  "tool": "check_rc_source",
+  "transport": "mcporter ad-hoc https://mcp.rnk.dev/mcp"
+}

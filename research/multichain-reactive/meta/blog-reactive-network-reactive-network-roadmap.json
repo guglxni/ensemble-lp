@@ -1,0 +1,16 @@
+{
+  "url": "https://blog.reactive.network/reactive-network-roadmap/",
+  "final_url": "https://blog.reactive.network/reactive-network-roadmap/",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:32:03.949350+00:00",
+  "raw_capture": "captures/blog-reactive-network-reactive-network-roadmap.raw",
+  "raw_sha256": "99f30e419f78251cb49768b51f65fc4d26b17025c773654f142372f078824e5e",
+  "raw_bytes": 46089,
+  "text_capture": "captures/blog-reactive-network-reactive-network-roadmap.txt",
+  "text_sha256": "411aec6a6e27308c443cd84d11f00fe36d0f0f9b4a5f4b2feee2ca89d113fdf6",
+  "text_chars": 15063,
+  "title": "Reactive Network Roadmap: The Automation Layer for the Onchain Economy",
+  "curl_stderr": "",
+  "parse_error": null
+}

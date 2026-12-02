@@ -1,0 +1,17 @@
+Compiling 3 files with Solc 0.8.26
+Solc 0.8.26 finished in 3.44s
+Compiler run successful!
+
+Ran 1 test for test/reactive/EnsembleReactiveAdapter.t.sol:EnsembleReactiveAdapterTest
+[FAIL: Error != expected error: EpochMismatch(2, 1) != EpochMismatch(1, 2)] test_callbackRejectsEveryDomainMismatch() (gas: 931713)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 909.21µs (213.54µs CPU time)
+
+Ran 1 test suite in 89.44ms (909.21µs CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/reactive/EnsembleReactiveAdapter.t.sol:EnsembleReactiveAdapterTest
+[FAIL: Error != expected error: EpochMismatch(2, 1) != EpochMismatch(1, 2)] test_callbackRejectsEveryDomainMismatch() (gas: 931713)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 7,
+      "url": "https://github.com/Manuel-dev01/darwin",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/KaushalGoud/curator-vault",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 9,
+      "url": "https://sgurgul.dev/projects/substrate-mandate-hook",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Uniswap v4 hook that checks every LP rebalance against a mandate set by the token project",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "url": "https://github.com/KaushalGoud/curator-vault/blob/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c/src/CuratorVault.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 176,
+      "url": "https://github.com/Manuel-dev01/darwin/blob/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 184,
+      "url": "https://github.com/Mattboss10/Strata",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A signal-driven dynamic fee hook for Uniswap v4 that adjusts swap fees in response to a reputation-weighted, commit-reveal oracle",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 320,
+      "url": "https://github.com/ethereum/ERCs/blob/10eca3cea34986aeeac0af98ad061ab8928dc15d/ERCS/erc-4626.md",
+      "title": "ERC-4626 canonical text; malformed 38-hex source URL corrected after exact GitHub commit and retained text verification",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Tokenized Vaults with a single underlying EIP-20 token.",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

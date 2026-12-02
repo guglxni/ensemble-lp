@@ -1,0 +1,17 @@
+Compiling 5 files with Solc 0.8.26
+Solc 0.8.26 finished in 3.61s
+Compiler run successful!
+
+Ran 1 test for test/reactive/EnsembleReactiveAdapter.t.sol:EnsembleReactiveAdapterTest
+[FAIL: call reverted as expected, but without data] test_callbackRejectsEveryDomainMismatch() (gas: 905548)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 764.83µs (76.13µs CPU time)
+
+Ran 1 test suite in 88.67ms (764.83µs CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/reactive/EnsembleReactiveAdapter.t.sol:EnsembleReactiveAdapterTest
+[FAIL: call reverted as expected, but without data] test_callbackRejectsEveryDomainMismatch() (gas: 905548)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test

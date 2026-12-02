@@ -1,0 +1,101 @@
+{
+  "scanner_candidates": 40,
+  "by_rule": {
+    "generic-api-key": 39,
+    "curl-auth-header": 1
+  },
+  "by_file": {
+    "research/reuse-toolchain/evidence/curator-vault--README.md": 2,
+    "research/integrator/official-api/page-2.txt": 12,
+    "research/uniswap-stack/notes/v4-periphery/lib/permit2/test/TypehashGeneration.t.sol": 3,
+    "research/uniswap-stack/notes/v4-periphery/test/position-managers/PositionManager.modifyLiquidities.t.sol": 1,
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-periphery/test/position-managers/PositionManager.modifyLiquidities.t.sol": 1,
+    "research/uniswap-stack/notes/v4-core/test/js-scripts/dist/getModifyLiquidityResult.js": 2,
+    "research/uniswap-stack/notes/v4-periphery/lib/v4-core/test/js-scripts/dist/getModifyLiquidityResult.js": 2,
+    "research/uniswap-stack/notes/v4-periphery/lib/v4-core/test/js-scripts/dist/getTickAtSqrtPrice.js": 2,
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-core/test/js-scripts/dist/getModifyLiquidityResult.js": 2,
+    "research/uniswap-stack/notes/v4-core/test/js-scripts/dist/getTickAtSqrtPrice.js": 2,
+    "research/uniswap-stack/notes/v4-periphery/lib/v4-core/test/js-scripts/dist/getSqrtPriceAtTick.js": 2,
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-core/test/js-scripts/dist/getSqrtPriceAtTick.js": 2,
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-core/test/js-scripts/dist/getTickAtSqrtPrice.js": 2,
+    "research/ethglobal-winners/github_audit.json": 1,
+    "research/uniswap-stack/notes/v4-core/test/js-scripts/dist/getSqrtPriceAtTick.js": 2,
+    "research/ethglobal-winners/event_and_uhi_pages.json": 2
+  },
+  "line_numbers_by_file": {
+    "research/ethglobal-winners/event_and_uhi_pages.json": [
+      8,
+      8
+    ],
+    "research/ethglobal-winners/github_audit.json": [
+      22182
+    ],
+    "research/integrator/official-api/page-2.txt": [
+      12,
+      30,
+      31,
+      35,
+      254,
+      255,
+      261,
+      300,
+      305,
+      329,
+      332,
+      380
+    ],
+    "research/reuse-toolchain/evidence/curator-vault--README.md": [
+      52,
+      135
+    ],
+    "research/uniswap-stack/notes/v4-core/test/js-scripts/dist/getModifyLiquidityResult.js": [
+      28693,
+      29165
+    ],
+    "research/uniswap-stack/notes/v4-core/test/js-scripts/dist/getSqrtPriceAtTick.js": [
+      30860,
+      31332
+    ],
+    "research/uniswap-stack/notes/v4-core/test/js-scripts/dist/getTickAtSqrtPrice.js": [
+      30860,
+      31332
+    ],
+    "research/uniswap-stack/notes/v4-periphery/lib/permit2/test/TypehashGeneration.t.sol": [
+      20,
+      52,
+      53
+    ],
+    "research/uniswap-stack/notes/v4-periphery/lib/v4-core/test/js-scripts/dist/getModifyLiquidityResult.js": [
+      28693,
+      29165
+    ],
+    "research/uniswap-stack/notes/v4-periphery/lib/v4-core/test/js-scripts/dist/getSqrtPriceAtTick.js": [
+      30860,
+      31332
+    ],
+    "research/uniswap-stack/notes/v4-periphery/lib/v4-core/test/js-scripts/dist/getTickAtSqrtPrice.js": [
+      30860,
+      31332
+    ],
+    "research/uniswap-stack/notes/v4-periphery/test/position-managers/PositionManager.modifyLiquidities.t.sol": [
+      920
+    ],
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-core/test/js-scripts/dist/getModifyLiquidityResult.js": [
+      28693,
+      29165
+    ],
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-core/test/js-scripts/dist/getSqrtPriceAtTick.js": [
+      30860,
+      31332
+    ],
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-core/test/js-scripts/dist/getTickAtSqrtPrice.js": [
+      30860,
+      31332
+    ],
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-periphery/test/position-managers/PositionManager.modifyLiquidities.t.sol": [
+      920
+    ]
+  },
+  "line_count": {},
+  "limitations": "Metadata only. These are scanner candidates, not confirmed credentials; raw matches are excluded and not distributed."
+}

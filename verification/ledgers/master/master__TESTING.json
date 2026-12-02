@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 7,
+      "url": "https://github.com/Manuel-dev01/darwin",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 45,
+      "url": "https://developers.uniswap.org/docs/api-reference/create_position",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 59,
+      "url": "https://developers.uniswap.org/docs/liquidity/overview",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Filling is a fundamentally different activity from LP provisioning.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/state-view",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Use StateLibrary within onchain contracts and use StateView with an RPC for frontends and analytics.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "url": "https://developers.uniswap.org/docs/sdks/v4/guides/managing-liquidity/position-fetching",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 90,
+      "url": "https://developers.uniswap.org/docs/trading/swapping-api/supported-chains",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 106,
+      "url": "https://docs.chain.link/data-feeds/price-feeds/addresses",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 234,
+      "url": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/Position.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "// positionKey = keccak256(abi.encodePacked(owner, tickLower, tickUpper, salt))",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

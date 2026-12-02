@@ -1,0 +1,16 @@
+{
+  "url": "https://developers.uniswap.org/docs/unichain/tools/faucets",
+  "final_url": "https://developers.uniswap.org/docs/unichain/tools/faucets",
+  "http_status": "200",
+  "content_type": "text/html",
+  "retrieved_at": "2026-12-01T20:30:47.373383+00:00",
+  "raw_capture": "captures/developers-uniswap-org-docs-unichain-tools-faucets.raw",
+  "raw_sha256": "a84ba886f3a5732ce52e4089143cd1cfabe9802194a6d7fe124c3a71583e1736",
+  "raw_bytes": 303773,
+  "text_capture": "captures/developers-uniswap-org-docs-unichain-tools-faucets.txt",
+  "text_sha256": "6c7536842050599e58600e086d8dd1516c2c82f47dfd8ddf3250e6d87d8e05eb",
+  "text_chars": 1011,
+  "title": "Faucets | Uniswap Developers",
+  "curl_stderr": "",
+  "parse_error": null
+}

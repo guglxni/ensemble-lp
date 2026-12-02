@@ -1,0 +1,17 @@
+{
+  "defaultBranchRef": {
+    "name": "main"
+  },
+  "description": "A Signal-Driven Dynamic Fee Hook for LVR Mitigation ",
+  "licenseInfo": {
+    "key": "mit",
+    "name": "MIT License",
+    "nickname": ""
+  },
+  "nameWithOwner": "Mattboss10/Strata",
+  "pushedAt": "2026-08-08T13:32:54Z",
+  "url": "https://github.com/Mattboss10/Strata",
+  "commit": "f8ea84a72bebbff0a92239a86022bb9c89bdc757",
+  "source": "gh",
+  "raw_readme_retrieval": "Accept: application/vnd.github.raw+json"
+}

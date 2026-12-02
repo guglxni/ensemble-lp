@@ -1,0 +1,384 @@
+{
+  "baseFeePerGasWei": 5000000,
+  "blockHash": "0xd286e2dd885c7ed578bf15578f836e0896108be5507a86454a136ecc74139dbc",
+  "blockTimestampMs": 1796202938400,
+  "blockTimestampUnix": 1796202938,
+  "blockTimestampUtc": "2026-12-02T09:15:38Z",
+  "callCount": 32,
+  "capturedThrough": "2026-12-02T09:15:51.115497+00:00",
+  "chainId": 84532,
+  "chainIdHex": "0x14a34",
+  "clientVersion": "reth/v2.5.2-9e380dd/x86_64-unknown-linux-gnu/base/v1.5.6",
+  "contracts": {
+    "CREATE2DeployerProxy": {
+      "address": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+      "blockTag": "0x3f543e4",
+      "nonempty": true,
+      "runtimeBytes": 69,
+      "runtimeSha256": "e0af82ad2e5188285db8ba0b2ae054d13f0fd4fe325c48c7f2dace48454404b9"
+    },
+    "Permit2": {
+      "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "blockTag": "0x3f543e4",
+      "nonempty": true,
+      "runtimeBytes": 9152,
+      "runtimeSha256": "2da86724b82ad70df1c34c36ba7e3fadc221f426ee68959ecdedfc56289366ce"
+    },
+    "PoolManager": {
+      "address": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+      "blockTag": "0x3f543e4",
+      "nonempty": true,
+      "runtimeBytes": 24009,
+      "runtimeSha256": "d118017b1994bd7c21468eeb21f1fe639565cd7be3374b0d34019a04cd401182"
+    },
+    "ReactiveCallbackProxy": {
+      "address": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "blockTag": "0x3f543e4",
+      "nonempty": true,
+      "runtimeBytes": 218,
+      "runtimeSha256": "f5938b3271bd8a450c33e7f0a0930da35e0cb7a1b00183ebd81bf4a0438a13b3"
+    },
+    "StateView": {
+      "address": "0x571291b572ed32ce6751a2cb2486ebee8defb9b4",
+      "blockTag": "0x3f543e4",
+      "nonempty": true,
+      "runtimeBytes": 3531,
+      "runtimeSha256": "2126f1ea40fab33acc8acab49fdf39130907d841d868f402c30656f0d29835c5"
+    },
+    "UniversalRouterCurrentUnversioned": {
+      "address": "0x492e6456d9528771018deb9e87ef7750ef184104",
+      "blockTag": "0x3f543e4",
+      "nonempty": true,
+      "runtimeBytes": 19540,
+      "runtimeSha256": "03d63600ddf9f4b24e7befd48dc5cd7226d8786e6852a9b90663abe91b74ebae"
+    }
+  },
+  "feeHistory": {
+    "baseFeePerBlobGas": [
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1",
+      "0x1"
+    ],
+    "baseFeePerGas": [
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c4b40",
+      "0x4c5392",
+      "0x4c4b40",
+      "0x4c4b40"
+    ],
+    "blobGasUsedRatio": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gasUsedRatio": [
+      0.006389558333333333,
+      0.0029592666666666666,
+      0.0013168583333333333,
+      0.017557658333333333,
+      0.018197775,
+      0.024633916666666665,
+      0.020072658333333333,
+      0.004446966666666666,
+      0.027426458333333334,
+      0.0016744083333333334,
+      0.0038299833333333335,
+      0.004435375,
+      0.017055433333333335,
+      0.0040022,
+      0.0020608333333333334,
+      0.004708791666666667,
+      0.010961841666666666,
+      0.09507420833333333,
+      0.00667055,
+      0.0027269916666666665
+    ],
+    "oldestBlock": "0x3f543d1",
+    "reward": [
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0x0",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0x0",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0x2710",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0x186a0",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0x2710",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0x0",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0xf4240",
+        "0xf4240",
+        "0xf4240"
+      ],
+      [
+        "0x2710",
+        "0x2710",
+        "0x2710"
+      ]
+    ]
+  },
+  "feeHistoryError": null,
+  "finalizedBlock": 66399274,
+  "finalizedBlockHash": "0x2ab521b16777f14ac7ab0a2755e8596144375b56bdc3e84633ecdf06f43c9700",
+  "finalizedBlockTimestampUnix": 1796201723,
+  "finalizedBlockTimestampUtc": "2026-12-02T08:55:23Z",
+  "finalizedError": null,
+  "gasLimit": 120000000,
+  "gasPriceWei": 6000000,
+  "gasUsed": 327239,
+  "headMinusFinalizedTimestampSeconds": 1215,
+  "headMinusSafeTimestampSeconds": 202,
+  "lane": "base-sepolia",
+  "latestMinusFinalized": 6074,
+  "latestMinusSafe": 1009,
+  "maxPriorityFeePerGasWei": 1000000,
+  "observedBlock": 66405348,
+  "observedBlockHex": "0x3f543e4",
+  "recentBlockIntervals": [
+    {
+      "fromBlock": 66405338,
+      "milliseconds": 200,
+      "seconds": 0,
+      "toBlock": 66405339
+    },
+    {
+      "fromBlock": 66405339,
+      "milliseconds": 200,
+      "seconds": 0,
+      "toBlock": 66405340
+    },
+    {
+      "fromBlock": 66405340,
+      "milliseconds": 200,
+      "seconds": 1,
+      "toBlock": 66405341
+    },
+    {
+      "fromBlock": 66405341,
+      "milliseconds": 200,
+      "seconds": 0,
+      "toBlock": 66405342
+    },
+    {
+      "fromBlock": 66405342,
+      "milliseconds": 200,
+      "seconds": 0,
+      "toBlock": 66405343
+    },
+    {
+      "fromBlock": 66405343,
+      "milliseconds": 200,
+      "seconds": 0,
+      "toBlock": 66405344
+    },
+    {
+      "fromBlock": 66405344,
+      "milliseconds": 200,
+      "seconds": 0,
+      "toBlock": 66405345
+    },
+    {
+      "fromBlock": 66405345,
+      "milliseconds": 200,
+      "seconds": 1,
+      "toBlock": 66405346
+    },
+    {
+      "fromBlock": 66405346,
+      "milliseconds": 200,
+      "seconds": 0,
+      "toBlock": 66405347
+    },
+    {
+      "fromBlock": 66405347,
+      "milliseconds": 200,
+      "seconds": 0,
+      "toBlock": 66405348
+    }
+  ],
+  "recentBlockMilliseconds": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "recentBlockSeconds": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "roles": {
+    "curatorA": {
+      "address": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC",
+      "balanceNative": "0.000000000000000000",
+      "balanceWei": "0",
+      "blockTag": "0x3f543e4",
+      "transactionCount": 0
+    },
+    "curatorB": {
+      "address": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F",
+      "balanceNative": "0.000000000000000000",
+      "balanceWei": "0",
+      "blockTag": "0x3f543e4",
+      "transactionCount": 0
+    },
+    "deployer": {
+      "address": "0x503906a0743D146cb0202b7De09e1218bd05285d",
+      "balanceNative": "0.000000000000000000",
+      "balanceWei": "0",
+      "blockTag": "0x3f543e4",
+      "transactionCount": 0
+    }
+  },
+  "rpcUrl": "https://sepolia.base.org",
+  "safeBlock": 66404339,
+  "safeBlockHash": "0xb2bc1db1c63120dd80f8b7de40d8c2cf0fab5ea908f8e071688e03231082067b",
+  "safeBlockTimestampUnix": 1796202736,
+  "safeBlockTimestampUtc": "2026-12-02T09:12:16Z",
+  "safeError": null,
+  "schema": "ensemblelp.multilane.rpc-summary.v1"
+}

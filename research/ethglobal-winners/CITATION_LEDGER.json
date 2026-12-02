@@ -1,0 +1,528 @@
+{
+  "accessed_on": "2026-11-19",
+  "ledger_path": "/Volumes/MacExt/Backups/dotfiles/hermes/cache/citations/ensemblelp-ethglobal-sources.json",
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://ethglobal.com/showcase/dynamic-amm-fees-x3x1v",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/jpw993/ethlondon_dynamicfeehook/tree/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 3,
+      "url": "https://ethglobal.com/showcase/iceberg-doqwp",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/marronjo/iceberg/tree/0aa11c2fb91fc5b65d731c575c57cfd71f2838dc",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 5,
+      "url": "https://ethglobal.com/showcase/univ4backtester-ht1e6",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/Aperture-Finance/UniV4Backtester_ETHSF2024/tree/f1bebaa0ebf3d7ff60891d1633c1a00f790291cb",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 7,
+      "url": "https://ethglobal.com/showcase/curvy-vjk7e",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/MarcusWentz/eth-sf-2024/tree/805f522d556776f43c0237094042560272b42d53",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 9,
+      "url": "https://ethglobal.com/showcase/proto-e9ct5",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/MkuuWaUjinga/proto/tree/b56bf89dd10e6ccbb08fad8dc257c9e9963b96e1",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 11,
+      "url": "https://ethglobal.com/showcase/p-a-t-s0c42",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/Suryansh-23/p.a.t/tree/6e6126aeed7178f98c2ffb9b3179eae4c93e0281",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 13,
+      "url": "https://ethglobal.com/showcase/ala-nxpw2",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/ALA-eth-global/ala-protocol/tree/a6b30e0e621ee339bc4895343f44cea978403d67",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 15,
+      "url": "https://ethglobal.com/showcase/watchtower-d2c1o",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/jordan-public/watchtower-1timehooks4sale/tree/d98d6ce48a0e59a25f80a54db708c3319e248973",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 17,
+      "url": "https://ethglobal.com/showcase/lvr-minimizing-hook-wk95t",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/jeffishjeff/LVR-Minimizing-Hook/tree/00d2677d458bfdd96d30d9352b804ecb529dcf4f",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 19,
+      "url": "https://ethglobal.com/showcase/private-fhe-intents-4hrso",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/tomi204/Private-v4-Hooks/tree/d538b5c85564ca5a96ff5984cd9b3d200c9b47bf",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 21,
+      "url": "https://ethglobal.com/showcase/oniblock-4hnma",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/oniblok/oniblock/tree/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 23,
+      "url": "https://ethglobal.com/showcase/tare-ozced",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/tree/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 25,
+      "url": "https://ethglobal.com/showcase/unify-finance-9dipd",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/tree/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 27,
+      "url": "https://ethglobal.com/showcase/alma-07pzd",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/yanisepfl/alma/tree/7bc32d00f4b4eb41ce29e465fe848841b6b85e16",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 29,
+      "url": "https://ethglobal.com/showcase/crossliquid-mkd54",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/mathijs81/crossliquid/tree/7892a2d6393ba58d22e9a71a4a805d28e05e2954",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 31,
+      "url": "https://ethglobal.com/showcase/alps-1yzq7",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/yanisepfl/alps/tree/5c10d91114364ac412513000672a6251de6ecce5",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 33,
+      "url": "https://ethglobal.com/showcase/antidote-i18um",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 34,
+      "url": "https://github.com/tatdz/antidote/tree/775aa777a800c1060db2e9ea02354a40f5690bbc",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 35,
+      "url": "https://ethglobal.com/showcase/lptoken-fun-o8dda",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 36,
+      "url": "https://github.com/Steemhunt/lptoken-contracts/tree/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 37,
+      "url": "https://ethglobal.com/events/lisbon",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 38,
+      "url": "https://ethglobal.com/events/london2024",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 39,
+      "url": "https://ethglobal.com/events/singapore2024",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 40,
+      "url": "https://ethglobal.com/events/sanfrancisco2024",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 41,
+      "url": "https://ethglobal.com/events/bangkok",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 42,
+      "url": "https://ethglobal.com/events/taipei",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 43,
+      "url": "https://ethglobal.com/events/buenosaires",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 44,
+      "url": "https://ethglobal.com/events/hackmoney2026",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 45,
+      "url": "https://ethglobal.com/events/cannes2026",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 46,
+      "url": "https://ethglobal.com/events/tokyo2026",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 47,
+      "url": "https://ethglobal.com/events/ethonline2026",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 48,
+      "url": "https://ethglobal.com/events/buenosaires/prizes/uniswap-foundation",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 49,
+      "url": "https://ethglobal.com/events/cannes2026/prizes/uniswap-foundation",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 50,
+      "url": "https://ethglobal.com/events/hackmoney2026/prizes/uniswap-foundation",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 51,
+      "url": "https://ethglobal.com/events/ethonline2026/prizes/uniswap-foundation",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 52,
+      "url": "https://blog.atrium.academy/uniswap-hook-incubator-2025-wrapped",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 53,
+      "url": "https://atrium.academy/uniswap",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 54,
+      "url": "https://uniswapfoundation.org/blog/introducing-the-uniswap-hook-incubator",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 55,
+      "url": "https://ethglobal.com/showcase/uniforum-psxf2",
+      "title": "Uniforum | ETHGlobal Showcase",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 56,
+      "url": "https://github.com/MkuuWaUjinga/proto/blob/b56bf89dd10e6ccbb08fad8dc257c9e9963b96e1/contracts/src/Strategy.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 57,
+      "url": "https://github.com/jpw993/ethlondon_dynamicfeehook/blob/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7/Uniswap/src/VolBasedDynamicFee.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 58,
+      "url": "https://github.com/jpw993/ethlondon_dynamicfeehook/blob/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7/Pancakeswap/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 59,
+      "url": "https://github.com/jpw993/ethlondon_dynamicfeehook/blob/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7/Uniswap/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 60,
+      "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/src/ReputationSubscriber.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 61,
+      "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 62,
+      "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/v4-periphery-example-contracts/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 63,
+      "url": "https://github.com/Aperture-Finance/UniV4Backtester_ETHSF2024/blob/f1bebaa0ebf3d7ff60891d1633c1a00f790291cb/src/SUniV4Backtester.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 64,
+      "url": "https://github.com/MarcusWentz/eth-sf-2024/blob/805f522d556776f43c0237094042560272b42d53/src/CurveTest.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 65,
+      "url": "https://github.com/MarcusWentz/eth-sf-2024/blob/805f522d556776f43c0237094042560272b42d53/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 66,
+      "url": "https://github.com/marronjo/iceberg/blob/0aa11c2fb91fc5b65d731c575c57cfd71f2838dc/src/Iceberg.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 67,
+      "url": "https://github.com/marronjo/iceberg/blob/0aa11c2fb91fc5b65d731c575c57cfd71f2838dc/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 68,
+      "url": "https://github.com/jeffishjeff/LVR-Minimizing-Hook/blob/00d2677d458bfdd96d30d9352b804ecb529dcf4f/src/LvrMinimizingHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 69,
+      "url": "https://github.com/jeffishjeff/LVR-Minimizing-Hook/blob/00d2677d458bfdd96d30d9352b804ecb529dcf4f/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 70,
+      "url": "https://github.com/jordan-public/watchtower-1timehooks4sale/blob/d98d6ce48a0e59a25f80a54db708c3319e248973/src/Watchtower.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 71,
+      "url": "https://github.com/jordan-public/watchtower-1timehooks4sale/blob/d98d6ce48a0e59a25f80a54db708c3319e248973/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 72,
+      "url": "https://github.com/Suryansh-23/p.a.t/blob/6e6126aeed7178f98c2ffb9b3179eae4c93e0281/contracts/src/PropHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 73,
+      "url": "https://github.com/Suryansh-23/p.a.t/blob/6e6126aeed7178f98c2ffb9b3179eae4c93e0281/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 74,
+      "url": "https://github.com/ALA-eth-global/ala-protocol/blob/a6b30e0e621ee339bc4895343f44cea978403d67/src/ALADynamicFeeHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 75,
+      "url": "https://github.com/ALA-eth-global/ala-protocol/blob/a6b30e0e621ee339bc4895343f44cea978403d67/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 76,
+      "url": "https://github.com/tomi204/Private-v4-Hooks/blob/d538b5c85564ca5a96ff5984cd9b3d200c9b47bf/hardhat/contracts/PrivacyPoolHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 77,
+      "url": "https://github.com/tomi204/Private-v4-Hooks/blob/d538b5c85564ca5a96ff5984cd9b3d200c9b47bf/hardhat/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 78,
+      "url": "https://github.com/tatdz/antidote/blob/775aa777a800c1060db2e9ea02354a40f5690bbc/contracts/src/MarginCallInsuranceHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 79,
+      "url": "https://github.com/yanisepfl/alma/blob/7bc32d00f4b4eb41ce29e465fe848841b6b85e16/backend/src/lib/call-validator.ts",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 80,
+      "url": "https://github.com/mathijs81/crossliquid/blob/7892a2d6393ba58d22e9a71a4a805d28e05e2954/agent/src/agent.ts",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 81,
+      "url": "https://github.com/mathijs81/crossliquid/blob/7892a2d6393ba58d22e9a71a4a805d28e05e2954/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 82,
+      "url": "https://github.com/oniblok/oniblock/blob/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72/contracts/src/OniblockHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 83,
+      "url": "https://github.com/oniblok/oniblock/blob/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 84,
+      "url": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/blob/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4/engine/tare/measure.py",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 85,
+      "url": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/blob/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 86,
+      "url": "https://github.com/Steemhunt/lptoken-contracts/blob/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7/src/LpTokenVault.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 87,
+      "url": "https://github.com/Steemhunt/lptoken-contracts/blob/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    }
+  ]
+}

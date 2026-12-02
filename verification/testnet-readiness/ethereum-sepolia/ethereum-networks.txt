@@ -1,0 +1,458 @@
+Networks | ethereum.org
+Skip to main content
+Learn hub
+Interactive courses
+What is Ethereum?
+Ether (ETH)
+Web3
+Ethereum wallets
+Ethereum vs Bitcoin
+Ethereum apps
+Smart contracts
+Ethereum network
+Layer 2
+Blockchain bridges
+Network fees
+Run a node
+Zero-knowledge proofs
+Energy consumption
+Values
+Open source
+Privacy
+Open access
+Security
+Ethereum Whitepaper
+How people use Ethereum
+History & founders
+Glossary
+Quizzes
+Videos
+Reports
+Resources
+Get started
+Get a wallet
+Get ETH
+Explore apps
+Guides
+Use cases
+NFTs
+DeFi
+Stablecoins
+Real-world assets
+DAOs
+Gaming
+Payments
+Staking
+Home staking
+Pooled staking
+Delegated staking
+Distributed validators
+Staking withdrawals
+Developers
+Builder tools & apps
+Documentation
+Foundational topics
+Ethereum stack
+Standards
+Scaling
+UX/UI design fundamentals
+ERC-20 tokens
+Intro to smart contracts
+Ethereum Virtual Machine (EVM)
+Networks
+Proof-of-stake
+JSON-RPC API
+Tutorials
+Learn by coding
+Security & testing
+Ethereum roadmap
+Improved security
+Quantum resistance
+Cheaper transactions
+Stronger privacy
+Better user experience
+Hegotá
+Glamsterdam
+Fusaka
+Pectra
+Dencun
+Merge
+Beacon Chain
+History of forks
+Governance
+EIPs
+ERCs
+Community hub
+Conferences & meetups
+Online communities
+Support
+Devcon
+Get involved
+Grants
+Open research
+Contributing
+ethereum.org collectibles
+About
+Bug bounty
+Ethereum Foundation
+Brand assets
+Organizations
+Public sector & NGOs
+Enterprise
+Small business
+Founders
+Tokenization
+Onchain finance
+Privacy & compliance
+Enterprise L2s
+Change page
+Back to developers
+Overview
+Foundational topics
+Intro to Ethereum
+Intro to Ether
+Intro to dapps
+Web2 vs Web3
+Accounts
+Transactions
+Blocks
+Ethereum virtual machine (EVM)
+Opcodes
+Gas
+Nodes and clients
+Run a node
+Client diversity
+Nodes as a service
+Node architecture
+Light clients
+Archive nodes
+Bootnodes
+Networks
+Consensus mechanisms
+Proof-of-stake
+Gasper
+Weak subjectivity
+Attestations
+PoS rewards and penalties
+PoS attack and defense
+Keys
+Withdrawal credentials
+Proof-of-stake versus proof-of-work
+Block proposal
+Proof-of-stake FAQs
+Proof-of-work
+Mining
+Mining algorithms
+Dagger-Hashimoto
+Ethash
+Proof-of-authority
+Ethereum stack
+Intro to the stack
+Smart contracts
+Smart contract languages
+Smart contract anatomy
+Smart contracts libraries
+Interacting with smart contracts
+Testing smart contracts
+Compiling smart contracts
+Deploying smart contracts
+Naming smart contracts
+Verifying smart contracts
+Upgrading smart contracts
+Smart contract security
+Smart contract formal verification
+Composability
+Development networks
+Development frameworks
+Ethereum client APIs
+JavaScript APIs
+Backend APIs
+JSON-RPC
+Authentication
+Data and analytics
+Block explorers
+Storage
+Integrated Development Environments (IDEs)
+Programming languages
+Dart
+Delphi
+.NET
+Elixir
+Golang
+Java
+JavaScript
+Python
+Ruby
+Rust
+Advanced
+Bridges
+Standards
+Token standards
+ERC-20: Fungible Tokens
+ERC-721: NFTs
+ERC-1155
+Maximal extractable value (MEV)
+Oracles
+Scaling
+Optimistic rollups
+Zero-knowledge rollups
+State channels
+Sidechains
+Plasma
+Validium
+Data availability
+Blockchain data storage strategies
+Networking layer
+Network addresses
+Portal Network
+Data structures and encoding
+Patricia Merkle Trie
+Recursive-length prefix (RLP)
+Simple serialize (SSZ)
+Web3 secret storage definition
+Design fundamentals
+Intro to design and UX
+Heuristics for Web3
+Decentralized Exchange (DEX) design best practices
+Networks
+Copy .mdCopy .md
+Edit page (opens in a new tab)
+On this page
+Ethereum networks are groups of connected computers that communicate using the Ethereum protocol. There is only one Ethereum Mainnet, but independent networks conforming to the same protocol rules can be created for testing and development purposes. There are many independent "networks" that conform to the protocol without interacting with each other. You can even start one locally on your own computer for testing your smart contracts and web3 apps.
+Your Ethereum account will work across the different networks, but your account balance and transaction history won't carry over from the main Ethereum network. For testing purposes, it's useful to know which networks are available and how to get testnet ETH to play around with. In general, for security considerations, it's not recommended to reuse mainnet accounts on testnets or vice versa.
+Prerequisites
+You should understand the basics of Ethereum before reading up on the different networks, as the test networks will give you a cheap, safe version of Ethereum to play around with.
+Public networks
+Public networks are accessible to anyone in the world with an internet connection. Anyone can read or create transactions on a public blockchain and validate the transactions being executed. The consensus among peers decides on the inclusion of transactions and the state of the network.
+Ethereum Mainnet
+Mainnet is the primary public Ethereum production blockchain, where actual-value transactions occur on the distributed ledger.
+When people and exchanges discuss ETH prices, they're talking about Mainnet ETH.
+Ethereum Testnets
+In addition to Mainnet, there are public testnets. These are networks used by protocol developers or smart contract developers to test both protocol upgrades as well as potential smart contracts in a production-like environment before deployment to Mainnet. Think of this as an analog to production versus staging servers.
+You should test any contract code you write on a testnet before deploying to Mainnet. Among dapps that integrate with existing smart contracts, most projects have copies deployed to testnets.
+Most testnets started by using a permissioned proof-of-authority consensus mechanism. This means a small number of nodes are chosen to validate transactions and create new blocks – staking their identity in the process. Alternatively, some testnets feature an open proof-of-stake consensus mechanism where everyone can test running a validator, just like Ethereum Mainnet.
+ETH on testnets is supposed to have no real value; however, there have been markets created for certain types of testnet ETH that have become scarce or hard to obtain. Since you need ETH to actually interact with Ethereum (even on testnets), most people get testnet ETH for free from faucets. Most faucets are webapps where you can input an address which you request ETH to be sent to.
+Which Testnet should I use?
+The two public testnets that client developers are currently maintaining are Sepolia and Hoodi. Sepolia is a network for contract and application developers to test their applications. The Hoodi network lets protocol developers test network upgrades, and lets stakers test running validators.
+Sepolia
+Sepolia is the recommended default testnet for application development. The Sepolia network uses a permissioned validator set controlled by client & testing teams.
+Resources
+Website (opens in a new tab)
+GitHub (opens in a new tab)
+Otterscan (opens in a new tab)
+Etherscan (opens in a new tab)
+Blockscout (opens in a new tab)
+Faucets
+Alchemy Sepolia Faucet (opens in a new tab)
+Chain Platform Sepolia Faucet (opens in a new tab)
+Chainstack Sepolia Faucet (opens in a new tab)
+ethfaucet.com Sepolia Faucet (opens in a new tab)
+Google Cloud Web3 Sepolia Faucet (opens in a new tab)
+Grabteeth (opens in a new tab)
+Infura Sepolia Faucet (opens in a new tab)
+OpenFaucet.org Sepolia Faucet (opens in a new tab)
+PoW Faucet (opens in a new tab)
+QuickNode Sepolia Faucet (opens in a new tab)
+Hoodi
+Hoodi is a testnet for testing validating and staking. The Hoodi network is open for users wanting to run a testnet validator. Stakers wanting to test protocol upgrades before they are deployed to mainnet should therefore use Hoodi.
+Open validator set, stakers can test network upgrades
+Large state, useful for testing complex smart contract interactions
+Longer to sync and requires more storage to run a node
+Resources
+Website (opens in a new tab)
+GitHub (opens in a new tab)
+Explorer (opens in a new tab)
+Checkpoint Sync (opens in a new tab)
+Otterscan (opens in a new tab)
+Etherscan (opens in a new tab)
+Faucets
+Chain Platform Hoodi Faucet (opens in a new tab)
+Hoodi Faucet (opens in a new tab)
+OpenFaucet.org Hoodi Faucet (opens in a new tab)
+PoW Faucet (opens in a new tab)
+Ephemery
+Ephemery is a unique kind of testnet that fully resets every month. The execution and consensus state reverts back to genesis every 28 days, which means anything that happens on the testnet is ephemeral. This makes it ideal for a short term testing, fast node bootstrap and 'hello world' kind of applications that don't need permanence.
+Always fresh state, short term testing of validators and apps
+Includes only basic set of contracts
+Open validator set and easy to access large amounts of funds
+Smallest node requirements and quickest sync, <5GB on average
+Resources
+Website (opens in a new tab)
+GitHub (opens in a new tab)
+Community chat (opens in a new tab)
+Blockscout (opens in a new tab)
+Otterscan (opens in a new tab)
+Beacon explorer (opens in a new tab)
+Checkpoint Sync (opens in a new tab)
+Launchpad (opens in a new tab)
+Faucets
+Bordel Faucet (opens in a new tab)
+Pk910 PoW Faucet (opens in a new tab)
+Holesky (deprecated)
+The Holesky testnet is deprecated as of September 2025. Staking operators and infrastructure providers should use Hoodi for validator testing instead.
+Holesky Testnet Shutdown Announcement (opens in a new tab) - EF Blog, 1-September-2025
+Holesky and Hoodi Testnet Updates (opens in a new tab) - EF Blog, 18-March-2025
+Layer 2 testnets
+Layer 2 (L2) is a collective term to describe a specific set of Ethereum scaling solutions. A layer 2 is a separate blockchain that extends Ethereum and inherits the security guarantees of Ethereum. Layer 2 testnets are usually tightly coupled to public Ethereum testnets.
+Arbitrum Sepolia
+A testnet for Arbitrum (opens in a new tab).
+Resources
+Etherscan (opens in a new tab)
+Blockscout (opens in a new tab)
+Faucets
+Alchemy Arbitrum Sepolia Faucet (opens in a new tab)
+Chainlink Arbitrum Sepolia faucet (opens in a new tab)
+ethfaucet.com Arbitrum Sepolia Faucet (opens in a new tab)
+OpenFaucet.org Arbitrum Sepolia Faucet (opens in a new tab)
+QuickNode Arbitrum Sepolia Faucet (opens in a new tab)
+Optimistic Sepolia
+A testnet for Optimism (opens in a new tab).
+Resources
+Etherscan (opens in a new tab)
+Blockscout (opens in a new tab)
+Faucets
+Alchemy Faucet (opens in a new tab)
+Chainlink Faucet (opens in a new tab)
+ethfaucet.com Optimism Sepolia Faucet (opens in a new tab)
+OpenFaucet.org Optimism Sepolia Faucet (opens in a new tab)
+Testnet Faucet (opens in a new tab)
+Starknet Sepolia
+A testnet for Starknet (opens in a new tab).
+Resources
+Voyager Sepolia Scan (opens in a new tab)
+Faucets
+Alchemy Faucet (opens in a new tab)
+Blast Starknet Sepolia Faucet (opens in a new tab)
+Starknet Faucet (opens in a new tab)
+Private networks
+An Ethereum network is a private network if its nodes are not connected to a public network (i.e., Mainnet or a testnet). In this context, private only means reserved or isolated, rather than protected or secure.
+Development networks
+To develop an Ethereum application, you'll want to run it on a private network to see how it works before deploying it. Similar to how you create a local server on your computer for web development, you can create a local blockchain instance to test your dapp. This allows for much faster iteration than a public testnet.
+There are projects and tools dedicated to assist with this. Learn more about development networks.
+Consortium networks
+The consensus process is controlled by a pre-defined set of nodes that are trusted. For example, a private network of known academic institutions that each govern a single node, and blocks are validated by a threshold of signatories within the network.
+If a public Ethereum network is like the public internet, a consortium network is like a private intranet.
+Why are Ethereum testnets named after metro stations?
+Many Ethereum testnets are named after real-world metro or train stations. This naming tradition started early and reflects the global cities where contributors have lived or worked. It's symbolic, memorable, and practical. Just like testnets are isolated from Ethereum mainnet, metro lines run separately from surface traffic.
+Commonly used and legacy testnets
+Sepolia - A metro-linked neighborhood in Athens, Greece. Currently used for smart contract and dApp testing.
+Hoodi - Named after Hoodi metro station in Bengaluru, India. Used for validator and protocol upgrade testing.
+Goerli (deprecated) - Named after Görlitzer Bahnhof in Berlin, Germany.
+Rinkeby (deprecated) - Named after a Stockholm suburb with a metro station.
+Ropsten (deprecated) - Refers to an area and former ferry/metro terminal in Stockholm.
+Kovan (deprecated) - Named after a Singapore MRT station.
+Morden (deprecated) - Named after a London Underground station. Ethereum’s first public testnet.
+Other specialized testnets
+Some testnets were created for short-term or upgrade-specific testing and are not necessarily metro-themed:
+Holesky (deprecated) - Named after Holešovice station in Prague. Used for validator testing; deprecated in 2025.
+Kiln, Zhejiang, Shandong, Prater, Pyrmont, Olympic (all deprecated) and Ephemery - Purpose-built for upgrade simulations like The Merge, Shanghai, or validator experiments. Some names are regional or thematic rather than metro-based.
+Using metro station names helps developers quickly identify and remember testnets without needing to rely on numeric chain IDs. It also reflects Ethereum’s culture: practical, global, and human-centered.
+Related tools
+Chainlist (opens in a new tab) list of EVM networks to connect wallets and providers to the appropriate Chain ID and Network ID
+EVM-based Chains (opens in a new tab) GitHub repo of chain metadata that powers Chainlist
+Further reading
+Proposal: Predictable Ethereum Testnet Lifecycle (opens in a new tab)
+The Evolution of Ethereum Testnets (opens in a new tab)
+Page last update: September 23, 2026
+W (opens in a new tab)
+a (opens in a new tab)
+U (opens in a new tab)
++24
+See contributors
+Previous
+Bootnodes
+Next
+Consensus mechanisms
+Was this article helpful?
+YesNo
+On this page
+Prerequisites
+Public networks
+Ethereum Mainnet
+Ethereum Testnets
+Layer 2 testnets
+Private networks
+Development networks
+Consortium networks
+Why are Ethereum testnets named after metro stations?
+Commonly used and legacy testnets
+Other specialized testnets
+Related tools
+Further reading
+Website last updated: November 26, 2026
+Go to top
+ethereum.org
+Learn
+Learn hub
+What is Ethereum?
+What is ether (ETH)?
+Ethereum wallets
+What is web3?
+Smart contracts
+Gas fees
+Run a node
+Ethereum security and scam prevention
+Quiz Hub
+How people use Ethereum
+Ethereum glossary
+Use
+Guides
+Choose your wallet
+Get ETH
+Application explorer
+Stablecoins
+NFTs - Non-fungible tokens
+DeFi - Decentralized finance
+DAOs - Decentralized autonomous organizations
+Decentralized identity
+Stake ETH
+Layer 2
+Build
+Builder's home
+Tutorials
+Documentation
+Start building
+Learn Ethereum development
+Grants
+Foundational topics
+UX/UI design fundamentals
+Participate
+Community hub
+Online communities
+Ethereum events
+Contributing to ethereum.org
+Translation program
+Ethereum bug bounty program
+Ethereum Foundation
+Ethereum Foundation Blog (opens in a new tab)
+Ecosystem Support Program (opens in a new tab)
+Devcon (opens in a new tab)
+Research
+Ethereum Whitepaper
+Ethereum roadmap
+Improved security
+Technical history of Ethereum
+Open research
+Ethereum Improvement Proposals
+Ethereum governance
+Reports
+Trillion dollar security project
+Organizations
+Overview
+Ethereum for enterprises
+Tokenization
+Onchain finance
+Privacy & compliance
+Enterprise L2s
+Public sector & NGOs
+Small business
+Founders
+GitHub (opens in a new tab)Farcaster (opens in a new tab)X (opens in a new tab)Discord (opens in a new tab)
+About us
+Ethereum brand assets
+Code of conduct
+Jobs
+Privacy policy
+Terms of use
+Cookie policy
+Press Contact (opens email client)

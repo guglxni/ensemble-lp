@@ -1,0 +1,40 @@
+{
+  "core_demo_anchor": "4/4 matched",
+  "files": {
+    "demo/vault-replay/evidence.json": "e74a941a4c04e61bc5e4e57cfc6d788432a9875fc2ff535acae5c6e3d9659ecd",
+    "demo/vault-replay/replay-report.json": "1724af6b934cf445993f45192aede8ca8e0beaa26c4cf9201f3c316fe375d162",
+    "demo/vault/core-demo-hashes.json": "06dfeb32d0ba4fd01ae645fa19d4fdbdb2aa0c0d8c69b468ee077a32682e67ab",
+    "demo/vault/core-demo-tests.log": "1aa20aea4ed86d956a6728ac5c81526803b46feec7f0c269d9c958af06c963df",
+    "demo/vault/evidence.json": "3602b190e6909c498e88b35572f1dbd9c45d5dc4d343f6f484925cf921c06dd5",
+    "demo/vault/final-verification-summary.json": "2152dc4f03e0f05c9cfb84387f1dffe48c9187661c23b95876e25a7fcca708f5",
+    "demo/vault/forge-sizes-final.log": "968cbe1733ce2a23c49c8a5c4a5e0c3268b12c8dc6d40f8cc1c8ea5dd777ff03",
+    "demo/vault/full-forge-final.json": "0c6971737c3ba86904f10c6f0ea341b1fd632637c43a04064769e9ac36418c96",
+    "demo/vault/mutation-report.json": "660f27da8e9fb24d200dc5f41fea66d26d058a5f1158cd55f6af0d9066fbddaf",
+    "demo/vault/production-hashes.json": "997a8848d13165f6cdcbdb47901856ae38c60a1ab9f7d2e325a2ef897a00b426",
+    "demo/vault/python-helpers.log": "9a4790902fda739eb157998a92c4af3a8686e970f3f05162d2c9398b29252419",
+    "demo/vault/vault-demo-tests.log": "66cd3dacc12614cfb925246b10635550afb79098abfc03e0b3b43bc89d837287",
+    "protocol/script/VaultDemo.s.sol": "27d3b77e22fc5bc48adcad21f76f4a3068e4a9f0feca9035c6479bd710682fae",
+    "protocol/test/fixtures/VaultDemoNegativeAdversaries.sol": "58e3e058a4ef91dbadaae6f9eafa2106d1851ccd5bca9f7e8b514b49e6f7a8ca",
+    "protocol/test/integration/VaultDemoGas.t.sol": "c2acc5a1f9424ed5386b10e9a9b4cde3c99e80797c07405261776f5c0c633b7d",
+    "protocol/test/integration/VaultDemoNegative.t.sol": "590a483be212d58a071470b88f6582bd7cb5c5673b8eb73a9343953d2ae3612f",
+    "tools/vault_demo/README.txt": "25c0782e298b3c496cda5360f03f8a78ef27bbed9ad53adcc5a768db11e53029",
+    "tools/vault_demo/abi_support.py": "acba6b8dfdb5c0a68f533d7838bb7b9c2b7563198d2efd0028d6eeea1f36c9c6",
+    "tools/vault_demo/local_vault_demo.py": "0e1cd70d861401c5ef661354f0d16d16399d8baae5a03c1658f3944bb0750696",
+    "tools/vault_demo/test_local_vault_demo.py": "599c549b28c586ddef48545426c7e0d085d3210eb996d4c62da3bf5e625fc937",
+    "verification/HOOK-6-VAULT-DEMO-SPEC-REVIEW-06.md": "61201d0ce5ff73e1965f0737d5bcc8634709b91ddfe42a21392b17bb8e6ece4a"
+  },
+  "production_anchor": "47/47 matched",
+  "reactive_scope": "protocol/src/reactive/** excluded and independently reviewed under HOOK-10",
+  "root": "/Users/aaryanguglani/Projects/ensemble-lp",
+  "slice": "HOOK-6 Vault demo tooling repair05",
+  "status": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+  "tests": {
+    "adversarial_cleanup": 14,
+    "core_python": 17,
+    "forge": 288,
+    "helpers": 77,
+    "mutation_categories": 190,
+    "mutations": 14708,
+    "vault_python": 89
+  }
+}

@@ -1,0 +1,98 @@
+// FAUCET
+Unichain
+Sepolia Faucet
+
+Quicknode got tired of having to scrounge for Sepolia tokens, so we created this Multi-Chain Faucet for all of the networks we support.
+
+1
+Connect your wallet
+2
+Choose your amount
+3
+Receive your tokens
+Drop in your wallet details
+
+Connect your wallet! We support Coinbase Wallet, MetaMask, Uniswap Wallet, and Phantom wallet.
+
+Wallet Address
+Connect Wallet
+Select your chain and network
+Chain...
+Ethereum
+Polygon
+Binance Smart Chain
+Optimism
+Arbitrum
+Avalanche
+Solana
+Base
+Blast
+zkSync
+Berachain
+Morph
+Cyber
+Mantle
+Story
+Monad
+Unichain
+Ink
+Plasma
+Hyperliquid
+Sei
+Robinhood
+Elysium
+Network...
+Sepolia
+Continue
+// KEEP EXPLORING
+Tutorials, docs and more
+
+We do way more than provide a faucet! Explore our documentation and guides that help you build faster for almost any chain on your Web3 project.
+
+// GUIDE
+How to Create and Deploy an ERC20 Token (Smart Contract)
+
+This guide will bring you up to speed with ERC-20 tokens and show you how to create them.
+
+VIEW GUIDE
+// GUIDE
+How to Create and Deploy an ERC-721 (NFT)
+
+This guide will show you how to create and deploy an ERC-721 token.
+
+VIEW GUIDE
+// GUIDE
+How to Make a Flash Loan using Aave (DeFi)
+
+This guide will give you an overview of Aave as well as flash loans and walk you through how to create a flash loan smart contract in Solidity.
+
+VIEW GUIDE
+// GUIDE
+How to Create and Deploy a Smart Contract with Hardhat
+
+In this guide, we'll create a Hello World smart contract and deploy it using Hardhat via Quicknode.
+
+VIEW GUIDE
+// FAQ
+Unichain Sepolia Faucet FAQ
+How do I get Unichain Sepolia ETH from the Quicknode faucet?
+Select Unichain and the Sepolia network on this page, enter your wallet address or connect a wallet, then complete the verification to receive ETH on Unichain Sepolia. The base drip is free and requires no Quicknode account or post on X. We do require a small mainnet balance on the wallet you are using to claim. This is to prevent abuse and spam. Optional bonuses increase the amount but are never required.
+How much ETH can I get, and how often can I use the Unichain faucet?
+You can claim ETH once every 12 hours per network, and the exact base amount for Unichain Sepolia is shown on the next step, once you have entered a wallet address. Sharing a post on X that contains your wallet address and this faucet URL doubles the drip, and Quicknode customers on a paid plan double it again, up to four times the base amount plus priority in the queue for faster delivery. The 12 hour cooldown is per wallet address per network, so you can still claim on a different network in the meantime.
+What is Unichain Sepolia?
+Unichain Sepolia is the test network for Unichain, an Ethereum layer 2 built by Uniswap Labs on the OP Stack. It uses test ETH for gas and settles to Ethereum Sepolia, and it is interoperable with other Superchain networks. Unichain is optimised for swaps and liquidity rather than general-purpose usage.
+What are the Unichain Sepolia network details, including chain ID and RPC URL?
+Unichain Sepolia uses chain ID 1301, and you can view your transactions on Uniscan. To add the network to MetaMask or another wallet, enter that chain ID together with an RPC URL and the explorer URL, or connect your wallet on this page and approve the network switch when prompted. For a dedicated endpoint without shared rate limits, create a free Unichain RPC endpoint on Quicknode.
+Why is my Unichain faucet request failing?
+The most common cause is the 12 hour cooldown, which applies per wallet address per network, so a repeat request inside that window is rejected. Other frequent causes are a failed bot check, an address that is not a valid Unichain address, having the wrong network selected, or the Unichain Sepolia faucet wallet running low on funds. Smart contract wallets and multisig addresses can also fail where a standard address succeeds. If it keeps failing, reach out on X or Discord.
+What can I build on Unichain Sepolia?
+Unichain Sepolia suits DEX integrations, routing logic and anything that depends on Uniswap infrastructure being native to the chain. As an OP Stack chain, general EVM contracts also deploy without modification.
+©️ 2022 - 2026Quicknode.Cookie Preferences
+
+This website stores cookies on your computer to collect information about how you interact with our website to improve and customize your browsing experience. To learn more, see our Privacy Policy.
+
+If you decline, your information won’t be tracked when you visit this website. A single cookie will be used in your browser to remember your preference not to be tracked.
+
+Cookies settings
+Accept
+Decline

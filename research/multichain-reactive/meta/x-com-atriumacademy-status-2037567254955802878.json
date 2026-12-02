@@ -1,0 +1,16 @@
+{
+  "url": "https://x.com/AtriumAcademy/status/2037567254955802878",
+  "final_url": "https://x.com/AtriumAcademy/status/2037567254955802878",
+  "http_status": "200",
+  "content_type": "text/html; charset=UTF-8",
+  "retrieved_at": "2026-12-01T20:29:15.388863+00:00",
+  "raw_capture": "captures/x-com-atriumacademy-status-2037567254955802878.raw",
+  "raw_sha256": "58610362896cac5b5bac134ee7cc9d7f3b6dc768fd331837621bd805d24d4568",
+  "raw_bytes": 200916,
+  "text_capture": "captures/x-com-atriumacademy-status-2037567254955802878.txt",
+  "text_sha256": "db713882ef3182121e3cd78367b2229f73a7953687d535bee7b7caa0092c2a23",
+  "text_chars": 2588,
+  "title": "Atrium Academy on X: \"UHI8 hookathon results are in!\n\nCongratulations to these devs for winning the @0xReactive prize \ud83d\udc4f\n\nUHI8:\n\u2022 SwapPilot: @akanimoh__\n\u2022 VFA Hook\n\nAlumni:\n\u2022 Unibrain @cryptanu\n\u2022 PerpHinge: @Big14teru\n\u2022 Autonomous Liquidity Optimization Hoook: @cnaj_xyz\" / X",
+  "curl_stderr": "",
+  "parse_error": null
+}

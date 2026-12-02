@@ -1,0 +1,175 @@
+{
+  "scope": "parent independent readback of exact selected commit IDs and canonical owner/repo URLs. No clone or write. This does not rerun every tree/blob/license check.",
+  "selected_rows": 18,
+  "passed": 18,
+  "failures": 0,
+  "diagnostic_attempts": {
+    "failed_jq_attempts": 1,
+    "invalidity": "extra closing brace before any useful response; recorded, not counted as verification",
+    "corrected_exact_commit_calls": 18
+  },
+  "rows": [
+    {
+      "owner": "Uniswap",
+      "repo": "v4-template",
+      "requested_sha": "1fbf95547791f0821a170b88c750cb2e04e6818b",
+      "response_sha": "1fbf95547791f0821a170b88c750cb2e04e6818b",
+      "html_url": "https://github.com/Uniswap/v4-template/commit/1fbf95547791f0821a170b88c750cb2e04e6818b",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "Uniswap",
+      "repo": "v4-core",
+      "requested_sha": "bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6",
+      "response_sha": "bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6",
+      "html_url": "https://github.com/Uniswap/v4-core/commit/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "Uniswap",
+      "repo": "v4-periphery",
+      "requested_sha": "c6e4754dab11bd38c6f08ac51c3c868569e93d64",
+      "response_sha": "c6e4754dab11bd38c6f08ac51c3c868569e93d64",
+      "html_url": "https://github.com/Uniswap/v4-periphery/commit/c6e4754dab11bd38c6f08ac51c3c868569e93d64",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "OpenZeppelin",
+      "repo": "uniswap-hooks",
+      "requested_sha": "b5f10574f943911635754dd76ed6ce95858b7d93",
+      "response_sha": "b5f10574f943911635754dd76ed6ce95858b7d93",
+      "html_url": "https://github.com/OpenZeppelin/uniswap-hooks/commit/b5f10574f943911635754dd76ed6ce95858b7d93",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "Vectorized",
+      "repo": "solady",
+      "requested_sha": "258f67cc71e39cff307b726939ade17e9d8bcf5c",
+      "response_sha": "258f67cc71e39cff307b726939ade17e9d8bcf5c",
+      "html_url": "https://github.com/Vectorized/solady/commit/258f67cc71e39cff307b726939ade17e9d8bcf5c",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "foundry-rs",
+      "repo": "forge-std",
+      "requested_sha": "15b2df92a05d4d2f76a06653872fefb287e0e01c",
+      "response_sha": "15b2df92a05d4d2f76a06653872fefb287e0e01c",
+      "html_url": "https://github.com/foundry-rs/forge-std/commit/15b2df92a05d4d2f76a06653872fefb287e0e01c",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "foundry-rs",
+      "repo": "foundry",
+      "requested_sha": "9b2e485999acad0a92df356f60e068848e7e62a7",
+      "response_sha": "9b2e485999acad0a92df356f60e068848e7e62a7",
+      "html_url": "https://github.com/foundry-rs/foundry/commit/9b2e485999acad0a92df356f60e068848e7e62a7",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "Reactive-Network",
+      "repo": "reactive-lib-omni",
+      "requested_sha": "3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+      "response_sha": "3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+      "html_url": "https://github.com/Reactive-Network/reactive-lib-omni/commit/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "Reactive-Network",
+      "repo": "reactive-lib",
+      "requested_sha": "f6990ce3526928d039fec78855b2004ff8d65c9f",
+      "response_sha": "f6990ce3526928d039fec78855b2004ff8d65c9f",
+      "html_url": "https://github.com/Reactive-Network/reactive-lib/commit/f6990ce3526928d039fec78855b2004ff8d65c9f",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "Reactive-Network",
+      "repo": "reactive-smart-contract-demos",
+      "requested_sha": "6fd02ce56d110762b9cecbacbf4374aa5951d491",
+      "response_sha": "6fd02ce56d110762b9cecbacbf4374aa5951d491",
+      "html_url": "https://github.com/Reactive-Network/reactive-smart-contract-demos/commit/6fd02ce56d110762b9cecbacbf4374aa5951d491",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "smartcontractkit",
+      "repo": "chainlink-evm",
+      "requested_sha": "cfc3cc2381a2c83ba0e3242ed740609a800f5fff",
+      "response_sha": "cfc3cc2381a2c83ba0e3242ed740609a800f5fff",
+      "html_url": "https://github.com/smartcontractkit/chainlink-evm/commit/cfc3cc2381a2c83ba0e3242ed740609a800f5fff",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "brevis-network",
+      "repo": "brevis-sdk",
+      "requested_sha": "ab144820672d16962c0c4a7c6e074fa4e5ae68c2",
+      "response_sha": "ab144820672d16962c0c4a7c6e074fa4e5ae68c2",
+      "html_url": "https://github.com/brevis-network/brevis-sdk/commit/ab144820672d16962c0c4a7c6e074fa4e5ae68c2",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "brevis-network",
+      "repo": "brevis-contracts",
+      "requested_sha": "62c7a0ece6b7d6723c87b4731f01976ca9ed39ec",
+      "response_sha": "62c7a0ece6b7d6723c87b4731f01976ca9ed39ec",
+      "html_url": "https://github.com/brevis-network/brevis-contracts/commit/62c7a0ece6b7d6723c87b4731f01976ca9ed39ec",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "guglxni",
+      "repo": "STRATUM",
+      "requested_sha": "b1e98f489218f2048eeb5579091997a6ab46ba29",
+      "response_sha": "b1e98f489218f2048eeb5579091997a6ab46ba29",
+      "html_url": "https://github.com/guglxni/STRATUM/commit/b1e98f489218f2048eeb5579091997a6ab46ba29",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "OoJae",
+      "repo": "hindsight-hook",
+      "requested_sha": "63efd09c79f903c50ceefcb935501915d9b8261b",
+      "response_sha": "63efd09c79f903c50ceefcb935501915d9b8261b",
+      "html_url": "https://github.com/OoJae/hindsight-hook/commit/63efd09c79f903c50ceefcb935501915d9b8261b",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "Hijanhv",
+      "repo": "lambda-protocol",
+      "requested_sha": "fabd4a7c60b7d814c3481b3ac80e0d4f34c5653f",
+      "response_sha": "fabd4a7c60b7d814c3481b3ac80e0d4f34c5653f",
+      "html_url": "https://github.com/Hijanhv/lambda-protocol/commit/fabd4a7c60b7d814c3481b3ac80e0d4f34c5653f",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "Manuel-dev01",
+      "repo": "darwin",
+      "requested_sha": "59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e",
+      "response_sha": "59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e",
+      "html_url": "https://github.com/Manuel-dev01/darwin/commit/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "owner": "KaushalGoud",
+      "repo": "curator-vault",
+      "requested_sha": "860618b7ac3b236c6884ff0e5f91c218c1ec9f5c",
+      "response_sha": "860618b7ac3b236c6884ff0e5f91c218c1ec9f5c",
+      "html_url": "https://github.com/KaushalGoud/curator-vault/commit/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c",
+      "passed": true,
+      "exit_code": 0
+    }
+  ]
+}

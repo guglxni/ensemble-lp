@@ -1,0 +1,18 @@
+{
+  "url": "https://arxiv.org/pdf/2410.02029",
+  "retrieved_at": "2026-12-01T20:35:30.171749+00:00",
+  "http_status": "200",
+  "final_url": "https://arxiv.org/pdf/2410.02029",
+  "content_type": "application/pdf",
+  "raw_capture": "captures/arxiv-2410.02029.pdf",
+  "raw_sha256": "a6763783402b3785cb1983a8686db645053291196d5b52456ee9a7d50387a545",
+  "raw_bytes": 2956844,
+  "pdfinfo_exit": 0,
+  "pdfinfo": "Title:           XChainWatcher: Monitoring and Identifying Attacks in Cross-Chain Bridges\nSubject:         -  Security and privacy  ->  Intrusion detection systems.-  Computer systems organization  ->  Dependable and fault-tolerant systems and networks.\nKeywords:        Blockchain, Interoperability, Cross-Chain, Anomaly Detection\nAuthor:          Andr\u00e9 Augusto; Rafael Belchior; Jonas Pfannschmidt; Andr\u00e9 Vasconcelos; Miguel Correia\nCreator:         arXiv GenPDF (tex2pdf:)\nProducer:        pikepdf 8.15.1\nCreationDate:    Tue Sep  9 08:21:03 2025 IST\nModDate:         Tue Sep  9 08:21:03 2025 IST\nCustom Metadata: yes\nMetadata Stream: yes\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           14\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       2956844 bytes\nOptimized:       no\nPDF version:     1.7\n",
+  "pdftotext_exit": 0,
+  "text_capture": "captures/arxiv-2410.02029.pdf.txt",
+  "text_sha256": "942106ad6fad364495f62b557ae6cfdc38476706e5d9183033de552602d3ecb6",
+  "text_chars": 131459,
+  "pdf_magic": "%PDF-",
+  "pdf_trailer_present": true
+}

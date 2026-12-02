@@ -1,0 +1,95 @@
+{
+  "diagnostic_only": true,
+  "exit_code": 0,
+  "files": [
+    {
+      "path": "protocol/src/reactive/EnsembleEpochReactive.sol",
+      "sha256": "cdbfff4f19ae180d886f4b5395209af15629bfa0ab0c7db658392ff824b35645"
+    },
+    {
+      "path": "protocol/src/reactive/types/ReactiveKeeperTypes.sol",
+      "sha256": "362ebc68b6d8169b92529a6a34c9297f37545b6e690b790318a811b73dac64a6"
+    },
+    {
+      "path": "protocol/src/reactive/interfaces/IOmniReactiveMinimal.sol",
+      "sha256": "17a003165fa1c0e02a7f4a554715fba98cfbebd4d98978f35bc972ceb56914ed"
+    }
+  ],
+  "kind": "reactive",
+  "parsed_stdout": {
+    "confidence": "likely",
+    "data": {
+      "contracts": [
+        {
+          "bases": [],
+          "kind": "reactive",
+          "line": 19,
+          "name": "EnsembleEpochReactive"
+        }
+      ],
+      "summary": {
+        "defects": 1,
+        "findings": 2,
+        "pitfallsChecked": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          15
+        ]
+      }
+    },
+    "findings": [
+      {
+        "confidence": "likely",
+        "evidence": [
+          {
+            "kind": "source",
+            "note": "\"if (msg.sender != SYSTEM) revert NotAuthorized(msg.sender, SYSTEM);\"",
+            "ref": "line 142"
+          }
+        ],
+        "stage": "source",
+        "summary": "react() can revert. A reverted reaction is still charged in full; if this filters unwanted events, narrow the subscription topics or return early instead.",
+        "verdict": "REVERT_AS_FILTER"
+      },
+      {
+        "confidence": "likely",
+        "evidence": [
+          {
+            "kind": "source",
+            "note": "\"address constant CRON_EMITTER = 0x0000000000000000000000000000000000fffFfF;\"",
+            "ref": "line 247"
+          }
+        ],
+        "stage": "source",
+        "summary": "Cron subscription: every tick is a charged reaction, whether react() does anything or not.",
+        "verdict": "CRON_COST"
+      }
+    ],
+    "fix": [
+      "Replace require/revert used for filtering with `if (...) return;`, and filter by topic where possible (pitfall 10).",
+      "Pick the longest interval that works, add a way to unsubscribe, and size the funding with estimate_cost (pitfall 11)."
+    ],
+    "limits": [
+      "Payloads built with abi.encodeWithSelector or abi.encodeCall were not checked for the leading address parameter.",
+      "Static pattern check without a compiler: it reads text, not types or inheritance from imported files, so a clean result is not a proof. Compile and test before deploying."
+    ],
+    "network": "lasna",
+    "summary": "1 likely problem(s); first: react() can revert. A reverted reaction is still charged in full; if this filters unwanted events, narrow the subscription topics or return early instead.",
+    "tool": "check_rc_source",
+    "verdict": "REVERT_AS_FILTER"
+  },
+  "raw_stderr": "",
+  "raw_stdout": "{\n  \"tool\": \"check_rc_source\",\n  \"network\": \"lasna\",\n  \"verdict\": \"REVERT_AS_FILTER\",\n  \"confidence\": \"likely\",\n  \"summary\": \"1 likely problem(s); first: react() can revert. A reverted reaction is still charged in full; if this filters unwanted events, narrow the subscription topics or return early instead.\",\n  \"findings\": [\n    {\n      \"stage\": \"source\",\n      \"verdict\": \"REVERT_AS_FILTER\",\n      \"confidence\": \"likely\",\n      \"summary\": \"react() can revert. A reverted reaction is still charged in full; if this filters unwanted events, narrow the subscription topics or return early instead.\",\n      \"evidence\": [\n        {\n          \"kind\": \"source\",\n          \"ref\": \"line 142\",\n          \"note\": \"\\\"if (msg.sender != SYSTEM) revert NotAuthorized(msg.sender, SYSTEM);\\\"\"\n        }\n      ]\n    },\n    {\n      \"stage\": \"source\",\n      \"verdict\": \"CRON_COST\",\n      \"confidence\": \"likely\",\n      \"summary\": \"Cron subscription: every tick is a charged reaction, whether react() does anything or not.\",\n      \"evidence\": [\n        {\n          \"kind\": \"source\",\n          \"ref\": \"line 247\",\n          \"note\": \"\\\"address constant CRON_EMITTER = 0x0000000000000000000000000000000000fffFfF;\\\"\"\n        }\n      ]\n    }\n  ],\n  \"fix\": [\n    \"Replace require/revert used for filtering with `if (...) return;`, and filter by topic where possible (pitfall 10).\",\n    \"Pick the longest interval that works, add a way to unsubscribe, and size the funding with estimate_cost (pitfall 11).\"\n  ],\n  \"limits\": [\n    \"Payloads built with abi.encodeWithSelector or abi.encodeCall were not checked for the leading address parameter.\",\n    \"Static pattern check without a compiler: it reads text, not types or inheritance from imported files, so a clean result is not a proof. Compile and test before deploying.\"\n  ],\n  \"data\": {\n    \"contracts\": [\n      {\n        \"name\": \"EnsembleEpochReactive\",\n        \"kind\": \"reactive\",\n        \"line\": 19,\n        \"bases\": []\n      }\n    ],\n    \"summary\": {\n      \"findings\": 2,\n      \"defects\": 1,\n      \"pitfallsChecked\": [\n        1,\n        3,\n        4,\n        5,\n        7,\n        8,\n        10,\n        11,\n        15\n      ]\n    }\n  }\n}\n",
+  "revision": "rc-004",
+  "secrets_sent": false,
+  "source_sha256": "a213cffef77dd72dcd4a90aeccedb26f93540e691da81d78293c7d30c48049e2",
+  "timestamp_utc": "2026-12-02T13:10:22.775988+00:00",
+  "tool": "check_rc_source",
+  "transport": "mcporter ad-hoc https://mcp.rnk.dev/mcp"
+}

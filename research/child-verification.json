@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "method": "parent rerun of helper and independent duplicate-ID inspection; successful citation-structure check is not factual validation",
+  "records": [
+    {
+      "packet": "uniswap-stack",
+      "document_sha256": "a4ee287692183a345bb096c0efca952e156c4504fd3673d4c15d0265d5fb1dcc",
+      "ledger_sha256": "661a48007061a4e2820332e10002ff21b30d4ecdd214ca16f42356d551beabae",
+      "command": [
+        "python",
+        "/Volumes/MacExt/Backups/dotfiles/hermes/skills/research/grounded-citations/scripts/sources.py",
+        "--ledger",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/uniswap-stack/citations.json",
+        "verify",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/uniswap-stack/RESEARCH.md",
+        "--strict"
+      ],
+      "returncode": 0,
+      "verification_output": "info: stats: 129 prose sentence(s), 17 with declared provenance (13%) \u2014 17 cited, 0 marked [unverified] (a sentence may be both); 36 distinct source(s) cited, 36 in ledger (36 with evidence quotes)\ncitations OK\n",
+      "stderr": "",
+      "unique_source_ids": 36,
+      "source_rows": 36,
+      "duplicate_source_ids": [],
+      "evidence_mode": false
+    },
+    {
+      "packet": "uhi-sponsors",
+      "document_sha256": "97012811e41f67ce809b7a4c6e29af25a6e173c7c56524a4042e3ec0a4ba5bce",
+      "ledger_sha256": "3d86fa782b959881c7c4fbcd5d240c50a9ed0bdf5fa1d2f3e06dfa622754443b",
+      "command": [
+        "python",
+        "/Volumes/MacExt/Backups/dotfiles/hermes/skills/research/grounded-citations/scripts/sources.py",
+        "--ledger",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/uhi-sponsors/source-ledger.json",
+        "verify",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/uhi-sponsors/RESEARCH.md",
+        "--strict"
+      ],
+      "returncode": 0,
+      "verification_output": "info: stats: 48 prose sentence(s), 48 with declared provenance (100%) \u2014 34 cited, 14 marked [unverified] (a sentence may be both); 48 distinct source(s) cited, 48 in ledger (0 with evidence quotes)\ncitations OK\n",
+      "stderr": "",
+      "unique_source_ids": 48,
+      "source_rows": 48,
+      "duplicate_source_ids": [],
+      "evidence_mode": false
+    },
+    {
+      "packet": "ethglobal-winners",
+      "document_sha256": "87ad66f55fa44f78a7d5233a556d8f4f8c3121e1187bdc002d377e64faac76ea",
+      "ledger_sha256": "81000aa0a343b529ed2f9ad000971a98b48169519f4153d8261899c667b4655f",
+      "command": [
+        "python",
+        "/Volumes/MacExt/Backups/dotfiles/hermes/skills/research/grounded-citations/scripts/sources.py",
+        "--ledger",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/ethglobal-winners/CITATION_LEDGER.json",
+        "verify",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/ethglobal-winners/RESEARCH.md",
+        "--strict"
+      ],
+      "returncode": 0,
+      "verification_output": "info: stats: 124 prose sentence(s), 124 with declared provenance (100%) \u2014 124 cited, 0 marked [unverified] (a sentence may be both); 87 distinct source(s) cited, 87 in ledger (0 with evidence quotes)\ncitations OK\n",
+      "stderr": "",
+      "unique_source_ids": 87,
+      "source_rows": 87,
+      "duplicate_source_ids": [],
+      "evidence_mode": false
+    },
+    {
+      "packet": "research-tradfi",
+      "document_sha256": "1029d7a79a51bd8a85b3520937281525d537e33a4108d35c6af2d3e92bfdd1bb",
+      "ledger_sha256": "926d5ac6d4450ea6989c182c625aaa7478086b1d8d15070b81384f7716bd33c4",
+      "command": [
+        "python",
+        "/Volumes/MacExt/Backups/dotfiles/hermes/skills/research/grounded-citations/scripts/sources.py",
+        "--ledger",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/research-tradfi/citations.json",
+        "verify",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/research-tradfi/RESEARCH.md",
+        "--strict",
+        "--evidence"
+      ],
+      "returncode": 0,
+      "verification_output": "info: stats: 89 prose sentence(s), 45 with declared provenance (51%) \u2014 45 cited, 0 marked [unverified] (a sentence may be both); 20 distinct source(s) cited, 20 in ledger (20 with evidence quotes)\ncitations OK\n",
+      "stderr": "",
+      "unique_source_ids": 20,
+      "source_rows": 20,
+      "duplicate_source_ids": [],
+      "evidence_mode": true
+    },
+    {
+      "packet": "competitor-security",
+      "document_sha256": "a88a09c4c8c2ce0110da3c3da9d3898df0725606233ec04fddf6b5ad12920f77",
+      "ledger_sha256": "393037c8a8e22f05ec7b3841b93611d25e36580b54f9ea75d41ea5640c445e68",
+      "command": [
+        "python",
+        "/Volumes/MacExt/Backups/dotfiles/hermes/skills/research/grounded-citations/scripts/sources.py",
+        "--ledger",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/competitor-security/sources.json",
+        "verify",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/competitor-security/RESEARCH.md",
+        "--strict",
+        "--evidence"
+      ],
+      "returncode": 0,
+      "verification_output": "info: stats: 67 prose sentence(s), 12 with declared provenance (18%) \u2014 10 cited, 2 marked [unverified] (a sentence may be both); 16 distinct source(s) cited, 16 in ledger (16 with evidence quotes)\ncitations OK\n",
+      "stderr": "",
+      "unique_source_ids": 16,
+      "source_rows": 16,
+      "duplicate_source_ids": [],
+      "evidence_mode": true
+    },
+    {
+      "packet": "reuse-toolchain",
+      "document_sha256": "8441762d4bf1b1f3f362acf88fb0c237c8c1bc284c08f6855a5f0636c90b50c0",
+      "ledger_sha256": "a8cca0acd4ef932c76d15f84722a56d058c44d84860edf9decb130cd7a04a273",
+      "command": [
+        "python",
+        "/Volumes/MacExt/Backups/dotfiles/hermes/skills/research/grounded-citations/scripts/sources.py",
+        "--ledger",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/reuse-toolchain/sources-ledger.json",
+        "verify",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/reuse-toolchain/RESEARCH.md",
+        "--strict"
+      ],
+      "returncode": 0,
+      "verification_output": "info: stats: 41 prose sentence(s), 2 with declared provenance (5%) \u2014 1 cited, 1 marked [unverified] (a sentence may be both); 76 distinct source(s) cited, 76 in ledger (0 with evidence quotes)\ncitations OK\n",
+      "stderr": "",
+      "unique_source_ids": 76,
+      "source_rows": 77,
+      "duplicate_source_ids": [
+        77
+      ],
+      "evidence_mode": false
+    },
+    {
+      "packet": "developer-api",
+      "document_sha256": "685b9da43ff1293cef8bff46f4ea2b17bc1afc278c96b80e37106f92d9157548",
+      "ledger_sha256": "008c99b75c749eeee73f82729f028ca5930123e07f05b50203c20126953413ad",
+      "command": [
+        "python",
+        "/Volumes/MacExt/Backups/dotfiles/hermes/skills/research/grounded-citations/scripts/sources.py",
+        "--ledger",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/developer-api/sources-ledger.json",
+        "verify",
+        "/Users/aaryanguglani/Projects/ensemble-lp/research/developer-api/RESEARCH.md",
+        "--strict"
+      ],
+      "returncode": 1,
+      "verification_output": "info: stats: 122 prose sentence(s), 122 with declared provenance (100%) \u2014 118 cited, 4 marked [unverified] (a sentence may be both); 44 distinct source(s) cited, 51 in ledger (0 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [37], [44], [46], [47], [48], [49], [51]\nverification failed\n",
+      "stderr": "",
+      "unique_source_ids": 51,
+      "source_rows": 51,
+      "duplicate_source_ids": [],
+      "evidence_mode": false
+    }
+  ]
+}

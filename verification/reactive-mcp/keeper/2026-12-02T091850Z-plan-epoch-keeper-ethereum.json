@@ -1,0 +1,106 @@
+{
+  "capture": {
+    "capturedAt": "2026-12-02T09:18:50Z",
+    "transport": "native Hermes MCP tool_call",
+    "tool": "mcp__reactive_mcp__plan_rc",
+    "arguments": {
+      "cron": "Cron100",
+      "destinationChainId": 11155111,
+      "callbackFunction": "keepEpoch(address reactive, address hook, uint64 epoch, bytes32 expectedConfigHash, bytes32 requestKey)",
+      "gasLimit": 600000,
+      "network": "lasna"
+    },
+    "secretsSent": false
+  },
+  "output": {
+    "tool": "plan_rc",
+    "network": "lasna",
+    "verdict": "OK_PLAN",
+    "confidence": "proven",
+    "summary": "Subscription, callback and deployment steps planned for a Cron100 cron on lasna. Use data.subscribe.solidity, data.callback.requestSolidity and data.callback.receiverSolidity as is.",
+    "findings": [],
+    "fix": [],
+    "limits": [],
+    "data": {
+      "cron": {
+        "tier": "Cron100",
+        "everyBlocks": 100,
+        "approxSeconds": 100,
+        "emitter": "0x0000000000000000000000000000000000fffFfF",
+        "topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70"
+      },
+      "subscribe": {
+        "solidity": "SYSTEM.subscribe(\n    block.chainid, // Reactive chain itself\n    0x0000000000000000000000000000000000fffFfF, // cron emitter (legacy system contract)\n    0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70, // Cron100: every 100 block(s), about 100 s\n    REACTIVE_IGNORE,\n    REACTIVE_IGNORE,\n    REACTIVE_IGNORE\n);",
+        "args": [
+          "block.chainid",
+          "0x0000000000000000000000000000000000fffFfF",
+          "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70",
+          "REACTIVE_IGNORE",
+          "REACTIVE_IGNORE",
+          "REACTIVE_IGNORE"
+        ],
+        "systemContract": "0x8888888888888888888888888888888888888888",
+        "reactiveIgnore": "0xa65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ad"
+      },
+      "callback": {
+        "chainId": 11155111,
+        "chain": "Ethereum Sepolia",
+        "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+        "function": "keepEpoch(address,address,uint64,bytes32,bytes32)",
+        "params": [
+          {"name": "reactive", "type": "address"},
+          {"name": "hook", "type": "address"},
+          {"name": "epoch", "type": "uint64"},
+          {"name": "expectedConfigHash", "type": "bytes32"},
+          {"name": "requestKey", "type": "bytes32"}
+        ],
+        "selector": "0xeecbeb07",
+        "gasLimit": 600000,
+        "requestSolidity": "bytes memory payload = abi.encodeWithSignature(\n    \"keepEpoch(address,address,uint64,bytes32,bytes32)\",\n    address(0),\n    hook,\n    epoch,\n    expectedConfigHash,\n    requestKey\n);\n\nSYSTEM.requestCallbackV_1_0(ISystemContract.CallbackConfiguration_V_1_0({\n    chainId: 11155111,\n    recipient: _callback,\n    gasLimit: 600000,\n    payload: payload\n}));",
+        "receiverSolidity": "function keepEpoch(address reactive, address hook, uint64 epoch, bytes32 expectedConfigHash, bytes32 requestKey)\n    external\n    onlyServiceProvider\n    onlyCallbackSender(reactive)\n{\n    // ...\n}"
+      },
+      "deployment": [
+        "Deploy the reactive contract on Lasna (chain 5318007); make the constructor payable to fund it in the same transaction. It subscribes in its constructor, so it must be the contract that calls subscribe(), never the deployer EOA.",
+        "Deploy the callback contract on Ethereum Sepolia (11155111) inheriting AbstractCallback, constructor arguments (0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4, <RC_ADDRESS>). _CALLBACK_SENDER is immutable: a wrong RC address means a redeploy.",
+        "Set the callback contract address on the RC through an owner-only setter (the RC is deployed first, so it cannot take it in its constructor).",
+        "Fund it before the first event: any debt blocks reactions and deliveries and deactivates the subscriptions."
+      ],
+      "funding": [
+        "cast send 0x8888888888888888888888888888888888888888 \"depositTo(address)\" <RC_ADDRESS> --value <amount> --rpc-url https://lasna-rpc.rnk.dev/  # REACT reserves for reactions; add your signer flags",
+        "cast send 0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4 \"depositTo(address)\" <CALLBACK_CONTRACT_ADDRESS> --value <amount> --rpc-url https://ethereum-sepolia-rpc.publicnode.com  # native token for callbacks, billed to the recipient; add your signer flags"
+      ],
+      "notes": [
+        "A Cron event carries one non-indexed uint256 (the block number) in log_.data; block.number inside react() gives the same.",
+        "Use the canonical string \"keepEpoch(address,address,uint64,bytes32,bytes32)\" in abi.encodeWithSignature: \"uint\" or names in that string change the selector and the call misses the function."
+      ],
+      "pitfalls": [
+        {"n": 1, "text": "react() must be callable only by the system contract (onlySystem / library modifier)."},
+        {"n": 2, "text": "Subscribe from the reactive contract itself. subscribe() sent by the deployer EOA subscribes the EOA."},
+        {"n": 6, "text": "Logs emitted before the Subscribe transaction are never replayed."},
+        {"n": 7, "text": "The callback function's first parameter must be address: the reactive contract's address is injected there. Pass address(0) as a placeholder."},
+        {"n": 8, "text": "Callback gasLimit must be at least 100,000 and well above the destination proxy overhead (extraGas + maxChargeGas), or the target never runs."},
+        {"n": 9, "text": "Fund both sides: REACT for reactions (depositTo(address) on 0x8888…8888) and native token on each destination callback proxy. Any debt blocks reactions or deliveries and deactivates subscriptions."},
+        {"n": 10, "text": "Reverting in react() as a filter still costs the full fee. Filter with subscription topics instead."},
+        {"n": 11, "text": "Cron ticks (Cron1..Cron10000 from 0x…fffFfF) are charged every time, whether or not react() does anything."},
+        {"n": 12, "text": "No dedup and no reorg reconciliation: the same origin log can trigger twice. Make callbacks idempotent."},
+        {"n": 13, "text": "No callback retries today: design an ack event and a permissionless re-poke."},
+        {"n": 15, "text": "Do not mix Legacy and Omni examples: different system-contract interface, no vm modifier on Omni, requestCallbackV_1_0 for callbacks."}
+      ],
+      "docs": [
+        "https://dev.reactive.network/reactive-contracts#subscriptions",
+        "https://dev.reactive.network/economy#funding-reactive-contracts",
+        "https://dev.reactive.network/reactive-contracts#subscribing-to-cron-events",
+        "https://dev.reactive.network/reactive-contracts#requesting-callbacks",
+        "https://dev.reactive.network/callback-contracts#authorizing-callbacks",
+        "https://dev.reactive.network/callback-contracts#deployment-order",
+        "https://dev.reactive.network/economy#funding-callback-contracts"
+      ],
+      "next": [
+        "get_rc_template with the same arguments for compilable Omni contracts (when available), otherwise follow the documentation links.",
+        "check_rc_source on the finished source before deploying.",
+        "estimate_cost for REACT per day (and destination cost per callback).",
+        "decode_callback after deployment, to compare gasLimit with the live proxy overhead."
+      ]
+    }
+  }
+}

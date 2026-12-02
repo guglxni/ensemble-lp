@@ -1,0 +1,17 @@
+Compiling 5 files with Solc 0.8.26
+Solc 0.8.26 finished in 2.28s
+Compiler run successful!
+
+Ran 1 test for test/reactive/EnsembleEpochReactive.t.sol:EnsembleEpochReactiveTest
+[FAIL: assertion failed: 0x0000000000000000000000000000000000000000 != 0x0000000000000000000000000000000000fffFfF] test_pauseUnsubscribesAndStopsCallbacks() (gas: 1114269)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 701.71µs (97.04µs CPU time)
+
+Ran 1 test suite in 89.42ms (701.71µs CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/reactive/EnsembleEpochReactive.t.sol:EnsembleEpochReactiveTest
+[FAIL: assertion failed: 0x0000000000000000000000000000000000000000 != 0x0000000000000000000000000000000000fffFfF] test_pauseUnsubscribesAndStopsCallbacks() (gas: 1114269)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test

@@ -1,0 +1,16 @@
+{
+  "url": "https://docs.base.org/get-started/get-funds",
+  "final_url": "https://docs.base.org/get-started/get-funds",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:30:51.706311+00:00",
+  "raw_capture": "captures/docs-base-org-get-started-get-funds.raw",
+  "raw_sha256": "c4a197466ae03ed24bfe15cb079642b6d3c2e1d1542f3260daaf8f757c164dd4",
+  "raw_bytes": 155913,
+  "text_capture": "captures/docs-base-org-get-started-get-funds.txt",
+  "text_sha256": "13cc2e33d184c8077bd33fdb77dcca11acd1683f4f1bd8228c888d3a1d764365",
+  "text_chars": 1375,
+  "title": "Get Funds - Base Documentation",
+  "curl_stderr": "",
+  "parse_error": null
+}

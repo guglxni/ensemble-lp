@@ -1,0 +1,58 @@
+Home
+Getting Started
+Faucet
+Relayer
+Template Library
+Superchain Safe
+Superchain RPC
+Docs
+Get a grant
+Sign in
+Superchain interop is in active development. Click here to get ahead and learn how to tap into Superchain network effects today.
+Faucet
+Get free testnet tokens for building applications on the Superchain.
+Sign in to use the faucet
+
+Anyone can claim 0.01 test ETH every 24 hours, or verify your onchain identity for more tokens. See details
+
+Sign in
+Network
+
+OP Sepolia
+
+Base Sepolia
+
+Unichain Sepolia
+
+Ink Sepolia
+
+Minato Sepolia
+
+Worldchain Sepolia
+
+Zora Sepolia
+
+Mode Sepolia
+
+Lisk Sepolia
+
+Cyber Sepolia
+
+Metal Sepolia
+
+BOB Sepolia
+
+Shape Sepolia
+
+Sepolia
+
+Sign in
+FAQs
+What is a testnet faucet?
+How does the faucet work?
+What is onchain identity?
+What if I run into an issue or have questions?
+How do I donate?
+How do I start building onchain?
+This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+Ask AI

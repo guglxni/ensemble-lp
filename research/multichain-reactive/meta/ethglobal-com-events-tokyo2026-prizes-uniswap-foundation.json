@@ -1,0 +1,16 @@
+{
+  "url": "https://ethglobal.com/events/tokyo2026/prizes/uniswap-foundation",
+  "final_url": "https://ethglobal.com/events/tokyo2026/prizes/uniswap-foundation",
+  "http_status": "403",
+  "content_type": "text/html; charset=UTF-8",
+  "retrieved_at": "2026-12-01T20:29:16.097220+00:00",
+  "raw_capture": "captures/ethglobal-com-events-tokyo2026-prizes-uniswap-foundation.raw",
+  "raw_sha256": "1f0d68015fbddcff579c32c9b1472374b6ab1ee6f64c550a028e9f50dd586373",
+  "raw_bytes": 5476,
+  "text_capture": "captures/ethglobal-com-events-tokyo2026-prizes-uniswap-foundation.txt",
+  "text_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "text_chars": 1,
+  "title": "Just a moment...",
+  "curl_stderr": "",
+  "parse_error": null
+}

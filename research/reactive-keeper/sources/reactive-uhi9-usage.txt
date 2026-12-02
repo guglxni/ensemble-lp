@@ -1,0 +1,80 @@
+Reactive Contracts & Uniswap Hooks: The First Wave from the UHI9 Hookathon
+Docs
+Website
+Reactive Scan
+Vision
+Developers
+Fundamentals
+Press
+Fundamentals
+Reactive Contracts & Uniswap Hooks: The First Wave from the UHI9 Hookathon
+Reactive Network
+Jul 15, 2026
+— 6 min read
+Plenty of teams came through the UHI9 hookathon, and a good share of them used Reactive Network. The judges did something more useful than count claims: they checked whether each project's reactive contract actually fired a callback on-chain. Six passed that test. This is a look at those six: what they made, and why a hook alone could not get them there.
+First, the short version. A Uniswap hook is code that runs at specific moments during a swap. It is quite functional, but it has one hard limit: it only wakes up when someone trades. No swap, no hook. Fine for anything that happens during a trade, and a problem for everything that needs to happen when the pool is quiet.
+A reactive contract is the other half of the story. It watches for events, including events on other chains, and when it sees one it cares about, it acts on its own by firing a callback. No human, no off-chain bot, no scheduled job on a server. When a builder says their reactive contract "emitted callbacks", they mean the watch-and-act loop actually ran. That loop is the thread through all six projects below.
+EvenFlow: The Problem With Waiting for a Swap
+EvenFlow is the cleanest illustration of why any of this matters. When trading turns against liquidity providers (the people who supply the pool's capital, usually shortened to LPs), EvenFlow collects a small surcharge and holds it aside in a reserve. Once the market calms down, that reserve is meant to drip back to the LPs who stayed in range.
+Here is the catch the team spotted: the payback needs something to trigger it, and the natural trigger would be a swap. But the whole point is that things have gone quiet. If nobody trades, nothing fires, and the reserve just sits there stranded. Their fix was a reactive cron, a time-based reactive contract that releases the funds cross-chain whether or not anyone shows up to trade. It is a small idea with a big implication, and EvenFlow states it more plainly than anyone else in the cohort: a hook can’t rescue capital during a quiet spell, because it is exactly when a hook is asleep.
+Unistrata: Settling the Books With No One at the Desk
+Unistrata treats a liquidity pool the way finance treats a bond structure. There is a senior tranche with protected principal and a coupon priced off volatility, sitting on top of a junior tranche that takes the first loss in exchange for more upside. First in line to get paid, versus first to absorb the hit.
+At the end of each epoch (a fixed settlement period), someone has to work through that waterfall and decide who gets what. Unistrata does it with a reactive contract and nothing else. No keeper, no bot, and, notably, no external price oracle. The volatility figure that prices the coupon is read straight from the pool's own price movements, the path its ticks actually took. The settlement then fires cross-chain on its own. It is the same lesson as EvenFlow wearing a different suit: the moment that matters is a moment of stillness, and stillness is where reactive contracts do their best work.
+TrancheShield: A Risk Dial That Turns Itself
+TrancheShield takes the watching loop and points it at the pool's own health. A reactive contract prices the pool's risk continuously and adjusts three levers cross-chain as conditions shift: the swap fee, the level of impermanent-loss coverage (protection against the pool losing value compared to simply holding the two tokens), and whether new deposits are allowed in at all.
+What is curious here is the framing. The reactive contract does not live inside the pool; it sits outside it and holds the authority to reconfigure it. When volatility spikes, or reserves start to look thin, or everyone heads for the exit at once, the dial turns without anyone touching it. It is less a trigger and more a control plane, quietly keeping the settings honest while the pool goes about its business.
+lambda: Hedging on a Market Your Hook Has Never Visited
+lambda tackles a problem LPs know well. Provide liquidity, watch the price move, and you can end up worse off than if you had simply held the two tokens. The field has a name for that drift: loss-versus-rebalancing, or LVR. The usual answer is to hedge on a derivatives market, and the usual trouble is that the market you would hedge on lives somewhere your pool does not.
+lambda's positions sit on Unichain, and each one is automatically hedged on Hyperliquid, a separate perpetuals venue (a market for no-expiry futures). A reactive contract is the bridge that lets a hook on one chain act on a market on another, with no off-chain bot in between. The result is an LP position that stays close to delta-neutral (gains on one side roughly cancelling losses on the other) instead of bleeding value on every price swing. This is Reactive doing the one thing a hook fundamentally can’t: reaching past the edge of its own chain.
+Maestro: Letting a Contract Run the Pool
+Most of these projects use a reactive contract to assist a pool. Maestro hands it the keys.
+Here the reactive contract is the pool manager. It subscribes to a live Pyth ETH/USD feed (an on-chain source of the current price) on one chain and fires callbacks to Unichain to keep the pool's liquidity concentrated around the real market price. The right to be that manager is sold through a continuous, self-assessed auction (a Harberger auction, if you want the term), and the rent flows back to LP shareholders block by block. The manager is not a person, and it is not a bot idling on a server. It is a contract that watches a price and acts. Maestro's team makes a fair claim to a first here: a concentrated-liquidity, auction-managed AMM whose manager is fully autonomous and lives across chains.
+Veritas: What the Chain has Already Seen
+Veritas is the most quietly interesting of the six, because its real subject is trust. A reactive contract on Lasna testnet watches for attestation events (on-chain records vouching that some content is authentic) over on Unichain Sepolia. When a near-duplicate of previously attested content appears on-chain, the contract fires a callback that raises that asset's "dilution score", which in turn feeds into how much fee protection LPs receive on the next swap.
+The team's reasoning is the sharpest line to come out of the whole hookathon, and it is worth sitting with. An off-chain oracle has to sign its data, and anything that can be signed can, in principle, be bribed. A dilution floor built from what the chain has already witnessed can’t be pushed below the record, because you can’t ‘un-happen’ an on-chain event. So instead of trusting a signer, Veritas trusts the ledger's memory, and the reactive contract is what turns that memory into a live signal the pool can use.
+Common Thread
+Line them up and a pattern appears. EvenFlow releases capital during a quiet spell. Unistrata settles when the epoch closes. TrancheShield adjusts when conditions move. lambda hedges on a venue elsewhere. Maestro re-centers when the price drifts. Veritas reacts to what another chain has recorded. Almost every one of them acts at a moment when nothing else is prompting anything to happen, and reaches across chains to do it. That is not a coincidence of theme. It is the shape of the space where a hook runs out of road and a reactive contract keeps going.
+Quite a few teams at UHI9 chose Reactive for exactly this kind of job, and these six carried the idea all the way to a callback that fired on-chain. Their repositories are open if you would like to see how they did it. And since this is only the first wave, there are others still working their way toward the same finish line.
+About Reactive Network
+Reactive Network is an EVM automation layer built around reactive contracts, event-driven smart contracts for cross-chain, on-chain automation. It runs on CometBFT consensus, providing instant finality and roughly 1-second block times while maintaining full EVM compatibility.
+Reactive contracts subscribe to event logs across EVM chains and execute Solidity logic automatically when matching events occur, deciding autonomously when to send cross-chain callback transactions. This model supports conditional cross-chain state changes and continuous cross-chain workflows.
+Website | Blog | X | Telegram | Discord | Docs
+Build once — react everywhere!
+Read more
+Reactive MCP: Live Diagnosis for Reactive Contracts
+Today we're releasing Reactive MCP, a server that lets your AI agent answer questions from live chain data. Point Claude, Cursor, VS Code, or ChatGPT at https://mcp.rnk.dev/mcp, paste a contract address, and ask why it didn't react. The agent pulls subscriptions, balances,
+11/17/2026, 02:19:18 PM
+Reactive Omni Buildathon: Thirty Days to Find Out What One Second Buys
+Reactive Omni has been live on mainnet since October 28th. Starting tomorrow, November 5th, we're opening it up to builders: Reactive Omni Buildathon runs until December 5th, with $5,500 in prizes, paid in REACT, across three tracks. Registration and submissions run through DoraHacks.
+Short Version for Newcomers
+11/04/2026, 02:42:45 PM
+Reactive Circuit: Incentive Program For Working Integrations
+Over the past two years we have run a hackathon, a mainnet build campaign, and three bounty sprints. Judging all of them taught us what a good reactive integration looks like: it fits the project it sits in, it beats the alternatives a team could have reached for, and it
+10/29/2026, 04:29:55 PM
+Reactive Mainnet: Migration Complete
+Migration is complete. Reactive Mainnet is now running on the Omni fork.
+What's Different
+Mainnet gets the same upgrade Lasna got on October 7th. The biggest change is that the RVM is gone. Reactive contracts now deploy once, to a single environment, as standard Solidity targeting version 0.
+10/28/2026, 03:52:39 PM
+Reactive Delegation
+A blockchain is only as trustworthy as the people keeping it running. With Reactive Network’s move to CometBFT consensus, that job falls to validators and the REACT holders who back them.
+Delegation is how any REACT holder can take part. You don’t need to run a node: back
+10/27/2026, 03:59:22 PM
+Reactive Network: Towards the New Mainnet
+Heads up: Reactive Mainnet goes offline for migration on Wednesday, October 28th, at 12:00 UTC.
+Why Pause?
+On October 7th, Lasna testnet completed its migration to the Omni fork. Now it's mainnet's turn: Reactive Mainnet is leaving the legacy Geth and Prysm stack and moving
+10/26/2026, 03:25:15 PM
+Reactive Staking: Season 10
+Reactive Staking Season 9 closes at block 7,196,129 on Wednesday, October 14th, and its one-month pool expires with it. Season 10 picks up on the very next block with a two-week pool that runs until the Omni upgrade goes live on Reactive mainnet on October 28th.
+10/13/2026, 03:17:26 PM
+Reactive x Robinhood: Chain Integration
+Reactive integrates with Robinhood Chain, an Ethereum Layer-2 built for tokenized real-world assets, as both an origin and a destination chain within Reactive Network. Stock Tokens and the DeFi built around them already trade around the clock. With Reactive, the logic that manages them can run around the
+10/12/2026, 02:58:11 PM
+On-chain if-this-then-that for smart contracts
+Vision
+Fundamentals
+Developers
+Press
+Copyright © 2026 Reactive Network. All rights reserved.
+Powered by Ghost

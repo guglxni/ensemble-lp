@@ -1,0 +1,16 @@
+{
+  "url": "https://ethglobal.com/showcase/crossliquid-mkd54",
+  "final_url": "https://ethglobal.com/showcase/crossliquid-mkd54",
+  "http_status": "403",
+  "content_type": "text/html; charset=UTF-8",
+  "retrieved_at": "2026-12-01T20:29:16.394841+00:00",
+  "raw_capture": "captures/ethglobal-com-showcase-crossliquid-mkd54.raw",
+  "raw_sha256": "1a9dcfffc344c95916e06d69ac7420cf53da5ab11527fa5393944bc93a6ce8cb",
+  "raw_bytes": 5406,
+  "text_capture": "captures/ethglobal-com-showcase-crossliquid-mkd54.txt",
+  "text_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "text_chars": 1,
+  "title": "Just a moment...",
+  "curl_stderr": "",
+  "parse_error": null
+}

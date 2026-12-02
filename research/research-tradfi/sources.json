@@ -1,0 +1,306 @@
+{
+  "scope": "EnsembleLP TradFi/LP mechanism review",
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://arxiv.org/abs/2609.37963",
+      "title": "Not All LPs Are Equal: The Active-Passive Gap in AMM Liquidity Provision (arXiv v2, 2026)",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "arXiv manuscript v2, dated 2026-10-05; methods and discussion read from supplied full extracted local text; manuscript is not presented as peer-reviewed.",
+      "citation_id": 1,
+      "version": "v2"
+    },
+    {
+      "id": 2,
+      "url": "https://arxiv.org/abs/2208.06046",
+      "title": "Automated Market Making and Loss-Versus-Rebalancing (arXiv manuscript)",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "arXiv manuscript v6; continuous-time decomposition and model assumptions read from supplied full local extracted text.",
+      "citation_id": 2,
+      "version": "v6"
+    },
+    {
+      "id": 3,
+      "url": "https://arxiv.org/abs/2306.09421",
+      "title": "FLAIR: A Metric for LP Competitiveness in AMMs (working paper)",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "Working paper manuscript v1; definition, examples and stated evidence limits read from supplied full local extracted text.",
+      "citation_id": 3,
+      "version": "v1"
+    },
+    {
+      "id": 4,
+      "url": "https://arxiv.org/abs/2106.12033",
+      "title": "Strategic Liquidity Provision in Uniswap v3",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "arXiv manuscript v5; dynamic allocation/cost model and assumptions read from supplied full local extracted text.",
+      "citation_id": 4,
+      "version": "v5"
+    },
+    {
+      "id": 5,
+      "url": "https://arxiv.org/abs/2610.28863",
+      "title": "Market Microstructure in Concentrated-Liquidity DEXs (arXiv v1)",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "arXiv v1 manuscript; direct full text read; explicitly treated as preliminary and its driftless price, exogenous flow, mean-field and fast-execution assumptions retained.",
+      "citation_id": 5,
+      "version": "v1"
+    },
+    {
+      "id": 6,
+      "url": "https://arxiv.org/abs/2607.06166",
+      "title": "When do prophets profit in prediction markets? (arXiv v3)",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "arXiv v3 manuscript; theorem scope and examples read; prediction-market bet results are not transferred as LP profitability or incentive-compatibility result.",
+      "citation_id": 6,
+      "version": "v3"
+    },
+    {
+      "id": 7,
+      "url": "https://doi.org/10.1198/016214506000001437",
+      "title": "Gneiting & Raftery (2007), Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "peer-reviewed JASA article; primary PDF downloaded as primary-texts/gneiting-raftery-2007.pdf and text extraction adjacent.",
+      "citation_id": 7,
+      "version": null
+    },
+    {
+      "id": 8,
+      "url": "https://doi.org/10.1175/1520-0493%281950%290782.0.CO%3B2",
+      "title": "Brier (1950), Verification of Forecasts Expressed in Terms of Probability",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "version": null
+    },
+    {
+      "id": 9,
+      "url": "https://link.springer.com/article/10.1057/jors.1969.103",
+      "title": "",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "version": null
+    },
+    {
+      "id": 10,
+      "url": "https://doi.org/10.1006/jcss.1997.1504",
+      "title": "Freund & Schapire (1997), A Decision-Theoretic Generalization of On-Line Learning",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "primary PDF downloaded as primary-texts/freund-schapire-1997.pdf and text extracted adjacent.",
+      "citation_id": 10,
+      "version": null
+    },
+    {
+      "id": 11,
+      "url": "https://doi.org/10.1080/14697680701381228",
+      "title": "Avellaneda & Stoikov (2008), High-Frequency Trading in a Limit Order Book",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "primary PDF downloaded as primary-texts/avellaneda-stoikov-2008.pdf and text extracted adjacent.",
+      "citation_id": 11,
+      "version": null
+    },
+    {
+      "id": 12,
+      "url": "https://pubsonline.informs.org/doi/10.1287/moor.15.4.676",
+      "title": "",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "version": null
+    },
+    {
+      "id": 13,
+      "url": "https://doi.org/10.1287/moor.15.4.676",
+      "title": "Portfolio Selection with Transaction Costs",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "primary full text retrieved from open-hosted PDF as primary-texts/davis-norman-1990.pdf and extracted adjacent; INFORMS DOI landing page is official.",
+      "citation_id": 12,
+      "version": null
+    },
+    {
+      "id": 14,
+      "url": "https://www.gipsstandards.org/wp-content/uploads/2021/03/gips-handbook-3rd-edition.pdf",
+      "title": "GIPS Standards Handbook, 3rd edition",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "official GIPS Foundation handbook downloaded as primary-texts/gips-handbook.pdf; text extracted adjacent.",
+      "citation_id": 13,
+      "version": null
+    },
+    {
+      "id": 15,
+      "url": "https://www.esma.europa.eu/sites/default/files/library/esma34-39-992_guidelines_on_performance_fees_en.pdf",
+      "title": "ESMA Guidelines on Performance Fees",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "official ESMA PDF downloaded as primary-texts/esma-performance-fees.pdf; text extracted adjacent.",
+      "citation_id": 14,
+      "version": null
+    },
+    {
+      "id": 16,
+      "url": "https://doi.org/10.1111/j.1540-6261.1952.tb01525.x",
+      "title": "Markowitz (1952), Portfolio Selection",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "DOI verified from Wiley metadata/search result; Wiley direct page returned 403, no full-text claim.",
+      "citation_id": 15,
+      "version": null
+    },
+    {
+      "id": 17,
+      "url": "https://doi.org/10.1023/A:1010920819831",
+      "title": "",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "version": null
+    },
+    {
+      "id": 18,
+      "url": "https://doi.org/10.1006/inco.1994.1009",
+      "title": "Littlestone & Warmuth (1994), The Weighted Majority Algorithm",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "stable DOI resolved in retrieval; cited as classical companion to Hedge.",
+      "citation_id": 17,
+      "version": null
+    },
+    {
+      "id": 19,
+      "url": "https://doi.org/10.1016/0169-2070%2889%2990012-5",
+      "title": "",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "version": null
+    },
+    {
+      "id": 20,
+      "url": "https://arxiv.org/abs/1204.0305",
+      "title": "Shadow prices and well-posedness in the problem of optimal investment and consumption with transaction costs",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "arXiv full HTML surfaced by search; secondary classical context, not a basis for the v1 equation.",
+      "version": null
+    },
+    {
+      "id": 21,
+      "url": "https://www.uniswap.org/blog/uniswap-v3",
+      "title": "Uniswap v3",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "first-party protocol explanation URL registered; not a substitute for implementation/contract specification.",
+      "version": null
+    },
+    {
+      "id": 22,
+      "url": "https://doi.org/10.21314/jor.2000.038",
+      "title": "Optimization of Conditional Value-at-Risk",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "primary PDF downloaded from University of Washington author page as primary-texts/rockafellar-uryasev-2000.pdf and text extracted adjacent.",
+      "citation_id": 16,
+      "version": null
+    },
+    {
+      "id": 23,
+      "url": "https://doi.org/10.1016/j.ijforecast.2024.11.006",
+      "title": "Stratigakos, Pineda & Morales (2025), Decision-Focused Linear Pooling for Probabilistic Forecast Combination",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "peer-reviewed International Journal of Forecasting publication metadata confirmed; DOI resolver landing HTML downloaded. Abstract/metadata, not full method, used.",
+      "citation_id": 19,
+      "version": null
+    },
+    {
+      "id": 24,
+      "url": "https://doi.org/10.1080/01621459.1997.10473615",
+      "title": "Bayesian Model Averaging for Linear Regression Models",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "DOI/official journal record verified; author PDF download blocked by TLS validation and Wiley did not provide full text. No local PDF claim.",
+      "citation_id": 20,
+      "version": null
+    },
+    {
+      "id": 25,
+      "url": "https://doi.org/10.1057/jors.1969.103",
+      "title": "The Combination of Forecasts",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "additional_status": "DOI/official Springer landing page verified. Attempted Springer PDF endpoint returned HTML; no local PDF claim.",
+      "citation_id": 9,
+      "version": null
+    },
+    {
+      "id": 26,
+      "url": "https://doi.org/10.2139/ssrn.6251731",
+      "title": "",
+      "accessed": "2026-11-19",
+      "type": "source",
+      "method_text": null,
+      "version": null
+    },
+    {
+      "id": "",
+      "title": "Verification of Forecasts Expressed in Terms of Probability",
+      "url": "https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2",
+      "type": "primary_source",
+      "source_status": "DOI confirmed from AMS citation search; primary full text not successfully downloaded.",
+      "label": "Brier 1950",
+      "citation_id": 8,
+      "version": null
+    },
+    {
+      "id": "",
+      "title": "Combining Forecasts: A Review and Annotated Bibliography",
+      "url": "https://doi.org/10.1016/0169-2070(89)90012-5",
+      "type": "primary_source",
+      "source_status": "stable DOI/article record verified and author-hosted full PDF found by search; no local copy retained.",
+      "label": "Clemen 1989",
+      "citation_id": 18,
+      "version": null
+    },
+    {
+      "id": "",
+      "title": "ESMA Guidelines on performance fees",
+      "url": "https://www.esma.europa.eu/document/guidelines-performance-fees-in-ucits-and-certain-types-aifs",
+      "type": "primary_source",
+      "source_status": "first-party listing; paired with full official PDF above.",
+      "label": "ESMA web page",
+      "version": null
+    }
+  ]
+}

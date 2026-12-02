@@ -1,0 +1,16 @@
+{
+  "url": "https://dev.reactive.network/",
+  "final_url": "https://dev.reactive.network/",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:25:15.321851+00:00",
+  "raw_capture": "captures/dev-reactive-network.html",
+  "raw_sha256": "54251b7fdd3d055a9fec848230f5764461de3d5fb1e3e5bd9e1a508075412037",
+  "raw_bytes": 124288,
+  "text_capture": "captures/dev-reactive-network.txt",
+  "text_sha256": "52c449657752e31877734d472c49bbcfcc88df012303892deeabcb9226848a12",
+  "text_chars": 5685,
+  "title": "Getting Started | Reactive Network",
+  "curl_stderr": "",
+  "parse_error": null
+}

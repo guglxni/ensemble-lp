@@ -1,0 +1,350 @@
+{
+  "address": "0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b",
+  "allComparedSourcesExact": true,
+  "blockscoutFullyVerified": true,
+  "chainId": 11155111,
+  "compiler": "0.8.26+commit.8a97fa7a",
+  "compilerSettings": {
+    "evmVersion": "cancun",
+    "libraries": {},
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "optimizer": {
+      "enabled": true,
+      "runs": 44444444
+    },
+    "remappings": [
+      ":@ensdomains/=lib/v4-periphery/lib/v4-core/node_modules/@ensdomains/",
+      ":@openzeppelin/=lib/v4-periphery/lib/v4-core/lib/openzeppelin-contracts/",
+      ":@openzeppelin/contracts/=lib/v4-periphery/lib/v4-core/lib/openzeppelin-contracts/contracts/",
+      ":@uniswap/v2-core/=node_modules/@uniswap/v2-core/",
+      ":@uniswap/v3-core/=node_modules/@uniswap/v3-core/",
+      ":@uniswap/v3-periphery/=lib/v3-periphery/",
+      ":@uniswap/v4-core/=lib/v4-periphery/lib/v4-core/",
+      ":@uniswap/v4-periphery/=lib/v4-periphery/",
+      ":ds-test/=lib/forge-std/lib/ds-test/src/",
+      ":erc4626-tests/=lib/v4-periphery/lib/v4-core/lib/openzeppelin-contracts/lib/erc4626-tests/",
+      ":forge-gas-snapshot/=lib/permit2/lib/forge-gas-snapshot/src/",
+      ":forge-std/=lib/forge-std/src/",
+      ":hardhat/=lib/v4-periphery/lib/v4-core/node_modules/hardhat/",
+      ":openzeppelin-contracts/=lib/permit2/lib/openzeppelin-contracts/",
+      ":permit2/=lib/permit2/",
+      ":solmate/=lib/solmate/",
+      ":v3-periphery/=lib/v3-periphery/contracts/",
+      ":v4-core/=lib/v4-periphery/lib/v4-core/src/",
+      ":v4-periphery/=lib/v4-periphery/"
+    ],
+    "viaIR": true
+  },
+  "deployment": {
+    "blockNumber": "7259601",
+    "deployer": "0x7024cc7e60D6560f0B5877DA2bb921FCbF1f4375",
+    "transactionHash": "0x2a7f0a0a45a7f76c1d8f5befb07e8376eff87a8fccde2e6bba798a2fc5978f4f",
+    "transactionIndex": "126"
+  },
+  "exactSourceFilesCompared": 44,
+  "files": [
+    {
+      "bytes": 1056,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/blockscout-contract.headers.txt",
+      "sha256": "089ca5355202344f50f90b2988c49729ac1648b8b24c1bf7df7eb5d6ba1bf87c"
+    },
+    {
+      "bytes": 387516,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/blockscout-contract.json",
+      "sha256": "12cca182f02994b4f5ec73a5de310dd238ef6deca3a87ddcc29fde3e572ddd0b"
+    },
+    {
+      "bytes": 2698,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/universal-router/contracts/UniversalRouter.sol",
+      "sha256": "c757958180c91f80f22948e74444f20efef2d34899a3c46c960c65ba0cacff06"
+    },
+    {
+      "bytes": 17183,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/universal-router/contracts/base/Dispatcher.sol",
+      "sha256": "eca33b761407792902e2b71a6ad339bc69c7fc71c30e995b13bae646638b2e9e"
+    },
+    {
+      "bytes": 1852,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/universal-router/contracts/libraries/Commands.sol",
+      "sha256": "a22c18b8a464a183ad2758cec7b66e164ea071bdee43fdf41e15daea5ee0b39f"
+    },
+    {
+      "bytes": 766,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/universal-router/contracts/modules/uniswap/v4/V4SwapRouter.sol",
+      "sha256": "c78cbf4a2ce071939d78c6d4746b0ab8a72bed913b24cf22e914d6a07ece5eb2"
+    },
+    {
+      "bytes": 8789,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/V4Router.sol",
+      "sha256": "ee507b8bdc10b4a5bd0f6aa4b572d0fae01a911644390d07babc4cbfcc9e6ba6"
+    },
+    {
+      "bytes": 3481,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/base/BaseActionsRouter.sol",
+      "sha256": "9cf7113bc8f4c0ec69a9a61881eee19caf3237dccbc89c00f9f4581cc7fbb3fa"
+    },
+    {
+      "bytes": 5801,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/base/DeltaResolver.sol",
+      "sha256": "cb2df93554fb4541355c6e42e346a39cd59138d919456dd5f1d500e2a5d70864"
+    },
+    {
+      "bytes": 1681,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/interfaces/IV4Router.sol",
+      "sha256": "6aaa6be3dff7946d1742045e40fdd1e81dd512e3f0be275b34c56f13cb8fa7d9"
+    },
+    {
+      "bytes": 1040,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/libraries/ActionConstants.sol",
+      "sha256": "8e88393dd8b50b25b818e2f6c246aae5cfe63106b56b6e0609869e599c81ec79"
+    },
+    {
+      "bytes": 1806,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/libraries/Actions.sol",
+      "sha256": "3d37831a09e5ab471f343f99276f803c23bd767ab91b967e935a2125f0bf518f"
+    },
+    {
+      "bytes": 16477,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/libraries/CalldataDecoder.sol",
+      "sha256": "d995bf0c5f50c2b6c5d46010f770587464532d6e34e64bf2aec864d79e710d6d"
+    },
+    {
+      "bytes": 20114,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-branches.json",
+      "sha256": "277120bb2e9ebed063761e7d281b8a0bf0788c1da843ad29e041a7e3d6e70b8b"
+    },
+    {
+      "bytes": 6736,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-commit-34d0c4.json",
+      "sha256": "5135fc5adb9314804bacfb4202e3ebbcc1f2032a098d3df06d553d259eaa196f"
+    },
+    {
+      "bytes": 9318,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-commit-6a43ce.json",
+      "sha256": "2215d3e5dd8e19641135aa023fcf0f7b70f6e0f28b1e4107ac5a6ec75a25fd1d"
+    },
+    {
+      "bytes": 1328,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-commit-c6cbdc.headers.txt",
+      "sha256": "c0dcec887adc36cc90436ab52f9cee30e3db28ff7f64f2e841403a60908283a1"
+    },
+    {
+      "bytes": 4713,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-commit-c6cbdc.json",
+      "sha256": "9c06100e8eeb32297bf8cf49f0010de8518a72054f0462ef0e947510909d5f66"
+    },
+    {
+      "bytes": 5508,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-commit-e1d0dd.json",
+      "sha256": "78d6c6ff2909a7f8e38a1497142bc68b7dd113a1d85c72d87bf032aae4567be9"
+    },
+    {
+      "bytes": 7557,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-commit-v2.0.0.json",
+      "sha256": "f3edcf3f32b531db894f8c5764081d6a5b8e55d283e50c6b24736aa45a0a53f2"
+    },
+    {
+      "bytes": 1547,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-commits.headers.txt",
+      "sha256": "b34ccac9bb492804d822e4eb59c37b85f3519d7b03c4b004ce2895e9b55ab4b0"
+    },
+    {
+      "bytes": 106373,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-commits.json",
+      "sha256": "5b1a37834e0287128499b3b5ff68878f7528469464e643a04fb2710033886ee7"
+    },
+    {
+      "bytes": 170589,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-december-commits.json",
+      "sha256": "2dd40d0235582c3ac808cf8fd907193350ef2e2e2f3588912729e2e7fdfc814a"
+    },
+    {
+      "bytes": 969,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-periphery-6a43ce.json",
+      "sha256": "ff7c7b5251b200ca4132207fde6181b30f626f9fd0e4a94a30d1d45eb18e5278"
+    },
+    {
+      "bytes": 1302,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-periphery-c6cbdc.headers.txt",
+      "sha256": "6fbd1be1c21db72de76ea65f4d4e66a0b80cfb22525b6486c7300e72c66b5b0b"
+    },
+    {
+      "bytes": 969,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-periphery-c6cbdc.json",
+      "sha256": "36f0167739993a467dbf7353a7d24b5efb10b4c38c8054127cb490f545442a76"
+    },
+    {
+      "bytes": 969,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-periphery-e1d0dd.json",
+      "sha256": "2bf360adee9eb3423222a251300eea565217a3dcae1d9517cd6e511569125dab"
+    },
+    {
+      "bytes": 1328,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-tags.headers.txt",
+      "sha256": "aa344fafc1f5a040432a1da9c2963100837501f259fa2d019157cd9246221cbf"
+    },
+    {
+      "bytes": 8428,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-tags.json",
+      "sha256": "f065dc928b23f19870a17760b56fed0c0db87cff781fa067714dab2a0dc00d6e"
+    },
+    {
+      "bytes": 50843,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-tree-34d0c4.json",
+      "sha256": "c0c64e1b32ae05cfc22233649191566f8854af25de281388f65e0e87b4cda7a2"
+    },
+    {
+      "bytes": 50843,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-tree-6a43ce.json",
+      "sha256": "02dce4a6f0bc956321c92361de71d76f0dfd69d7a8d9b4245acc61bf8c0dee73"
+    },
+    {
+      "bytes": 1312,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-tree-c6cbdc.headers.txt",
+      "sha256": "d8b1aaa839e58e920fa366cc8eafc3368b632af54d6993c478cb0f1b28911e56"
+    },
+    {
+      "bytes": 50207,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-tree-c6cbdc.json",
+      "sha256": "dfdc6e03fe135126418ac7507a4997ad289d691d86cc430c9878307a3ecfbdd5"
+    },
+    {
+      "bytes": 50843,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-universal-router-tree-e1d0dd.json",
+      "sha256": "c44f493ddf54a53dae323c04e7de038b73b64a4729d290fa0ad0f38113498051"
+    },
+    {
+      "bytes": 7178,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-v4-periphery-commit-24ae83-date.json",
+      "sha256": "1bf597fc84a27ecc45e7bc8983a58929a7cce3d9f8566fa75f59dafd2dbbc391"
+    },
+    {
+      "bytes": 1328,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-v4-periphery-commit-24ae83.headers.txt",
+      "sha256": "0937ca86c789c71ffb1796030822040e301652019046392f265f4d0853b8a44e"
+    },
+    {
+      "bytes": 7178,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-v4-periphery-commit-24ae83.json",
+      "sha256": "1bf597fc84a27ecc45e7bc8983a58929a7cce3d9f8566fa75f59dafd2dbbc391"
+    },
+    {
+      "bytes": 15366,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-v4-periphery-commit-39f762.json",
+      "sha256": "bd5bb8959ec27459f83a8010fb9ba4cbccd20adcdcf848520029aea76f9d1dc1"
+    },
+    {
+      "bytes": 153409,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-v4-periphery-commits-all-dec.json",
+      "sha256": "6f825e8325500cac365fd2efecb4e0ec5a8c96cc930a717a48c67f65e31474da"
+    },
+    {
+      "bytes": 1306,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-v4-periphery-commits.headers.txt",
+      "sha256": "eb0470356e698dcb192163dccaf69bf1f8593c26e0eb0dc4e861eb8a15bf0469"
+    },
+    {
+      "bytes": 71259,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-v4-periphery-commits.json",
+      "sha256": "5bb25b1ae192c94ca7ca4df9409f31ce014502d5ac4c2be50f19be9f49d4d77c"
+    },
+    {
+      "bytes": 1312,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-v4-periphery-tree-24ae83.headers.txt",
+      "sha256": "6f6965caaded6447ed54d67802b8997b01c065f48cd0cec9372b628a201dc66e"
+    },
+    {
+      "bytes": 86288,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-v4-periphery-tree-24ae83.json",
+      "sha256": "6f16f19723b0f789a6a6f507e6d8df6f115c25ea68398991e13951a1556476be"
+    },
+    {
+      "bytes": 59420,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/github-v4-periphery-tree-39f762.json",
+      "sha256": "def8e7c6be6db48fda5b4cb44d0a83e2160eabd9983bcfc733dce6338216c1c4"
+    },
+    {
+      "bytes": 9338,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/publicnode-eth-getBlockByNumber-latest.json",
+      "sha256": "88cc7443ea31ea1cde75d150cc17a3d8ad110f5c16991f40cece8bc45e88449f"
+    },
+    {
+      "bytes": 394,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/publicnode-eth-getCode-latest.headers.txt",
+      "sha256": "09cecfcce216fe2df30aaead2e55929d004a773eda8bef3a36023d712ba91b04"
+    },
+    {
+      "bytes": 39118,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/publicnode-eth-getCode-latest.json",
+      "sha256": "7148d9a12bcdbe7e77c9eaed1ad83c48ad1f8bbfa3678b6cdcc5f1e25c8d416b"
+    },
+    {
+      "bytes": 19405,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/router-calldata-fixtures.json",
+      "sha256": "407cb4aa449ecc32fd179397a84990bb3b77df0afe329df52c9c0bbdd64d8ca9"
+    },
+    {
+      "bytes": 39083,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/router-runtime.hex",
+      "sha256": "6845932e3a9f0768575efc83e03d02d585fd5a24ed1156e6b8b30586269a9fbf"
+    },
+    {
+      "bytes": 25963,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/source-pin-comparison.json",
+      "sha256": "df34ee190e9be148a01ce1ae777203f24cd72243fc34d95ab1abe52986d84d57"
+    },
+    {
+      "bytes": 333,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/sourcify-any.headers.txt",
+      "sha256": "a2bbd536ce2d3cf617dad7daef96f4efbfb243562f395da62ebc3d85d53f65ea"
+    },
+    {
+      "bytes": 175,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/sourcify-any.json",
+      "sha256": "774f99bdae79b96095b92a35187f540ab99e386ab33fccadbce25ded494ba879"
+    },
+    {
+      "bytes": 1272,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/sourcify-full-metadata.headers.txt",
+      "sha256": "d611493ca34caaf69a26571edf399f7624d83baaf4649446e11dfcd8ea4af275"
+    },
+    {
+      "bytes": 1131,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/sourcify-full-metadata.json",
+      "sha256": "54a61cd60b962988a522293bbd54961b194b66ee10026191595d68f32a83c211"
+    },
+    {
+      "bytes": 414,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/sourcify-v2-contract.headers.txt",
+      "sha256": "c29e7a05242835635ec1b28ece0db8e82ab0dc047e6645f4c5c1f3483cd85a34"
+    },
+    {
+      "bytes": 1032583,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/sourcify-v2-contract.json",
+      "sha256": "abeda3edf270ee6c233228893e69df58e0dbeb1c1cdabc42b59440f35cd1f3bd"
+    },
+    {
+      "bytes": 79691,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/uniswap-v4-deployments.md",
+      "sha256": "2fc566fefe6a378cea1c3ee7d6204d6db809efb2a0898e926e24f375f168b7d0"
+    },
+    {
+      "bytes": 8166,
+      "path": "verification/testnet-readiness/ethereum-sepolia/router-abi/universal-router-verified-abi.json",
+      "sha256": "3b8ac1a7f2922e32d925ada77db4d303307d6817e5f83ddd175c96f99084d72f"
+    }
+  ],
+  "publicNodeBlock": "0xbafaba",
+  "runtimeBytes": 19540,
+  "runtimeKeccak256": "0x14f7c9253a5406bafa90cb512f4a2db2a10513886603e7a9b4a2e72329e944f4",
+  "runtimeSha256": "eb3c56c399548364f753d0e8a363dcdbc626127e3000fdc589e93d31f1513786",
+  "schema": "ensemblelp.ethereum-sepolia.router-abi-evidence.v1",
+  "sourcifyCreationMatch": "exact_match",
+  "sourcifyMatchId": "6204790",
+  "sourcifyRuntimeMatch": "exact_match",
+  "universalRouterCommit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+  "v4CoreSubmoduleCommit": "b619b6718e31aa5b4fa0286520c455ceb950276d",
+  "v4PeripheryCommit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc"
+}

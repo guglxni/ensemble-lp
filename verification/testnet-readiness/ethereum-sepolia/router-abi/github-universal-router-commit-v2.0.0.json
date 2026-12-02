@@ -1,0 +1,125 @@
+{
+  "sha": "3663f6db6e2fe121753cd2d899699c2dc75dca86",
+  "node_id": "C_kwDOHulSC9oAKDM2NjNmNmRiNmUyZmUxMjE3NTNjZDJkODk5Njk5YzJkYzc1ZGNhODY",
+  "commit": {
+    "author": {
+      "name": "diana",
+      "email": "diana.kocsis@uniswap.org",
+      "date": "2025-04-29T21:02:13Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2025-04-29T21:02:13Z"
+    },
+    "message": "update periphery (#450)\n\n* update periphery\n\n* cache v1 deprecated",
+    "tree": {
+      "sha": "7820877859ab0bc8e175bf61d1a025dbaea5f3e4",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/7820877859ab0bc8e175bf61d1a025dbaea5f3e4"
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/3663f6db6e2fe121753cd2d899699c2dc75dca86",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJoET5VCRC1aQ7uu5UhlAAAx2UQABcGk0cP8E/ZvbeFe73F9yva\nLfoFy9gs7ZDUbw+dWF63DstgfV9mBvei1jcIufcxVR45WYO/69K7GLs/Ga3AUfYx\nxDwDcDh5Mn47ypCROUMn1OrjFpGQBDOygVXbt8MiqZ16VUid4chlJ4BVFXEVuFHb\nMKEvDLh5WRvLIEnMbVVRL123hNGzKkAvzsqX/JCS25qnTWfjLKWT8XYAXFGPuKj6\non3ZEaTpkbbDqc4EDGJIRTN+E62x3T+cu8+C8KKajad7ThaPlOPXhCfPbxePCnjl\nT6vNxknaJRRZsgLwBTH2uGfyNN8Q9t9yFC5/XM9XP2MdH6AK1H30ih5UowSKeQMT\nDxhOlltWKwzEExfkLOlUryehnT6T17vxwsCw2zaF3Wm2yULNocAO8xjz5Nbi8wZO\n6AwxLVXq+NnCi6JchFhjuFa/WiON2zabFrWK2lzuie1eY/7xJO4SOkeT51qEQT3I\n/el5nLDM7Nev3gUJB5QsxtPD913Y7cBCGJ02cg1LrD2ykfd4H6M99sU+ES38Naz+\n7POEjhLaa15SIdtZYyeFI65SGkM4XtWd7YNQ0sPlo5Jhames9wdi8jniI4cmRXIs\n4lamHIaM395BQ6eJ7CZMiIswxfLIecsSIewUbGQ6yoj+D1VgqqI5zVogyuDIYcTJ\nZQXurPdaqP/zNvHIV3cu\n=U5f/\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 7820877859ab0bc8e175bf61d1a025dbaea5f3e4\nparent 8bd498a3fc9f8bc8577e626c024c4fcf0691f885\nauthor diana <diana.kocsis@uniswap.org> 1745960533 -0400\ncommitter GitHub <noreply@github.com> 1745960533 -0400\n\nupdate periphery (#450)\n\n* update periphery\n\n* cache v1 deprecated",
+      "verified_at": "2025-04-29T21:02:16Z"
+    }
+  },
+  "url": "https://api.github.com/repos/Uniswap/universal-router/commits/3663f6db6e2fe121753cd2d899699c2dc75dca86",
+  "html_url": "https://github.com/Uniswap/universal-router/commit/3663f6db6e2fe121753cd2d899699c2dc75dca86",
+  "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/3663f6db6e2fe121753cd2d899699c2dc75dca86/comments",
+  "author": {
+    "login": "dianakocsis",
+    "id": 59492811,
+    "node_id": "MDQ6VXNlcjU5NDkyODEx",
+    "avatar_url": "https://avatars.githubusercontent.com/u/59492811?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/dianakocsis",
+    "html_url": "https://github.com/dianakocsis",
+    "followers_url": "https://api.github.com/users/dianakocsis/followers",
+    "following_url": "https://api.github.com/users/dianakocsis/following{/other_user}",
+    "gists_url": "https://api.github.com/users/dianakocsis/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/dianakocsis/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/dianakocsis/subscriptions",
+    "organizations_url": "https://api.github.com/users/dianakocsis/orgs",
+    "repos_url": "https://api.github.com/users/dianakocsis/repos",
+    "events_url": "https://api.github.com/users/dianakocsis/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/dianakocsis/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "web-flow",
+    "id": 19864447,
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/web-flow",
+    "html_url": "https://github.com/web-flow",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "8bd498a3fc9f8bc8577e626c024c4fcf0691f885",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/8bd498a3fc9f8bc8577e626c024c4fcf0691f885",
+      "html_url": "https://github.com/Uniswap/universal-router/commit/8bd498a3fc9f8bc8577e626c024c4fcf0691f885"
+    }
+  ],
+  "stats": {
+    "total": 6,
+    "additions": 3,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "b167b29db2de35dde1ee54c28b98cab584fb0425",
+      "filename": ".github/workflows/forge.yml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/Uniswap/universal-router/blob/3663f6db6e2fe121753cd2d899699c2dc75dca86/.github%2Fworkflows%2Fforge.yml",
+      "raw_url": "https://github.com/Uniswap/universal-router/raw/3663f6db6e2fe121753cd2d899699c2dc75dca86/.github%2Fworkflows%2Fforge.yml",
+      "contents_url": "https://api.github.com/repos/Uniswap/universal-router/contents/.github%2Fworkflows%2Fforge.yml?ref=3663f6db6e2fe121753cd2d899699c2dc75dca86",
+      "patch": "@@ -33,7 +33,7 @@ jobs:\n       - id: yarn-cache\n         run: echo \"::set-output name=dir::$(yarn cache dir)\"\n \n-      - uses: actions/cache@v1\n+      - uses: actions/cache@v3\n         with:\n           path: ${{ steps.yarn-cache.outputs.dir }}\n           key: yarn-${{ hashFiles('**/yarn.lock') }}"
+    },
+    {
+      "sha": "97e8b14ae0c7c9132d4d5c2c2392d1a2fa700297",
+      "filename": ".github/workflows/test.yml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/Uniswap/universal-router/blob/3663f6db6e2fe121753cd2d899699c2dc75dca86/.github%2Fworkflows%2Ftest.yml",
+      "raw_url": "https://github.com/Uniswap/universal-router/raw/3663f6db6e2fe121753cd2d899699c2dc75dca86/.github%2Fworkflows%2Ftest.yml",
+      "contents_url": "https://api.github.com/repos/Uniswap/universal-router/contents/.github%2Fworkflows%2Ftest.yml?ref=3663f6db6e2fe121753cd2d899699c2dc75dca86",
+      "patch": "@@ -27,7 +27,7 @@ jobs:\n       - id: yarn-cache\n         run: echo \"::set-output name=dir::$(yarn cache dir)\"\n \n-      - uses: actions/cache@v1\n+      - uses: actions/cache@v3\n         with:\n           path: ${{ steps.yarn-cache.outputs.dir }}\n           key: yarn-${{ hashFiles('**/yarn.lock') }}"
+    },
+    {
+      "sha": "444c526b77d804590f0d7bc5a481af5a3277c952",
+      "filename": "lib/v4-periphery",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": null,
+      "raw_url": null,
+      "contents_url": "https://api.github.com/repos/Uniswap/universal-router/contents/lib%2Fv4-periphery?ref=3663f6db6e2fe121753cd2d899699c2dc75dca86",
+      "patch": "@@ -1 +1 @@\n-Subproject commit ea2bf2e1ba6863bb809fc2ff791744f308c4a26d\n+Subproject commit 444c526b77d804590f0d7bc5a481af5a3277c952"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "design_review": "verification/HOOK-10-REACTIVE-DESIGN-REVIEW-02.md",
+  "files": {
+    "protocol/src/reactive/EnsembleEpochReactive.sol": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd",
+    "protocol/src/reactive/EnsembleReactiveAdapter.sol": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab",
+    "protocol/src/reactive/interfaces/IEnsembleEpochKeeperHook.sol": "01bd38343e951f23bc770cbb3368c972ed97613402d2a8b47c65a53b2bd0f085",
+    "protocol/src/reactive/interfaces/IOmniReactiveMinimal.sol": "17a003165fa1c0e02a7f4a554715fba98cfbebd4d98978f35bc972ceb56914ed",
+    "protocol/src/reactive/types/ReactiveKeeperTypes.sol": "362ebc68b6d8169b92529a6a34c9297f37545b6e690b790318a811b73dac64a6",
+    "protocol/test/reactive/EnsembleEpochReactive.t.sol": "9e6d059ac55df8c3467ec03c2ff2a9452c6ec6571b9e7434a95728c7559f63fa",
+    "protocol/test/reactive/EnsembleReactiveAdapter.t.sol": "7925d4a337707131907f28f0f07dcf8861d3a1bc23453006f74099f27a7ebd5c",
+    "protocol/test/reactive/ReactiveKeeperFuzz.t.sol": "207e926013f858447363eab57456d25bf99d654a98110a73ec01440db5755bc5",
+    "protocol/test/reactive/ReactiveKeeperIntegration.t.sol": "382cc18eb728bb646d7369491fa6a7a06d43eb50bf4f54fd62f96fd9195f14f2",
+    "protocol/test/reactive/mocks/MockCallbackProxy.sol": "ae47ceddfea09903431b0665fa8a1eb604d583a8e31122aaf8544b3194899584",
+    "protocol/test/reactive/mocks/MockFeeToken.sol": "ca7f13d891ec98daf324013f678bf4bc4791d736fd96c8697b9900cda21f8b01",
+    "protocol/test/reactive/mocks/MockKeeperHook.sol": "141d85abb26fd632247d6f71f6e5c14eca04a45c1e67d9cb3de256910b0f251e",
+    "protocol/test/reactive/mocks/MockOmniSystem.sol": "9b7b58f99be07dee1347499e1498dec1746ecb42996d1f6502b1e67163548286"
+  },
+  "fork_testnet_broadcast": "NOT_RUN",
+  "mcp": {
+    "callback": "OK_SOURCE",
+    "reactive": "OK_SOURCE"
+  },
+  "production_changes": "NONE",
+  "quality_review_input": "verification/HOOK-10-REACTIVE-QUALITY-REVIEW-ASTRA.md",
+  "repair_receipt": "verification/HOOK-10-REACTIVE-REPAIR-01.md",
+  "root": "/Users/aaryanguglani/Projects/ensemble-lp",
+  "root_forge_anvil": "NOT_RUN",
+  "slice": "HOOK-10 Reactive implementation repair01",
+  "status": "IMPLEMENTED_PENDING_FRESH_REVIEWS",
+  "supersedes_manifest": "verification/HOOK-10-REACTIVE-IMPLEMENTATION-MANIFEST.json",
+  "tests": {
+    "reactive_failed": 0,
+    "reactive_passed": 54,
+    "root_excluding_incomplete_testnet_passed": 342,
+    "root_unfiltered_failed": 1,
+    "root_unfiltered_passed": 342,
+    "root_unfiltered_total": 343,
+    "unfiltered_failure": "EthereumSepoliaDeploymentTest.test_deployForecastLibrary: Foundry fs write permission in incomplete WriterB candidate"
+  }
+}

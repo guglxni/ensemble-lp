@@ -1,0 +1,18 @@
+{
+  "url": "https://arxiv.org/pdf/2609.12197",
+  "retrieved_at": "2026-12-01T20:35:27.687416+00:00",
+  "http_status": "200",
+  "final_url": "https://arxiv.org/pdf/2609.12197",
+  "content_type": "application/pdf",
+  "raw_capture": "captures/arxiv-2609.12197.pdf",
+  "raw_sha256": "911992d4510a5aae8a6dfd49edb4a8b6af34faba7d019e347310dd0099716af6",
+  "raw_bytes": 1650215,
+  "pdfinfo_exit": 0,
+  "pdfinfo": "Title:           Opening the Strategic Pandora Box: Conditional Transaction Mechanisms\nAuthor:          Yonatan Sompolinsky; Ori Newman; Xintong Wang; David Parkes\nCreator:         arXiv GenPDF (tex2pdf:0d14211)\nProducer:        pikepdf 8.15.1\nCustom Metadata: yes\nMetadata Stream: yes\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           36\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       1650215 bytes\nOptimized:       no\nPDF version:     1.7\n",
+  "pdftotext_exit": 0,
+  "text_capture": "captures/arxiv-2609.12197.pdf.txt",
+  "text_sha256": "b8c643bb43a4e66aa85cf586da13a464195a96c2cc480dbb57d0608ad4a2c9f2",
+  "text_chars": 133644,
+  "pdf_magic": "%PDF-",
+  "pdf_trailer_present": true
+}

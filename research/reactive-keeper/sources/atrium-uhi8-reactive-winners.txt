@@ -1,0 +1,130 @@
+Atrium Academy on X: "UHI8 hookathon results are in!
+Congratulations to these devs for winning the @0xReactive prize 👏
+UHI8:
+• SwapPilot: @akanimoh__
+• VFA Hook
+Alumni:
+• Unibrain @cryptanu
+• PerpHinge: @Big14teru
+• Autonomous Liquidity Optimization Hoook: @cnaj_xyz" / X
+Post
+Log inSign up
+Post
+Log inSign up
+Atrium Academy on X: "UHI8 hookathon results are in!
+Congratulations to these devs for winning the @0xReactive prize 👏
+UHI8:
+• SwapPilot: @akanimoh__
+• VFA Hook
+Alumni:
+• Unibrain @cryptanu
+• PerpHinge: @Big14teru
+• Autonomous Liquidity Optimization Hoook: @cnaj_xyz"
+Conversation
+Atrium Academy
+@AtriumAcademy
+UHI8 hookathon results are in!
+Congratulations to these devs for winning the @0xReactive prize 👏
+UHI8:
+• SwapPilot: @akanimoh__
+• VFA Hook
+Alumni:
+• Unibrain @cryptanu
+• PerpHinge: @Big14teru
+• Autonomous Liquidity Optimization Hoook: @cnaj_xyz
+View media
+4:27 PM · Mar 27, 2026·
+4,034
+Views
+3
+7
+31
+4
+Log in or sign up for X
+See what’s happening and join the conversation
+Continue with phoneContinue with AppleContinue with Google
+or
+Log in with username or email
+Relevant people
+Atrium Academy@AtriumAcademyFollow
+Where ideators dream, builders ship, and founders grow. atrium.academy
+What’s happening
+Show more
+Terms·Privacy·Cookies·Accessibility·Ads Info·More© 2026 X Corp.
+Atrium Academy
+@AtriumAcademy
+UHI8 hookathon results are in!
+Congratulations to these devs for winning the @0xReactive prize 👏
+UHI8:
+• SwapPilot: @akanimoh__
+• VFA Hook
+Alumni:
+• Unibrain @cryptanu
+• PerpHinge: @Big14teru
+• Autonomous Liquidity Optimization Hoook: @cnaj_xyz
+View media
+4:27 PM · Mar 27, 2026·
+4,034
+Views
+3
+7
+31
+4
+Atrium Academy
+@AtriumAcademy
+Mar 27
+SwapPilot is a Uniswap v4 Hook that intercepts large swaps, queues them via the NoOp pattern, and executes at the AI-predicted optimal moment, minimizing slippage, price impact, and MEV exposure. A Reactive Network RSC monitors cross-chain conditions and triggers autonomous execution when the AI score reaches ≥ 70
+@akanimoh__
+atriumacademy.notion.site/SwapPilot-3225…
+View media
+Akan
+2
+1
+7
+377
+Atrium Academy
+@AtriumAcademy
+Mar 27
+VFA Hook is a Uniswap v4 volatility futures primitive that lets users trade long/short volatility exposure instead of price direction. It captures onchain telemetry (tick movement, variance, volume) and settles epoch payouts deterministically through reactive callbacks.
+atriumacademy.notion.site/VFA-Hook-3285f…
+View media
+1
+5
+208
+Atrium Academy
+@AtriumAcademy
+Mar 27
+UniBrain is a Uniswap v4 hook that turns pool telemetry into deterministic, authenticated, on-chain LP strategy updates using Reactive Network—no keepers or bot operators.
+@cryptanu
+atriumacademy.notion.site/UniBrain-Auton…
+View media
+1
+3
+172
+Atrium Academy
+@AtriumAcademy
+Mar 27
+PerpHinge is a perpetual futures DEX built entirely as a Uniswap v4 Hook on Unichain, enabling leveraged ETH/USD trading (1-10x) with Pyth oracle pricing, TWAP mark price discovery from Unichain's 200ms Flashblocks, hourly funding rates, and automated cross-chain liquidations via Reactive Network.
+@Big14teru
+atriumacademy.notion.site/PerpHinge-3205…
+View media
+2
+3
+9
+664
+Atrium Academy
+@AtriumAcademy
+Mar 27
+Autonomous Liquidity Optimization Hook is an event-driven Uniswap v4 LP manager that uses hook telemetry and Reactive callbacks to rebalance concentrated liquidity ranges without keepers or bots. It enforces deterministic strategy logic, callback authentication, nonce safety, and replay-resistant execution.
+@cnaj_xyz
+atriumacademy.notion.site/Autonomous-Liq…
+View media
+5
+307
+Pandit | Ξ🦇🔊
+@panditdhamdhere
+Mar 28
+Massive congratulations 👏🏼
+2
+3
+103

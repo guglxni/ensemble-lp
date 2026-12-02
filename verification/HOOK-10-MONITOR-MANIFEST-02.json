@@ -1,0 +1,43 @@
+{
+  "deterministic_cli": {
+    "aggregate_runs": 2,
+    "byte_identical": true,
+    "components": [
+      "network",
+      "subscriptions",
+      "health",
+      "trace-origin",
+      "trace-reactive",
+      "decode-callback",
+      "destination"
+    ]
+  },
+  "files": {
+    "tools/reactive/README.md": "43ac78124d0947de753847032b9145497145b00da7832c796a949fa5167888ad",
+    "tools/reactive/__init__.py": "802472035bbdcf2a29d8c2bbc4ee3aa368aaf3bac4986bd7cab9bd36a28b9b08",
+    "tools/reactive/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "tools/reactive/canonical.py": "86f42acb4c343b74441bcf741ef0187d01520a7f1366645925388eb36104d395",
+    "tools/reactive/cli.py": "1d3e08111df3d0aea86b9a8e623b8fa3dbb96825bce54fc08699f29e4871395e",
+    "tools/reactive/evidence.py": "9bca14a531473887354187b6063e3ab04faa2590d4763c21e7421d1dd78c331b",
+    "tools/reactive/monitor.py": "8cb94396b9abf30e0f198349ad104e5a48eecfabb74dbcfdcfddf1861c42398f",
+    "tools/reactive/report.py": "a66ceab16d20a63ed0fd71019aa86df36ef0ce334c91be41ac20b94cfaa40fd0",
+    "tools/reactive/tests/test_canonical_evidence.py": "b8095467961b7f56627fe64c5babb15bab873fce2c2f32182273a5231a53eea6",
+    "tools/reactive/tests/test_cli_report.py": "11944356a604c8f09b30ea3bdafc0b7f8554c18cb0b200ef96aa733eb9f521ce",
+    "tools/reactive/tests/test_monitor.py": "7775fa216ce7199bc5df324ccf033cd856b49d1ffac8642bcff5936b5541f31a",
+    "tools/reactive/tests/test_monitor_repair.py": "70321c8d45121d7b4e8b8f7f2eb472f029f3478a586729ac21e4eddb0944b9ca",
+    "tools/reactive/tests/test_regressions.py": "6f14aa737bab1291cee4f9a78927669753b729c7021e4c512925753f6c853480",
+    "tools/reactive/tests/test_transport.py": "d6311cd83e2a1f86f6cc5a297aef01609bd64effabd7a44923f1403c9e4ea236",
+    "tools/reactive/transport.py": "ee0fbd8069eb492ad52fefe4029e25d67d8e8f7cda70bea73a7c27e6bec9f6af"
+  },
+  "live_authentication": "UNAVAILABLE_NO_RC_OR_CALLBACK_DEPLOYED",
+  "prior_review": "verification/HOOK-10-MONITOR-SPEC-REVIEW.md",
+  "root": "/Users/aaryanguglani/Projects/ensemble-lp",
+  "slice": "HOOK-10 Reactive read-only monitor repair01",
+  "status": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+  "tests": {
+    "command": "/usr/local/bin/python3 -m unittest discover -s tools/reactive/tests -v",
+    "coordinator_rerun": true,
+    "passed": 79,
+    "skipped": 0
+  }
+}

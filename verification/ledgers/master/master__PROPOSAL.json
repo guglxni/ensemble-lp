@@ -1,0 +1,535 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 3,
+      "url": "https://atrium.academy/sponsors",
+      "title": "UHI Sponsor Information",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/Manuel-dev01/darwin",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/KaushalGoud/curator-vault",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 9,
+      "url": "https://sgurgul.dev/projects/substrate-mandate-hook",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Uniswap v4 hook that checks every LP rebalance against a mandate set by the token project",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://arxiv.org/abs/2609.37963",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A positive markout means the pool received more value than it delivered when both legs are valued at subsequent reference prices, and is favorable to the LP; a negative markout is a short-horizon adverse-selection loss.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://arxiv.org/abs/2208.06046",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "In a continuous-time model, we show that LP returns decompose into a beta-like component reflecting market risk exposure, and an alpha-like component reflecting microstructural forces: accrued fees minus losses to arbitrageurs.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://docs.chain.link/data-feeds",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 21,
+      "url": "https://dev.reactive.network",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/guglxni/STRATUM",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/OoJae/hindsight-hook",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 37,
+      "url": "https://dev.reactive.network/origins-and-destinations",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 38,
+      "url": "https://dev.reactive.network/reactive-contracts",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 45,
+      "url": "https://developers.uniswap.org/docs/api-reference/create_position",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 58,
+      "url": "https://developers.uniswap.org/docs/liquidity/liquidity-provisioning-api/integration-guide",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 59,
+      "url": "https://developers.uniswap.org/docs/liquidity/overview",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Filling is a fundamentally different activity from LP provisioning.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/hook-deployment",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "when deploying hooks to an actual network, address mining is required",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/managing-liquidity/batch-liquidity",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "the maximum is limited by block gas limit.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "url": "https://developers.uniswap.org/docs/sdks/v4/overview",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 88,
+      "url": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 89,
+      "url": "https://developers.uniswap.org/docs/trading/swapping-api/start-building/integration-guide",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 105,
+      "url": "https://docs.chain.link/data-feeds/l2-sequencer-feeds",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Implement a grace period to prevent mass liquidations or unexpected disruptions.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "url": "https://docs.chain.link/data-feeds/price-feeds/addresses",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 112,
+      "url": "https://doi.org/10.1006/jcss.1997.1504",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Receive loss vector l t # [0, 1] N from environment.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "url": "https://doi.org/10.1016/0169-2070(89)90012-5",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "simple combination methods often work reasonably well relative to more complex combinations.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "url": "https://doi.org/10.1016/j.ijforecast.2024.11.006",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "simple combination methods often work reasonably well relative to more complex combinations.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "url": "https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A scoring rule with this property is said to be strictly proper.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "url": "https://doi.org/10.1198/016214506000001437",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Strictly proper if the maximum is unique.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "url": "https://doi.org/10.1287/moor.15.4.676",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "It is shown that the optimal buying and selling policies are the local times of the two-dimensional process of bank and stock holdings at the boundaries of a wedge-shaped region",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "url": "https://doi.org/10.21314/jor.2000.038",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "the problem to be solved can even reduce to linear programming.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "url": "https://github.com/AtriumAcademy/UHI-Hook-Data/blob/main/hook_directory.md",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Strata's fee comes from a staked prediction market, not a data feed. Contributors put ETH behind hidden volatility forecasts, reveal them, and are scored against what actually happened",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "url": "https://github.com/Gnome101/Pm-AMM-Hook/tree/9030ec5ac721b63ca527a7c299b4ae9f5c44d27b",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "This hook modifies Uniswap v4’s pool mechanics to incorporate a static PM AMM, leveraging Solstat for statistical computations.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "url": "https://github.com/KaushalGoud/curator-vault/blob/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 173,
+      "url": "https://github.com/KaushalGoud/curator-vault/blob/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c/src/CuratorVault.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 174,
+      "url": "https://github.com/KaushalGoud/curator-vault/tree/68e9f787759afc8ca38762c9886f1d7aa9fe810f",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The Brevis circuit proves rebalance activity from the hook, not that the curator beat the HODL benchmark; outperformance is measured by the vault benchmark and fee authorization path.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "url": "https://github.com/KaushalGoud/curator-vault/tree/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 176,
+      "url": "https://github.com/Manuel-dev01/darwin/blob/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 177,
+      "url": "https://github.com/Manuel-dev01/darwin/blob/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e/src/modules/VaultModule.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 180,
+      "url": "https://github.com/Manuel-dev01/darwin/tree/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "/// @notice A curator strategy proposes ranges; the hook enforces every guardrail and places the liquidity.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 184,
+      "url": "https://github.com/Mattboss10/Strata",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A signal-driven dynamic fee hook for Uniswap v4 that adjusts swap fees in response to a reputation-weighted, commit-reveal oracle",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 188,
+      "url": "https://github.com/OoJae/hindsight-hook/blob/63efd09c79f903c50ceefcb935501915d9b8261b/src/HindsightHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 190,
+      "url": "https://github.com/OoJae/hindsight-hook/tree/63efd09c79f903c50ceefcb935501915d9b8261b",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 195,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 196,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/base/AbstractCallback.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 200,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/tree/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 226,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/PoolManager.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "result = IUnlockCallback(msg.sender).unlockCallback(data);",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 228,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/Hooks.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "uint160 internal constant BEFORE_ADD_LIQUIDITY_FLAG = 1 << 11;",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "uint160 internal constant BEFORE_INITIALIZE_FLAG = 1 << 13;\n    uint160 internal constant AFTER_INITIALIZE_FLAG = 1 << 12;\n\n    uint160 internal constant BEFORE_ADD_LIQUIDITY_FLAG = 1 << 11;\n    uint160 internal constant AFTER_ADD_LIQUIDITY_FLAG = 1 << 10;\n\n    uint160 internal constant BEFORE_REMOVE_LIQUIDITY_FLAG = 1 << 9;\n    uint160 internal constant AFTER_REMOVE_LIQUIDITY_FLAG = 1 << 8;\n\n    uint160 internal constant BEFORE_SWAP_FLAG = 1 << 7;\n    uint160 internal constant AFTER_SWAP_FLAG = 1 << 6;\n\n    uint160 internal constant BEFORE_DONATE_FLAG = 1 << 5;\n    uint160 internal constant AFTER_DONATE_FLAG = 1 << 4;\n\n    uint160 internal constant BEFORE_SWAP_RETURNS_DELTA_FLAG = 1 << 3;\n    uint160 internal constant AFTER_SWAP_RETURNS_DELTA_FLAG = 1 << 2;\n    uint160 internal constant AFTER_ADD_LIQUIDITY_RETURNS_DELTA_FLAG = 1 << 1;\n    uint160 internal constant AFTER_REMOVE_LIQUIDITY_RETURNS_DELTA_FLAG = 1 << 0;",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/Position.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "// SPDX-License-Identifier: BUSL-1.1",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "Credits accumulated fees to a user's position",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 237,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 239,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/PositionManager.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "function modifyLiquidities(bytes calldata unlockData, uint256 deadline)",
+          "added": "2026-11-19"
+        },
+        {
+          "text": ") internal virtual onlyIfApproved(msgSender(), tokenId) {",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 284,
+      "url": "https://github.com/jtardioli/aquarela/tree/1bd581740be7919b89764b959350e2dddcfbce81",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "LDFs — Shape liquidity distribution within a curve hook",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 315,
+      "url": "https://www.esma.europa.eu/sites/default/files/library/esma34-39-992_guidelines_on_performance_fees_en.pdf",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "High-Water Mark (HWM) the highest NAV per share or unit.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 316,
+      "url": "https://www.gipsstandards.org/wp-content/uploads/2021/03/gips-handbook-3rd-edition.pdf",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "All returns must be calculated after the deduction of the actual trading expenses incurred during the period.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 320,
+      "url": "https://github.com/ethereum/ERCs/blob/10eca3cea34986aeeac0af98ad061ab8928dc15d/ERCS/erc-4626.md",
+      "title": "ERC-4626 canonical text; malformed 38-hex source URL corrected after exact GitHub commit and retained text verification",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Tokenized Vaults with a single underlying EIP-20 token.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 322,
+      "url": "https://github.com/Mattboss10/Strata/blob/f8ea84a72bebbff0a92239a86022bb9c89bdc757/README.md",
+      "title": "Mattboss10/Strata README at pinned revision f8ea84a72bebbff0a92239a86022bb9c89bdc757",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A signal-driven dynamic fee hook for Uniswap v4 that adjusts swap fees in response to a reputation-weighted, commit-reveal oracle — an attempt at mitigating loss-versus-rebalancing (LVR) without hardcoding a single static fee.",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "- **`SignalOracle.sol`** — a round-based commit-reveal oracle. Participants stake ETH and commit to a hidden value, reveal it, and the contract aggregates revealed values into a reputation-weighted signal. A settler later posts the realized outcome; accurate reporters are rewarded from a slashed-stake pool, inaccurate and non-revealing reporters are slashed.",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "- **`LvrFeeHook.sol`** — a `beforeSwap`-only Uniswap v4 hook that reads the oracle's current signal and computes `fee = clamp(BASE_FEE + signal, MIN_FEE, MAX_FEE)`, applied via `OVERRIDE_FEE_FLAG`. If the signal is older than `MAX_SIGNAL_AGE`, the hook falls back to `BASE_FEE` rather than acting on stale data.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 323,
+      "url": "https://github.com/Mattboss10/Strata/blob/f8ea84a72bebbff0a92239a86022bb9c89bdc757/LICENSE",
+      "title": "Mattboss10/Strata LICENSE at pinned revision f8ea84a72bebbff0a92239a86022bb9c89bdc757",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Permission is hereby granted, free of charge, to any person obtaining a copy",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

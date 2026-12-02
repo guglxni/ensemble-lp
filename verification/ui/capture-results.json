@@ -1,0 +1,40 @@
+{
+  "desktop": {
+    "title": "EnsembleLP \u2014 Forecast studio",
+    "inputs": 12,
+    "buttons": [
+      "Compute synthetic target",
+      "Apply deliberate Alice example",
+      "Restore initial",
+      "Clear local edits",
+      "Retry preview"
+    ],
+    "documentWidth": 1440,
+    "viewportWidth": 1440
+  },
+  "desktopUpdated": {
+    "status": "SERVER RESULT\nCOMPUTED_SYNTHETIC_TARGET\ncentre 35% \u00b7 initial 30%",
+    "staleNoticeCount": 0
+  },
+  "mobile": {
+    "inputs": 12,
+    "documentWidth": 390,
+    "viewportWidth": 390,
+    "horizontalOverflow": false,
+    "minimumInputHeight": 44
+  },
+  "screenshots": {
+    "forecast-studio-desktop.png": {
+      "bytes": 248709,
+      "sha256": "9e61912ae1afe607970d795fb4847b3efd4b68d8402ab5c16104a709fcc46b50"
+    },
+    "forecast-studio-desktop-updated.png": {
+      "bytes": 256334,
+      "sha256": "73c3ae38f776e084f80a4b0ef0f6ec0ad6371aa3ab8bcedcad2827fdf50616aa"
+    },
+    "forecast-studio-mobile.png": {
+      "bytes": 234323,
+      "sha256": "7e46a13423dfbe699234da68a065146c5a6a52c2727bb2ce1c7dbecbbd726d58"
+    }
+  }
+}

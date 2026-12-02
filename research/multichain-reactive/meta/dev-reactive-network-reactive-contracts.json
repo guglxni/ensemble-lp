@@ -1,0 +1,16 @@
+{
+  "url": "https://dev.reactive.network/reactive-contracts",
+  "final_url": "https://dev.reactive.network/reactive-contracts",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:25:11.079458+00:00",
+  "raw_capture": "captures/dev-reactive-network-reactive-contracts.html",
+  "raw_sha256": "1ec506549576a417552d1e641d2d5794a644ff28f91c1a3d65adf3af7eb142af",
+  "raw_bytes": 323091,
+  "text_capture": "captures/dev-reactive-network-reactive-contracts.txt",
+  "text_sha256": "bb1a5d777dd307f71c18e4ccb3af4da7a354e6aa05af34208262718cda7d9921",
+  "text_chars": 22104,
+  "title": "Reactive Contracts | Reactive Network",
+  "curl_stderr": "",
+  "parse_error": null
+}

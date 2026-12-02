@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-02T09:26:25.330523+00:00",
+  "scope": "Official Uniswap v4 deployments page and unified deployments page text captures",
+  "results": [
+    {
+      "source": "uniswap-v4-deployments",
+      "path": "sources/uniswap-v4-deployments.txt",
+      "sha256": "af0c3d6ae09ffe084d5abead0f7bd8c992f32a1f57095d60bbb00522ec7bcf38",
+      "chainId5318007Occurrences": 0,
+      "lasnaCaseInsensitiveOccurrences": 0,
+      "poolManagerOccurrences": 54
+    },
+    {
+      "source": "uniswap-unified-deployments",
+      "path": "sources/uniswap-unified-deployments.txt",
+      "sha256": "e542f1eae48fb5b4b18b60adc6a6b1efe8fa2493ae8834c9d7598f74e16430bd",
+      "chainId5318007Occurrences": 0,
+      "lasnaCaseInsensitiveOccurrences": 0,
+      "poolManagerOccurrences": 1
+    }
+  ],
+  "finding": "no official canonical deployment found in the checked official Uniswap deployment listings"
+}

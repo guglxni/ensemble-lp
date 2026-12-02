@@ -1,0 +1,16 @@
+{
+  "url": "https://atrium.academy/sponsors",
+  "final_url": "https://atrium.academy/sponsors",
+  "http_status": "200",
+  "content_type": "text/html",
+  "retrieved_at": "2026-12-01T20:27:19.411887+00:00",
+  "raw_capture": "captures/atrium-academy-sponsors.raw",
+  "raw_sha256": "8416d0434fcc428e09b1fd53c2215dce143acc602109d34d7d86cc38346c2e1d",
+  "raw_bytes": 684296,
+  "text_capture": "captures/atrium-academy-sponsors.txt",
+  "text_sha256": "5e3b9545bc2e0d96a160800505c58486589debfdd4b22a3f20b7189914b1b104",
+  "text_chars": 21240,
+  "title": "Uniswap Hook Incubator",
+  "curl_stderr": "",
+  "parse_error": null
+}

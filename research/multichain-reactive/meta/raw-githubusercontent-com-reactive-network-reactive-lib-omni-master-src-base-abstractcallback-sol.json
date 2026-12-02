@@ -1,0 +1,16 @@
+{
+  "url": "https://raw.githubusercontent.com/Reactive-Network/reactive-lib-omni/master/src/base/AbstractCallback.sol",
+  "final_url": "https://raw.githubusercontent.com/Reactive-Network/reactive-lib-omni/master/src/base/AbstractCallback.sol",
+  "http_status": "200",
+  "content_type": "text/plain; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:27:11.611616+00:00",
+  "raw_capture": "captures/raw-githubusercontent-com-reactive-network-reactive-lib-omni-master-src-base-abstractcallback-sol.raw",
+  "raw_sha256": "f8166bb9db209a4acdf7414e44be310f035c372a0193b171e39ce6d4e34eb658",
+  "raw_bytes": 1785,
+  "text_capture": "captures/raw-githubusercontent-com-reactive-network-reactive-lib-omni-master-src-base-abstractcallback-sol.txt",
+  "text_sha256": "f8166bb9db209a4acdf7414e44be310f035c372a0193b171e39ce6d4e34eb658",
+  "text_chars": 1785,
+  "title": "",
+  "curl_stderr": "",
+  "parse_error": null
+}

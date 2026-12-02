@@ -1,0 +1,16 @@
+{
+  "url": "https://dev.reactive.network/origins-and-destinations",
+  "final_url": "https://dev.reactive.network/origins-and-destinations",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:25:12.089453+00:00",
+  "raw_capture": "captures/dev-reactive-network-origins-and-destinations.html",
+  "raw_sha256": "8c2f8304c53f86ccd8c919c1fe15e7eb8e63dc2bdd3ef2e70c52295f71c5fead",
+  "raw_bytes": 103969,
+  "text_capture": "captures/dev-reactive-network-origins-and-destinations.txt",
+  "text_sha256": "d4389ce6d6bbcff7bb20126536e3f003e7657affec9d7b458fca1068cefb8172",
+  "text_chars": 3568,
+  "title": "Origins & Destinations | Reactive Network",
+  "curl_stderr": "",
+  "parse_error": null
+}

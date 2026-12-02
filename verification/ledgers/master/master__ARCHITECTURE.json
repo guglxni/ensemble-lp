@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 16,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The hook contract is specified when creating a new pool in the `PoolManager.initialize` function.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://arxiv.org/abs/2607.06166",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The intrinsic reason of this loss is that the Kelly criterion is derived by assuming its forecast is the ground truth, which in practice can be very off from the forecast.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/guglxni/STRATUM",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 45,
+      "url": "https://developers.uniswap.org/docs/api-reference/create_position",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 59,
+      "url": "https://developers.uniswap.org/docs/liquidity/overview",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Filling is a fundamentally different activity from LP provisioning.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/flash-accounting",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "After returning execution context back to `PoolManager`, the core contract checks that balances are resolved - nothing is owed to or from the `PoolManager`.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/deployments",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 76,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/state-view",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Use StateLibrary within onchain contracts and use StateView with an RPC for frontends and analytics.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "url": "https://developers.uniswap.org/docs/trading/swapping-api/supported-chains",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 94,
+      "url": "https://developers.uniswap.org/docs/unichain/technical-information/network-information",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 104,
+      "url": "https://docs.chain.link/data-feeds/api-reference",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": ": Timestamp of when the round was updated",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "url": "https://docs.chain.link/data-feeds/l2-sequencer-feeds",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Implement a grace period to prevent mass liquidations or unexpected disruptions.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "url": "https://github.com/AtriumAcademy/UHI-Hook-Data/blob/main/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 231,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/StateLibrary.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "function getSlot0(IPoolManager manager, PoolId poolId)",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 234,
+      "url": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/Position.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "// positionKey = keccak256(abi.encodePacked(owner, tickLower, tickUpper, salt))",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 320,
+      "url": "https://github.com/ethereum/ERCs/blob/10eca3cea34986aeeac0af98ad061ab8928dc15d/ERCS/erc-4626.md",
+      "title": "ERC-4626 canonical text; malformed 38-hex source URL corrected after exact GitHub commit and retained text verification",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Tokenized Vaults with a single underlying EIP-20 token.",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

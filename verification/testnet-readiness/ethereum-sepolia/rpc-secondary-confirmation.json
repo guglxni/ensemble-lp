@@ -1,0 +1,26 @@
+{
+  "rpc_url": "https://eth-sepolia.public.blastapi.io",
+  "block": "0xbaf70d",
+  "calls": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_chainId",
+        "params": []
+      },
+      "retrieved_at": "2026-12-01T22:17:07.795463Z",
+      "http_status": 403,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": null,
+        "error": {
+          "code": -32000,
+          "message": "Blast API is no longer available. Please update your integration to use Alchemy's API instead: https://alchemy.com"
+        }
+      }
+    }
+  ],
+  "error": "RuntimeError('{\\'jsonrpc\\': \\'2.0\\', \\'id\\': None, \\'error\\': {\\'code\\': -32000, \\'message\\': \"Blast API is no longer available. Please update your integration to use Alchemy\\'s API instead: https://alchemy.com\"}}')",
+  "all_comparisons_match": false
+}

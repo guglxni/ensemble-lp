@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "scope": "documentation structure and the named synthetic mathematical fixture; not code compilation, tests of AMM behavior, factual-source verification, or deployment",
+  "fixture_problems": [],
+  "audit_script": "tools/audit_docs.py",
+  "documents_scanned": 114,
+  "documents": [
+    "ARCHITECTURE.md",
+    "CONTRIBUTING.md",
+    "DESIGN.md",
+    "MATH.md",
+    "PLAN.md",
+    "PRD.md",
+    "PROPOSAL.md",
+    "README.md",
+    "REQUIREMENTS.md",
+    "SECURITY.md",
+    "TESTING.md",
+    "docs/ALLOCATION.md",
+    "docs/API-INTEGRATIONS.md",
+    "docs/CONTRACTS.md",
+    "docs/DECISIONS.md",
+    "docs/DEMO.md",
+    "docs/DEPENDENCIES.md",
+    "docs/ENTRY-GATE.md",
+    "docs/EVALUATION.md",
+    "docs/EVIDENCE.md",
+    "docs/FIXTURES.md",
+    "docs/INTEGRATIONS.md",
+    "docs/REPO-INTEGRATIONS.md",
+    "docs/SUBMISSION-FORM.md",
+    "research/NOVELTY.md",
+    "research/PAPERS.md",
+    "research/README.md",
+    "research/baseline/memo-2026-11-19.md",
+    "research/competitor-security/RESEARCH.md",
+    "research/developer-api/RESEARCH.md",
+    "research/ethglobal-winners/NOTES.md",
+    "research/ethglobal-winners/RESEARCH.md",
+    "research/integrator/FIXTURE-NOTE.md",
+    "research/integrator/eip-4626.md",
+    "research/integrator/erc-4626-canonical.md",
+    "research/integrator/math-fixture-negative-sign-error.md",
+    "research/integrator/strata-readme.md",
+    "research/integrator/uniswap-ai-packages_plugins_uniswap-driver_skills_liquidity-planner_SKILL.md",
+    "research/research-tradfi/RESEARCH.md",
+    "research/reuse-toolchain/RESEARCH.md",
+    "research/reuse-toolchain/evidence/chainlink-brownie-contracts--README.md",
+    "research/reuse-toolchain/evidence/curator-vault--README.md",
+    "research/uhi-sponsors/RESEARCH.md",
+    "research/uhi-sponsors/SOURCES.md",
+    "research/uniswap-stack/RESEARCH.md",
+    "research/uniswap-stack/notes/docs/liquidity_overview.md",
+    "research/uniswap-stack/notes/docs/liquidity_uniswapx_overview.md",
+    "research/uniswap-stack/notes/docs/protocol_v4_guides_create-pool.md",
+    "research/uniswap-stack/notes/docs/protocols_overview.md",
+    "research/uniswap-stack/notes/docs/protocols_universal-router_overview.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_concepts_dynamic-fees.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_concepts_erc-6909.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_concepts_flash-accounting.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_concepts_hooks.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_concepts_poolmanager.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_concepts_subscribers.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_custom-accounting.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_hooks_async-swap.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_hooks_custom-accounting.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_hooks_hook-deployment.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_managing-liquidity_batch-liquidity.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_managing-liquidity_batch-modify.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_managing-liquidity_overview.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_position-manager.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_read-pool-state.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_state-view.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_subscriber.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_guides_unlock-callback-and-deltas.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_overview.md",
+    "research/uniswap-stack/notes/docs/protocols_v4_security.md",
+    "research/uniswap-stack/notes/universal-router/CLAUDE.md",
+    "research/uniswap-stack/notes/universal-router/README.md",
+    "research/uniswap-stack/notes/universal-router/audit/CLAUDE.md",
+    "research/uniswap-stack/notes/universal-router/contracts/base/CLAUDE.md",
+    "research/uniswap-stack/notes/universal-router/contracts/deploy/CLAUDE.md",
+    "research/uniswap-stack/notes/universal-router/contracts/interfaces/CLAUDE.md",
+    "research/uniswap-stack/notes/universal-router/contracts/libraries/CLAUDE.md",
+    "research/uniswap-stack/notes/universal-router/contracts/modules/CLAUDE.md",
+    "research/uniswap-stack/notes/universal-router/contracts/test/CLAUDE.md",
+    "research/uniswap-stack/notes/universal-router/contracts/types/CLAUDE.md",
+    "research/uniswap-stack/notes/universal-router/deploy-addresses/CLAUDE.md",
+    "research/uniswap-stack/notes/universal-router/script/deployParameters/CLAUDE.md",
+    "research/uniswap-stack/notes/universal-router/test/integration-tests/shared/CLAUDE.md",
+    "research/uniswap-stack/notes/v4-core/.github/pull_request_template.md",
+    "research/uniswap-stack/notes/v4-core/CONTRIBUTING.md",
+    "research/uniswap-stack/notes/v4-core/README.md",
+    "research/uniswap-stack/notes/v4-core/SECURITY.md",
+    "research/uniswap-stack/notes/v4-periphery/.github/pull_request_template.md",
+    "research/uniswap-stack/notes/v4-periphery/CONTRIBUTING.md",
+    "research/uniswap-stack/notes/v4-periphery/README.md",
+    "research/uniswap-stack/notes/v4-periphery/lib/permit2/README.md",
+    "research/uniswap-stack/notes/v4-periphery/lib/v4-core/.github/pull_request_template.md",
+    "research/uniswap-stack/notes/v4-periphery/lib/v4-core/CONTRIBUTING.md",
+    "research/uniswap-stack/notes/v4-periphery/lib/v4-core/README.md",
+    "research/uniswap-stack/notes/v4-periphery/lib/v4-core/SECURITY.md",
+    "research/uniswap-stack/notes/v4-template/README.md",
+    "research/uniswap-stack/notes/v4-template/lib/hookmate/README.md",
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/CONTRIBUTING.md",
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/README.md",
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-core/.github/pull_request_template.md",
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-core/CONTRIBUTING.md",
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-core/README.md",
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-core/SECURITY.md",
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-periphery/.github/pull_request_template.md",
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-periphery/CONTRIBUTING.md",
+    "research/uniswap-stack/notes/v4-template/lib/uniswap-hooks/lib/v4-periphery/README.md",
+    "skills/ensemblelp/SKILL.md",
+    "verification/AUDIT.md",
+    "verification/CITATIONS.md",
+    "verification/HELPER-REVIEW.md",
+    "verification/REPO-AUDIT.md",
+    "verification/REVIEW-LOG.md",
+    "verification/SPEC-REVIEW.md"
+  ],
+  "document_problems": [
+    {
+      "code": "target_outside_workspace",
+      "detail": "link resolves outside this workspace",
+      "line": 110,
+      "target": "../MATH.md",
+      "document": "ARCHITECTURE.md"
+    },
+    {
+      "code": "target_outside_workspace",
+      "detail": "link resolves outside this workspace",
+      "line": 168,
+      "target": "../MATH.md",
+      "document": "ARCHITECTURE.md"
+    },
+    {
+      "code": "target_outside_workspace",
+      "detail": "link resolves outside this workspace",
+      "line": 76,
+      "target": "../MATH.md",
+      "document": "MATH.md"
+    },
+    {
+      "code": "target_outside_workspace",
+      "detail": "link resolves outside this workspace",
+      "line": 193,
+      "target": "../MATH.md",
+      "document": "PLAN.md"
+    },
+    {
+      "code": "missing_relative_target",
+      "detail": "local link target is absent",
+      "line": 35,
+      "target": "../verification/REPO-AUDIT.md",
+      "document": "research/developer-api/RESEARCH.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 24,
+      "target": "https://github.com/Uniswap/v4-core",
+      "document": "research/uniswap-stack/notes/docs/protocols_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 24,
+      "target": "https://github.com/Uniswap/v4-periphery",
+      "document": "research/uniswap-stack/notes/docs/protocols_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 25,
+      "target": "https://github.com/Uniswap/v4-core/tree/main/docs/security/audits",
+      "document": "research/uniswap-stack/notes/docs/protocols_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 25,
+      "target": "https://github.com/Uniswap/v4-periphery/tree/main/audits",
+      "document": "research/uniswap-stack/notes/docs/protocols_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 65,
+      "target": "https://cantina.xyz/bounties/f9df94db-c7b1-434b-bb06-d1360abdd1be",
+      "document": "research/uniswap-stack/notes/docs/protocols_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 105,
+      "target": "https://github.com/Uniswap/v4-core/tree/main/docs/security/audits",
+      "document": "research/uniswap-stack/notes/docs/protocols_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 105,
+      "target": "https://github.com/Uniswap/v4-periphery/tree/main/audits",
+      "document": "research/uniswap-stack/notes/docs/protocols_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 105,
+      "target": "https://cantina.xyz/bounties/f9df94db-c7b1-434b-bb06-d1360abdd1be",
+      "document": "research/uniswap-stack/notes/docs/protocols_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 50,
+      "target": "https://github.com/Uniswap/sdks/blob/main/sdks/universal-router-sdk/src/utils/constants.ts",
+      "document": "research/uniswap-stack/notes/docs/protocols_universal-router_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 78,
+      "target": "https://github.com/Uniswap/universal-router",
+      "document": "research/uniswap-stack/notes/docs/protocols_universal-router_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 7,
+      "target": "https://app.uniswap.org/whitepaper-v4.pdf",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 47,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/TickMath.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 48,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/SqrtPriceMath.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 49,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/SwapMath.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 50,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/Pool.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 51,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/Position.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 52,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/CurrencyDelta.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 53,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/TransientStateLibrary.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 54,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/ProtocolFeeLibrary.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 55,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/FullMath.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 56,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/LiquidityMath.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 57,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/TickBitmap.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 66,
+      "target": "https://github.com/Uniswap/v4-core/tree/main/src/libraries",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_architecture.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 5,
+      "target": "https://eips.ethereum.org/EIPS/eip-6909",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_erc-6909.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 10,
+      "target": "https://eips.ethereum.org/EIPS/eip-1153",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_flash-accounting.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 76,
+      "target": "https://github.com/Uniswap/v4-periphery/blob/main/src/utils/HookMiner.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_hooks.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 101,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/Hooks.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_hooks.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 119,
+      "target": "https://book.getfoundry.sh/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_hooks.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 119,
+      "target": "https://github.com/uniswapfoundation/v4-template",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_hooks.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 128,
+      "target": "https://book.getfoundry.sh/anvil/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_concepts_hooks.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 8,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/Hooks.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_hooks_hook-deployment.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 36,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/Hooks.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_hooks_hook-deployment.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 44,
+      "target": "https://github.com/Uniswap/v4-periphery/blob/main/src/utils/HookMiner.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_hooks_hook-deployment.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 77,
+      "target": "https://book.getfoundry.sh/guides/deterministic-deployments-using-create2",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_hooks_hook-deployment.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 91,
+      "target": "https://docs.openzeppelin.com/cli/2.8/deploying-with-create2",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_hooks_hook-deployment.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 8,
+      "target": "https://book.getfoundry.sh",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_managing-liquidity_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 10,
+      "target": "https://github.com/new",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_managing-liquidity_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 6,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/StateLibrary.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_state-view.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 6,
+      "target": "https://github.com/Uniswap/v4-periphery/blob/main/src/lens/StateView.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_state-view.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 57,
+      "target": "https://viem.sh/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_state-view.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 88,
+      "target": "https://github.com/Uniswap/v4-core/blob/main/src/types/PoolId.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_state-view.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 10,
+      "target": "https://github.com/Uniswap/v4-periphery/blob/main/test/mocks/MockSubscriber.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_subscriber.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 50,
+      "target": "https://github.com/Uniswap/v4-periphery/blob/main/src/base/Notifier.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_guides_subscriber.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 6,
+      "target": "https://app.uniswap.org/whitepaper-v4.pdf",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 20,
+      "target": "https://github.com/Uniswap/v4-core",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 21,
+      "target": "https://github.com/Uniswap/v4-periphery",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 22,
+      "target": "https://github.com/uniswapfoundation/security-framework",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 26,
+      "target": "https://github.com/Uniswap/sdks",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 27,
+      "target": "https://github.com/Uniswap/sdk-core",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 30,
+      "target": "https://github.com/Uniswap/v4-core/tree/main/docs/security/audits",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 31,
+      "target": "https://github.com/Uniswap/v4-periphery/tree/main/audits",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 39,
+      "target": "https://cantina.xyz/bounties/f9df94db-c7b1-434b-bb06-d1360abdd1be",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_overview.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 8,
+      "target": "https://github.com/uniswapfoundation/security-framework/tree/main",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 8,
+      "target": "https://www.uniswapfoundation.org/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 58,
+      "target": "https://www.halborn.com/blog/post/explained-the-bunni-hack-september-2025",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 58,
+      "target": "https://www.halborn.com/blog/post/explained-the-balancer-hack-november-2025",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 173,
+      "target": "https://github.com/OpenZeppelin/uniswap-hooks/blob/master/src/base/BaseCustomCurve.sol",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 174,
+      "target": "https://www.halborn.com/blog/post/explained-the-bunni-hack-september-2025",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 492,
+      "target": "https://frameworks.securityalliance.org/opsec/overview/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 527,
+      "target": "https://www.alchemy.com/overviews/smart-contract-security-best-practices",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 528,
+      "target": "https://www.nethermind.io/blog/best-practices-for-writing-secure-smart-contract-code",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 529,
+      "target": "https://docs.soliditylang.org/en/latest/security-considerations.html",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 558,
+      "target": "https://github.com/OpenZeppelin/uniswap-hooks/tree/master",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 559,
+      "target": "https://wizard.openzeppelin.com/uniswap-hooks",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 562,
+      "target": "https://www.hypernative.io/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 563,
+      "target": "https://www.chainalysis.com/product/hexagate/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 566,
+      "target": "https://www.certora.com/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 567,
+      "target": "https://github.com/a16z/halmos",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 568,
+      "target": "https://docs.soliditylang.org/en/latest/smtchecker.html",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 571,
+      "target": "https://areta.market/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 572,
+      "target": "https://cantina.xyz/solutions/spearbit",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 573,
+      "target": "https://code4rena.com/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 573,
+      "target": "https://cantina.xyz/welcome",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 574,
+      "target": "https://www.openzeppelin.com/security-audits",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 577,
+      "target": "https://getfoundry.sh/introduction/overview",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 578,
+      "target": "https://github.com/crytic/echidna",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 579,
+      "target": "https://diligence.security/scribble/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 580,
+      "target": "https://github.com/hknio/uni-v4-hooks-checker",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 583,
+      "target": "https://frameworks.securityalliance.org/opsec/overview",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 584,
+      "target": "https://app.safe.global/welcome",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    },
+    {
+      "code": "invalid_upstream_link",
+      "detail": "captured link cannot escape its declared HTTPS origin",
+      "line": 584,
+      "target": "https://www.fireblocks.com/",
+      "document": "research/uniswap-stack/notes/docs/protocols_v4_security.md"
+    }
+  ]
+}

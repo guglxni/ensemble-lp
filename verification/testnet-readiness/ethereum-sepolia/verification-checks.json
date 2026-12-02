@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "rpc_20_successful_calls": true,
+    "chain_11155111": true,
+    "pinned_block": true,
+    "deployer_2_5_eth": true,
+    "curators_zero": true,
+    "six_code_readbacks": true,
+    "runtime_hashes_recomputed": true,
+    "official_listing_contains_all_uniswap_addresses": true,
+    "create2_official_docs": true,
+    "reactive_mcp_and_official_match": true,
+    "report_required_content": true,
+    "citations_strict_evidence": true
+  },
+  "all_passed": true,
+  "report_sha256": "fd40256f4c932c2bf2756693c8c839b55fafd04072605325c593ae65586437e6",
+  "citation_verifier_stdout": "info: stats: 98 prose sentence(s), 13 with declared provenance (13%) \u2014 13 cited, 0 marked [unverified] (a sentence may be both); 12 distinct source(s) cited, 12 in ledger (12 with evidence quotes)\ncitations OK",
+  "citation_verifier_stderr": ""
+}

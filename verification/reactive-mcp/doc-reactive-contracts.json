@@ -1,0 +1,97 @@
+{
+  "tool": "get_doc",
+  "network": "lasna",
+  "verdict": "OK_DOCS",
+  "confidence": "proven",
+  "summary": "Reactive Contracts (https://dev.reactive.network/reactive-contracts).",
+  "findings": [],
+  "fix": [],
+  "limits": [],
+  "data": {
+    "source": {
+      "repo": "Reactive-Network/reactive-docs",
+      "commit": "a7904f2",
+      "site": "https://dev.reactive.network"
+    },
+    "page": {
+      "slug": "reactive-contracts",
+      "title": "Reactive Contracts",
+      "url": "https://dev.reactive.network/reactive-contracts",
+      "description": "Build a reactive contract that subscribes to events on any chain and triggers callbacks. Covers AbstractReactive, react(), subscriptions, and CRON."
+    },
+    "sections": [
+      {
+        "anchor": "overview",
+        "heading": "Overview",
+        "url": "https://dev.reactive.network/reactive-contracts#overview",
+        "chars": 423
+      },
+      {
+        "anchor": "inheritance",
+        "heading": "Inheritance",
+        "url": "https://dev.reactive.network/reactive-contracts#inheritance",
+        "chars": 5142
+      },
+      {
+        "anchor": "subscriptions",
+        "heading": "Subscriptions",
+        "url": "https://dev.reactive.network/reactive-contracts#subscriptions",
+        "chars": 1406
+      },
+      {
+        "anchor": "limits-worth-knowing",
+        "heading": "Limits Worth Knowing",
+        "url": "https://dev.reactive.network/reactive-contracts#limits-worth-knowing",
+        "chars": 620
+      },
+      {
+        "anchor": "changing-subscriptions-at-runtime",
+        "heading": "Changing Subscriptions At Runtime",
+        "url": "https://dev.reactive.network/reactive-contracts#changing-subscriptions-at-runtime",
+        "chars": 1170
+      },
+      {
+        "anchor": "subscribing-to-cron-events",
+        "heading": "Subscribing To CRON Events",
+        "url": "https://dev.reactive.network/reactive-contracts#subscribing-to-cron-events",
+        "chars": 2925
+      },
+      {
+        "anchor": "reacting-to-events",
+        "heading": "Reacting To Events",
+        "url": "https://dev.reactive.network/reactive-contracts#reacting-to-events",
+        "chars": 2500
+      },
+      {
+        "anchor": "requesting-callbacks",
+        "heading": "Requesting Callbacks",
+        "url": "https://dev.reactive.network/reactive-contracts#requesting-callbacks",
+        "chars": 3892
+      },
+      {
+        "anchor": "settling-debt-on-demand",
+        "heading": "Settling Debt On Demand",
+        "url": "https://dev.reactive.network/reactive-contracts#settling-debt-on-demand",
+        "chars": 970
+      },
+      {
+        "anchor": "verifying-reactive-contracts",
+        "heading": "Verifying Reactive Contracts",
+        "url": "https://dev.reactive.network/reactive-contracts#verifying-reactive-contracts",
+        "chars": 223
+      },
+      {
+        "anchor": "verify-after-deployment",
+        "heading": "Verify After Deployment",
+        "url": "https://dev.reactive.network/reactive-contracts#verify-after-deployment",
+        "chars": 294
+      },
+      {
+        "anchor": "verify-on-deployment",
+        "heading": "Verify On Deployment",
+        "url": "https://dev.reactive.network/reactive-contracts#verify-on-deployment",
+        "chars": 778
+      }
+    ]
+  }
+}

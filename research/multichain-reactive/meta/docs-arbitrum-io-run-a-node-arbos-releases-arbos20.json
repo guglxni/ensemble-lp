@@ -1,0 +1,16 @@
+{
+  "url": "https://docs.arbitrum.io/run-a-node/arbos-releases/arbos20",
+  "final_url": "https://docs.arbitrum.io/run-a-node/arbos-releases/arbos20",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:32:01.403274+00:00",
+  "raw_capture": "captures/docs-arbitrum-io-run-a-node-arbos-releases-arbos20.raw",
+  "raw_sha256": "96ab063487b30b442f3fbfb3aa851ddd51b726617a5d8618dae29af111b70932",
+  "raw_bytes": 342549,
+  "text_capture": "captures/docs-arbitrum-io-run-a-node-arbos-releases-arbos20.txt",
+  "text_sha256": "4273f73a3bd5605c31cf01a61ca9b1f9b1101150c46fda7018e778307cf1c679",
+  "text_chars": 7206,
+  "title": "ArbOS 20 Atlas",
+  "curl_stderr": "",
+  "parse_error": null
+}

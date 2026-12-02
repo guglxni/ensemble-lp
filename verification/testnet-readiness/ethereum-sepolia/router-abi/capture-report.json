@@ -1,0 +1,31 @@
+{
+  "address": "0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b",
+  "capturedAt": "2026-12-02T01:34:03.007952+00:00",
+  "chainId": 11155111,
+  "results": [
+    {
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>",
+      "name": "blockscout-contract.json",
+      "url": "https://eth-sepolia.blockscout.com/api/v2/smart-contracts/0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b"
+    },
+    {
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>",
+      "name": "sourcify-any.json",
+      "url": "https://sourcify.dev/server/files/any/11155111/0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b"
+    },
+    {
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>",
+      "name": "sourcify-full-metadata.json",
+      "url": "https://repo.sourcify.dev/contracts/full_match/11155111/0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b/metadata.json"
+    },
+    {
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>",
+      "name": "sourcify-partial-metadata.json",
+      "url": "https://repo.sourcify.dev/contracts/partial_match/11155111/0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b/metadata.json"
+    },
+    {
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>",
+      "name": "publicnode-eth-getCode-latest.json"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/Manuel-dev01/darwin/tree/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "/// @notice A curator strategy proposes ranges; the hook enforces every guardrail and places the liquidity.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/KaushalGoud/curator-vault/tree/68e9f787759afc8ca38762c9886f1d7aa9fe810f",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The Brevis circuit proves rebalance activity from the hook, not that the curator beat the HODL benchmark; outperformance is measured by the vault benchmark and fee authorization path.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/AtriumAcademy/UHI-Hook-Data/blob/main/hook_directory.md",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Strata's fee comes from a staked prediction market, not a data feed. Contributors put ETH behind hidden volatility forecasts, reveal them, and are scored against what actually happened",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "if (NonzeroDeltaCount.read() != 0) CurrencyNotSettled.selector.revertWith();",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/Uniswap/v4-core/blob/main/src/interfaces/IPoolManager.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "function unlock(bytes calldata data) external returns (bytes memory);",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/Uniswap/v4-core/blob/main/src/libraries/Position.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "// positionKey = keccak256(abi.encodePacked(owner, tickLower, tickUpper, salt))",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/security",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Non-standard math is one of the most frequent sources of severe DeFi exploits.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://docs.chain.link/data-feeds/api-reference",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": ": Timestamp of when the round was updated",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://docs.chain.link/data-feeds/l2-sequencer-feeds",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Implement a grace period to prevent mass liquidations or unexpected disruptions.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://docs.chain.link/data-feeds/using-data-feeds",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "latestRoundData function returns five values representing information about the latest price data.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/jtardioli/aquarela/tree/1bd581740be7919b89764b959350e2dddcfbce81",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "LDFs — Shape liquidity distribution within a curve hook",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/Gnome101/Pm-AMM-Hook/tree/9030ec5ac721b63ca527a7c299b4ae9f5c44d27b",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "This hook modifies Uniswap v4’s pool mechanics to incorporate a static PM AMM, leveraging Solstat for statistical computations.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/Mattboss10/Strata",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A signal-driven dynamic fee hook for Uniswap v4 that adjusts swap fees in response to a reputation-weighted, commit-reveal oracle",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://sgurgul.dev/projects/substrate-mandate-hook",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Uniswap v4 hook that checks every LP rebalance against a mandate set by the token project",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/docs/security/audits/OpenZeppelin_audit_core.pdf",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The initialization of a pool can be front-run.",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "Front-Running Pool's Initialization or Initial Deposit Can Lead to Draining Initial Liquidity",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/docs/security/audits/TrailOfBits_audit_core.pdf",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Security assessment projects are time-boxed and often reliant on information that may be provided by a client, its affiliates, or its partners.",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

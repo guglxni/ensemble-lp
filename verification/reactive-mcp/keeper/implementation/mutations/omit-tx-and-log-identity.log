@@ -1,0 +1,17 @@
+Compiling 3 files with Solc 0.8.26
+Solc 0.8.26 finished in 2.28s
+Compiler run successful!
+
+Ran 1 test for test/reactive/EnsembleEpochReactive.t.sol:EnsembleEpochReactiveTest
+[FAIL: assertion failed: 0x08eef7e28922b8640fc69f18e212b2a874274a99410de89d9d089b05fc2085ab == 0x08eef7e28922b8640fc69f18e212b2a874274a99410de89d9d089b05fc2085ab] test_requestKeyBindsCronIdentityAndExactDuplicate() (gas: 1454019)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 943.71µs (339.67µs CPU time)
+
+Ran 1 test suite in 90.13ms (943.71µs CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/reactive/EnsembleEpochReactive.t.sol:EnsembleEpochReactiveTest
+[FAIL: assertion failed: 0x08eef7e28922b8640fc69f18e212b2a874274a99410de89d9d089b05fc2085ab == 0x08eef7e28922b8640fc69f18e212b2a874274a99410de89d9d089b05fc2085ab] test_requestKeyBindsCronIdentityAndExactDuplicate() (gas: 1454019)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test

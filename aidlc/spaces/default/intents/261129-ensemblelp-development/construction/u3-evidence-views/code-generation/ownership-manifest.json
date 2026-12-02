@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "unit": "U3-evidence-views",
+  "status": "BLOCKED_ON_U2_SPEC_AND_QUALITY_ACCEPTANCE",
+  "ownership": {
+    "writer": "one fresh frontend vertical-slice implementer after U2 acceptance",
+    "exclusive_new_paths": [
+      "frontend/src/components/ObservationPanel.tsx",
+      "frontend/src/components/CalibrationPanel.tsx",
+      "frontend/src/components/EconomicsPanel.tsx",
+      "frontend/src/components/EvidencePanel.tsx",
+      "frontend/src/test/ObservationPanel.test.tsx",
+      "frontend/src/test/CalibrationPanel.test.tsx",
+      "frontend/src/test/EconomicsPanel.test.tsx",
+      "frontend/src/test/EvidencePanel.test.tsx"
+    ],
+    "coordinated_existing_paths_after_u2_acceptance": [
+      "frontend/src/App.tsx",
+      "frontend/src/components/AppShell.tsx",
+      "frontend/src/styles/app.css",
+      "frontend/src/styles/tokens.css",
+      "frontend/src/test/App.test.tsx",
+      "frontend/src/test/fixtures.ts",
+      "frontend/README.md"
+    ],
+    "forbidden_paths": [
+      "backend/**",
+      "tools/**",
+      "research/integrator/math-fixture.json",
+      "docs/development/API-CONTRACT.md",
+      "docs/FRONTEND-BACKEND-MAPPING.md",
+      "AGENTS.md",
+      "CLAUDE.md"
+    ]
+  },
+  "required_behaviors": [
+    "Observation distinguishes NOT_STARTED protocol observation from the declared five-value synthetic math example; no fabricated timeline or tick-time receipt.",
+    "Calibration shows relative log scores in nats, observed/reference vectors, updated influence weights and eta/tau/loss_cap provenance; never LP return or alpha.",
+    "Economics shows actual NAV, benchmark NAV, fees, gas, slippage and exit availability as unavailable/not attempted; rho=0 is policy context, not a fee receipt.",
+    "Evidence copies the exact server digest and downloads the exact last response with source and not_chain_commitment; clipboard/download failures are honest.",
+    "Every view retains the synthetic/local banner, exact tables, textual status and accessible loading/error/empty semantics.",
+    "Studio forecast behavior and real API wiring from accepted U2 remain unchanged."
+  ],
+  "test_commands": [
+    "npm --prefix frontend run test -- --run",
+    "npm --prefix frontend run typecheck",
+    "npm --prefix frontend run build"
+  ],
+  "integration_required": "coordinator-run real loopback API and rendered browser checks at wide and phone widths after implementation",
+  "acceptance": {
+    "spec_review": "pending",
+    "quality_review": "pending",
+    "source_hashes": "measured after implementation; U2 approvals do not transfer to changed bytes",
+    "external_effects": "none; no wallet, chain, deployment, publication or credentials"
+  }
+}

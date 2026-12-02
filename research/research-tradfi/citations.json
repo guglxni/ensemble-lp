@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://arxiv.org/abs/2609.37963",
+      "title": "Not All LPs Are Equal: The Active-Passive Gap in Automated Market Maker Liquidity Provision (arXiv:2609.37963)",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A positive markout means the pool received more value than it delivered when both legs are valued at subsequent reference prices, and is favorable to the LP; a negative markout is a short-horizon adverse-selection loss.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://arxiv.org/abs/2208.06046",
+      "title": "Automated Market Making and Loss-Versus-Rebalancing (arXiv:2208.06046)",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "In a continuous-time model, we show that LP returns decompose into a beta-like component reflecting market risk exposure, and an alpha-like component reflecting microstructural forces: accrued fees minus losses to arbitrageurs.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://arxiv.org/abs/2306.09421",
+      "title": "FLAIR: A Metric for Liquidity Provider Competitiveness in Automated Market Makers (arXiv:2306.09421)",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "competitiveness, called FLAIR (short for fee liquidity-adjusted instantaneous returns), that aims to supplement LVR in assessments of LP performance",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://arxiv.org/abs/2106.12033",
+      "title": "Strategic Liquidity Provision in Uniswap v3 (arXiv:2106.12033)",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Both of these costs must be incorporated in more complex LP strategies that make use of liquidity reallocation.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://arxiv.org/abs/2610.28863",
+      "title": "Market Microstructure in Concentrated-Liquidity DEXs (arXiv:2610.28863)",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "take order flow to be exogenous, and assume that each rebalancing costs g > 0 per unit of capital.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://arxiv.org/abs/2607.06166",
+      "title": "When do prophets profit in prediction markets? (arXiv:2607.06166)",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The intrinsic reason of this loss is that the Kelly criterion is derived by assuming its forecast is the ground truth, which in practice can be very off from the forecast.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://doi.org/10.1198/016214506000001437",
+      "title": "Gneiting & Raftery (2007), Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Strictly proper if the maximum is unique.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2",
+      "title": "Brier (1950), Verification of Forecasts Expressed in Terms of Probability",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A scoring rule with this property is said to be strictly proper.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://doi.org/10.1057/jors.1969.103",
+      "title": "Bates & Granger (1969), The Combination of Forecasts",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The primary conclusion of this line of research is that forecast accuracy can be substantially improved through the combination of multiple individual forecasts.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://doi.org/10.1006/jcss.1997.1504",
+      "title": "Freund & Schapire (1997), A Decision-Theoretic Generalization of On-Line Learning",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Receive loss vector l t # [0, 1] N from environment.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://doi.org/10.1080/14697680701381228",
+      "title": "Avellaneda & Stoikov (2008), High-Frequency Trading in a Limit Order Book",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The reservation bid price is the price that would make the agent indifferent between his current portfolio and his current portfolio plus one stock.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://doi.org/10.1287/moor.15.4.676",
+      "title": "Davis & Norman (1990), Portfolio Selection with Transaction Costs",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "It is shown that the optimal buying and selling policies are the local times of the two-dimensional process of bank and stock holdings at the boundaries of a wedge-shaped region",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://www.gipsstandards.org/wp-content/uploads/2021/03/gips-handbook-3rd-edition.pdf",
+      "title": "GIPS Standards Handbook for Firms, 3rd edition",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "All returns must be calculated after the deduction of the actual trading expenses incurred during the period.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://www.esma.europa.eu/sites/default/files/library/esma34-39-992_guidelines_on_performance_fees_en.pdf",
+      "title": "ESMA Guidelines on Performance Fees",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "High-Water Mark (HWM) the highest NAV per share or unit.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://doi.org/10.1111/j.1540-6261.1952.tb01525.x",
+      "title": "Markowitz (1952), Portfolio Selection",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Here we suppose that there are charges on all transactions equal to a fixed pwrcentage of the amount transacted.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://doi.org/10.21314/jor.2000.038",
+      "title": "Rockafellar & Uryasev (2000), Optimization of Conditional Value-at-Risk",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "the problem to be solved can even reduce to linear programming.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://doi.org/10.1006/inco.1994.1009",
+      "title": "Littlestone & Warmuth (1994), The Weighted Majority Algorithm",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Warmuth's weighted majority algorithm",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://doi.org/10.1016/0169-2070(89)90012-5",
+      "title": "Clemen (1989), Combining Forecasts: A Review and Annotated Bibliography",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "simple combination methods often work reasonably well relative to more complex combinations.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://doi.org/10.1016/j.ijforecast.2024.11.006",
+      "title": "Stratigakos, Pineda & Morales (2025), Decision-Focused Linear Pooling for Probabilistic Forecast Combination",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "simple combination methods often work reasonably well relative to more complex combinations.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://doi.org/10.1080/01621459.1997.10473615",
+      "title": "Raftery, Madigan & Hoeting (1997), Bayesian Model Averaging for Linear Regression Models",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Proper scoring rules derive from convex functions and relate to information measures, entropy functions, and Bregman divergences.",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

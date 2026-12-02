@@ -1,0 +1,17 @@
+Compiling 5 files with Solc 0.8.26
+Solc 0.8.26 finished in 2.28s
+Compiler run successful!
+
+Ran 1 test for test/reactive/EnsembleEpochReactive.t.sol:EnsembleEpochReactiveTest
+[FAIL: assertion failed: 0xeecbeb0700000000000000000000000000000000000000000000000000000000 != 0x4508ca7800000000000000000000000000000000000000000000000000000000] test_exactTickRequestsCanonicalBoundedCallback() (gas: 1059146)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 711.54µs (83.83µs CPU time)
+
+Ran 1 test suite in 88.64ms (711.54µs CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/reactive/EnsembleEpochReactive.t.sol:EnsembleEpochReactiveTest
+[FAIL: assertion failed: 0xeecbeb0700000000000000000000000000000000000000000000000000000000 != 0x4508ca7800000000000000000000000000000000000000000000000000000000] test_exactTickRequestsCanonicalBoundedCallback() (gas: 1059146)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test

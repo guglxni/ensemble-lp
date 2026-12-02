@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "unit": "U2-frontend",
+  "status": "PAUSED_FOR_KIMI_REPAIR",
+  "ownership": {
+    "writer": "one fresh frontend implementer after prerequisite acceptance",
+    "exclusive_paths": [
+      "frontend/package.json",
+      "frontend/package-lock.json",
+      "frontend/index.html",
+      "frontend/tsconfig.json",
+      "frontend/vite.config.ts",
+      "frontend/src/main.tsx",
+      "frontend/src/App.tsx",
+      "frontend/src/types/api.ts",
+      "frontend/src/api/client.ts",
+      "frontend/src/components/AppShell.tsx",
+      "frontend/src/components/StatusBadge.tsx",
+      "frontend/src/components/ForecastEditor.tsx",
+      "frontend/src/components/DistributionChart.tsx",
+      "frontend/src/components/ExecutionPanel.tsx",
+      "frontend/src/components/Notice.tsx",
+      "frontend/src/styles/tokens.css",
+      "frontend/src/styles/app.css",
+      "frontend/src/test/fixtures.ts",
+      "frontend/src/test/App.test.tsx",
+      "frontend/README.md"
+    ],
+    "forbidden_paths": [
+      "backend/**",
+      "tools/**",
+      "research/integrator/math-fixture.json",
+      "docs/development/API-CONTRACT.md",
+      "docs/FRONTEND-BACKEND-MAPPING.md",
+      "aidlc/spaces/default/intents/261129-ensemblelp-development/aidlc-state.md",
+      "aidlc/spaces/default/intents/261129-ensemblelp-development/audit/local.md",
+      "AGENTS.md",
+      "CLAUDE.md"
+    ]
+  },
+  "shared_contract": {
+    "path": "docs/development/API-CONTRACT.md",
+    "sha256": "d225c41f8ed6ccee4e238d1b2ba6aec502f8988888c9fe26450eab932f7939a7",
+    "mapping_path": "docs/FRONTEND-BACKEND-MAPPING.md",
+    "mapping_sha256": "c931750d398737ae46730843a6784c866b463a5dabee535927bb621d0f0945cb",
+    "decimal_transport": "strings; no JavaScript Number conversion for WAD or decimal wire values",
+    "bins": ["far-below", "below", "center", "above", "far-above"],
+    "server_authority": "backend arithmetic and response status",
+    "browser_authority": "local edit state, dirty/stale presentation and user actions"
+  },
+  "planned_test_manifest": {
+    "runner": "Vitest + Testing Library at the public rendered UI boundary",
+    "commands": [
+      "npm --prefix frontend run test -- --run",
+      "npm --prefix frontend run typecheck",
+      "npm --prefix frontend run build"
+    ],
+    "required_behaviors": [
+      "loading then ready with canonical initial centre 30 percent",
+      "edit Alice and submit exact request then render server centre 35 percent",
+      "invalid local vector shows field error and makes no API call",
+      "server validation error preserves last good aggregate",
+      "network failure exposes retry and no fabricated fallback",
+      "dirty edits mark prior response stale",
+      "execution absence remains independent and visible",
+      "accessible names, keyboard focus and exact table alternative"
+    ],
+    "integration_required": "coordinator-run real loopback U1 HTTP check after frontend unit gates"
+  },
+  "design_inputs": {
+    "FRONTEND.md": "cca6400b5db8c67a2bcecfbfd9612cddd35364c2325ebdc0d01380f0b120231f",
+    "UI-UX.md": "5c6ab23930819bf05bb14910982eb97652f0ae145a06be6b07b3768cd879a0d1",
+    "functional_design": "16e5c42004976f2bba28c4a1b8348313a9da2fec94a756b896517c74bf84cbb5",
+    "generation_plan": "03b733b80f93e6f83903124eb7e1fbbdc810afb7ea3195a422165ee14cafb1d1"
+  },
+  "acceptance": {
+    "u1_prerequisite": {
+      "status": "ACCEPTED_LOCAL_SYNTHETIC",
+      "source_manifest_sha256": "17d7f6bb83ae3107e53d9c443b5b30b71807e41a7ed13fb7858551c41830c3a3",
+      "spec_review": "construction/u1-backend/code-generation/reviews/review-07.md",
+      "quality_review": "construction/u1-backend/code-generation/reviews/quality-review-02.md"
+    },
+    "spec_review": "pending",
+    "quality_review": "pending",
+    "source_hashes": "to be measured after implementation; no approval transfers across changed bytes",
+    "external_effects": "none; no wallet, chain, deployment, publication or credentials"
+  }
+}

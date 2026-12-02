@@ -1,0 +1,164 @@
+{
+  "files": [
+    {
+      "path": "protocol/src/reactive/EnsembleEpochReactive.sol",
+      "scratch_matches": true,
+      "sha256": "05fa525ef8518fe0a5ebd77a5f4ddf5eb786465eaff4367c43c30201cd3b81bd"
+    },
+    {
+      "path": "protocol/src/reactive/EnsembleReactiveAdapter.sol",
+      "scratch_matches": true,
+      "sha256": "b40e9d83fdeafa24378e0232fffead15557f4905db3e084718c29a1d4ad885ab"
+    },
+    {
+      "path": "protocol/src/reactive/interfaces/IEnsembleEpochKeeperHook.sol",
+      "scratch_matches": true,
+      "sha256": "01bd38343e951f23bc770cbb3368c972ed97613402d2a8b47c65a53b2bd0f085"
+    },
+    {
+      "path": "protocol/src/reactive/interfaces/IOmniReactiveMinimal.sol",
+      "scratch_matches": true,
+      "sha256": "17a003165fa1c0e02a7f4a554715fba98cfbebd4d98978f35bc972ceb56914ed"
+    },
+    {
+      "path": "protocol/src/reactive/types/ReactiveKeeperTypes.sol",
+      "scratch_matches": true,
+      "sha256": "362ebc68b6d8169b92529a6a34c9297f37545b6e690b790318a811b73dac64a6"
+    },
+    {
+      "path": "protocol/test/reactive/EnsembleEpochReactive.t.sol",
+      "scratch_matches": true,
+      "sha256": "9e6d059ac55df8c3467ec03c2ff2a9452c6ec6571b9e7434a95728c7559f63fa"
+    },
+    {
+      "path": "protocol/test/reactive/EnsembleReactiveAdapter.t.sol",
+      "scratch_matches": true,
+      "sha256": "7925d4a337707131907f28f0f07dcf8861d3a1bc23453006f74099f27a7ebd5c"
+    },
+    {
+      "path": "protocol/test/reactive/ReactiveKeeperFuzz.t.sol",
+      "scratch_matches": true,
+      "sha256": "207e926013f858447363eab57456d25bf99d654a98110a73ec01440db5755bc5"
+    },
+    {
+      "path": "protocol/test/reactive/ReactiveKeeperIntegration.t.sol",
+      "scratch_matches": true,
+      "sha256": "f716954b1f4a3bd87fcee40f84f9353a77214aa2da5843c1c04e7a64e4fec2d8"
+    },
+    {
+      "path": "protocol/test/reactive/mocks/MockCallbackProxy.sol",
+      "scratch_matches": true,
+      "sha256": "ae47ceddfea09903431b0665fa8a1eb604d583a8e31122aaf8544b3194899584"
+    },
+    {
+      "path": "protocol/test/reactive/mocks/MockFeeToken.sol",
+      "scratch_matches": true,
+      "sha256": "ca7f13d891ec98daf324013f678bf4bc4791d736fd96c8697b9900cda21f8b01"
+    },
+    {
+      "path": "protocol/test/reactive/mocks/MockKeeperHook.sol",
+      "scratch_matches": true,
+      "sha256": "141d85abb26fd632247d6f71f6e5c14eca04a45c1e67d9cb3de256910b0f251e"
+    },
+    {
+      "path": "protocol/test/reactive/mocks/MockOmniSystem.sol",
+      "scratch_matches": true,
+      "sha256": "9b7b58f99be07dee1347499e1498dec1746ecb42996d1f6502b1e67163548286"
+    }
+  ],
+  "headroom": {
+    "close_one_valid_below_600000": 524509,
+    "close_two_valid_below_600000": 522509,
+    "finalize_one_valid_below_600000": 288602,
+    "finalize_two_valid_below_600000": 175090,
+    "react_below_900000": 681133
+  },
+  "mcp_rc007": {
+    "callback": {
+      "artifact": "rc-007-callback-check.json",
+      "defects": 0,
+      "source_sha256": "7cfe9e1bd0d1ca17b06146714cda513157c0668200a902f5ec3fcc24269b7dee",
+      "verdict": "OK_SOURCE"
+    },
+    "reactive": {
+      "artifact": "rc-007-reactive-check.json",
+      "defects": 0,
+      "source_sha256": "8919d2e2defc239fd27b241f8d39d508707e055efc245c7b846907b414c9fd61",
+      "verdict": "OK_SOURCE"
+    }
+  },
+  "mutations": {
+    "all_failed_for_intended_test_reason": true,
+    "all_restored_exactly": true,
+    "count": 15
+  },
+  "production_hashes": {
+    "protocol/foundry.toml": "75f414b8f9fcde2d1a6dd917477c9cd462ccf7abb325ced83f324638e6f8ba39",
+    "protocol/src/EnsembleEpochController.sol": "3d81f57917af1584896152e5936adcbe264c4dd9c37995904dde3da559ba22de",
+    "protocol/src/EnsembleHook.sol": "bd8ea1b4ba11721fd1aba797d1476a1857e698cc552023c47f950b824a803acc"
+  },
+  "runtime": [
+    {
+      "contract": "EnsembleEpochReactive",
+      "eip170_limit": 24576,
+      "runtime_bytes": 3725,
+      "within_limit": true
+    },
+    {
+      "contract": "EnsembleReactiveAdapter",
+      "eip170_limit": 24576,
+      "runtime_bytes": 4208,
+      "within_limit": true
+    }
+  ],
+  "static_checks_passed": true,
+  "suites": {
+    "epoch_regression": {
+      "failed": 0,
+      "gas": {},
+      "passed": 32,
+      "skipped": 0,
+      "total": 32
+    },
+    "occupancy_regression": {
+      "failed": 0,
+      "gas": {},
+      "passed": 10,
+      "skipped": 0,
+      "total": 10
+    },
+    "position_regression": {
+      "failed": 0,
+      "gas": {},
+      "passed": 26,
+      "skipped": 0,
+      "total": 26
+    },
+    "reactive": {
+      "failed": 0,
+      "gas": {
+        "ADAPTER_ALREADY_SATISFIED_GAS": 35073,
+        "ADAPTER_DUPLICATE_GAS": 14835,
+        "ADAPTER_NOT_DUE_GAS": 51695,
+        "REACTIVE_REACT_EXACT_TICK_GAS": 218867,
+        "REAL_ADAPTER_ALREADY_FINALIZED_GAS": 14791,
+        "REAL_ADAPTER_CLOSE_ONE_VALID_GAS": 75491,
+        "REAL_ADAPTER_CLOSE_TWO_VALID_GAS": 77491,
+        "REAL_ADAPTER_DUPLICATE_GAS": 14791,
+        "REAL_ADAPTER_FINALIZE_ONE_VALID_GAS": 311398,
+        "REAL_ADAPTER_FINALIZE_TWO_VALID_GAS": 424910,
+        "REAL_ADAPTER_ZERO_VALID_ALREADY_FINALIZED_GAS": 36916
+      },
+      "passed": 54,
+      "skipped": 0,
+      "total": 54
+    },
+    "scoring_regression": {
+      "failed": 0,
+      "gas": {},
+      "passed": 14,
+      "skipped": 0,
+      "total": 14
+    }
+  }
+}

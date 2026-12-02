@@ -1,0 +1,16 @@
+{
+  "url": "https://docs.base.org/specifications/transactions/throughput-and-limits",
+  "final_url": "https://docs.base.org/specifications/transactions/throughput-and-limits",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:32:02.666242+00:00",
+  "raw_capture": "captures/docs-base-org-specifications-transactions-throughput-and-limits.raw",
+  "raw_sha256": "ae8846285511d36588b710bf276c4d1a247922b2ceb4f27ffe804e51cbed681f",
+  "raw_bytes": 185167,
+  "text_capture": "captures/docs-base-org-specifications-transactions-throughput-and-limits.txt",
+  "text_sha256": "a3afedc3d97fcc2a017d8c15366502767adf6eb396d671a96e1786ffe6a8177e",
+  "text_chars": 1701,
+  "title": "Throughput and Limits - Base Documentation",
+  "curl_stderr": "",
+  "parse_error": null
+}

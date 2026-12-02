@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developers.uniswap.org/docs/protocols/overview",
+      "title": "Official protocols overview",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Uniswap v4 is the current and recommended version for new integrations.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/architecture",
+      "title": "Official v4 architecture",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Uniswap v4 inherits all of the capital efficiency gains of Uniswap v3, but provides flexibility via *hooks* and gas optimizations across the entire lifecycle.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks",
+      "title": "Official hook concepts",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The hook contract is specified when creating a new pool in the `PoolManager.initialize` function.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/hook-deployment",
+      "title": "Official hook deployment",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "when deploying hooks to an actual network, address mining is required",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/PoolManager.sol",
+      "title": "v4-core PoolManager at pinned commit bea7f6d1",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "result = IUnlockCallback(msg.sender).unlockCallback(data);",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/Hooks.sol",
+      "title": "v4-core Hooks.sol at pinned commit bea7f6d1",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "uint160 internal constant BEFORE_ADD_LIQUIDITY_FLAG = 1 << 11;",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "uint160 internal constant BEFORE_INITIALIZE_FLAG = 1 << 13;\n    uint160 internal constant AFTER_INITIALIZE_FLAG = 1 << 12;\n\n    uint160 internal constant BEFORE_ADD_LIQUIDITY_FLAG = 1 << 11;\n    uint160 internal constant AFTER_ADD_LIQUIDITY_FLAG = 1 << 10;\n\n    uint160 internal constant BEFORE_REMOVE_LIQUIDITY_FLAG = 1 << 9;\n    uint160 internal constant AFTER_REMOVE_LIQUIDITY_FLAG = 1 << 8;\n\n    uint160 internal constant BEFORE_SWAP_FLAG = 1 << 7;\n    uint160 internal constant AFTER_SWAP_FLAG = 1 << 6;\n\n    uint160 internal constant BEFORE_DONATE_FLAG = 1 << 5;\n    uint160 internal constant AFTER_DONATE_FLAG = 1 << 4;\n\n    uint160 internal constant BEFORE_SWAP_RETURNS_DELTA_FLAG = 1 << 3;\n    uint160 internal constant AFTER_SWAP_RETURNS_DELTA_FLAG = 1 << 2;\n    uint160 internal constant AFTER_ADD_LIQUIDITY_RETURNS_DELTA_FLAG = 1 << 1;\n    uint160 internal constant AFTER_REMOVE_LIQUIDITY_RETURNS_DELTA_FLAG = 1 << 0;",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/dynamic-fees",
+      "title": "Official dynamic fee concepts",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "In Uniswap v4, the dynamic fee capability of a pool is determined at pool creation and is immutable.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/LPFeeLibrary.sol",
+      "title": "v4-core LPFeeLibrary at pinned commit bea7f6d1",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "uint24 public constant DYNAMIC_FEE_FLAG = 0x800000;",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "/// @notice An lp fee of exactly 0b1000000... signals a dynamic fee pool. This isn't a valid static fee as it is > MAX_LP_FEE\n    uint24 public constant DYNAMIC_FEE_FLAG = 0x800000;\n\n    /// @notice the second bit of the fee returned by beforeSwap is used to signal if the stored LP fee should be overridden in this swap\n    // only dynamic-fee pools can return a fee via the beforeSwap hook\n    uint24 public constant OVERRIDE_FEE_FLAG = 0x400000;\n\n    /// @notice mask to remove the override fee flag from a fee returned by the beforeSwaphook\n    uint24 public constant REMOVE_OVERRIDE_MASK = 0xBFFFFF;\n\n    /// @notice the lp fee is represented in hundredths of a bip, so the max is 100%\n    uint24 public constant MAX_LP_FEE = 1000000;",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/flash-accounting",
+      "title": "Official flash accounting guide",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "After returning execution context back to `PoolManager`, the core contract checks that balances are resolved - nothing is owed to or from the `PoolManager`.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/erc-6909",
+      "title": "Official ERC-6909 guide",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "minting and burning ERC-6909 tokens are more gas-efficient",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/PositionManager.sol",
+      "title": "v4-periphery PositionManager at pinned commit c6e4754",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "function modifyLiquidities(bytes calldata unlockData, uint256 deadline)",
+          "added": "2026-11-19"
+        },
+        {
+          "text": ") internal virtual onlyIfApproved(msgSender(), tokenId) {",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/managing-liquidity/overview",
+      "title": "Official liquidity management guide",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "There is no dedicated `COLLECT` command. To collect fees, decrease liquidity by zero:",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/managing-liquidity/batch-liquidity",
+      "title": "Official batch liquidity guide",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "the maximum is limited by block gas limit.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/libraries/LiquidityAmounts.sol",
+      "title": "v4-periphery LiquidityAmounts at pinned commit c6e4754",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "the maximum amount of liquidity received for a given amount of token0, token1",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/StateLibrary.sol",
+      "title": "v4-core StateLibrary at pinned commit bea7f6d1",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "function getSlot0(IPoolManager manager, PoolId poolId)",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/state-view",
+      "title": "Official StateView guide",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Use StateLibrary within onchain contracts and use StateView with an RPC for frontends and analytics.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/subscribers",
+      "title": "Official subscribers concepts",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "allow for liquidity-position owners to opt-in to a contract that receives *notifications*.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/custom-accounting",
+      "title": "Official custom accounting guide",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Return deltas are a fundamental mechanism in Uniswap v4's custom accounting system.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/async-swap",
+      "title": "Official async swap guide",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Hooks with AsyncSwap behavior should be examined very closely by both developers and users.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/security",
+      "title": "Official v4 security framework",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Any external call made during `beforeSwap`, `afterSwap`, or liquidity callbacks reopens the entire execution environment.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://developers.uniswap.org/docs/protocols/universal-router/overview",
+      "title": "Official Universal Router overview",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The `UniversalRouter` is an ETH and ERC20 swap router that aggregates trades across Uniswap v2, v3, and v4. It is unowned and non-upgradeable.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://developers.uniswap.org/docs/liquidity/overview",
+      "title": "Official liquidity overview",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Filling is a fundamentally different activity from LP provisioning.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/licenses/BUSL_LICENSE",
+      "title": "v4-core BUSL license at pinned commit bea7f6d1",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The Licensor hereby grants you the right to copy, modify, create derivative works, redistribute, and make non-production use of the Licensed Work.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/licenses/MIT_LICENSE",
+      "title": "v4-core MIT license at pinned commit bea7f6d1",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/LICENSE",
+      "title": "v4-periphery MIT license at pinned commit c6e4754",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/uniswapfoundation/v4-template/blob/1fbf95547791f0821a170b88c750cb2e04e6818b/README.md",
+      "title": "v4-template README at pinned commit 1fbf9554",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "This template provides a starting point for writing Uniswap v4 Hooks, including a simple example and preconfigured test environment.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/uniswapfoundation/v4-template/blob/1fbf95547791f0821a170b88c750cb2e04e6818b/LICENSE",
+      "title": "v4-template MIT license at pinned commit 1fbf9554",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Copyright (c) 2023 saucepoint",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/LICENSE",
+      "title": "Universal Router GPLv3 license at pinned commit 3be05ae0",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "GNU GENERAL PUBLIC LICENSE",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/Uniswap/permit2/blob/cc56ad0f3439c502c246fc5cfcc3db92bb8b7219/LICENSE",
+      "title": "Permit2 MIT license at periphery pinned submodule cc56ad0f",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Copyright (c) 2022 Uniswap Labs",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/OpenZeppelin/uniswap-hooks/blob/e59fe72c110c3862eec9b332530dce49ca506bbb/LICENSE",
+      "title": "OpenZeppelin Uniswap hooks MIT license at template pinned submodule e59fe72c",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Copyright (c) 2016-2025 Zeppelin Group Ltd",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/test/shared/HookMiner.sol",
+      "title": "v4-periphery HookMiner test utility at pinned commit c6e4754",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "function find(address deployer, uint160 flags, bytes memory creationCode, bytes memory constructorArgs)",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/base/PoolInitializer_v4.sol",
+      "title": "v4-periphery PoolInitializer_v4 at pinned commit c6e4754",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Enables create pool + mint liquidity in a single transaction with multicall",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/libraries/Actions.sol",
+      "title": "v4-periphery Actions at pinned commit c6e4754",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "DEPRECATED: Vulnerable to sandwich attacks - do not use.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/README.md",
+      "title": "v4-core LICENSE summary at pinned commit bea7f6d1",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Uniswap V4 Core is licensed under the Business Source License 1.1 (`BUSL-1.1`), see [BUSL_LICENSE](https://github.com/Uniswap/v4-core/blob/main/licenses/BUSL_LICENSE), and the MIT License (`MIT`), see [MIT_LICENSE](https://github.com/Uniswap/v4-core/blob/main/licenses/MIT_LICENSE). Each file in Uniswap V4 Core states the applicable license type in the header.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/Position.sol",
+      "title": "v4-core Position.sol license at pinned commit bea7f6d1",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "// SPDX-License-Identifier: BUSL-1.1",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "Credits accumulated fees to a user's position",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/README.md",
+      "title": "v4-periphery README at pinned commit c6e4754",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The license for Uniswap V4 Periphery is the GNU General Public License (GPL 2.0), see [LICENSE](https://github.com/Uniswap/v4-periphery/blob/main/LICENSE).",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

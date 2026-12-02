@@ -1,0 +1,647 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 7,
+      "url": "https://github.com/Manuel-dev01/darwin",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/KaushalGoud/curator-vault",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 26,
+      "url": "https://eips.ethereum.org/EIPS/eip-4626",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 37,
+      "url": "https://dev.reactive.network/origins-and-destinations",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 45,
+      "url": "https://developers.uniswap.org/docs/api-reference/create_position",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 104,
+      "url": "https://docs.chain.link/data-feeds/api-reference",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": ": Timestamp of when the round was updated",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "url": "https://docs.chain.link/data-feeds/price-feeds/addresses",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 158,
+      "url": "https://github.com/ALA-eth-global/ala-protocol/blob/a6b30e0e621ee339bc4895343f44cea978403d67/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 159,
+      "url": "https://github.com/ALA-eth-global/ala-protocol/blob/a6b30e0e621ee339bc4895343f44cea978403d67/src/ALADynamicFeeHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 160,
+      "url": "https://github.com/ALA-eth-global/ala-protocol/tree/a6b30e0e621ee339bc4895343f44cea978403d67",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 166,
+      "url": "https://github.com/Hijanhv/lambda-protocol/blob/fabd4a7c60b7d814c3481b3ac80e0d4f34c5653f/contracts/src/LambdaReactive.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 168,
+      "url": "https://github.com/Hijanhv/lambda-protocol/tree/fabd4a7c60b7d814c3481b3ac80e0d4f34c5653f",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 169,
+      "url": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/blob/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 170,
+      "url": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/blob/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4/engine/tare/measure.py",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 171,
+      "url": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/tree/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 172,
+      "url": "https://github.com/KaushalGoud/curator-vault/blob/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 173,
+      "url": "https://github.com/KaushalGoud/curator-vault/blob/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c/src/CuratorVault.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 174,
+      "url": "https://github.com/KaushalGoud/curator-vault/tree/68e9f787759afc8ca38762c9886f1d7aa9fe810f",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The Brevis circuit proves rebalance activity from the hook, not that the curator beat the HODL benchmark; outperformance is measured by the vault benchmark and fee authorization path.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "url": "https://github.com/KaushalGoud/curator-vault/tree/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 176,
+      "url": "https://github.com/Manuel-dev01/darwin/blob/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 177,
+      "url": "https://github.com/Manuel-dev01/darwin/blob/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e/src/modules/VaultModule.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 178,
+      "url": "https://github.com/Manuel-dev01/darwin/blob/main/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 179,
+      "url": "https://github.com/Manuel-dev01/darwin/blob/main/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 180,
+      "url": "https://github.com/Manuel-dev01/darwin/tree/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "/// @notice A curator strategy proposes ranges; the hook enforces every guardrail and places the liquidity.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 183,
+      "url": "https://github.com/MarcusWentz/eth-sf-2024/tree/805f522d556776f43c0237094042560272b42d53",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 184,
+      "url": "https://github.com/Mattboss10/Strata",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A signal-driven dynamic fee hook for Uniswap v4 that adjusts swap fees in response to a reputation-weighted, commit-reveal oracle",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "url": "https://github.com/MkuuWaUjinga/proto/blob/b56bf89dd10e6ccbb08fad8dc257c9e9963b96e1/contracts/src/Strategy.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 186,
+      "url": "https://github.com/MkuuWaUjinga/proto/tree/b56bf89dd10e6ccbb08fad8dc257c9e9963b96e1",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 187,
+      "url": "https://github.com/Nilay27/AlphaEngineHook",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 188,
+      "url": "https://github.com/OoJae/hindsight-hook/blob/63efd09c79f903c50ceefcb935501915d9b8261b/src/HindsightHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 190,
+      "url": "https://github.com/OoJae/hindsight-hook/tree/63efd09c79f903c50ceefcb935501915d9b8261b",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 191,
+      "url": "https://github.com/OpenZeppelin/uniswap-hooks",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 192,
+      "url": "https://github.com/OpenZeppelin/uniswap-hooks/blob/b5f10574f943911635754dd76ed6ce95858b7d93/src/base/BaseHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 193,
+      "url": "https://github.com/OpenZeppelin/uniswap-hooks/blob/e59fe72c110c3862eec9b332530dce49ca506bbb/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Copyright (c) 2016-2025 Zeppelin Group Ltd",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "url": "https://github.com/OpenZeppelin/uniswap-hooks/tree/b5f10574f943911635754dd76ed6ce95858b7d93",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 195,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 196,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/base/AbstractCallback.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 197,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/base/AbstractReactive.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 198,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/interfaces/ISubscriptionService.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 199,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/interfaces/ISystemContract.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 200,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/tree/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 201,
+      "url": "https://github.com/Reactive-Network/reactive-lib/tree/f6990ce3526928d039fec78855b2004ff8d65c9f",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 202,
+      "url": "https://github.com/Reactive-Network/reactive-smart-contract-demos",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 203,
+      "url": "https://github.com/Reactive-Network/reactive-smart-contract-demos/blob/6fd02ce56d110762b9cecbacbf4374aa5951d491/src/demos/cron/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 204,
+      "url": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/6fd02ce56d110762b9cecbacbf4374aa5951d491",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 205,
+      "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 206,
+      "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/src/ReputationSubscriber.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 207,
+      "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/v4-periphery-example-contracts/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 208,
+      "url": "https://github.com/RegisGraptin/ETHGlobalSingapore/tree/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 209,
+      "url": "https://github.com/Steemhunt/lptoken-contracts/blob/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 210,
+      "url": "https://github.com/Steemhunt/lptoken-contracts/blob/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7/src/LpTokenVault.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 211,
+      "url": "https://github.com/Steemhunt/lptoken-contracts/tree/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 212,
+      "url": "https://github.com/Suryansh-23/liquidity-oracle",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 214,
+      "url": "https://github.com/Suryansh-23/p.a.t/blob/6e6126aeed7178f98c2ffb9b3179eae4c93e0281/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 215,
+      "url": "https://github.com/Suryansh-23/p.a.t/blob/6e6126aeed7178f98c2ffb9b3179eae4c93e0281/contracts/src/PropHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 216,
+      "url": "https://github.com/Suryansh-23/p.a.t/tree/6e6126aeed7178f98c2ffb9b3179eae4c93e0281",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 218,
+      "url": "https://github.com/Uniswap/sdks",
+      "title": "Uniswap SDK monorepo",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 225,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/licenses/MIT_LICENSE",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 226,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/PoolManager.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "result = IUnlockCallback(msg.sender).unlockCallback(data);",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/Position.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "// SPDX-License-Identifier: BUSL-1.1",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "Credits accumulated fees to a user's position",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/StateLibrary.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "function getSlot0(IPoolManager manager, PoolId poolId)",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 232,
+      "url": "https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "if (NonzeroDeltaCount.read() != 0) CurrencyNotSettled.selector.revertWith();",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 236,
+      "url": "https://github.com/Uniswap/v4-periphery",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 237,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 238,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 258,
+      "url": "https://github.com/brevis-network/brevis-contracts/tree/62c7a0ece6b7d6723c87b4731f01976ca9ed39ec",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 259,
+      "url": "https://github.com/brevis-network/brevis-sdk",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 260,
+      "url": "https://github.com/brevis-network/brevis-sdk/blob/ab144820672d16962c0c4a7c6e074fa4e5ae68c2/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 263,
+      "url": "https://github.com/foundry-rs/forge-std/blob/15b2df92a05d4d2f76a06653872fefb287e0e01c/LICENSE-APACHE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 264,
+      "url": "https://github.com/foundry-rs/forge-std/blob/15b2df92a05d4d2f76a06653872fefb287e0e01c/src/Test.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 265,
+      "url": "https://github.com/foundry-rs/forge-std/tree/15b2df92a05d4d2f76a06653872fefb287e0e01c",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 268,
+      "url": "https://github.com/foundry-rs/foundry/tree/9b2e485999acad0a92df356f60e068848e7e62a7",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 269,
+      "url": "https://github.com/guglxni/STRATUM/blob/b1e98f489218f2048eeb5579091997a6ab46ba29/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 270,
+      "url": "https://github.com/guglxni/STRATUM/blob/b1e98f489218f2048eeb5579091997a6ab46ba29/src/libraries/EpochAccounting.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 273,
+      "url": "https://github.com/guglxni/STRATUM/tree/b1e98f489218f2048eeb5579091997a6ab46ba29",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 274,
+      "url": "https://github.com/jeffishjeff/LVR-Minimizing-Hook/blob/00d2677d458bfdd96d30d9352b804ecb529dcf4f/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 275,
+      "url": "https://github.com/jeffishjeff/LVR-Minimizing-Hook/blob/00d2677d458bfdd96d30d9352b804ecb529dcf4f/src/LvrMinimizingHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 276,
+      "url": "https://github.com/jeffishjeff/LVR-Minimizing-Hook/tree/00d2677d458bfdd96d30d9352b804ecb529dcf4f",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 277,
+      "url": "https://github.com/jordan-public/watchtower-1timehooks4sale/blob/d98d6ce48a0e59a25f80a54db708c3319e248973/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 278,
+      "url": "https://github.com/jordan-public/watchtower-1timehooks4sale/blob/d98d6ce48a0e59a25f80a54db708c3319e248973/src/Watchtower.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 279,
+      "url": "https://github.com/jordan-public/watchtower-1timehooks4sale/tree/d98d6ce48a0e59a25f80a54db708c3319e248973",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 291,
+      "url": "https://github.com/oniblok/oniblock/blob/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 292,
+      "url": "https://github.com/oniblok/oniblock/blob/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72/contracts/src/OniblockHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 293,
+      "url": "https://github.com/oniblok/oniblock/tree/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 298,
+      "url": "https://github.com/smartcontractkit/chainlink-evm/blob/cfc3cc2381a2c83ba0e3242ed740609a800f5fff/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 300,
+      "url": "https://github.com/smartcontractkit/chainlink-evm/blob/cfc3cc2381a2c83ba0e3242ed740609a800f5fff/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 301,
+      "url": "https://github.com/smartcontractkit/chainlink-evm/tree/cfc3cc2381a2c83ba0e3242ed740609a800f5fff",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 320,
+      "url": "https://github.com/ethereum/ERCs/blob/10eca3cea34986aeeac0af98ad061ab8928dc15d/ERCS/erc-4626.md",
+      "title": "ERC-4626 canonical text; malformed 38-hex source URL corrected after exact GitHub commit and retained text verification",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Tokenized Vaults with a single underlying EIP-20 token.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 321,
+      "url": "https://github.com/Uniswap/uniswap-ai",
+      "title": "Uniswap AI developer tools",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 322,
+      "url": "https://github.com/Mattboss10/Strata/blob/f8ea84a72bebbff0a92239a86022bb9c89bdc757/README.md",
+      "title": "Mattboss10/Strata README at pinned revision f8ea84a72bebbff0a92239a86022bb9c89bdc757",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A signal-driven dynamic fee hook for Uniswap v4 that adjusts swap fees in response to a reputation-weighted, commit-reveal oracle — an attempt at mitigating loss-versus-rebalancing (LVR) without hardcoding a single static fee.",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "- **`SignalOracle.sol`** — a round-based commit-reveal oracle. Participants stake ETH and commit to a hidden value, reveal it, and the contract aggregates revealed values into a reputation-weighted signal. A settler later posts the realized outcome; accurate reporters are rewarded from a slashed-stake pool, inaccurate and non-revealing reporters are slashed.",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "- **`LvrFeeHook.sol`** — a `beforeSwap`-only Uniswap v4 hook that reads the oracle's current signal and computes `fee = clamp(BASE_FEE + signal, MIN_FEE, MAX_FEE)`, applied via `OVERRIDE_FEE_FLAG`. If the signal is older than `MAX_SIGNAL_AGE`, the hook falls back to `BASE_FEE` rather than acting on stale data.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 323,
+      "url": "https://github.com/Mattboss10/Strata/blob/f8ea84a72bebbff0a92239a86022bb9c89bdc757/LICENSE",
+      "title": "Mattboss10/Strata LICENSE at pinned revision f8ea84a72bebbff0a92239a86022bb9c89bdc757",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Permission is hereby granted, free of charge, to any person obtaining a copy",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 11,
+      "url": "https://arxiv.org/abs/2609.37963",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "A positive markout means the pool received more value than it delivered when both legs are valued at subsequent reference prices, and is favorable to the LP; a negative markout is a short-horizon adverse-selection loss.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://arxiv.org/abs/2208.06046",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "In a continuous-time model, we show that LP returns decompose into a beta-like component reflecting market risk exposure, and an alpha-like component reflecting microstructural forces: accrued fees minus losses to arbitrageurs.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://arxiv.org/abs/2306.09421",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "competitiveness, called FLAIR (short for fee liquidity-adjusted instantaneous returns), that aims to supplement LVR in assessments of LP performance",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://arxiv.org/abs/2106.12033",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Both of these costs must be incorporated in more complex LP strategies that make use of liquidity reallocation.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://arxiv.org/abs/2610.28863",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "take order flow to be exogenous, and assume that each rebalancing costs g > 0 per unit of capital.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The hook contract is specified when creating a new pool in the `PoolManager.initialize` function.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://arxiv.org/abs/2607.06166",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The intrinsic reason of this loss is that the Kelly criterion is derived by assuming its forecast is the ground truth, which in practice can be very off from the forecast.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "url": "https://doi.org/10.1006/jcss.1997.1504",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Receive loss vector l t # [0, 1] N from environment.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "url": "https://doi.org/10.1016/0169-2070(89)90012-5",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "simple combination methods often work reasonably well relative to more complex combinations.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "url": "https://doi.org/10.1016/j.ijforecast.2024.11.006",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "simple combination methods often work reasonably well relative to more complex combinations.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "url": "https://doi.org/10.1057/jors.1969.103",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The primary conclusion of this line of research is that forecast accuracy can be substantially improved through the combination of multiple individual forecasts.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "url": "https://doi.org/10.1111/j.1540-6261.1952.tb01525.x",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Here we suppose that there are charges on all transactions equal to a fixed pwrcentage of the amount transacted.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "url": "https://doi.org/10.1198/016214506000001437",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Strictly proper if the maximum is unique.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "url": "https://doi.org/10.1287/moor.15.4.676",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "It is shown that the optimal buying and selling policies are the local times of the two-dimensional process of bank and stock holdings at the boundaries of a wedge-shaped region",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "url": "https://doi.org/10.21314/jor.2000.038",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "the problem to be solved can even reduce to linear programming.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 222,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/docs/security/audits/OpenZeppelin_audit_core.pdf",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "The initialization of a pool can be front-run.",
+          "added": "2026-11-19"
+        },
+        {
+          "text": "Front-Running Pool's Initialization or Initial Deposit Can Lead to Draining Initial Liquidity",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 223,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/docs/security/audits/TrailOfBits_audit_core.pdf",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "Security assessment projects are time-boxed and often reliant on information that may be provided by a client, its affiliates, or its partners.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/libraries/StateLibrary.sol",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "function getSlot0(IPoolManager manager, PoolId poolId)",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 315,
+      "url": "https://www.esma.europa.eu/sites/default/files/library/esma34-39-992_guidelines_on_performance_fees_en.pdf",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "High-Water Mark (HWM) the highest NAV per share or unit.",
+          "added": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": 316,
+      "url": "https://www.gipsstandards.org/wp-content/uploads/2021/03/gips-handbook-3rd-edition.pdf",
+      "title": "",
+      "accessed": "2026-11-19",
+      "quotes": [
+        {
+          "text": "All returns must be calculated after the deduction of the actual trading expenses incurred during the period.",
+          "added": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

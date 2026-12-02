@@ -1,0 +1,16 @@
+{
+  "url": "https://docs.base.org/base-chain/specs/upgrades/ecotone/overview",
+  "final_url": "https://docs.base.org/upgrades/ecotone/overview",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:30:52.790163+00:00",
+  "raw_capture": "captures/docs-base-org-base-chain-specs-upgrades-ecotone-overview.raw",
+  "raw_sha256": "abfed9163d92d9270a015a0586d8d60a9adf33e6bad0a6b495019a5ccdd4c046",
+  "raw_bytes": 167594,
+  "text_capture": "captures/docs-base-org-base-chain-specs-upgrades-ecotone-overview.txt",
+  "text_sha256": "d690fd6487510f7aef94b3303f9c79f0deb7287cb48487629dbaa7a66822555b",
+  "text_chars": 2121,
+  "title": "Ecotone - Base Documentation",
+  "curl_stderr": "",
+  "parse_error": null
+}

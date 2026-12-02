@@ -1,0 +1,514 @@
+{
+  "accessed_on": "2026-11-19",
+  "scope": "Representative verified ETHGlobal Uniswap Foundation prize winners, not exhaustive. Project page award label and default-branch pinned GitHub source/license inspection.",
+  "count_verified_rows": 17,
+  "winners": [
+    {
+      "event": "Lisbon",
+      "year": 2023,
+      "project": "proto",
+      "official_showcase_url": "https://ethglobal.com/showcase/proto-e9ct5",
+      "official_event_url": "https://ethglobal.com/events/lisbon",
+      "official_uniswap_prize_category": "🌍 Uniswap Foundation — Best Ecosystem Hack",
+      "place": "place not shown",
+      "source_repository": "https://github.com/MkuuWaUjinga/proto/tree/b56bf89dd10e6ccbb08fad8dc257c9e9963b96e1",
+      "pinned_commit": "b56bf89dd10e6ccbb08fad8dc257c9e9963b96e1",
+      "commit_date": "2023-05-14T02:18:25Z",
+      "license_at_pin": "No project-wide license found; do not reuse.",
+      "source_paths_reviewed": [
+        "contracts/src/Strategy.sol"
+      ],
+      "repo_metadata_license": null,
+      "reuse_assessment": "No project-wide license found; do not reuse.",
+      "source_file_url": "https://github.com/MkuuWaUjinga/proto/blob/b56bf89dd10e6ccbb08fad8dc257c9e9963b96e1/contracts/src/Strategy.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [],
+      "license_file_urls": []
+    },
+    {
+      "event": "London",
+      "year": 2024,
+      "project": "Dynamic AMM Fees",
+      "official_showcase_url": "https://ethglobal.com/showcase/dynamic-amm-fees-x3x1v",
+      "official_event_url": "https://ethglobal.com/events/london2024",
+      "official_uniswap_prize_category": "Uniswap Foundation - Best Use of Hook Features",
+      "place": "1st place",
+      "source_repository": "https://github.com/jpw993/ethlondon_dynamicfeehook/tree/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7",
+      "pinned_commit": "e4d75517e2cc3e0e4f474a14d4132d31e8c745c7",
+      "commit_date": "2024-03-17T08:26:48Z",
+      "license_at_pin": "MIT in Uniswap/LICENSE and Pancakeswap/LICENSE at this pin; root license metadata null.",
+      "source_paths_reviewed": [
+        "Uniswap/src/VolBasedDynamicFee.sol"
+      ],
+      "repo_metadata_license": null,
+      "reuse_assessment": "MIT in Uniswap/LICENSE and Pancakeswap/LICENSE at this pin; root license metadata null.",
+      "source_file_url": "https://github.com/jpw993/ethlondon_dynamicfeehook/blob/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7/Uniswap/src/VolBasedDynamicFee.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "Pancakeswap/LICENSE",
+        "Uniswap/LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/jpw993/ethlondon_dynamicfeehook/blob/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7/Pancakeswap/LICENSE",
+        "https://github.com/jpw993/ethlondon_dynamicfeehook/blob/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7/Uniswap/LICENSE"
+      ]
+    },
+    {
+      "event": "Singapore",
+      "year": 2024,
+      "project": "Unify Finance",
+      "official_showcase_url": "https://ethglobal.com/showcase/unify-finance-9dipd",
+      "official_event_url": "https://ethglobal.com/events/singapore2024",
+      "official_uniswap_prize_category": "Uniswap Foundation - Integrations & Periphery",
+      "place": "1st place",
+      "source_repository": "https://github.com/RegisGraptin/ETHGlobalSingapore/tree/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0",
+      "pinned_commit": "bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0",
+      "commit_date": "2024-09-22T00:36:41Z",
+      "license_at_pin": "MIT at contract/LICENSE; no repository metadata license.",
+      "source_paths_reviewed": [
+        "contract/src/ReputationSubscriber.sol"
+      ],
+      "repo_metadata_license": null,
+      "reuse_assessment": "MIT at contract/LICENSE; no repository metadata license.",
+      "source_file_url": "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/src/ReputationSubscriber.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "contract/LICENSE",
+        "contract/v4-periphery-example-contracts/LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/LICENSE",
+        "https://github.com/RegisGraptin/ETHGlobalSingapore/blob/bbdaee9d54596b00d6f9e16051b52cfffaeaa9b0/contract/v4-periphery-example-contracts/LICENSE"
+      ]
+    },
+    {
+      "event": "San Francisco",
+      "year": 2024,
+      "project": "UniV4Backtester",
+      "official_showcase_url": "https://ethglobal.com/showcase/univ4backtester-ht1e6",
+      "official_event_url": "https://ethglobal.com/events/sanfrancisco2024",
+      "official_uniswap_prize_category": "Uniswap Foundation - Integrations, Research, and Experiments",
+      "place": "1st place",
+      "source_repository": "https://github.com/Aperture-Finance/UniV4Backtester_ETHSF2024/tree/f1bebaa0ebf3d7ff60891d1633c1a00f790291cb",
+      "pinned_commit": "f1bebaa0ebf3d7ff60891d1633c1a00f790291cb",
+      "commit_date": "2024-10-20T08:59:35Z",
+      "license_at_pin": "No project-wide license found; do not reuse.",
+      "source_paths_reviewed": [
+        "src/SUniV4Backtester.sol"
+      ],
+      "repo_metadata_license": null,
+      "reuse_assessment": "No project-wide license found; do not reuse.",
+      "source_file_url": "https://github.com/Aperture-Finance/UniV4Backtester_ETHSF2024/blob/f1bebaa0ebf3d7ff60891d1633c1a00f790291cb/src/SUniV4Backtester.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [],
+      "license_file_urls": []
+    },
+    {
+      "event": "San Francisco",
+      "year": 2024,
+      "project": "Curvy",
+      "official_showcase_url": "https://ethglobal.com/showcase/curvy-vjk7e",
+      "official_event_url": "https://ethglobal.com/events/sanfrancisco2024",
+      "official_uniswap_prize_category": "Uniswap Foundation - Integrations, Research, and Experiments",
+      "place": "2nd place",
+      "source_repository": "https://github.com/MarcusWentz/eth-sf-2024/tree/805f522d556776f43c0237094042560272b42d53",
+      "pinned_commit": "805f522d556776f43c0237094042560272b42d53",
+      "commit_date": "2024-10-20T09:56:01Z",
+      "license_at_pin": "Root LICENSE says MIT, but relevant CurveTest.sol declares SPDX-License-Identifier: UNLICENSED; do not reuse relevant file without clarification.",
+      "source_paths_reviewed": [
+        "src/CurveTest.sol"
+      ],
+      "repo_metadata_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "reuse_assessment": "Root LICENSE says MIT, but relevant CurveTest.sol declares SPDX-License-Identifier: UNLICENSED; do not reuse relevant file without clarification.",
+      "source_file_url": "https://github.com/MarcusWentz/eth-sf-2024/blob/805f522d556776f43c0237094042560272b42d53/src/CurveTest.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/MarcusWentz/eth-sf-2024/blob/805f522d556776f43c0237094042560272b42d53/LICENSE"
+      ]
+    },
+    {
+      "event": "Bangkok",
+      "year": 2024,
+      "project": "Iceberg",
+      "official_showcase_url": "https://ethglobal.com/showcase/iceberg-doqwp",
+      "official_event_url": "https://ethglobal.com/events/bangkok",
+      "official_uniswap_prize_category": "Uniswap Foundation - Hooks, Hooks, and Hooks",
+      "place": "1st place",
+      "source_repository": "https://github.com/marronjo/iceberg/tree/0aa11c2fb91fc5b65d731c575c57cfd71f2838dc",
+      "pinned_commit": "0aa11c2fb91fc5b65d731c575c57cfd71f2838dc",
+      "commit_date": "2024-11-16T20:30:15Z",
+      "license_at_pin": "MIT at root LICENSE.",
+      "source_paths_reviewed": [
+        "src/Iceberg.sol"
+      ],
+      "repo_metadata_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "reuse_assessment": "MIT at root LICENSE.",
+      "source_file_url": "https://github.com/marronjo/iceberg/blob/0aa11c2fb91fc5b65d731c575c57cfd71f2838dc/src/Iceberg.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/marronjo/iceberg/blob/0aa11c2fb91fc5b65d731c575c57cfd71f2838dc/LICENSE"
+      ]
+    },
+    {
+      "event": "Bangkok",
+      "year": 2024,
+      "project": "LVR Minimizing Hook",
+      "official_showcase_url": "https://ethglobal.com/showcase/lvr-minimizing-hook-wk95t",
+      "official_event_url": "https://ethglobal.com/events/bangkok",
+      "official_uniswap_prize_category": "Uniswap Foundation - Hooks, Hooks, and Hooks",
+      "place": "2nd place",
+      "source_repository": "https://github.com/jeffishjeff/LVR-Minimizing-Hook/tree/00d2677d458bfdd96d30d9352b804ecb529dcf4f",
+      "pinned_commit": "00d2677d458bfdd96d30d9352b804ecb529dcf4f",
+      "commit_date": "2024-11-26T04:19:35Z",
+      "license_at_pin": "GPL-2.0-or-later; deliberate compatibility review required.",
+      "source_paths_reviewed": [
+        "src/LvrMinimizingHook.sol"
+      ],
+      "repo_metadata_license": {
+        "key": "gpl-2.0",
+        "name": "GNU General Public License v2.0",
+        "spdx_id": "GPL-2.0",
+        "url": "https://api.github.com/licenses/gpl-2.0",
+        "node_id": "MDc6TGljZW5zZTg="
+      },
+      "reuse_assessment": "GPL-2.0-or-later; deliberate compatibility review required.",
+      "source_file_url": "https://github.com/jeffishjeff/LVR-Minimizing-Hook/blob/00d2677d458bfdd96d30d9352b804ecb529dcf4f/src/LvrMinimizingHook.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/jeffishjeff/LVR-Minimizing-Hook/blob/00d2677d458bfdd96d30d9352b804ecb529dcf4f/LICENSE"
+      ]
+    },
+    {
+      "event": "Taipei",
+      "year": 2025,
+      "project": "Watchtower",
+      "official_showcase_url": "https://ethglobal.com/showcase/watchtower-d2c1o",
+      "official_event_url": "https://ethglobal.com/events/taipei",
+      "official_uniswap_prize_category": "Uniswap Foundation - Uniswap v4 Hook Integrations",
+      "place": "1st place",
+      "source_repository": "https://github.com/jordan-public/watchtower-1timehooks4sale/tree/d98d6ce48a0e59a25f80a54db708c3319e248973",
+      "pinned_commit": "d98d6ce48a0e59a25f80a54db708c3319e248973",
+      "commit_date": "2025-04-07T02:06:03Z",
+      "license_at_pin": "BUSL-1.1 custom terms; not a permissive reuse candidate.",
+      "source_paths_reviewed": [
+        "src/Watchtower.sol"
+      ],
+      "repo_metadata_license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "reuse_assessment": "BUSL-1.1 custom terms; not a permissive reuse candidate.",
+      "source_file_url": "https://github.com/jordan-public/watchtower-1timehooks4sale/blob/d98d6ce48a0e59a25f80a54db708c3319e248973/src/Watchtower.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/jordan-public/watchtower-1timehooks4sale/blob/d98d6ce48a0e59a25f80a54db708c3319e248973/LICENSE"
+      ]
+    },
+    {
+      "event": "Buenos Aires",
+      "year": 2025,
+      "project": "P.A.T",
+      "official_showcase_url": "https://ethglobal.com/showcase/p-a-t-s0c42",
+      "official_event_url": "https://ethglobal.com/events/buenosaires",
+      "official_uniswap_prize_category": "Uniswap Foundation - Uniswap v4 Volatile-Pairs Hooks",
+      "place": "1st place",
+      "source_repository": "https://github.com/Suryansh-23/p.a.t/tree/6e6126aeed7178f98c2ffb9b3179eae4c93e0281",
+      "pinned_commit": "6e6126aeed7178f98c2ffb9b3179eae4c93e0281",
+      "commit_date": "2025-11-23T11:21:49Z",
+      "license_at_pin": "MIT at root LICENSE.",
+      "source_paths_reviewed": [
+        "contracts/src/PropHook.sol"
+      ],
+      "repo_metadata_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "reuse_assessment": "MIT at root LICENSE.",
+      "source_file_url": "https://github.com/Suryansh-23/p.a.t/blob/6e6126aeed7178f98c2ffb9b3179eae4c93e0281/contracts/src/PropHook.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/Suryansh-23/p.a.t/blob/6e6126aeed7178f98c2ffb9b3179eae4c93e0281/LICENSE"
+      ]
+    },
+    {
+      "event": "Buenos Aires",
+      "year": 2025,
+      "project": "ALA",
+      "official_showcase_url": "https://ethglobal.com/showcase/ala-nxpw2",
+      "official_event_url": "https://ethglobal.com/events/buenosaires",
+      "official_uniswap_prize_category": "Uniswap Foundation - Uniswap v4 Volatile-Pairs Hooks",
+      "place": "3rd place",
+      "source_repository": "https://github.com/ALA-eth-global/ala-protocol/tree/a6b30e0e621ee339bc4895343f44cea978403d67",
+      "pinned_commit": "a6b30e0e621ee339bc4895343f44cea978403d67",
+      "commit_date": "2025-11-23T14:42:04Z",
+      "license_at_pin": "MIT at root LICENSE.",
+      "source_paths_reviewed": [
+        "src/ALADynamicFeeHook.sol"
+      ],
+      "repo_metadata_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "reuse_assessment": "MIT at root LICENSE.",
+      "source_file_url": "https://github.com/ALA-eth-global/ala-protocol/blob/a6b30e0e621ee339bc4895343f44cea978403d67/src/ALADynamicFeeHook.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/ALA-eth-global/ala-protocol/blob/a6b30e0e621ee339bc4895343f44cea978403d67/LICENSE"
+      ]
+    },
+    {
+      "event": "Buenos Aires",
+      "year": 2025,
+      "project": "Private FHE Intents",
+      "official_showcase_url": "https://ethglobal.com/showcase/private-fhe-intents-4hrso",
+      "official_event_url": "https://ethglobal.com/events/buenosaires",
+      "official_uniswap_prize_category": "Uniswap Foundation - Uniswap v4 Volatile-Pairs Hooks",
+      "place": "2nd place",
+      "source_repository": "https://github.com/tomi204/Private-v4-Hooks/tree/d538b5c85564ca5a96ff5984cd9b3d200c9b47bf",
+      "pinned_commit": "d538b5c85564ca5a96ff5984cd9b3d200c9b47bf",
+      "commit_date": "2025-11-23T11:24:52Z",
+      "license_at_pin": "No root project LICENSE; source has SPDX MIT and vendored hardhat/LICENSE is Zama BSD-3-Clause; no blanket project license.",
+      "source_paths_reviewed": [
+        "hardhat/contracts/PrivacyPoolHook.sol"
+      ],
+      "repo_metadata_license": null,
+      "reuse_assessment": "No root project LICENSE; source has SPDX MIT and vendored hardhat/LICENSE is Zama BSD-3-Clause; no blanket project license.",
+      "source_file_url": "https://github.com/tomi204/Private-v4-Hooks/blob/d538b5c85564ca5a96ff5984cd9b3d200c9b47bf/hardhat/contracts/PrivacyPoolHook.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "hardhat/LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/tomi204/Private-v4-Hooks/blob/d538b5c85564ca5a96ff5984cd9b3d200c9b47bf/hardhat/LICENSE"
+      ]
+    },
+    {
+      "event": "Buenos Aires",
+      "year": 2025,
+      "project": "antidote",
+      "official_showcase_url": "https://ethglobal.com/showcase/antidote-i18um",
+      "official_event_url": "https://ethglobal.com/events/buenosaires",
+      "official_uniswap_prize_category": "Uniswap Foundation - Uniswap v4 Stable-Asset Hooks",
+      "place": "2nd place",
+      "source_repository": "https://github.com/tatdz/antidote/tree/775aa777a800c1060db2e9ea02354a40f5690bbc",
+      "pinned_commit": "775aa777a800c1060db2e9ea02354a40f5690bbc",
+      "commit_date": "2025-11-23T03:59:03Z",
+      "license_at_pin": "No project-wide license found; do not reuse.",
+      "source_paths_reviewed": [
+        "contracts/src/MarginCallInsuranceHook.sol"
+      ],
+      "repo_metadata_license": null,
+      "reuse_assessment": "No project-wide license found; do not reuse.",
+      "source_file_url": "https://github.com/tatdz/antidote/blob/775aa777a800c1060db2e9ea02354a40f5690bbc/contracts/src/MarginCallInsuranceHook.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [],
+      "license_file_urls": []
+    },
+    {
+      "event": "Cannes",
+      "year": 2026,
+      "project": "ALMA",
+      "official_showcase_url": "https://ethglobal.com/showcase/alma-07pzd",
+      "official_event_url": "https://ethglobal.com/events/cannes2026",
+      "official_uniswap_prize_category": "Uniswap Foundation - Best Uniswap API Integration",
+      "place": "3rd place",
+      "source_repository": "https://github.com/yanisepfl/alma/tree/7bc32d00f4b4eb41ce29e465fe848841b6b85e16",
+      "pinned_commit": "7bc32d00f4b4eb41ce29e465fe848841b6b85e16",
+      "commit_date": "2026-04-05T08:20:18Z",
+      "license_at_pin": "No project-wide license found; do not reuse. Vendored Calibur license does not license ALMA code.",
+      "source_paths_reviewed": [
+        "backend/src/lib/call-validator.ts"
+      ],
+      "repo_metadata_license": null,
+      "reuse_assessment": "No project-wide license found; do not reuse. Vendored Calibur license does not license ALMA code.",
+      "source_file_url": "https://github.com/yanisepfl/alma/blob/7bc32d00f4b4eb41ce29e465fe848841b6b85e16/backend/src/lib/call-validator.ts",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [],
+      "license_file_urls": []
+    },
+    {
+      "event": "HackMoney",
+      "year": 2026,
+      "project": "CrossLiquid",
+      "official_showcase_url": "https://ethglobal.com/showcase/crossliquid-mkd54",
+      "official_event_url": "https://ethglobal.com/events/hackmoney2026",
+      "official_uniswap_prize_category": "Uniswap Foundation - Uniswap v4 Agentic Finance",
+      "place": "1st place",
+      "source_repository": "https://github.com/mathijs81/crossliquid/tree/7892a2d6393ba58d22e9a71a4a805d28e05e2954",
+      "pinned_commit": "7892a2d6393ba58d22e9a71a4a805d28e05e2954",
+      "commit_date": "2026-02-08T16:46:19Z",
+      "license_at_pin": "MIT at root LICENSE.",
+      "source_paths_reviewed": [
+        "agent/src/agent.ts"
+      ],
+      "repo_metadata_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "reuse_assessment": "MIT at root LICENSE.",
+      "source_file_url": "https://github.com/mathijs81/crossliquid/blob/7892a2d6393ba58d22e9a71a4a805d28e05e2954/agent/src/agent.ts",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/mathijs81/crossliquid/blob/7892a2d6393ba58d22e9a71a4a805d28e05e2954/LICENSE"
+      ]
+    },
+    {
+      "event": "Tokyo",
+      "year": 2026,
+      "project": "OniBlock",
+      "official_showcase_url": "https://ethglobal.com/showcase/oniblock-4hnma",
+      "official_event_url": "https://ethglobal.com/events/tokyo2026",
+      "official_uniswap_prize_category": "Uniswap Foundation - Best Uniswap Stack Contribution",
+      "place": "3rd place",
+      "source_repository": "https://github.com/oniblok/oniblock/tree/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72",
+      "pinned_commit": "b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72",
+      "commit_date": "2026-09-27T00:04:51Z",
+      "license_at_pin": "MIT at root LICENSE.",
+      "source_paths_reviewed": [
+        "contracts/src/OniblockHook.sol"
+      ],
+      "repo_metadata_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "reuse_assessment": "MIT at root LICENSE.",
+      "source_file_url": "https://github.com/oniblok/oniblock/blob/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72/contracts/src/OniblockHook.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/oniblok/oniblock/blob/b468b037e14d7b4dc0dc09a1a02d871b3bb0fa72/LICENSE"
+      ]
+    },
+    {
+      "event": "ETHOnline",
+      "year": 2026,
+      "project": "TARE",
+      "official_showcase_url": "https://ethglobal.com/showcase/tare-ozced",
+      "official_event_url": "https://ethglobal.com/events/ethonline2026",
+      "official_uniswap_prize_category": "Uniswap Foundation - Best Uniswap Stack Contribution",
+      "place": "place not shown",
+      "source_repository": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/tree/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4",
+      "pinned_commit": "59ee6b21c11b5f027152dbfe3ae2d747886c6ae4",
+      "commit_date": "2026-09-16T10:57:58Z",
+      "license_at_pin": "Apache-2.0 at root LICENSE.",
+      "source_paths_reviewed": [
+        "engine/tare/measure.py"
+      ],
+      "repo_metadata_license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "reuse_assessment": "Apache-2.0 at root LICENSE.",
+      "source_file_url": "https://github.com/JeanBaptisteDurand/ETH_Online_2026/blob/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4/engine/tare/measure.py",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/JeanBaptisteDurand/ETH_Online_2026/blob/59ee6b21c11b5f027152dbfe3ae2d747886c6ae4/LICENSE"
+      ]
+    },
+    {
+      "event": "ETHOnline",
+      "year": 2026,
+      "project": "lpTOKEN.fun",
+      "official_showcase_url": "https://ethglobal.com/showcase/lptoken-fun-o8dda",
+      "official_event_url": "https://ethglobal.com/events/ethonline2026",
+      "official_uniswap_prize_category": "Uniswap Foundation - Best Uniswap Stack Contribution",
+      "place": "1st place",
+      "source_repository": "https://github.com/Steemhunt/lptoken-contracts/tree/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7",
+      "pinned_commit": "0ef829fe0c1097b810241aede0b18fc5c5c4a4b7",
+      "commit_date": "2026-09-11T07:04:37Z",
+      "license_at_pin": "BSD-3-Clause at root LICENSE.",
+      "source_paths_reviewed": [
+        "src/LpTokenVault.sol"
+      ],
+      "repo_metadata_license": {
+        "key": "bsd-3-clause",
+        "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+        "spdx_id": "BSD-3-Clause",
+        "url": "https://api.github.com/licenses/bsd-3-clause",
+        "node_id": "MDc6TGljZW5zZTU="
+      },
+      "reuse_assessment": "BSD-3-Clause at root LICENSE.",
+      "source_file_url": "https://github.com/Steemhunt/lptoken-contracts/blob/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7/src/LpTokenVault.sol",
+      "pinned_commit_is_latest_default_branch_as_of_access": true,
+      "license_paths_at_pin": [
+        "LICENSE"
+      ],
+      "license_file_urls": [
+        "https://github.com/Steemhunt/lptoken-contracts/blob/0ef829fe0c1097b810241aede0b18fc5c5c4a4b7/LICENSE"
+      ]
+    }
+  ],
+  "dead_ends": [
+    {
+      "project": "ALPS",
+      "classification": "Not an ETHGlobal event winner; page says Created At Open Agents despite Uniswap prize shown.",
+      "showcase_url": "https://ethglobal.com/showcase/alps-1yzq7",
+      "source_repo": "https://github.com/yanisepfl/alps/tree/5c10d91114364ac412513000672a6251de6ecce5",
+      "reuse": "No project-wide license file found in inspected tree."
+    },
+    {
+      "project": "Uniforum",
+      "classification": "Verified HackMoney 2026 ETHGlobal Uniswap v4 Agentic Finance 3rd-place winner; omitted from core sample as less directly relevant to LP forecast/range accounting; hookless pools per submission page.",
+      "showcase_url": "https://ethglobal.com/showcase/uniforum-psxf2",
+      "source_repo": "https://github.com/theSynthOS/uniforum",
+      "reuse": "No pinned repo audit; no code reuse assessment."
+    }
+  ],
+  "source_state_caveat": "GitHub snapshots are default-branch commits observed on 2026-11-19, not authenticated ETHGlobal submission commits. Several are after their event submission cutoff; source findings describe inspected snapshot only and may not match awarded submission state."
+}

@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/deployments",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "### Unichain Sepolia: 1301\n\n| Contract                                                                                                     | Address                                                                                                                             |\n| ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |\n| [PoolManager](https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol)                              | [`0x00b036b58a818b1bc34d502d3fe730db729e62ac`](https://sepolia.uniscan.xyz/address/0x00b036b58a818b1bc34d502d3fe730db729e62ac#code) |\n| [Universal Router](https://github.com/Uniswap/universal-router/blob/dev/contracts/UniversalRouter.sol)       | [`0xf70536b3bcc1bd1a972dc186a2cf84cc6da6be5d`](https://sepolia.uniscan.xyz/address/0xf70536b3bcc1bd1a972dc186a2cf84cc6da6be5d#code) |\n| [Universal Router 2.1.2](https://github.com/Uniswap/universal-router/blob/dev/contracts/UniversalRouter.sol) | [`0xDf38F24fE153761634Be942F9d859f3DBA857E95`](https://sepolia.uniscan.xyz/address/0xDf38F24fE153761634Be942F9d859f3DBA857E95)      |\n| [PositionManager](https://github.com/Uniswap/v4-periphery/blob/main/src/PositionManager.sol)                 | [`0xf969aee60879c54baaed9f3ed26147db216fd664`](https://sepolia.uniscan.xyz/address/0xf969aee60879c54baaed9f3ed26147db216fd664#code) |\n| [StateView](https://github.com/Uniswap/v4-periphery/blob/main/src/lens/StateView.sol)                        | [`0xc199f1072a74d4e905aba1a84d9a45e2546b6222`](https://sepolia.uniscan.xyz/address/0xc199f1072a74d4e905aba1a84d9a45e2546b6222#code) |",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://developers.uniswap.org/docs/unichain/technical-information/contract-addresses",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "| WETH9            | Unichain Sepolia | [0x4200000000000000000000000000000000000006](https://sepolia.uniscan.xyz/address/0x4200000000000000000000000000000000000006) |",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://developers.uniswap.org/docs/unichain/technical-information/network-information",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "## Unichain Sepolia Testnet\n\n| **Chain Name**         | Unichain Sepolia                                                                      |\n| ---------------------- | ------------------------------------------------------------------------------------- |\n| **Chain ID**           | 1301                                                                                  |\n| **Public RPC URL**     | [https://sepolia.unichain.org](https://sepolia.unichain.org) (Not for production use) |\n| **Currency Symbol**    | ETH                                                                                   |\n| **Block Explorer**     | [https://sepolia.uniscan.xyz/](https://sepolia.uniscan.xyz/)                          |",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://developers.uniswap.org/docs/unichain/technical-information/evm-equivalence",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "| Block time in seconds          | 1          | 2          | 12             |\n| Block gas limit                | 60,000,000 | 40,000,000 | 60,000,000     |\n| Block gas target               | 5,000,000  | 20,000,000 | 30,000,000     |",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "These values can change through network upgrades and chain configuration updates. To read the current values, query the latest block with `eth_getBlockByNumber`: the block gas limit is in `gasLimit`, and on OP Stack chains the EIP-1559 denominator and elasticity are encoded in `extraData`.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://developers.uniswap.org/docs/unichain/tools/faucets",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The [Superchain Faucet](https://console.optimism.io/faucet) provides testnet ETH for Unichain Sepolia. Check the faucet for the current claim amount and frequency.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "[Circle](https://faucet.circle.com/) offers an easy-to-use Unichain testnet faucet. You can use it to claim Unichain Sepolia testnet USDC for free (one drip per network every hour).",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "[QuickNode Faucet](https://faucet.quicknode.com/unichain/sepolia) offers an easy-to-use multi-chain faucet that supports Unichain testnet. You can use it to claim Unichain Sepolia testnet ETH for free (one drip per network every 12 hours).",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "[thirdweb](https://thirdweb.com/unichain-sepolia-testnet) offers an easy-to-use Unichain testnet faucet. You can use it to claim Unichain Sepolia testnet ETH for free (one drip per network every 24 hours).",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/guides/hooks/hook-deployment",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Mine the address by finding a `salt` that produces a hook address with the desired `flags`, use the Foundry deterministic deployer when deploying via Foundry script. For most chains, CREATE2\\_DEPLOYER contract address is [0x4e59b44847b379578588920ca78fbf26c0b4956c](https://book.getfoundry.sh/guides/deterministic-deployments-using-create2#getting-started).",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Deploy the hook using CREATE2 with the `salt`, and compare the deployed address with the address mined:",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://console.optimism.io/faucet",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Sign in to use the faucet",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Anyone can claim 0.01 test ETH every 24 hours, or verify your onchain identity for more tokens.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "OP Sepolia\n\nBase Sepolia\n\nUnichain Sepolia",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://faucet.circle.com",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "This Faucet is public and permissionless for anyone to use. There's no account required, and it can provide free access to testnet USDC and EURC on all supported blockchains.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Developers can request 20 USDC on testnet every 2 hours, per address, and per blockchain.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Sui Testnet\nUnichain Sepolia\nWorldchain Sepolia",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://faucet.quicknode.com/unichain/sepolia",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The base drip is free and requires no Quicknode account or post on X. We do require a small mainnet balance on the wallet you are using to claim. This is to prevent abuse and spam. Optional bonuses increase the amount but are never required.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "You can claim ETH once every 12 hours per network, and the exact base amount for Unichain Sepolia is shown on the next step, once you have entered a wallet address.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://thirdweb.com/unichain-sepolia-testnet",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Get free ETH fast and reliably. 0.01 ETH/day.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://docs.optimism.io/app-developers/tools-sdks/faucets",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Different faucets use different authentication methods, so you may have to try a few before you find one that works for you.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Faucets can occasionally also run out of ETH, so if you're having trouble getting ETH from a faucet, try another one.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "| Unichain Sepolia | [`0x31d0220469e10c4E71834a79b1f276d740d3768F`](https://unichain-sepolia.blockscout.com/token/0x31d0220469e10c4E71834a79b1f276d740d3768F) |",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Testnet tokens have no financial value",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://developers.uniswap.org/docs/unichain/guides/deploy-a-smart-contract",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Obtain an API key from [Etherscan](https://etherscan.io/apis). Etherscan API V2 keys work for Unichain Mainnet and Unichain Sepolia, which are both on the [supported chains list](https://docs.etherscan.io/supported-chains).",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Verifying during deployment is recommended because compilation parameters are known at deployment time.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://developers.uniswap.org/docs/unichain/tools/block-explorers",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "* View, verify, and interact with smart contract source code",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "* [Uniscan Sepolia](https://sepolia.uniscan.xyz/)",
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "scope": "Read-only projection of existing local HOOK-7 topology; no build or execution",
+  "localGate": {
+    "evidenceAcceptance": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+    "evidenceCanonical": true,
+    "specReview03": {
+      "path": "verification/HOOK-6-VAULT-DEMO-SPEC-REVIEW-03.md",
+      "sha256": "10c246aeefe83dbecf6f6dd42431b86a54619df361e1d70965bfcd66f58f5b28",
+      "verdict": "PASS; quality/security still required"
+    },
+    "qualityReview02": {
+      "path": "verification/HOOK-6-VAULT-DEMO-QUALITY-REVIEW-02.md",
+      "sha256": "56711f4f0498e8bb691152b83b5574fc751ce28ea2bc350c28bf2c3c05eab284",
+      "verdict": "FAIL / NOT APPROVED \u2014 0 CRITICAL, 3 IMPORTANT, 2 MINOR"
+    },
+    "hardGate": "Final integrated HOOK-6 acceptance remains open; deployment execution blocked"
+  },
+  "localEvidence": {
+    "path": "demo/vault/evidence.json",
+    "sha256": "3ae6edf823aace794343d3e6c7e8c746a6756c9a1f4925056cbb7e6e7bbe1a3d",
+    "summary": {
+      "blocks": 84,
+      "canonicalNegativeResults": 6,
+      "deployments": 16,
+      "forgeNegativeResults": 30,
+      "libraries": 6,
+      "logs": 165,
+      "negativeResults": 36,
+      "operationGasLabels": 26,
+      "readbacks": 791,
+      "receipts": 75,
+      "runtimes": 16,
+      "stages": 37,
+      "transactions": 75
+    },
+    "poolId": "0x1db3592e7899eefaf32037853990f949b0b7a6292f94aca0d76406e3421f06e0"
+  },
+  "artifacts": {
+    "ForecastValidation": {
+      "path": "demo/vault/artifacts/ForecastValidation.json",
+      "sha256": "180895b9bdaa6211647ae89ac5b05e3f7c610a54b25796e061769ee709ce47b0",
+      "constructor": [],
+      "creationLinkReferences": {},
+      "runtimeLinkReferences": {},
+      "creationLinkCount": 0,
+      "runtimeLinkCount": 0,
+      "runtimeBytes": 1629
+    },
+    "FiveRangeAllocationExecution": {
+      "path": "demo/vault/artifacts/FiveRangeAllocationExecution.json",
+      "sha256": "b724fe081f5fe9f1048c531a2d518a089089abe2ee48ee16debe21169678bc5c",
+      "constructor": [],
+      "creationLinkReferences": {},
+      "runtimeLinkReferences": {},
+      "creationLinkCount": 0,
+      "runtimeLinkCount": 0,
+      "runtimeBytes": 14172
+    },
+    "DirectExitExecution": {
+      "path": "demo/vault/artifacts/DirectExitExecution.json",
+      "sha256": "613de90509083cf8ba0820de0cd49073051c1ba00f5af0137d623220826312a4",
+      "constructor": [],
+      "creationLinkReferences": {},
+      "runtimeLinkReferences": {},
+      "creationLinkCount": 0,
+      "runtimeLinkCount": 0,
+      "runtimeBytes": 15258
+    },
+    "DirectExitLegacy": {
+      "path": "demo/vault/artifacts/DirectExitLegacy.json",
+      "sha256": "a3d093a688a1e74c976e4e5c19238b3ea91a4a9e2819cf71eafb248f5d0e3b51",
+      "constructor": [],
+      "creationLinkReferences": {
+        "src/types/AllocationExecutionTypes.sol": {
+          "FiveRangeAllocationExecution": 1
+        }
+      },
+      "runtimeLinkReferences": {
+        "src/types/AllocationExecutionTypes.sol": {
+          "FiveRangeAllocationExecution": 1
+        }
+      },
+      "creationLinkCount": 1,
+      "runtimeLinkCount": 1,
+      "runtimeBytes": 15063
+    },
+    "DirectExitEvidenceLib": {
+      "path": "demo/vault/artifacts/DirectExitEvidenceLib.json",
+      "sha256": "f8a82bf0de14b6361ef9c089baa67edfdf52ea8a98cb73c4d387d97c450e5ed0",
+      "constructor": [],
+      "creationLinkReferences": {},
+      "runtimeLinkReferences": {},
+      "creationLinkCount": 0,
+      "runtimeLinkCount": 0,
+      "runtimeBytes": 8940
+    },
+    "DirectExitComparatorMath": {
+      "path": "demo/vault/artifacts/DirectExitComparatorMath.json",
+      "sha256": "b122703202a87842f23d07d37c18fa5cfbe23ac1992ceb1db9dbde9cc653a597",
+      "constructor": [],
+      "creationLinkReferences": {},
+      "runtimeLinkReferences": {},
+      "creationLinkCount": 0,
+      "runtimeLinkCount": 0,
+      "runtimeBytes": 2927
+    },
+    "EnsembleRouter": {
+      "path": "demo/vault/artifacts/EnsembleRouter.json",
+      "sha256": "f5335053ecce9bac453eeb3fc58232e5e9c11f44726d5cfed2b4aa1ff47eb0ba",
+      "constructor": [
+        {
+          "type": "constructor",
+          "inputs": [
+            {
+              "name": "manager_",
+              "type": "address",
+              "internalType": "contract IPoolManager"
+            },
+            {
+              "name": "owner_",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "nonpayable"
+        }
+      ],
+      "creationLinkReferences": {
+        "src/libraries/DirectExitEvidence.sol": {
+          "DirectExitEvidenceLib": 1
+        },
+        "src/libraries/DirectExitExecution.sol": {
+          "DirectExitExecution": 3
+        },
+        "src/libraries/DirectExitLegacy.sol": {
+          "DirectExitLegacy": 4
+        },
+        "src/types/AllocationExecutionTypes.sol": {
+          "FiveRangeAllocationExecution": 2
+        }
+      },
+      "runtimeLinkReferences": {
+        "src/libraries/DirectExitEvidence.sol": {
+          "DirectExitEvidenceLib": 1
+        },
+        "src/libraries/DirectExitExecution.sol": {
+          "DirectExitExecution": 3
+        },
+        "src/libraries/DirectExitLegacy.sol": {
+          "DirectExitLegacy": 4
+        },
+        "src/types/AllocationExecutionTypes.sol": {
+          "FiveRangeAllocationExecution": 2
+        }
+      },
+      "creationLinkCount": 10,
+      "runtimeLinkCount": 10,
+      "runtimeBytes": 24095
+    },
+    "EnsembleScoring": {
+      "path": "demo/vault/artifacts/EnsembleScoring.json",
+      "sha256": "9f3782c1350326aa4c50379217a81d1eaf204b0ff6374dee3709419c6ea9a3e9",
+      "constructor": [],
+      "creationLinkReferences": {
+        "src/libraries/ForecastValidation.sol": {
+          "ForecastValidation": 2
+        }
+      },
+      "runtimeLinkReferences": {
+        "src/libraries/ForecastValidation.sol": {
+          "ForecastValidation": 2
+        }
+      },
+      "creationLinkCount": 2,
+      "runtimeLinkCount": 2,
+      "runtimeBytes": 3348
+    },
+    "EnsembleHook": {
+      "path": "demo/vault/artifacts/EnsembleHook.json",
+      "sha256": "ac87d982f276f947bc38dde169c8117b6a28ca48f4b2afb0b812eafc8ed9aed8",
+      "constructor": [
+        {
+          "type": "constructor",
+          "inputs": [
+            {
+              "name": "manager_",
+              "type": "address",
+              "internalType": "contract IPoolManager"
+            },
+            {
+              "name": "router_",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "scoring_",
+              "type": "address",
+              "internalType": "contract EnsembleScoring"
+            },
+            {
+              "name": "currency0_",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1_",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee_",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing_",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "owner_",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "curators",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "weights",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            }
+          ],
+          "stateMutability": "nonpayable"
+        }
+      ],
+      "creationLinkReferences": {
+        "src/libraries/ForecastValidation.sol": {
+          "ForecastValidation": 2
+        }
+      },
+      "runtimeLinkReferences": {
+        "src/libraries/ForecastValidation.sol": {
+          "ForecastValidation": 2
+        }
+      },
+      "creationLinkCount": 2,
+      "runtimeLinkCount": 2,
+      "runtimeBytes": 24318
+    },
+    "EnsembleVault": {
+      "path": "demo/vault/artifacts/EnsembleVault.json",
+      "sha256": "a28229340260cf3a70c008506b4c54fc1771f6ceacc1b86808100e6c1bf2e97a",
+      "constructor": [
+        {
+          "type": "constructor",
+          "inputs": [
+            {
+              "name": "router_",
+              "type": "address",
+              "internalType": "contract EnsembleRouter"
+            },
+            {
+              "name": "hook_",
+              "type": "address",
+              "internalType": "contract EnsembleHook"
+            },
+            {
+              "name": "quoteDecimals_",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ],
+          "stateMutability": "nonpayable"
+        }
+      ],
+      "creationLinkReferences": {
+        "src/libraries/DirectExitComparatorMath.sol": {
+          "DirectExitComparatorMath": 1
+        },
+        "src/libraries/DirectExitEvidence.sol": {
+          "DirectExitEvidenceLib": 2
+        }
+      },
+      "runtimeLinkReferences": {
+        "src/libraries/DirectExitComparatorMath.sol": {
+          "DirectExitComparatorMath": 1
+        },
+        "src/libraries/DirectExitEvidence.sol": {
+          "DirectExitEvidenceLib": 2
+        }
+      },
+      "creationLinkCount": 3,
+      "runtimeLinkCount": 3,
+      "runtimeBytes": 24064
+    },
+    "TokenA": {
+      "path": "demo/vault/artifacts/TokenA.json",
+      "sha256": "8d61b0f0200447a3501414e79ce59f6d8547455118c649755d936a09785e555c",
+      "constructor": [
+        {
+          "type": "constructor",
+          "inputs": [
+            {
+              "name": "_name",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "_symbol",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "_decimals",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ],
+          "stateMutability": "nonpayable"
+        }
+      ],
+      "creationLinkReferences": {},
+      "runtimeLinkReferences": {},
+      "creationLinkCount": 0,
+      "runtimeLinkCount": 0,
+      "runtimeBytes": 2695
+    },
+    "TokenB": {
+      "path": "demo/vault/artifacts/TokenB.json",
+      "sha256": "8d61b0f0200447a3501414e79ce59f6d8547455118c649755d936a09785e555c",
+      "constructor": [
+        {
+          "type": "constructor",
+          "inputs": [
+            {
+              "name": "_name",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "_symbol",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "_decimals",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ],
+          "stateMutability": "nonpayable"
+        }
+      ],
+      "creationLinkReferences": {},
+      "runtimeLinkReferences": {},
+      "creationLinkCount": 0,
+      "runtimeLinkCount": 0,
+      "runtimeBytes": 2695
+    }
+  },
+  "localDeployments": [
+    {
+      "stage": "S01.libraryForecast",
+      "name": "ForecastValidation",
+      "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 0,
+      "constructorArgsDecoded": {}
+    },
+    {
+      "stage": "S01.libraryFiveRange",
+      "name": "FiveRangeAllocationExecution",
+      "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 1,
+      "constructorArgsDecoded": {}
+    },
+    {
+      "stage": "S01.libraryDirectExitExecution",
+      "name": "DirectExitExecution",
+      "address": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 2,
+      "constructorArgsDecoded": {}
+    },
+    {
+      "stage": "S01.libraryDirectExitLegacy",
+      "name": "DirectExitLegacy",
+      "address": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 3,
+      "constructorArgsDecoded": {}
+    },
+    {
+      "stage": "S01.libraryDirectExitEvidence",
+      "name": "DirectExitEvidenceLib",
+      "address": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 4,
+      "constructorArgsDecoded": {}
+    },
+    {
+      "stage": "S01.libraryDirectExitComparatorMath",
+      "name": "DirectExitComparatorMath",
+      "address": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 5,
+      "constructorArgsDecoded": {}
+    },
+    {
+      "stage": "S02.core",
+      "name": "PoolManager",
+      "address": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 6,
+      "constructorArgsDecoded": {
+        "initialOwner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+      }
+    },
+    {
+      "stage": "S02.core",
+      "name": "TokenA",
+      "address": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 7,
+      "constructorArgsDecoded": {
+        "_decimals": 18,
+        "_name": "Local Alpha",
+        "_symbol": "lALPHA"
+      }
+    },
+    {
+      "stage": "S02.core",
+      "name": "TokenB",
+      "address": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 8,
+      "constructorArgsDecoded": {
+        "_decimals": 18,
+        "_name": "Local Beta",
+        "_symbol": "lBETA"
+      }
+    },
+    {
+      "stage": "S02.core",
+      "name": "EnsembleRouter",
+      "address": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 9,
+      "constructorArgsDecoded": {
+        "manager_": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+        "owner_": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+      }
+    },
+    {
+      "stage": "S02.core",
+      "name": "EnsembleScoring",
+      "address": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 10,
+      "constructorArgsDecoded": {}
+    },
+    {
+      "stage": "S03.hook",
+      "name": "EnsembleHook",
+      "address": "0x2efb4fad9dc87c9ebceb14eea11b9f5a8dae0040",
+      "creationKind": "CREATE2_FACTORY",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 11,
+      "constructorArgsDecoded": {
+        "curators": [
+          "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+        ],
+        "currency0_": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
+        "currency1_": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+        "fee_": 3000,
+        "manager_": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+        "owner_": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "router_": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
+        "scoring_": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+        "tickSpacing_": 60,
+        "weights": [
+          500000000000000000,
+          500000000000000000
+        ]
+      },
+      "create2": {
+        "attempts": 3523,
+        "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+        "factoryCode": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe03601600081602082378035828234f58015156039578182fd5b8082525050506014600cf3",
+        "factoryCodeSha256": "e0af82ad2e5188285db8ba0b2ae054d13f0fd4fe325c48c7f2dace48454404b9",
+        "initCodeHash": "0x96a37a34d8feb9a4c26addd61ba566a7daec02bd2c2fed6c56fde6845087bed4",
+        "permissionBits": 64,
+        "predictedAddress": "0x2efb4fad9dc87c9ebceb14eea11b9f5a8dae0040",
+        "salt": "0x0000000000000000000000000000000000000000000000000000000000000dc2"
+      }
+    },
+    {
+      "stage": "S03.hook",
+      "name": "LocalSwapRouter",
+      "address": "0x0dcd1bf9a1b36ce34237eeafef220932846bcd82",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 13,
+      "constructorArgsDecoded": {
+        "manager_": "0x0165878a594ca255338adfa4d48449f69242eb8f"
+      }
+    },
+    {
+      "stage": "S04.vault",
+      "name": "EnsembleVault",
+      "address": "0x9a676e781a523b5d0c0e43731313a708cb607508",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 14,
+      "constructorArgsDecoded": {
+        "hook_": "0x2efb4fad9dc87c9ebceb14eea11b9f5a8dae0040",
+        "quoteDecimals_": 18,
+        "router_": "0x8a791620dd6260079bf849dc5567adc3f2fdc318"
+      }
+    },
+    {
+      "stage": "S04.vault",
+      "name": "LocalVaultClaimSource",
+      "address": "0x0b306bf915c4d645ff596e518faf3f9669b97016",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 15,
+      "constructorArgsDecoded": {}
+    },
+    {
+      "stage": "S04.vault",
+      "name": "LocalVaultStateReader",
+      "address": "0x959922be3caee4b8cd9a407cc3ac1c251c2007b1",
+      "creationKind": "CREATE",
+      "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "nonce": 16,
+      "constructorArgsDecoded": {}
+    }
+  ],
+  "targetMapping": {
+    "chainId": 11155111,
+    "omitLocalPoolManager": true,
+    "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "stateView": "0xe1dd9c3fa50edb962e442f60dfbc432e24537e4c",
+    "universalRouterCurrentUnversioned": "0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "create2Factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "replaceLocalSwapRouter": true,
+    "omitLocalVaultStateReader": true,
+    "omitLocalVaultClaimSourceUnlessSeparatelyReviewed": true,
+    "deploySixLibraries": [
+      "ForecastValidation",
+      "FiveRangeAllocationExecution",
+      "DirectExitExecution",
+      "DirectExitLegacy",
+      "DirectExitEvidenceLib",
+      "DirectExitComparatorMath"
+    ],
+    "deployDisposableTokens": 2,
+    "tokenDecimals": [
+      18,
+      18
+    ],
+    "deployCanonicalScoring": true,
+    "mineFreshHook": true,
+    "deployVault": true,
+    "directCorePositionOwner": "EnsembleRouter"
+  }
+}

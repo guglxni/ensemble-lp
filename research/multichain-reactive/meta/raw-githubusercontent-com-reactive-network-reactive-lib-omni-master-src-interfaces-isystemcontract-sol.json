@@ -1,0 +1,16 @@
+{
+  "url": "https://raw.githubusercontent.com/Reactive-Network/reactive-lib-omni/master/src/interfaces/ISystemContract.sol",
+  "final_url": "https://raw.githubusercontent.com/Reactive-Network/reactive-lib-omni/master/src/interfaces/ISystemContract.sol",
+  "http_status": "200",
+  "content_type": "text/plain; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:27:12.064601+00:00",
+  "raw_capture": "captures/raw-githubusercontent-com-reactive-network-reactive-lib-omni-master-src-interfaces-isystemcontract-sol.raw",
+  "raw_sha256": "d225610b491235444336626c65c2ab8b29f356d9e562edfbe7beac66e06f015c",
+  "raw_bytes": 1323,
+  "text_capture": "captures/raw-githubusercontent-com-reactive-network-reactive-lib-omni-master-src-interfaces-isystemcontract-sol.txt",
+  "text_sha256": "d225610b491235444336626c65c2ab8b29f356d9e562edfbe7beac66e06f015c",
+  "text_chars": 1323,
+  "title": "",
+  "curl_stderr": "",
+  "parse_error": null
+}

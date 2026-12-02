@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/Uniswap/v4-template",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/Uniswap/v4-core",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/Uniswap/v4-periphery",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/OpenZeppelin/uniswap-hooks",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/Vectorized/solady",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/foundry-rs/forge-std",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/foundry-rs/foundry",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 9,
+      "url": "https://github.com/Reactive-Network/reactive-smart-contract-demos",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 10,
+      "url": "https://dev.reactive.network",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 11,
+      "url": "https://dev.reactive.network/reactive-library",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/smartcontractkit/chainlink-evm",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/smartcontractkit/chainlink-brownie-contracts",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/brevis-network/brevis-sdk",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/brevis-network/brevis-contracts",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/guglxni/STRATUM",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/OoJae/hindsight-hook",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/Hijanhv/lambda-protocol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 19,
+      "url": "https://github.com/Manuel-dev01/darwin",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/KaushalGoud/curator-vault",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/Uniswap/v4-template/tree/1fbf95547791f0821a170b88c750cb2e04e6818b",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/Uniswap/v4-core/tree/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/Uniswap/v4-periphery/tree/c6e4754dab11bd38c6f08ac51c3c868569e93d64",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/OpenZeppelin/uniswap-hooks/tree/b5f10574f943911635754dd76ed6ce95858b7d93",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 26,
+      "url": "https://github.com/Vectorized/solady/tree/258f67cc71e39cff307b726939ade17e9d8bcf5c",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 27,
+      "url": "https://github.com/foundry-rs/forge-std/tree/15b2df92a05d4d2f76a06653872fefb287e0e01c",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 28,
+      "url": "https://github.com/foundry-rs/foundry/tree/9b2e485999acad0a92df356f60e068848e7e62a7",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 29,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/tree/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 30,
+      "url": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/6fd02ce56d110762b9cecbacbf4374aa5951d491",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 31,
+      "url": "https://github.com/smartcontractkit/chainlink-evm/tree/cfc3cc2381a2c83ba0e3242ed740609a800f5fff",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 32,
+      "url": "https://github.com/smartcontractkit/chainlink-brownie-contracts/tree/f82d1ac09fc5d3190600d308be99a4a509854686",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 33,
+      "url": "https://github.com/brevis-network/brevis-sdk/tree/ab144820672d16962c0c4a7c6e074fa4e5ae68c2",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 34,
+      "url": "https://github.com/brevis-network/brevis-contracts/tree/62c7a0ece6b7d6723c87b4731f01976ca9ed39ec",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 35,
+      "url": "https://github.com/guglxni/STRATUM/tree/b1e98f489218f2048eeb5579091997a6ab46ba29",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 36,
+      "url": "https://github.com/OoJae/hindsight-hook/tree/63efd09c79f903c50ceefcb935501915d9b8261b",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 37,
+      "url": "https://github.com/Hijanhv/lambda-protocol/tree/fabd4a7c60b7d814c3481b3ac80e0d4f34c5653f",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 38,
+      "url": "https://github.com/Manuel-dev01/darwin/tree/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 39,
+      "url": "https://github.com/KaushalGoud/curator-vault/tree/68e9f787759afc8ca38762c9886f1d7aa9fe810f",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 40,
+      "url": "https://github.com/Reactive-Network/reactive-lib/tree/f6990ce3526928d039fec78855b2004ff8d65c9f",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 41,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/interfaces/ISystemContract.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 42,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/licenses/BUSL_LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 43,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/PoolManager.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 44,
+      "url": "https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/interfaces/IHooks.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 45,
+      "url": "https://github.com/Uniswap/v4-template/blob/1fbf95547791f0821a170b88c750cb2e04e6818b/src/Counter.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 46,
+      "url": "https://github.com/OpenZeppelin/uniswap-hooks/blob/b5f10574f943911635754dd76ed6ce95858b7d93/src/base/BaseHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 47,
+      "url": "https://github.com/Vectorized/solady/blob/258f67cc71e39cff307b726939ade17e9d8bcf5c/src/utils/FixedPointMathLib.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 48,
+      "url": "https://github.com/smartcontractkit/chainlink-evm/blob/cfc3cc2381a2c83ba0e3242ed740609a800f5fff/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 49,
+      "url": "https://github.com/smartcontractkit/chainlink-evm/blob/cfc3cc2381a2c83ba0e3242ed740609a800f5fff/contracts/src/v0.8/l2ep/base/BaseSequencerUptimeFeed.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 50,
+      "url": "https://github.com/guglxni/STRATUM/blob/b1e98f489218f2048eeb5579091997a6ab46ba29/src/libraries/EpochAccounting.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 51,
+      "url": "https://github.com/guglxni/STRATUM/blob/b1e98f489218f2048eeb5579091997a6ab46ba29/src/peripherals/reactive/EpochSettler.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 52,
+      "url": "https://github.com/guglxni/STRATUM/blob/b1e98f489218f2048eeb5579091997a6ab46ba29/test/unit/EpochAccounting.t.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 54,
+      "url": "https://github.com/Manuel-dev01/darwin/blob/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e/src/modules/VaultModule.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 55,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/base/AbstractReactive.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 56,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/base/AbstractCallback.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 57,
+      "url": "https://github.com/Reactive-Network/reactive-smart-contract-demos/blob/6fd02ce56d110762b9cecbacbf4374aa5951d491/src/demos/cron/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 58,
+      "url": "https://github.com/smartcontractkit/chainlink-brownie-contracts/blob/f82d1ac09fc5d3190600d308be99a4a509854686/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 59,
+      "url": "https://github.com/brevis-network/brevis-sdk/blob/ab144820672d16962c0c4a7c6e074fa4e5ae68c2/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 60,
+      "url": "https://github.com/OoJae/hindsight-hook/blob/63efd09c79f903c50ceefcb935501915d9b8261b/src/HindsightHook.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 61,
+      "url": "https://github.com/Hijanhv/lambda-protocol/blob/fabd4a7c60b7d814c3481b3ac80e0d4f34c5653f/contracts/src/LambdaReactive.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 63,
+      "url": "https://github.com/Manuel-dev01/darwin/blob/59b2ba5b7fcebeab249c3359f5d4a08cc26cfe3e/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 64,
+      "url": "https://github.com/foundry-rs/forge-std/blob/15b2df92a05d4d2f76a06653872fefb287e0e01c/src/Test.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 65,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/src/base/SafeCallback.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 66,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 67,
+      "url": "https://dev.reactive.network/events-%26-callbacks",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 68,
+      "url": "https://dev.reactive.network/debugging",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 69,
+      "url": "https://github.com/Uniswap/v4-periphery/blob/c6e4754dab11bd38c6f08ac51c3c868569e93d64/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 70,
+      "url": "https://github.com/Uniswap/v4-template/blob/1fbf95547791f0821a170b88c750cb2e04e6818b/foundry.toml",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 71,
+      "url": "https://github.com/Reactive-Network/reactive-lib-omni/blob/3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8/src/interfaces/ISubscriptionService.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 72,
+      "url": "https://github.com/guglxni/STRATUM/blob/b1e98f489218f2048eeb5579091997a6ab46ba29/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 73,
+      "url": "https://github.com/foundry-rs/foundry/blob/9b2e485999acad0a92df356f60e068848e7e62a/LICENSE-MIT",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 74,
+      "url": "https://github.com/foundry-rs/forge-std/blob/15b2df92a05d4d2f76a06653872fefb287e0e01c/LICENSE-APACHE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 75,
+      "url": "https://github.com/smartcontractkit/chainlink-evm/blob/cfc3cc2381a2c83ba0e3242ed740609a800f5fff/LICENSE",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 76,
+      "url": "https://docs.chain.link/data-feeds/l2-sequencer-feeds",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 77,
+      "url": "https://docs.chain.link/data-feeds/using-data-feeds",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 78,
+      "url": "https://github.com/KaushalGoud/curator-vault/blob/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c/src/CuratorVault.sol",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 79,
+      "url": "https://github.com/KaushalGoud/curator-vault/blob/860618b7ac3b236c6884ff0e5f91c218c1ec9f5c/README.md",
+      "title": "",
+      "accessed": "2026-11-19"
+    }
+  ]
+}

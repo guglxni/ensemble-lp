@@ -1,0 +1,102 @@
+Atrium Academy on X: "UHI9 hookathon results are in!
+Congratulations to these devs for winning the @0xReactive prize 👏
+• Lambda @hijanhv
+• Unistrata: @dadadave80
+• Maestro: @Rudra9439
+• Veritas: @scientivan" / X
+Post
+Log inSign up
+Post
+Log inSign up
+Atrium Academy on X: "UHI9 hookathon results are in!
+Congratulations to these devs for winning the @0xReactive prize 👏
+• Lambda @hijanhv
+• Unistrata: @dadadave80
+• Maestro: @Rudra9439
+• Veritas: @scientivan"
+Conversation
+Atrium Academy
+@AtriumAcademy
+UHI9 hookathon results are in!
+Congratulations to these devs for winning the @0xReactive prize 👏
+• Lambda @hijanhv
+• Unistrata: @dadadave80
+• Maestro: @Rudra9439
+• Veritas: @scientivan
+View media
+4:14 PM · Jun 19, 2026·
+4,780
+Views
+1
+10
+37
+1
+Log in or sign up for X
+See what’s happening and join the conversation
+Continue with phoneContinue with AppleContinue with Google
+or
+Log in with username or email
+Relevant people
+Atrium Academy@AtriumAcademyFollow
+Where ideators dream, builders ship, and founders grow. atrium.academy
+What’s happening
+Show more
+Terms·Privacy·Cookies·Accessibility·Ads Info·More© 2026 X Corp.
+Atrium Academy
+@AtriumAcademy
+UHI9 hookathon results are in!
+Congratulations to these devs for winning the @0xReactive prize 👏
+• Lambda @hijanhv
+• Unistrata: @dadadave80
+• Maestro: @Rudra9439
+• Veritas: @scientivan
+View media
+4:14 PM · Jun 19, 2026·
+4,780
+Views
+1
+10
+37
+1
+Atrium Academy
+@AtriumAcademy
+Jun 19
+Lambda turns the money liquidity providers quietly lose into money they earn. The first Uniswap v4 hook that hedges every LP position on a real perpetual market automatically and cross-chain — Unichain → Hyperliquid, driven by Reactive Smart Contracts with no off-chain bot in the loop. Lambda the hook catches λ before it leaves.
+• Lambda @hijanhv
+atriumacademy.notion.site/lambda-37b5f04…
+View media
+1
+2
+10
+546
+Atrium Academy
+@AtriumAcademy
+Jun 19
+Unistrata is a Uniswap v4 hook that prices a single pool as a capital structure: a senior tranche (Bedrock) with protected principal and a coupon priced from the pool's own realized variance, over a junior first-loss tranche (Sediment) that underwrites the volatility in exchange Show more
+Unistrata | Notion
+From atriumacademy.notion.site
+1
+1
+6
+277
+Atrium Academy
+@AtriumAcademy
+Jun 19
+Maestro is an auction-managed AMM (am-AMM) Uniswap v4 hook that recaptures the value LPs normally lose to arbitrage (Loss-Versus-Rebalancing) and pays it back to them as per-block rent. The pool manager is not a human or a bot but an autonomous cross-chain Reactive Smart Contract that tracks the live Pyth ETH/USD price and re-concentrates the liquidity on its own.
+• Maestro: @Rudra9439
+atriumacademy.notion.site/Maestro-37d5f0…
+View media
+1
+2
+10
+900
+Atrium Academy
+@AtriumAcademy
+Jun 19
+Veritas is a Uniswap v4 system that turns content-authenticity signals into an on-chain Dilution Risk Score (DRS). DRS both gates IP tokenization (blocking copied/AI-replicated content from raising capital) and tunes LP fee protection in graduated pools—creating a trustless lifecycle from verified origination to deep liquidity.
+• Veritas: @scientivan
+atriumacademy.notion.site/Veritas-Proven…
+View media
+3
+7
+551

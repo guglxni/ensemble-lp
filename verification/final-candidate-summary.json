@@ -1,0 +1,24 @@
+{
+  "test_exit": 0,
+  "test_summary": [
+    "Ran 45 tests in 0.378s",
+    "",
+    "OK"
+  ],
+  "test_count": 45,
+  "audit_exit": 1,
+  "documents_scanned": 114,
+  "fixture_problems": [],
+  "document_problems": [
+    {
+      "code": "missing_relative_target",
+      "detail": "local link target is absent",
+      "line": 35,
+      "target": "../verification/REPO-AUDIT.md",
+      "document": "research/developer-api/RESEARCH.md"
+    }
+  ],
+  "problem_codes": {
+    "missing_relative_target": 1
+  }
+}

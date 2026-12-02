@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 7,
+      "url": "https://github.com/Manuel-dev01/darwin",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/KaushalGoud/curator-vault",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 45,
+      "url": "https://developers.uniswap.org/docs/api-reference/create_position",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 54,
+      "url": "https://developers.uniswap.org/docs/ecosystem/subgraphs/concepts/v4/entities",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 57,
+      "url": "https://developers.uniswap.org/docs/ecosystem/subgraphs/overview",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 58,
+      "url": "https://developers.uniswap.org/docs/liquidity/liquidity-provisioning-api/integration-guide",
+      "title": "",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 218,
+      "url": "https://github.com/Uniswap/sdks",
+      "title": "Uniswap SDK monorepo",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": 321,
+      "url": "https://github.com/Uniswap/uniswap-ai",
+      "title": "Uniswap AI developer tools",
+      "accessed": "2026-11-19"
+    }
+  ]
+}

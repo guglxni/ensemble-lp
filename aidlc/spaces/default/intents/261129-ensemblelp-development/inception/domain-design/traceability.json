@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_IMPLEMENTATION",
+  "components": {
+    "forecast-domain": {"unit": "U1", "status": "PENDING"},
+    "calibration-domain": {"unit": "U1", "status": "PENDING"},
+    "forecast-studio": {"unit": "U2", "status": "PENDING"},
+    "evidence-lenses": {"unit": "U3", "status": "PENDING"},
+    "v4-adapter": {"unit": "U5", "status": "CLOSED_GATE"}
+  }
+}

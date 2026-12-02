@@ -1,0 +1,471 @@
+Ethereum gas and fees: technical overview | ethereum.org
+Skip to main content
+Learn hub
+Interactive courses
+What is Ethereum?
+Ether (ETH)
+Web3
+Ethereum wallets
+Ethereum vs Bitcoin
+Ethereum apps
+Smart contracts
+Ethereum network
+Layer 2
+Blockchain bridges
+Network fees
+Run a node
+Zero-knowledge proofs
+Energy consumption
+Values
+Open source
+Privacy
+Open access
+Security
+Ethereum Whitepaper
+How people use Ethereum
+History & founders
+Glossary
+Quizzes
+Videos
+Reports
+Resources
+Get started
+Get a wallet
+Get ETH
+Explore apps
+Guides
+Use cases
+NFTs
+DeFi
+Stablecoins
+Real-world assets
+DAOs
+Gaming
+Payments
+Staking
+Home staking
+Pooled staking
+Delegated staking
+Distributed validators
+Staking withdrawals
+Developers
+Builder tools & apps
+Documentation
+Foundational topics
+Ethereum stack
+Standards
+Scaling
+UX/UI design fundamentals
+ERC-20 tokens
+Intro to smart contracts
+Ethereum Virtual Machine (EVM)
+Networks
+Proof-of-stake
+JSON-RPC API
+Tutorials
+Learn by coding
+Security & testing
+Ethereum roadmap
+Improved security
+Quantum resistance
+Cheaper transactions
+Stronger privacy
+Better user experience
+Hegotá
+Glamsterdam
+Fusaka
+Pectra
+Dencun
+Merge
+Beacon Chain
+History of forks
+Governance
+EIPs
+ERCs
+Community hub
+Conferences & meetups
+Online communities
+Support
+Devcon
+Get involved
+Grants
+Open research
+Contributing
+ethereum.org collectibles
+About
+Bug bounty
+Ethereum Foundation
+Brand assets
+Organizations
+Public sector & NGOs
+Enterprise
+Small business
+Founders
+Tokenization
+Onchain finance
+Privacy & compliance
+Enterprise L2s
+Change page
+Back to developers
+Overview
+Foundational topics
+Intro to Ethereum
+Intro to Ether
+Intro to dapps
+Web2 vs Web3
+Accounts
+Transactions
+Blocks
+Ethereum virtual machine (EVM)
+Opcodes
+Gas
+Nodes and clients
+Run a node
+Client diversity
+Nodes as a service
+Node architecture
+Light clients
+Archive nodes
+Bootnodes
+Networks
+Consensus mechanisms
+Proof-of-stake
+Gasper
+Weak subjectivity
+Attestations
+PoS rewards and penalties
+PoS attack and defense
+Keys
+Withdrawal credentials
+Proof-of-stake versus proof-of-work
+Block proposal
+Proof-of-stake FAQs
+Proof-of-work
+Mining
+Mining algorithms
+Dagger-Hashimoto
+Ethash
+Proof-of-authority
+Ethereum stack
+Intro to the stack
+Smart contracts
+Smart contract languages
+Smart contract anatomy
+Smart contracts libraries
+Interacting with smart contracts
+Testing smart contracts
+Compiling smart contracts
+Deploying smart contracts
+Naming smart contracts
+Verifying smart contracts
+Upgrading smart contracts
+Smart contract security
+Smart contract formal verification
+Composability
+Development networks
+Development frameworks
+Ethereum client APIs
+JavaScript APIs
+Backend APIs
+JSON-RPC
+Authentication
+Data and analytics
+Block explorers
+Storage
+Integrated Development Environments (IDEs)
+Programming languages
+Dart
+Delphi
+.NET
+Elixir
+Golang
+Java
+JavaScript
+Python
+Ruby
+Rust
+Advanced
+Bridges
+Standards
+Token standards
+ERC-20: Fungible Tokens
+ERC-721: NFTs
+ERC-1155
+Maximal extractable value (MEV)
+Oracles
+Scaling
+Optimistic rollups
+Zero-knowledge rollups
+State channels
+Sidechains
+Plasma
+Validium
+Data availability
+Blockchain data storage strategies
+Networking layer
+Network addresses
+Portal Network
+Data structures and encoding
+Patricia Merkle Trie
+Recursive-length prefix (RLP)
+Simple serialize (SSZ)
+Web3 secret storage definition
+Design fundamentals
+Intro to design and UX
+Heuristics for Web3
+Decentralized Exchange (DEX) design best practices
+Gas and fees
+Copy .mdCopy .md
+Edit page (opens in a new tab)
+On this page
+Gas is essential to the Ethereum network. It is the fuel that allows it to operate, in the same way that a car needs gasoline to run.
+Prerequisites
+To better understand this page, we recommend you first read up on transactions and the EVM.
+What is gas?
+Gas refers to the unit that measures the amount of computational effort required to execute specific operations on the Ethereum network.
+Since each Ethereum transaction requires computational resources to execute, those resources have to be paid for to ensure Ethereum is not vulnerable to spam and cannot get stuck in infinite computational loops. Payment for computation is made in the form of a gas fee.
+The gas fee is the amount of gas used to do some operation, multiplied by the cost per unit gas. The fee is paid regardless of whether a transaction succeeds or fails.
+Fig. 1 · Gas inside the EVM
+EVMThe Ethereum Virtual Machine. Its program counter steps through the contract's code, one opcode at a time.Gas supplyThe gas supply: the gas limit reserved for the transaction. Intrinsic gas and every opcode draw from it.StackShort-lived working values. Pushing one costs 3 gas.MemoryScratch space for the call, cleared when it ends. Cheap, but growing it costs a little extra.StorageThe contract's persistent state. Writing a new slot costs 22,100 gas, far more than anything else here.World stateThe plate everything stands on: the state of every account. Of the parts shown, only storage persists after the call.
+Ready: choose a scenario and run it
+EVM
+Gas
+Structure
+Choose scenario
+Enough gasOut of gas
+Run
+8 steps
+Choose a scenario, then step through the code or run it.
+Gas limit50,000
+Intrinsic gas0
+Program counter–
+Opcode–
+Last cost–
+Gas used0
+Gas left50,000
+A gas supply feeds the EVM through a pipe. Before any code runs, the transaction pays the base intrinsic cost of 21,000 gas. Then the program counter steps through seven opcodes: two PUSH1 put 42 and 0 on the stack, MSTORE writes 42 to memory, two more PUSH1, then SSTORE writes 42 to a new storage slot, and STOP ends the run. Each opcode draws its cost from the supply; SSTORE alone costs 22,100 gas. With too little gas, execution runs out at SSTORE: all the gas is consumed and the write is reverted.
+Where gas goes inside the EVM: the transaction first pays a base intrinsic cost, then every operation draws its own cost from the gas supply. Stack and memory work is cheap; writing to storage costs the most.
+Gas fees have to be paid in Ethereum's native currency, ether (ETH). Gas prices are usually quoted in gwei, which is a denomination of ETH. Each gwei is equal to one-billionth of an ETH (0.000000001 ETH or 10-9 ETH).
+For example, instead of saying that your gas costs 0.000000001 ether, you can say your gas costs 1 gwei.
+The word 'gwei' is a contraction of 'giga-wei', meaning 'billion wei'. One gwei is equal to one billion wei. Wei itself (named after Wei Dai (opens in a new tab), creator of b-money (opens in a new tab)) is the smallest unit of ETH.
+How are gas fees calculated?
+You can set the amount of gas you are willing to pay when you submit a transaction. By offering a certain amount of gas, you are bidding for your transaction to be included in the next block. If you offer too little, validators are less likely to choose your transaction for inclusion, meaning your transaction may execute late or not at all. If you offer too much, you might waste some ETH. So, how can you tell how much to pay?
+The price you pay per unit of gas is divided into two components: the
+base fee and the
+priority fee (tip).
+The
+base fee is set by the protocol—you have to pay at least this amount for your transaction to be considered valid. The
+priority fee is a tip that you add to the base fee to make your transaction attractive to validators so that they choose it for inclusion in the next block.
+A transaction that only pays the
+base fee is technically valid but unlikely to be included because it offers no incentive to the validators to choose it over any other transaction. The 'correct'
+priority fee is determined by the network usage at the time you send your transaction—if there is a lot of demand then you might have to set your
+priority fee higher, but when there is less demand you can pay less.
+For example, let's say Jordan has to pay Taylor 1 ETH. An ETH transfer requires 21,000 units of gas, and the base fee is 10 gwei. Jordan includes a tip of 2 gwei.
+The total fee would now be equal to:
+units of gas used * (base fee + priority fee)
+where the
+base fee is a value set by the protocol and the
+priority fee is a value set by the user as a tip to the validator.
+e.g.,
+21,000 * (10 + 2) = 252,000 gwei (0.000252 ETH).
+When Jordan sends the money, 1.000252 ETH will be deducted from Jordan's account. Taylor will be credited 1.0000 ETH. The validator receives the tip of 0.000042 ETH. The
+base fee of 0.00021 ETH is burned.
+Base fee
+Every block has a base fee which acts as a reserve price. To be eligible for inclusion in a block the offered price per gas must at least equal the base fee. The base fee is calculated independently of the current block and is instead determined by the blocks before it, making transaction fees more predictable for users. When the block is created this base fee is "burned", removing it from circulation.
+The base fee is calculated by a formula that compares the size of the previous block (the amount of gas used for all the transactions) with the target size (half of the gas limit). The base fee will increase or decrease by a maximum of 12.5% per block if the block size is above or below the target, respectively. This exponential growth makes it economically non-viable for block size to remain high indefinitely.
+| Block Number | Included Gas | Fee Increase | Current Base Fee
+| 1 | 30M | 0% | 0.1 gwei
+| 2 | 60M | 0% | 0.1 gwei
+| 3 | 60M | 12.5% | 0.1125 gwei
+| 4 | 60M | 12.5% | 0.1266 gwei
+| 5 | 60M | 12.5% | 0.1424 gwei
+| 6 | 60M | 12.5% | 0.1602 gwei
+| 7 | 60M | 12.5% | 0.1802 gwei
+| 8 | 60M | 12.5% | 0.2027 gwei
+In the table above, an example is demonstrated using 60 million as the gas limit. Following this example, to create a transaction on block number 9, a wallet will let the user know with certainty that the maximum base fee to be added to the next block is
+current base fee * 112.5% or
+0.2027 gwei * 112.5% = 0.2281 gwei.
+Fig. 2 · How the base fee adjusts
+00.10.20.3Block123456789
+Base fee (gwei)The minimum price per unit of gas in a block, set by the protocol from the block before. It is burned.Gas usedThe gas a block's transactions used. Drag a bar to change it.Gas limitThe most gas a block can use: twice the target.TargetHalf the gas limit. A block above it raises the next base fee; a block below it lowers it.
+Ready: build the blocks
+Gas
+Base fee
+Choose scenario
+Demand spikeCooling offOn target
+Gas used in block 1
+150% of target
+Build blocks
+8 steps
+Choose a scenario or drag a block's bar to change its gas used, then build the blocks to watch the base fee adjust.
+Block1
+Base fee (gwei)0.1
+Change0%
+Gas used vs. target0%
+Burned (ETH)0
+A chart of 8 consecutive blocks and the next one. In the lower half, a bar for each block shows the gas it used, against the gas limit of 60,000,000 gas and a dashed target line at half of it, 30,000,000 gas. In the upper half, a line of steps shows each block's base fee in gwei, starting at 0.1 gwei (10 gwei in the cooling off scenario). A block's base fee is set by the block before it: if that block used more gas than the target, the base fee rises, and if it used less, the base fee falls, in proportion to the gap and by at most 12.5%. A full block raises it by 12.5%, an empty block lowers it by 12.5%, and a block exactly on target leaves it unchanged. The base fee is burned, so each block removes its gas used times its base fee from circulation, while the priority fee goes to the validator. In the demand spike scenario the first block is three-quarters full and every block after it is full and the base fee climbs 12.5% per block; in cooling off, empty and then lightly used blocks make it fall; on target keeps it flat. You can change a block's gas used by dragging its bar or with the controls, and the base fees after it are worked out again. Building the blocks adds them one at a time, each followed by the base fee it sets for the next block.
+Each block's base fee follows from the gas used in the block before it: above the target it rises, below it falls, by at most 12.5% per block. The base fee is burned.
+It's also important to note it is unlikely we will see extended spikes of full blocks because of the speed at which the base fee increases preceding a full block.
+| Block Number | Included Gas | Fee Increase | Current Base Fee
+| 30 | 60M | 12.5% | 2.7056 gwei
+| ... | ... | 12.5% | ...
+| 50 | 60M | 12.5% | 28.5313 gwei
+| ... | ... | 12.5% | ...
+| 100 | 60M | 12.5% | 10302.6083 gwei
+Priority fee (tips)
+The priority fee (tip) incentivizes validators to maximize the number of transactions in a block, constrained only by the block gas limit. Without tips, a rational validator could include fewer—or even zero—transactions without any direct execution layer or consensus layer penalty, as staking rewards are independent of how many transactions are in a block. Additionally, tips allow users to outbid others for priority within the same block, effectively signalling urgency.
+Max fee
+To execute a transaction on the network, users can specify a maximum limit they are willing to pay for their transaction to be executed. This optional parameter is known as the
+maxFeePerGas. For a transaction to be executed, the max fee must be at least the base fee, and the tip paid is capped so that the base fee plus the tip never exceeds the max fee. The transaction sender is refunded the difference between the max fee and the sum of the base fee and tip.
+Block size
+Each block has a target size of half the current gas limit, but the size of blocks will increase or decrease in accordance with network demand, up until the block limit is reached (2x the target block size). The protocol achieves an equilibrium average block size at the target through the process of tâtonnement. This means if the block size is greater than the target block size, the protocol will increase the base fee for the following block. Similarly, the protocol will decrease the base fee if the block size is less than the target block size.
+The amount by which the base fee is adjusted is proportional to how far the current block size is from the target. This is a linear calculation from -12.5% for an empty block, 0% at the target size, up to +12.5% for a block reaching the gas limit. The gas limit can fluctuate over time based on validator signalling, as well as via network upgrades. You can view the changes in gas limit over time here (opens in a new tab).
+More on blocks
+Calculating gas fees in practice
+You can explicitly state how much you are willing to pay to get your transaction executed. However, most wallet providers will automatically set a recommended transaction fee (base fee + recommended priority fee) to reduce the amount of complexity burdened onto their users.
+Why do gas fees exist?
+In short, gas fees help keep the Ethereum network secure. By requiring a fee for every computation executed on the network, we prevent bad actors from spamming the network. In order to avoid accidental or hostile infinite loops or other computational wastage in code, each transaction is required to set a limit to how many computational steps of code execution it can use. The fundamental unit of computation is "gas".
+Although a transaction includes a limit, any gas not used in a transaction is returned to the user (e.g.,
+max fee - (base fee + tip) is returned).
+Fig. 3 · Message call
+SenderThe sender: the externally owned account that sends the transaction, pays for gas and gets unused gas back.Gas supplyThe gas supply: the gas limit, reserved before the code runs and drained as gas is used.ContractThe contract: an account controlled by its EVM code, which uses gas for every operation it runs.Gas returnedHow much unused gas is returned to the sender.TransactionThe signed transaction. It sets the gas limit the call may spend.MessageThe message call, carried from the sender to the contract.Unused gasGas the call didn't use, flowing back to the sender.World stateThe state of every account: balances, nonces, code and storage.
+Ready: choose a scenario and send it
+Accounts
+Gas
+Structure
+Choose scenario
+Light callHeavy callOut of gas
+Send transaction
+4 steps
+Choose a scenario and send the transaction to follow its gas step by step.
+Gas limit100,000
+Gas used0
+Gas returned0
+A transaction enters the world state. Its sender reserves a gas supply equal to the transaction's gas limit. A message carries the call to the contract, whose EVM code runs and uses gas for each operation. When execution finishes, the unused gas, which is the gas limit minus the gas used, is returned to the sender. If execution runs out of gas, all of the gas supply is consumed, the contract's state changes are reverted, and nothing is returned.
+How gas moves in a message call, drawn as a fuel rig: the sender's pump fills a tank to the gas limit, the contract's engine uses what its code needs, and unused gas flows back through a meter.
+What is the gas limit?
+The gas limit refers to the maximum amount of gas you are willing to consume on a transaction. More complicated transactions involving smart contracts require more computational work, so they require a higher gas limit than a simple payment. A standard ETH transfer requires a gas limit of 21,000 units of gas.
+For example, if you put a gas limit of 50,000 for a simple ETH transfer, the EVM would consume 21,000, and you would get back the remaining 29,000. However, if you specify too little gas, for example, a gas limit of 20,000 for a simple ETH transfer, the transaction will fail during the validation phase. It will be rejected before being included in a block, and no gas will be consumed. On the other hand, if a transaction runs out of gas during execution (e.g., a smart contract uses up all the gas halfway), the EVM will revert any changes, but all the gas provided will still be consumed for the work performed.
+Why can gas fees get so high?
+High gas fees are due to the popularity of Ethereum. If there's too much demand, users must offer higher tip amounts to try and outbid other users' transactions. A higher tip can make it more likely that your transaction will get into the next block. Also, more complex smart contract apps might be doing lots of operations to support their functions, making them consume a lot of gas.
+Initiatives to reduce gas costs
+The Ethereum scalability upgrades should ultimately address some of the gas fee issues, which will, in turn, enable the platform to process thousands of transactions per second and scale globally.
+Layer 2 scaling is a primary initiative to greatly improve gas costs, user experience and scalability.
+More on layer 2 scaling
+Monitoring gas fees
+If you want to monitor gas prices, so you can send your ETH for less, you can use many different tools such as:
+Etherscan (opens in a new tab) Transaction gas price estimator
+Blockscout (opens in a new tab) Open source transaction gas price estimator
+ETH Gas Tracker (opens in a new tab) Monitor and track the Ethereum, and L2 gas prices to reduce transaction fees and save money
+Cryptoneur Gas Fees Calculator (opens in a new tab) Calculate gas fees in your local currency for different transaction types on Mainnet, Arbitrum, and Polygon.
+Further reading
+Ethereum Gas Explained (opens in a new tab)
+Reducing the gas consumption of your Smart Contracts (opens in a new tab)
+Gas Optimization Strategies for Developers (opens in a new tab)
+EIP-1559 docs (opens in a new tab).
+Tim Beiko's EIP-1559 Resources (opens in a new tab)
+EIP-1559: Separating Mechanisms From Memes (opens in a new tab)
+Page last update: November 16, 2026
+a (opens in a new tab)
+c (opens in a new tab)
+p (opens in a new tab)
++22
+See contributors
+Previous
+Opcodes
+Next
+Nodes and clients
+Was this article helpful?
+YesNo
+On this page
+Prerequisites
+What is gas?
+How are gas fees calculated?
+Base fee
+Priority fee (tips)
+Max fee
+Block size
+Calculating gas fees in practice
+Why do gas fees exist?
+What is the gas limit?
+Why can gas fees get so high?
+Initiatives to reduce gas costs
+Monitoring gas fees
+Further reading
+Website last updated: November 26, 2026
+Go to top
+ethereum.org
+Learn
+Learn hub
+What is Ethereum?
+What is ether (ETH)?
+Ethereum wallets
+What is web3?
+Smart contracts
+Gas fees
+Run a node
+Ethereum security and scam prevention
+Quiz Hub
+How people use Ethereum
+Ethereum glossary
+Use
+Guides
+Choose your wallet
+Get ETH
+Application explorer
+Stablecoins
+NFTs - Non-fungible tokens
+DeFi - Decentralized finance
+DAOs - Decentralized autonomous organizations
+Decentralized identity
+Stake ETH
+Layer 2
+Build
+Builder's home
+Tutorials
+Documentation
+Start building
+Learn Ethereum development
+Grants
+Foundational topics
+UX/UI design fundamentals
+Participate
+Community hub
+Online communities
+Ethereum events
+Contributing to ethereum.org
+Translation program
+Ethereum bug bounty program
+Ethereum Foundation
+Ethereum Foundation Blog (opens in a new tab)
+Ecosystem Support Program (opens in a new tab)
+Devcon (opens in a new tab)
+Research
+Ethereum Whitepaper
+Ethereum roadmap
+Improved security
+Technical history of Ethereum
+Open research
+Ethereum Improvement Proposals
+Ethereum governance
+Reports
+Trillion dollar security project
+Organizations
+Overview
+Ethereum for enterprises
+Tokenization
+Onchain finance
+Privacy & compliance
+Enterprise L2s
+Public sector & NGOs
+Small business
+Founders
+GitHub (opens in a new tab)Farcaster (opens in a new tab)X (opens in a new tab)Discord (opens in a new tab)
+About us
+Ethereum brand assets
+Code of conduct
+Jobs
+Privacy policy
+Terms of use
+Cookie policy
+Press Contact (opens email client)

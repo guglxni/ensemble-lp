@@ -1,0 +1,16 @@
+{
+  "url": "https://ethglobal.com/showcase/oniblock-4hnma",
+  "final_url": "https://ethglobal.com/showcase/oniblock-4hnma",
+  "http_status": "403",
+  "content_type": "text/html; charset=UTF-8",
+  "retrieved_at": "2026-12-01T20:29:16.548336+00:00",
+  "raw_capture": "captures/ethglobal-com-showcase-oniblock-4hnma.raw",
+  "raw_sha256": "4920d6ea3decf03e0b076e9a5d55c24f52531418a7fdc06938e263f0d1012408",
+  "raw_bytes": 5397,
+  "text_capture": "captures/ethglobal-com-showcase-oniblock-4hnma.txt",
+  "text_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "text_chars": 1,
+  "title": "Just a moment...",
+  "curl_stderr": "",
+  "parse_error": null
+}

@@ -1,0 +1,17 @@
+{
+  "name": "v4-periphery",
+  "path": "lib/v4-periphery",
+  "sha": "24ae83fecbaef75bc53e73645199c09d88e5d76f",
+  "size": 0,
+  "url": "https://api.github.com/repos/Uniswap/universal-router/contents/lib/v4-periphery?ref=c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+  "html_url": "https://github.com/Uniswap/v4-periphery/tree/24ae83fecbaef75bc53e73645199c09d88e5d76f",
+  "git_url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/24ae83fecbaef75bc53e73645199c09d88e5d76f",
+  "download_url": null,
+  "type": "submodule",
+  "submodule_git_url": "https://github.com/Uniswap/v4-periphery",
+  "_links": {
+    "self": "https://api.github.com/repos/Uniswap/universal-router/contents/lib/v4-periphery?ref=c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+    "git": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/24ae83fecbaef75bc53e73645199c09d88e5d76f",
+    "html": "https://github.com/Uniswap/v4-periphery/tree/24ae83fecbaef75bc53e73645199c09d88e5d76f"
+  }
+}

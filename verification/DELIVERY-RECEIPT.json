@@ -1,0 +1,21 @@
+{
+  "archive": "/Users/aaryanguglani/Projects/EnsembleLP-documentation-and-research.zip",
+  "archive_bytes": 21689690,
+  "archive_sha256": "b8ae35e2fc07835e09212917af2d4644c9f32364b384e06a63f1b203b990a98e",
+  "archive_members": 401,
+  "archive_crc_and_staged_byte_readback": "PASS after current review-log synchronization",
+  "reviewed_core_documents_unchanged": 16,
+  "scoped_ledger_count": 34,
+  "staged_tests": 54,
+  "staged_document_count": 98,
+  "staged_document_and_fixture_problems": 0,
+  "canonical_fixture_sha256": "3e7edd07a12bf59ac84d8a02a8707ec3681d1d3e1994856748b0403aeddb1a93",
+  "raw_gitleaks_excluded": true,
+  "external_publication": "none",
+  "event_submission": "none",
+  "product_implementation": "none",
+  "manifest_sha256": "7243c426520c088dc6c268d768f720dab9b631538a43f7004fc3cb58799da34a",
+  "canonical_workspace_preserved": true,
+  "embedded_self_digest": false,
+  "verification_refresh": "Only REVIEW-LOG completion metadata and its generated manifest entry changed; the independent 16-file specification and four helper hashes were checked again."
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "purpose": "Preserve captured reference bytes while resolving their original-site relative links; this does not establish live reachability, licensed reuse or product integration.",
+  "documents": {
+    "research/integrator/erc-4626-canonical.md": {
+      "origin": "https://github.com/ethereum/ERCs/blob/10eca3cea34986aeeac0af98ad061ab8928dc15d/ERCS/erc-4626.md",
+      "classification": "captured_reference"
+    }
+  },
+  "directories": {
+    "research/uniswap-stack/notes/docs": {
+      "origin": "https://developers.uniswap.org",
+      "classification": "captured_reference",
+      "allowed_https_hostnames": [
+        "app.safe.global",
+        "app.uniswap.org",
+        "areta.market",
+        "book.getfoundry.sh",
+        "cantina.xyz",
+        "code4rena.com",
+        "diligence.security",
+        "docs.openzeppelin.com",
+        "docs.soliditylang.org",
+        "eips.ethereum.org",
+        "frameworks.securityalliance.org",
+        "getfoundry.sh",
+        "github.com",
+        "viem.sh",
+        "wizard.openzeppelin.com",
+        "www.alchemy.com",
+        "www.certora.com",
+        "www.chainalysis.com",
+        "www.fireblocks.com",
+        "www.halborn.com",
+        "www.hypernative.io",
+        "www.nethermind.io",
+        "www.openzeppelin.com",
+        "www.uniswapfoundation.org"
+      ]
+    }
+  },
+  "boundaries": [
+    "Origins are explicit project coordinator declarations, not implicit browser or runtime instructions.",
+    "Only retained research captures receive this interpretation; current root project documents use filesystem-relative resolution.",
+    "The checker validates destination URL shape and same-origin scope; explicitly listed external HTTPS hostnames permit link interpretation only, not trust, license reuse, fetching or approval.",
+    "A pinned source document or repository page does not copy a copyright license to this workspace."
+  ]
+}

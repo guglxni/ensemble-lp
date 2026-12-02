@@ -1,0 +1,473 @@
+{
+  "address": "0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b",
+  "allExact": true,
+  "chainId": 11155111,
+  "exactComparedSourceFiles": 44,
+  "files": [
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "9f5929cdaecf5cb53d5b655d3f319bbe6b8ce4f7",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "9f5929cdaecf5cb53d5b655d3f319bbe6b8ce4f7",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/UniversalRouter.sol",
+      "retainedRawPath": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/universal-router/contracts/UniversalRouter.sol",
+      "retainedRawSha256": "c757958180c91f80f22948e74444f20efef2d34899a3c46c960c65ba0cacff06",
+      "verifiedContentSha256": "c757958180c91f80f22948e74444f20efef2d34899a3c46c960c65ba0cacff06",
+      "verifiedPath": "contracts/UniversalRouter.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "d0448a62406a52d7b352242a6b7e05f52ed1364f",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "d0448a62406a52d7b352242a6b7e05f52ed1364f",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/base/Dispatcher.sol",
+      "retainedRawPath": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/universal-router/contracts/base/Dispatcher.sol",
+      "retainedRawSha256": "eca33b761407792902e2b71a6ad339bc69c7fc71c30e995b13bae646638b2e9e",
+      "verifiedContentSha256": "eca33b761407792902e2b71a6ad339bc69c7fc71c30e995b13bae646638b2e9e",
+      "verifiedPath": "contracts/base/Dispatcher.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "e9f0c34521cd0e6e52024f222ae3ae5a56e48ce2",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "e9f0c34521cd0e6e52024f222ae3ae5a56e48ce2",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/base/Lock.sol",
+      "verifiedContentSha256": "267c7d545b714065cb13062841811ecc1a634b02e5e562de7aafcf8ba4994104",
+      "verifiedPath": "contracts/base/Lock.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "6c70134e3672b4ea8390e0ca881c6a2f51297b9b",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "6c70134e3672b4ea8390e0ca881c6a2f51297b9b",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/interfaces/IUniversalRouter.sol",
+      "verifiedContentSha256": "b846941980a23b3d35cde5228daf004124fb7bb6ccfa7ab9cc3a3473480a5163",
+      "verifiedPath": "contracts/interfaces/IUniversalRouter.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "416a4cebe66aa69b7315ec94d951defc0976760e",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "416a4cebe66aa69b7315ec94d951defc0976760e",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/libraries/Commands.sol",
+      "retainedRawPath": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/universal-router/contracts/libraries/Commands.sol",
+      "retainedRawSha256": "a22c18b8a464a183ad2758cec7b66e164ea071bdee43fdf41e15daea5ee0b39f",
+      "verifiedContentSha256": "a22c18b8a464a183ad2758cec7b66e164ea071bdee43fdf41e15daea5ee0b39f",
+      "verifiedPath": "contracts/libraries/Commands.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "636da1d1b2b7d3abada26c6a02217236db2d9833",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "636da1d1b2b7d3abada26c6a02217236db2d9833",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/libraries/Constants.sol",
+      "verifiedContentSha256": "31c6b7e5d6236436c5d973c279c825e58c78d80faa80893c66306403bf139043",
+      "verifiedPath": "contracts/libraries/Constants.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "aa506545ac3b76c08abfec151869679e29c56fea",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "aa506545ac3b76c08abfec151869679e29c56fea",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/libraries/Locker.sol",
+      "verifiedContentSha256": "2a62a9d75122e7d87c1537e86a0b70b8efa33fe8454c79e4cbd3ff23057320bc",
+      "verifiedPath": "contracts/libraries/Locker.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "ea99e4df40538066598e2d019ac9c2bd71d21c36",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "ea99e4df40538066598e2d019ac9c2bd71d21c36",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/libraries/MaxInputAmount.sol",
+      "verifiedContentSha256": "ed486d499c6b3eb52fb7aa5dd30b3e1d4ea07e494526782504ff94d897211f3f",
+      "verifiedPath": "contracts/libraries/MaxInputAmount.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "0874058f8bb1270e116b7e31fd3af61e644d3103",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "0874058f8bb1270e116b7e31fd3af61e644d3103",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/MigratorImmutables.sol",
+      "verifiedContentSha256": "0447d9e853d779ec5fae232dbbbb2f1f1359ba4487d695d1590a975a1333b94b",
+      "verifiedPath": "contracts/modules/MigratorImmutables.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "022e7cab4dc5b90042556ab7477e12af3c213132",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "022e7cab4dc5b90042556ab7477e12af3c213132",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/Payments.sol",
+      "verifiedContentSha256": "4c2728cf94f049d4cbd6adf450e514bbfa0bfe56c0b77a2a6449bbba597c88dd",
+      "verifiedPath": "contracts/modules/Payments.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "c40f7166f8e8046f67747af968363b3a35ed6580",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "c40f7166f8e8046f67747af968363b3a35ed6580",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/PaymentsImmutables.sol",
+      "verifiedContentSha256": "734e91d69f903ecefa7801970ccecbef835410468f8264bcf44a838cf4db88f5",
+      "verifiedPath": "contracts/modules/PaymentsImmutables.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "45fef308cc70541fdbe28cadfc7fff2c1dd791c9",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "45fef308cc70541fdbe28cadfc7fff2c1dd791c9",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/Permit2Payments.sol",
+      "verifiedContentSha256": "667242c9b13ee58b3baee418ccb35b5353b36594fce8172b2173d9cea8cee622",
+      "verifiedPath": "contracts/modules/Permit2Payments.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "725ab8149c4813bfa0ded7d74278aba66550dfff",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "725ab8149c4813bfa0ded7d74278aba66550dfff",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/V3ToV4Migrator.sol",
+      "verifiedContentSha256": "e5f2ee09d7933dbfa021bac5900b18f5b38e7e95dd9ded7db3844a3fbdf5dd18",
+      "verifiedPath": "contracts/modules/V3ToV4Migrator.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "076831687741adb636c6b68f786e682c6d703170",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "076831687741adb636c6b68f786e682c6d703170",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/uniswap/UniswapImmutables.sol",
+      "verifiedContentSha256": "09bc18b8c8a7f2a12029d6766ac1eabeb0e0c19ed833ee42ebbc09f0d6180faf",
+      "verifiedPath": "contracts/modules/uniswap/UniswapImmutables.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "3b89e482d6aa1bdffa57a57b423121c67bfee009",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "3b89e482d6aa1bdffa57a57b423121c67bfee009",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/uniswap/v2/UniswapV2Library.sol",
+      "verifiedContentSha256": "927e972e4ac3d10be2d494fa23bdb31ce5666352917fcfc52d03d43c6e39c994",
+      "verifiedPath": "contracts/modules/uniswap/v2/UniswapV2Library.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "c573d0ff18b4c09a547cffd8a1d6c7aeb4b8bda8",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "c573d0ff18b4c09a547cffd8a1d6c7aeb4b8bda8",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/uniswap/v2/V2SwapRouter.sol",
+      "verifiedContentSha256": "6e9f497c78b51eef8d0b01b463f8fed57dd7b283bb5f7b77194f09cc04a18e6e",
+      "verifiedPath": "contracts/modules/uniswap/v2/V2SwapRouter.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "dd938a2806fb0e832e3edeff7d00eb58cb728b28",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "dd938a2806fb0e832e3edeff7d00eb58cb728b28",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/uniswap/v3/BytesLib.sol",
+      "verifiedContentSha256": "d055c8d7b976de18095a524c18125cf878783a365b1b5fbfbfdd5174ec22457a",
+      "verifiedPath": "contracts/modules/uniswap/v3/BytesLib.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "f0ec0450482ece3ea9bac3fc7655a38e5acf8b00",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "f0ec0450482ece3ea9bac3fc7655a38e5acf8b00",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/uniswap/v3/V3Path.sol",
+      "verifiedContentSha256": "ec90c5596f68dfe6099d74c354250a1f601b4e2d8e966b89202308147b6c9866",
+      "verifiedPath": "contracts/modules/uniswap/v3/V3Path.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "e64f4f700ed5df822c220906f4a40c7e908abccd",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "e64f4f700ed5df822c220906f4a40c7e908abccd",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/uniswap/v3/V3SwapRouter.sol",
+      "verifiedContentSha256": "f8862921c60353701d4bb672dc648758d59f8ba8ad2be2dff8ed9ecd218276e3",
+      "verifiedPath": "contracts/modules/uniswap/v3/V3SwapRouter.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "9cbe285d26c8c96e187fd8ac20aeedf86f27e707",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "9cbe285d26c8c96e187fd8ac20aeedf86f27e707",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/modules/uniswap/v4/V4SwapRouter.sol",
+      "retainedRawPath": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/universal-router/contracts/modules/uniswap/v4/V4SwapRouter.sol",
+      "retainedRawSha256": "c78cbf4a2ce071939d78c6d4746b0ab8a72bed913b24cf22e914d6a07ece5eb2",
+      "verifiedContentSha256": "c78cbf4a2ce071939d78c6d4746b0ab8a72bed913b24cf22e914d6a07ece5eb2",
+      "verifiedPath": "contracts/modules/uniswap/v4/V4SwapRouter.sol"
+    },
+    {
+      "commit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "computedGitBlobSha1": "c6c750ba6211277418640427343250e86ba9c73b",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "c6c750ba6211277418640427343250e86ba9c73b",
+      "repository": "Uniswap/universal-router",
+      "repositoryPath": "contracts/types/RouterParameters.sol",
+      "verifiedContentSha256": "00d35ba7de41223a7c02837be22452d560737f7f97584fb8dee0161d0c38c7b6",
+      "verifiedPath": "contracts/types/RouterParameters.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "e149da21582687d6ec15e2a9379438a23f047a18",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "e149da21582687d6ec15e2a9379438a23f047a18",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/V4Router.sol",
+      "retainedRawPath": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/V4Router.sol",
+      "retainedRawSha256": "ee507b8bdc10b4a5bd0f6aa4b572d0fae01a911644390d07babc4cbfcc9e6ba6",
+      "verifiedContentSha256": "ee507b8bdc10b4a5bd0f6aa4b572d0fae01a911644390d07babc4cbfcc9e6ba6",
+      "verifiedPath": "lib/v4-periphery/src/V4Router.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "8cb30f131be033f1545bc094b8171d97baacc98d",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "8cb30f131be033f1545bc094b8171d97baacc98d",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/base/BaseActionsRouter.sol",
+      "retainedRawPath": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/base/BaseActionsRouter.sol",
+      "retainedRawSha256": "9cf7113bc8f4c0ec69a9a61881eee19caf3237dccbc89c00f9f4581cc7fbb3fa",
+      "verifiedContentSha256": "9cf7113bc8f4c0ec69a9a61881eee19caf3237dccbc89c00f9f4581cc7fbb3fa",
+      "verifiedPath": "lib/v4-periphery/src/base/BaseActionsRouter.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "bd0d39bf0c07487775627dbfea92296027e89bfc",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "bd0d39bf0c07487775627dbfea92296027e89bfc",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/base/DeltaResolver.sol",
+      "retainedRawPath": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/base/DeltaResolver.sol",
+      "retainedRawSha256": "cb2df93554fb4541355c6e42e346a39cd59138d919456dd5f1d500e2a5d70864",
+      "verifiedContentSha256": "cb2df93554fb4541355c6e42e346a39cd59138d919456dd5f1d500e2a5d70864",
+      "verifiedPath": "lib/v4-periphery/src/base/DeltaResolver.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "708a3d2811f909a7ec3e3f42cbe5c8d4b1042280",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "708a3d2811f909a7ec3e3f42cbe5c8d4b1042280",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/base/ImmutableState.sol",
+      "verifiedContentSha256": "f0b9908ba9173bc4ca92742491cfd7930435c0e635fc23b15c92e15452d9d6a3",
+      "verifiedPath": "lib/v4-periphery/src/base/ImmutableState.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "45e1c6bf94a7e193f28c4776a417b7f9a2bb7c75",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "45e1c6bf94a7e193f28c4776a417b7f9a2bb7c75",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/base/SafeCallback.sol",
+      "verifiedContentSha256": "52d2d52e67e3e5cd0001f50a1699900efc6a6e49a8ae63c58f1c384240d710fd",
+      "verifiedPath": "lib/v4-periphery/src/base/SafeCallback.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "70c4faa5e94d2a9931cfb68d9e5a4f4a6d21a6ad",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "70c4faa5e94d2a9931cfb68d9e5a4f4a6d21a6ad",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/IEIP712_v4.sol",
+      "verifiedContentSha256": "c4100764af4d61acd3a68f1c2f90cd5d8c2836868441545171db8ef3c73c8558",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/IEIP712_v4.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "e15e00bd8809e04619283668a3d5b15b0dee7c3b",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "e15e00bd8809e04619283668a3d5b15b0dee7c3b",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/IERC721Permit_v4.sol",
+      "verifiedContentSha256": "a2e5a70644b9aa59f3545f2fcdca25b0a03c8221de251451017317c9c9ae879d",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/IERC721Permit_v4.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "83f7cf0346c5793e34211b0d7b8b0bf5cbb0e16f",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "83f7cf0346c5793e34211b0d7b8b0bf5cbb0e16f",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/IImmutableState.sol",
+      "verifiedContentSha256": "d5156c37f3ef906085dc385ab16c9fb0ccfceebfef6aab8ccf5a895347fc6375",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/IImmutableState.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "07c321b328543b036f73ec8fae2144d61f0ecddf",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "07c321b328543b036f73ec8fae2144d61f0ecddf",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/IMulticall_v4.sol",
+      "verifiedContentSha256": "b0a1661dcc8bb6bb32514a7739ce59eb23284d8e50748de2978cc7f664ae6d0f",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/IMulticall_v4.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "a415e27b66e2914be757536533f99c24f1938925",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "a415e27b66e2914be757536533f99c24f1938925",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/INotifier.sol",
+      "verifiedContentSha256": "7edfbdfef99cc5488f9df0a10d7b78add9ddabd7f6848a5369c55d6de034c72e",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/INotifier.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "98403ac88f50171cd34a1363ff19e7677935e5a9",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "98403ac88f50171cd34a1363ff19e7677935e5a9",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/IPermit2Forwarder.sol",
+      "verifiedContentSha256": "3b28167d65673e7de2bbed1e6f3508350cf889f8439e8680da23ad7586f4cc57",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/IPermit2Forwarder.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "7a68678ac5f74f6564f71896a0290dd2fd61d7af",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "7a68678ac5f74f6564f71896a0290dd2fd61d7af",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/IPoolInitializer_v4.sol",
+      "verifiedContentSha256": "d6cc5e8ce39f992b412a8dacd849a288cea1c2000842b745a2254631f597bf67",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/IPoolInitializer_v4.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "03cb25a46da3d83dc13b15d2ce17845e174ba6eb",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "03cb25a46da3d83dc13b15d2ce17845e174ba6eb",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/IPositionManager.sol",
+      "verifiedContentSha256": "b7aa2a13c92f5f2e5612948359120d1b92263e575ce8d134b4576227f8629569",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/IPositionManager.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "238c88f3de836afdd55ed733d286afbc413d66f0",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "238c88f3de836afdd55ed733d286afbc413d66f0",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/ISubscriber.sol",
+      "verifiedContentSha256": "7240122d6ec76fc1e341f96b3ef7eb0ec5faa2409d6d5841258f69216c364497",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/ISubscriber.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "4e1866a6a7ed4a495ad5b4628c1c7b61f4b776bc",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "4e1866a6a7ed4a495ad5b4628c1c7b61f4b776bc",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/IUnorderedNonce.sol",
+      "verifiedContentSha256": "bd7c6439cbbec4842b4469966838d1ae378a8b51a1e7b8542492cba08326ca68",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/IUnorderedNonce.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "f42715aa03c8c8db4d900bca425ff67e0e029204",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "f42715aa03c8c8db4d900bca425ff67e0e029204",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/IV4Router.sol",
+      "retainedRawPath": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/interfaces/IV4Router.sol",
+      "retainedRawSha256": "6aaa6be3dff7946d1742045e40fdd1e81dd512e3f0be275b34c56f13cb8fa7d9",
+      "verifiedContentSha256": "6aaa6be3dff7946d1742045e40fdd1e81dd512e3f0be275b34c56f13cb8fa7d9",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/IV4Router.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "b8e68b36344d7aad7d6ffe0090684fec46a55d6b",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "b8e68b36344d7aad7d6ffe0090684fec46a55d6b",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/interfaces/external/IWETH9.sol",
+      "verifiedContentSha256": "27dda120111efd5751a1e4920e5decc97f32c3ed6690d6bd38d23c1fb63abf62",
+      "verifiedPath": "lib/v4-periphery/src/interfaces/external/IWETH9.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "4c84e11a1c6985551de7c332d1d3fa689c2b28c0",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "4c84e11a1c6985551de7c332d1d3fa689c2b28c0",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/libraries/ActionConstants.sol",
+      "retainedRawPath": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/libraries/ActionConstants.sol",
+      "retainedRawSha256": "8e88393dd8b50b25b818e2f6c246aae5cfe63106b56b6e0609869e599c81ec79",
+      "verifiedContentSha256": "8e88393dd8b50b25b818e2f6c246aae5cfe63106b56b6e0609869e599c81ec79",
+      "verifiedPath": "lib/v4-periphery/src/libraries/ActionConstants.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "f870384767c907ffaa6b0136e2439f860fbb2d9e",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "f870384767c907ffaa6b0136e2439f860fbb2d9e",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/libraries/Actions.sol",
+      "retainedRawPath": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/libraries/Actions.sol",
+      "retainedRawSha256": "3d37831a09e5ab471f343f99276f803c23bd767ab91b967e935a2125f0bf518f",
+      "verifiedContentSha256": "3d37831a09e5ab471f343f99276f803c23bd767ab91b967e935a2125f0bf518f",
+      "verifiedPath": "lib/v4-periphery/src/libraries/Actions.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "d85486a82bb2295af0b67409bbe6bad21f89bd3c",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "d85486a82bb2295af0b67409bbe6bad21f89bd3c",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/libraries/BipsLibrary.sol",
+      "verifiedContentSha256": "7410a60efd885a9e9b7bbcc994c8323cd0624200d8594296754504b4ea62504f",
+      "verifiedPath": "lib/v4-periphery/src/libraries/BipsLibrary.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "496852bdc3c21304d0cb891459fe0b3f3ce1dacb",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "496852bdc3c21304d0cb891459fe0b3f3ce1dacb",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/libraries/CalldataDecoder.sol",
+      "retainedRawPath": "verification/testnet-readiness/ethereum-sepolia/router-abi/github/v4-periphery/src/libraries/CalldataDecoder.sol",
+      "retainedRawSha256": "d995bf0c5f50c2b6c5d46010f770587464532d6e34e64bf2aec864d79e710d6d",
+      "verifiedContentSha256": "d995bf0c5f50c2b6c5d46010f770587464532d6e34e64bf2aec864d79e710d6d",
+      "verifiedPath": "lib/v4-periphery/src/libraries/CalldataDecoder.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "daa2fdd07302660108802e25c5e7d2360c6ab835",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "daa2fdd07302660108802e25c5e7d2360c6ab835",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/libraries/PathKey.sol",
+      "verifiedContentSha256": "73c5a8e73e39e667aeab4be63c6f6f8b47e32d43737b4ff2bcff913fbb9fc961",
+      "verifiedPath": "lib/v4-periphery/src/libraries/PathKey.sol"
+    },
+    {
+      "commit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "computedGitBlobSha1": "2baba26a171b6d7195b89e46a2e1fb4ede79ea62",
+      "exactMatch": true,
+      "officialTreeGitBlobSha1": "2baba26a171b6d7195b89e46a2e1fb4ede79ea62",
+      "repository": "Uniswap/v4-periphery",
+      "repositoryPath": "src/libraries/PositionInfoLibrary.sol",
+      "verifiedContentSha256": "22be2b9c3af557a25ed9fea532bae880bea7725150e0f193f091b33400a8f92e",
+      "verifiedPath": "lib/v4-periphery/src/libraries/PositionInfoLibrary.sol"
+    }
+  ],
+  "universalRouterCommit": "6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+  "v4CoreSubmoduleCommit": "b619b6718e31aa5b4fa0286520c455ceb950276d",
+  "v4PeripheryCommit": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc"
+}

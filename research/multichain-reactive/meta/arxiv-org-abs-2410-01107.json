@@ -1,0 +1,16 @@
+{
+  "url": "https://arxiv.org/abs/2410.01107",
+  "final_url": "https://arxiv.org/abs/2410.01107",
+  "http_status": "200",
+  "content_type": "text/html; charset=utf-8",
+  "retrieved_at": "2026-12-01T20:34:34.083295+00:00",
+  "raw_capture": "captures/arxiv-org-abs-2410-01107.raw",
+  "raw_sha256": "06259c38f0ecefbbbbe064ab064556e3fe6783d7406fe080ebd7fd158cde9577",
+  "raw_bytes": 40854,
+  "text_capture": "captures/arxiv-org-abs-2410-01107.txt",
+  "text_sha256": "e4cd4d1925fc3bfa5ae7aef2803a44b9ee7ea44371579bda11f65562be3c6299",
+  "text_chars": 1343,
+  "title": "[2410.01107] Count of Monte Crypto: Accounting-based Defenses for Cross-Chain Bridges",
+  "curl_stderr": "",
+  "parse_error": null
+}

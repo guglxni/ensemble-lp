@@ -1,0 +1,1647 @@
+[
+  {
+    "sha": "c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+    "node_id": "C_kwDOHulSC9oAKGM2Y2JkYzMyMGQyZWMyYTRmNzM0NGYwZTI0MjhiM2MzZWMxMjM1MGE",
+    "commit": {
+      "author": {
+        "name": "Alice Henshaw",
+        "email": "henshawalice@gmail.com",
+        "date": "2024-12-04T16:20:49Z"
+      },
+      "committer": {
+        "name": "Alice Henshaw",
+        "email": "henshawalice@gmail.com",
+        "date": "2024-12-04T16:20:49Z"
+      },
+      "message": "merge main",
+      "tree": {
+        "sha": "6e0d98dde110ac9e43619db37893c0ee7d2cdd1b",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/6e0d98dde110ac9e43619db37893c0ee7d2cdd1b"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRUKEHx1U7z4QJCAUsrb5w7lM1jQQUCZ1CBYQAKCRArb5w7lM1j\nQe3DAQCweMhlZoh94L5eUIFWi3fOKN0dzIb1DjzffAuCPjBVogEAiLHguxtN4FJ2\n9OWDO+EkdTKxawred6QVLlTJQvW0uQ0=\n=fFFB\n-----END PGP SIGNATURE-----",
+        "payload": "tree 6e0d98dde110ac9e43619db37893c0ee7d2cdd1b\nparent f6ac0a2c6d1545b58321677dc5018b3b924a6c30\nparent ae8941899d91a39a611b285e7970707f9ec9dcad\nauthor Alice Henshaw <henshawalice@gmail.com> 1733329249 +0000\ncommitter Alice Henshaw <henshawalice@gmail.com> 1733329249 +0000\n\nmerge main\n",
+        "verified_at": "2024-12-04T16:22:03Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/c6cbdc320d2ec2a4f7344f0e2428b3c3ec12350a/comments",
+    "author": {
+      "login": "hensha256",
+      "id": 34962750,
+      "node_id": "MDQ6VXNlcjM0OTYyNzUw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34962750?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hensha256",
+      "html_url": "https://github.com/hensha256",
+      "followers_url": "https://api.github.com/users/hensha256/followers",
+      "following_url": "https://api.github.com/users/hensha256/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hensha256/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hensha256/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hensha256/subscriptions",
+      "organizations_url": "https://api.github.com/users/hensha256/orgs",
+      "repos_url": "https://api.github.com/users/hensha256/repos",
+      "events_url": "https://api.github.com/users/hensha256/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hensha256/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "hensha256",
+      "id": 34962750,
+      "node_id": "MDQ6VXNlcjM0OTYyNzUw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34962750?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hensha256",
+      "html_url": "https://github.com/hensha256",
+      "followers_url": "https://api.github.com/users/hensha256/followers",
+      "following_url": "https://api.github.com/users/hensha256/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hensha256/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hensha256/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hensha256/subscriptions",
+      "organizations_url": "https://api.github.com/users/hensha256/orgs",
+      "repos_url": "https://api.github.com/users/hensha256/repos",
+      "events_url": "https://api.github.com/users/hensha256/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hensha256/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "f6ac0a2c6d1545b58321677dc5018b3b924a6c30",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/f6ac0a2c6d1545b58321677dc5018b3b924a6c30",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/f6ac0a2c6d1545b58321677dc5018b3b924a6c30"
+      },
+      {
+        "sha": "ae8941899d91a39a611b285e7970707f9ec9dcad",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/ae8941899d91a39a611b285e7970707f9ec9dcad",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/ae8941899d91a39a611b285e7970707f9ec9dcad"
+      }
+    ]
+  },
+  {
+    "sha": "f6ac0a2c6d1545b58321677dc5018b3b924a6c30",
+    "node_id": "C_kwDOHulSC9oAKGY2YWMwYTJjNmQxNTQ1YjU4MzIxNjc3ZGM1MDE4YjNiOTI0YTZjMzA",
+    "commit": {
+      "author": {
+        "name": "Alice",
+        "email": "34962750+hensha256@users.noreply.github.com",
+        "date": "2024-12-04T16:17:33Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-12-04T16:17:33Z"
+      },
+      "message": "Merge updates into dev (#428)\n\n* Update .gitmodules (#337)\r\n\r\nThere is no need to use an account for GitHub.\r\n\r\n* chore(infra): set up deploy (#397)\r\n\r\n* chore: yarn publish (#402)\r\n\r\n* chore: yarn publish\r\n\r\n* Update deploy.yml\r\n\r\n* Update deploy.yml\r\n\r\n* Update deploy.yml\r\n\r\n* Update deploy.yml\r\n\r\n* chore: add provenance (#404)\r\n\r\n* compile contracts in workflow (#405)\r\n\r\n* feat: deploy worldchain (#411)\r\n\r\n* fix: update UR address on worldchain (#412)\r\n\r\nprevious accidentally set it to the unsupported protocol\r\n\r\n* Create CODEOWNERS (#419)\r\n\r\n---------\r\n\r\nCo-authored-by: Jonney <603073+Jonney@users.noreply.github.com>\r\nCo-authored-by: mr-uniswap <144828035+mr-uniswap@users.noreply.github.com>\r\nCo-authored-by: Emily Williams <emag3m@gmail.com>\r\nCo-authored-by: marktoda <toda.mark@gmail.com>\r\nCo-authored-by: dianakocsis <diana.kocsis@uniswap.org>",
+      "tree": {
+        "sha": "6e0d98dde110ac9e43619db37893c0ee7d2cdd1b",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/6e0d98dde110ac9e43619db37893c0ee7d2cdd1b"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/f6ac0a2c6d1545b58321677dc5018b3b924a6c30",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnUICdCRC1aQ7uu5UhlAAAAFsQAJ0kDmS+db3thu0yGhLJV+sI\n3KZTyQIZu6tbhB8KbFmHw/mMvmVI7lVETa/4Ir/M+KGxIoD0DwWshxe1eQuHY/JM\nN4WLQzD4YEm0JBnflRx1/sZ0IiUcl9CJ1tXkwsGkOARv4Wu4ADJmWYCgVlCOk7Wl\nCMF7GzrllX8L4jaNHgg0tp5IGw088POkC/zXZ/AWT1RaTR5ZBK8Xa3b/2HzuTqlO\nca5HGo28dcNBMUjO8IM2bQWtdgnR0xkGHBrZuvTO7yVMxS1hHphXFvSOHvwR7Sig\nALlmCd544OV/qz2u2meS4S8tV4R2h/AeCh/dWsr34rARLFj03dpqIdUF2mdUxIzb\n/rMp3OIqtC8m36OIubalg1LGw3lFwuhsJVVZoZe3fDFTtrTn16FM5Xfjec3AwbkZ\n/N4tTQZ9gGK/Ytf1xl2Ch3b4qjcDx0py79+I1XWbbWD+FWCOxKQcRP638SwxYsjv\np56+noJ8EAY1yn8tg65Y3r0LdYoLuVveJPE+XoDUbZOYUw/l+r4HcvAnTTZ445vT\nckumZrF0OlM1KfW57dKspsTpNVumZikHODE08PBrP4LtlFgd3qfNZ3qQkGxBF4Hd\nd8LeYbStUB+CiSL4/1HIMcNT1Rp5kAcCFv9uDjYmZStv//eqmf78l2vJao3zMwFf\n9hlmnJ/uTj74kazhOPQ5\n=eJx1\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 6e0d98dde110ac9e43619db37893c0ee7d2cdd1b\nparent 8465e7d826b14fc408ba7ffe26e2c5f1bbfbf1c5\nauthor Alice <34962750+hensha256@users.noreply.github.com> 1733329053 +0000\ncommitter GitHub <noreply@github.com> 1733329053 +0000\n\nMerge updates into dev (#428)\n\n* Update .gitmodules (#337)\r\n\r\nThere is no need to use an account for GitHub.\r\n\r\n* chore(infra): set up deploy (#397)\r\n\r\n* chore: yarn publish (#402)\r\n\r\n* chore: yarn publish\r\n\r\n* Update deploy.yml\r\n\r\n* Update deploy.yml\r\n\r\n* Update deploy.yml\r\n\r\n* Update deploy.yml\r\n\r\n* chore: add provenance (#404)\r\n\r\n* compile contracts in workflow (#405)\r\n\r\n* feat: deploy worldchain (#411)\r\n\r\n* fix: update UR address on worldchain (#412)\r\n\r\nprevious accidentally set it to the unsupported protocol\r\n\r\n* Create CODEOWNERS (#419)\r\n\r\n---------\r\n\r\nCo-authored-by: Jonney <603073+Jonney@users.noreply.github.com>\r\nCo-authored-by: mr-uniswap <144828035+mr-uniswap@users.noreply.github.com>\r\nCo-authored-by: Emily Williams <emag3m@gmail.com>\r\nCo-authored-by: marktoda <toda.mark@gmail.com>\r\nCo-authored-by: dianakocsis <diana.kocsis@uniswap.org>",
+        "verified_at": "2024-12-04T16:18:22Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/f6ac0a2c6d1545b58321677dc5018b3b924a6c30",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/f6ac0a2c6d1545b58321677dc5018b3b924a6c30",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/f6ac0a2c6d1545b58321677dc5018b3b924a6c30/comments",
+    "author": {
+      "login": "hensha256",
+      "id": 34962750,
+      "node_id": "MDQ6VXNlcjM0OTYyNzUw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34962750?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hensha256",
+      "html_url": "https://github.com/hensha256",
+      "followers_url": "https://api.github.com/users/hensha256/followers",
+      "following_url": "https://api.github.com/users/hensha256/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hensha256/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hensha256/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hensha256/subscriptions",
+      "organizations_url": "https://api.github.com/users/hensha256/orgs",
+      "repos_url": "https://api.github.com/users/hensha256/repos",
+      "events_url": "https://api.github.com/users/hensha256/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hensha256/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "8465e7d826b14fc408ba7ffe26e2c5f1bbfbf1c5",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/8465e7d826b14fc408ba7ffe26e2c5f1bbfbf1c5",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/8465e7d826b14fc408ba7ffe26e2c5f1bbfbf1c5"
+      }
+    ]
+  },
+  {
+    "sha": "8465e7d826b14fc408ba7ffe26e2c5f1bbfbf1c5",
+    "node_id": "C_kwDOHulSC9oAKDg0NjVlN2Q4MjZiMTRmYzQwOGJhN2ZmZTI2ZTJjNWYxYmJmYmYxYzU",
+    "commit": {
+      "author": {
+        "name": "diana",
+        "email": "diana.kocsis@uniswap.org",
+        "date": "2024-12-03T21:44:10Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-12-03T21:44:10Z"
+      },
+      "message": "move file (#425)",
+      "tree": {
+        "sha": "31554950013f3bde29a442974fdfed37a0e87c84",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/31554950013f3bde29a442974fdfed37a0e87c84"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/8465e7d826b14fc408ba7ffe26e2c5f1bbfbf1c5",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnT3uqCRC1aQ7uu5UhlAAAj0IQAApx36yAr41jtY/yi7vyOpPu\n9zk8pOup7hHsPqaaVNrjWQeP5oObiXMNXs717ggKQKSZkEjzz8IRc+k7XBzjAGe2\nLLxEYkhIb+JRzYnkWM+kk4+GGGzTAbjm21sPb7rQOTrdq9Hun5Q7qmQ6kWCVbehz\nj25dQKasnQaE14iSCEFTGbSzA9hrt4jxNG1peLNRfrizsEIYFYHj0/JTy7l5Xcgv\nxvIJ5MHJqsoh72rWiN8knJGtMHRLnyNA4YnLjVpmA4lWPkfJCodmWAaHKHPsI2rx\nOy4pV/i2o+GUdW+F+LotWFHY2nVenAvgPOcWhWe6QDRzt4s0H6zYW2RVybbT8n3x\nL0W0LvxH6Wbbnbe54/kVKM+oSDXlMJoJTdSUFrDwuZHS+uTve2iUJF+VMgsF7n43\ngBgxL2SkmKhZ4sYD6EeUNUKq7og5BanExknM35SSYsdCvV3AQ5jBjbCM93Fr8rq3\n89+RnWFZyB2TzfDdhE8/KtwNC2iKPuHp58vp4PfsRwmm91BiLa9LITnrmCsZa66F\nxwOdPIxewqkmRF6iBUUp2AaX98LQ5E9w/+rfKfyS0gRhuaZ30YXxIRzvrKOizNh/\nPyfKTWq9fDazMo+aIDBNAVEg2d1OFxwAtVOUqc2SALCLhHOShotLFkWq0HJXKXC/\n58rvdrH5aV+Eb9kUt7T6\n=F8D1\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 31554950013f3bde29a442974fdfed37a0e87c84\nparent a02936284059b2bcdb71abcbbed938f24d6f8645\nauthor diana <diana.kocsis@uniswap.org> 1733262250 -0500\ncommitter GitHub <noreply@github.com> 1733262250 -0500\n\nmove file (#425)\n\n",
+        "verified_at": "2024-12-03T21:49:12Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/8465e7d826b14fc408ba7ffe26e2c5f1bbfbf1c5",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/8465e7d826b14fc408ba7ffe26e2c5f1bbfbf1c5",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/8465e7d826b14fc408ba7ffe26e2c5f1bbfbf1c5/comments",
+    "author": {
+      "login": "dianakocsis",
+      "id": 59492811,
+      "node_id": "MDQ6VXNlcjU5NDkyODEx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59492811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dianakocsis",
+      "html_url": "https://github.com/dianakocsis",
+      "followers_url": "https://api.github.com/users/dianakocsis/followers",
+      "following_url": "https://api.github.com/users/dianakocsis/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dianakocsis/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dianakocsis/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dianakocsis/subscriptions",
+      "organizations_url": "https://api.github.com/users/dianakocsis/orgs",
+      "repos_url": "https://api.github.com/users/dianakocsis/repos",
+      "events_url": "https://api.github.com/users/dianakocsis/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dianakocsis/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "a02936284059b2bcdb71abcbbed938f24d6f8645",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/a02936284059b2bcdb71abcbbed938f24d6f8645",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/a02936284059b2bcdb71abcbbed938f24d6f8645"
+      }
+    ]
+  },
+  {
+    "sha": "a02936284059b2bcdb71abcbbed938f24d6f8645",
+    "node_id": "C_kwDOHulSC9oAKGEwMjkzNjI4NDA1OWIyYmNkYjcxYWJjYmJlZDkzOGYyNGQ2Zjg2NDU",
+    "commit": {
+      "author": {
+        "name": "diana",
+        "email": "diana.kocsis@uniswap.org",
+        "date": "2024-12-03T20:58:45Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-12-03T20:58:45Z"
+      },
+      "message": "update periphery (#424)\n\n* update periphery not working\r\n\r\n* fix ur according to periphery update\r\n\r\n* prettier\r\n\r\n* fix issue during hardhat tests fixed in version 2.22.14\r\n\r\n* change optimizer size\r\n\r\n* change optimizer runs for manager only\r\n\r\n* update again\r\n\r\n* prettier\r\n\r\n* update periphery again\r\n\r\n* switch runs to 30000\r\n\r\n---------\r\n\r\nCo-authored-by: gretzke <daniel@gretzke.de>",
+      "tree": {
+        "sha": "c542f2f721f3dd8652c7244d4abdd7f5b202f9bd",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/c542f2f721f3dd8652c7244d4abdd7f5b202f9bd"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/a02936284059b2bcdb71abcbbed938f24d6f8645",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnT3EFCRC1aQ7uu5UhlAAAz7AQAChhlyUTC4BZo+QszHmAZOKB\nbtbFoQ9Yubt4IUK8KKwc8+zhv2sv2ldrUIgs11E3LGAMTn/Z8UpATYHvj5VB4QkB\nY2aE4FALvZVeaExSBAIv7d7rtTPfApvZnRqsME01TaqwVZIg4CalFqovjTXlVsQK\niHRINQBcqNtXgp+0jR+RSTP78RNonVVuDoBWU2IUXNxlujd2swzrmjn867RY7qDm\nIC7JV+JqX9CGHBajBmaDQV2UvTMxXEun9HBt9iYV+ZUZoZobvENzSVOfnauRHpr/\nyh3j4wSfAo8q1vlBi6WI/HWA75fNxHErc3YQK7vNejrq35NwdmpHSGfyh0j3KXMl\nQjybsZc6t6Mx2d2Sv1b2Rb4yp3oLzimI/gMl4mrU2oqKyP0pyqltHZIAQ+7JSh4W\n7jkmiMR4EZBunDTYyG5pv4wKEtgpZLVEFgr5JNVbMo/fGzi48TxvKPjNTym5PSyU\nuEaJywYP+L4hqMr/ZdCMwQJ0Q7Onm0biFR6raMtF6V2gEOs68/0hjWXb+5oKj09u\nfttbG0vWQF6mQJ1UdMaO0qWIOSiy4VnhEUJ4vTsGkVlQNjf3crSSDUBdMCKWK4dM\nAvRrxk/nWc+LhcerusJodRbupL2a4UNhdv948D5GK7mTDYCR0a9pz5Dv69JpPM2D\nlgO5RlV18cKu67YpWHmF\n=RhdR\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree c542f2f721f3dd8652c7244d4abdd7f5b202f9bd\nparent 5aefc7e9654af12c78e551deca5854c9f6b1fb32\nauthor diana <diana.kocsis@uniswap.org> 1733259525 -0500\ncommitter GitHub <noreply@github.com> 1733259525 -0500\n\nupdate periphery (#424)\n\n* update periphery not working\r\n\r\n* fix ur according to periphery update\r\n\r\n* prettier\r\n\r\n* fix issue during hardhat tests fixed in version 2.22.14\r\n\r\n* change optimizer size\r\n\r\n* change optimizer runs for manager only\r\n\r\n* update again\r\n\r\n* prettier\r\n\r\n* update periphery again\r\n\r\n* switch runs to 30000\r\n\r\n---------\r\n\r\nCo-authored-by: gretzke <daniel@gretzke.de>",
+        "verified_at": "2024-12-03T21:03:47Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/a02936284059b2bcdb71abcbbed938f24d6f8645",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/a02936284059b2bcdb71abcbbed938f24d6f8645",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/a02936284059b2bcdb71abcbbed938f24d6f8645/comments",
+    "author": {
+      "login": "dianakocsis",
+      "id": 59492811,
+      "node_id": "MDQ6VXNlcjU5NDkyODEx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59492811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dianakocsis",
+      "html_url": "https://github.com/dianakocsis",
+      "followers_url": "https://api.github.com/users/dianakocsis/followers",
+      "following_url": "https://api.github.com/users/dianakocsis/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dianakocsis/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dianakocsis/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dianakocsis/subscriptions",
+      "organizations_url": "https://api.github.com/users/dianakocsis/orgs",
+      "repos_url": "https://api.github.com/users/dianakocsis/repos",
+      "events_url": "https://api.github.com/users/dianakocsis/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dianakocsis/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "5aefc7e9654af12c78e551deca5854c9f6b1fb32",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/5aefc7e9654af12c78e551deca5854c9f6b1fb32",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/5aefc7e9654af12c78e551deca5854c9f6b1fb32"
+      }
+    ]
+  },
+  {
+    "sha": "5aefc7e9654af12c78e551deca5854c9f6b1fb32",
+    "node_id": "C_kwDOHulSC9oAKDVhZWZjN2U5NjU0YWYxMmM3OGU1NTFkZWNhNTg1NGM5ZjZiMWZiMzI",
+    "commit": {
+      "author": {
+        "name": "diana",
+        "email": "diana.kocsis@uniswap.org",
+        "date": "2024-11-15T08:04:58Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-11-15T08:04:58Z"
+      },
+      "message": "allow permit2 to silently fail to avoid dos (#417)\n\n* allow permit2 to silently fail to avoid dos\r\n\r\n* fix tests",
+      "tree": {
+        "sha": "49564b23bb62f9c911d423338418f6402f166812",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/49564b23bb62f9c911d423338418f6402f166812"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/5aefc7e9654af12c78e551deca5854c9f6b1fb32",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnNwCqCRC1aQ7uu5UhlAAAwnEQAJB1QetEs30SRqhr7weeFy6P\nWrjI3o8BH0EG3LG1L+z47KLTbzhkmRXQ0+ep+MgqO6KjkfeOSiFRV8d1gSeRgqvG\nCG/zOV1RVs/M8hqkfYxKFgV9pu/ksqFpAQVBzX7hDW6UqJZxFg5oCwGX223ra+ze\nKNM094RDhETd2LOzWhEdqVtTXVnvi/+WbpEoY9KSfVZI94ieD5tMBhZDM9DHAR6H\nteo0GkfLzfKEbTxNC2DUxwapUyReLgxJCt+sE1PFKN37NK8MPAOnrtPGk2G7L401\n7gEO9AENdx31qTE0M8zjkNMwOXR54dE0eI+QvXNCLGJFPcfH1MUoTrySyKX0rjpO\nODrd2gk0+6K6CqosKZ9VKwfX458/U4aINtOvSCusD/WOLMa7XZLqNyAsC9cwNCym\nxUKevrvPkFd9EiCDuE2MjvX8fRnxsnjJRVlkmuKlBDGxVgvM6wEOWllzHRdFz1C3\neB+gd05TGBrbuF+ujqqi5gZxdtM0220+0EEPV4zBBzcqMyAkjJ3P3xRFnvxTIoZ+\n4FIg+JE9+eRKGVT2g3i6L7qBDtxFOgkIFlbz1vpvYkGpFrfYytBB8QAJEI5iisxS\nM9IZyiJ1XjwEuahJcWA2mCUSZR2M5NRkiV0BhGbAg5FEi2VUBhpVths6PkVQPhYu\n0GPtC/zA0cimVQ826SVY\n=XepS\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 49564b23bb62f9c911d423338418f6402f166812\nparent 13370892e6108ba80e9a2e79d03a940a85012c5e\nauthor diana <diana.kocsis@uniswap.org> 1731657898 +0700\ncommitter GitHub <noreply@github.com> 1731657898 +0700\n\nallow permit2 to silently fail to avoid dos (#417)\n\n* allow permit2 to silently fail to avoid dos\r\n\r\n* fix tests",
+        "verified_at": "2024-11-15T08:10:00Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/5aefc7e9654af12c78e551deca5854c9f6b1fb32",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/5aefc7e9654af12c78e551deca5854c9f6b1fb32",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/5aefc7e9654af12c78e551deca5854c9f6b1fb32/comments",
+    "author": {
+      "login": "dianakocsis",
+      "id": 59492811,
+      "node_id": "MDQ6VXNlcjU5NDkyODEx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59492811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dianakocsis",
+      "html_url": "https://github.com/dianakocsis",
+      "followers_url": "https://api.github.com/users/dianakocsis/followers",
+      "following_url": "https://api.github.com/users/dianakocsis/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dianakocsis/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dianakocsis/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dianakocsis/subscriptions",
+      "organizations_url": "https://api.github.com/users/dianakocsis/orgs",
+      "repos_url": "https://api.github.com/users/dianakocsis/repos",
+      "events_url": "https://api.github.com/users/dianakocsis/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dianakocsis/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "13370892e6108ba80e9a2e79d03a940a85012c5e",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/13370892e6108ba80e9a2e79d03a940a85012c5e",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/13370892e6108ba80e9a2e79d03a940a85012c5e"
+      }
+    ]
+  },
+  {
+    "sha": "13370892e6108ba80e9a2e79d03a940a85012c5e",
+    "node_id": "C_kwDOHulSC9oAKDEzMzcwODkyZTYxMDhiYTgwZTlhMmU3OWQwM2E5NDBhODUwMTJjNWU",
+    "commit": {
+      "author": {
+        "name": "diana",
+        "email": "diana.kocsis@uniswap.org",
+        "date": "2024-11-15T07:51:14Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-11-15T07:51:14Z"
+      },
+      "message": "v3 refactor and pull latest periphery (#418)\n\n* v3 refactor and pull latest periphery\r\n\r\n* switch to if else",
+      "tree": {
+        "sha": "0f4e39b87cc6fae9ba6a26b148277851713bd8bb",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/0f4e39b87cc6fae9ba6a26b148277851713bd8bb"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/13370892e6108ba80e9a2e79d03a940a85012c5e",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnNv1yCRC1aQ7uu5UhlAAAEXUQAG3eLXMP7vuKx/0XRbyvFWLq\nChDjor+vToIyEEy3zwrEfDlkxO+kGrL7L1owkvUERRn43iJWp5IqhpZWB0/tD4Sv\ncbSprxgi6SlfBV79rpE2OdVkBAjDZZ1e8tWb6t/SiwtU8be3I6mPNAOK3plACA0y\n8NfXBgx9fhRVuXpwGdP8Qlp4PPGoDrMyTNq/rFU8FlqedNgPKYFqSzcFCnTca7kk\n4kJGL0Co7/hexHzbUl/xfsHLo2JBct6eFXyc952NIgu0gu2NJLg/JzBeScuomH6W\ns1kK0G7gnqx1s9GDIsPJrIKBS0WhxISj6EOlhB70gdBKKVTHSUMk+xn5xWesxt2k\nM1xD12cgMW4iHjvXLTlwXfJvR09Q8S17t9R0+Xa+rbxHYx40fpLFd8oR76CdO4Op\n6fgnT41K+RsBAyRpPoubK3pWflbUiWkEMg9KelPXdsWFDmrosdu33DfXkjpiQoDY\nhmMwDKNbhI0NFyngMcEMqKxpinCRTMhom0B041blDXbOc/gdlgaw7uAyLRv6WqNR\nqkt7BH2GaaKJgASrqGMoxDVarJGhw3QgjFXzP48RM0rqzmKXkoz7s72f0N+cytwD\nE5/XRYo7RP85kYRbfDy5oeLYUNMin+bEHk0BYcC8GrF81515ZhKJE6ImWh3pXGml\ntGqf6XPKK/V3Pm1zbfXI\n=5Apn\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 0f4e39b87cc6fae9ba6a26b148277851713bd8bb\nparent c63d611438852c2c05e71ecdabe81c20ae209d71\nauthor diana <diana.kocsis@uniswap.org> 1731657074 +0700\ncommitter GitHub <noreply@github.com> 1731657074 +0700\n\nv3 refactor and pull latest periphery (#418)\n\n* v3 refactor and pull latest periphery\r\n\r\n* switch to if else",
+        "verified_at": "2024-11-15T07:56:16Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/13370892e6108ba80e9a2e79d03a940a85012c5e",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/13370892e6108ba80e9a2e79d03a940a85012c5e",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/13370892e6108ba80e9a2e79d03a940a85012c5e/comments",
+    "author": {
+      "login": "dianakocsis",
+      "id": 59492811,
+      "node_id": "MDQ6VXNlcjU5NDkyODEx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59492811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dianakocsis",
+      "html_url": "https://github.com/dianakocsis",
+      "followers_url": "https://api.github.com/users/dianakocsis/followers",
+      "following_url": "https://api.github.com/users/dianakocsis/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dianakocsis/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dianakocsis/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dianakocsis/subscriptions",
+      "organizations_url": "https://api.github.com/users/dianakocsis/orgs",
+      "repos_url": "https://api.github.com/users/dianakocsis/repos",
+      "events_url": "https://api.github.com/users/dianakocsis/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dianakocsis/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "c63d611438852c2c05e71ecdabe81c20ae209d71",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/c63d611438852c2c05e71ecdabe81c20ae209d71",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/c63d611438852c2c05e71ecdabe81c20ae209d71"
+      }
+    ]
+  },
+  {
+    "sha": "c63d611438852c2c05e71ecdabe81c20ae209d71",
+    "node_id": "C_kwDOHulSC9oAKGM2M2Q2MTE0Mzg4NTJjMmMwNWU3MWVjZGFiZTgxYzIwYWUyMDlkNzE",
+    "commit": {
+      "author": {
+        "name": "Alice",
+        "email": "34962750+hensha256@users.noreply.github.com",
+        "date": "2024-11-05T02:09:58Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-11-05T02:09:58Z"
+      },
+      "message": "Latest v4 periphery (#420)\n\n* Latest v4 periphery\r\n\r\n* why didnt the linter catch this",
+      "tree": {
+        "sha": "dd0c759b0ba1214f0639f22a1ac8d1e44f67c505",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/dd0c759b0ba1214f0639f22a1ac8d1e44f67c505"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/c63d611438852c2c05e71ecdabe81c20ae209d71",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnKX52CRC1aQ7uu5UhlAAAMCMQAIq5ydF7ENwwzjk2gTjf+GuB\nnypvEsk6H4HUi0Pyuw2lb+M3Sj3I2Yw47GYrssox2ozxqo9F+1wmF3K3BWgz+e9g\nyqTcq5tlndL3TrSSx3qYjfzPdS8qM09yyXI7/S8V5frsPyGO2ywyl2WIZIde9TrY\n9nf8lUXbfvcqfikVPNhkWyjvHnLBRUYY9dSWWDJiBv0D4ldIdPVwf/a+BizGPOVj\naz5ZnLFRmESN8wGwsixENYJWU1BWxA2dBdtak36L1lzp7YVfIn4n8fM6wrrDOsA+\n+SbKkH5YkdSlX5w67W4eLmUXZYL0ORTZqTllAUj26o+Kw0hapiu2tPWOZrNN9jxe\nnCoyWmNZGRAUTXqrfG3lamhytF+uEQRSbZnvfC3ODUbwFqVgMZgRIBwRV8ocq9dQ\nNRlq8F8Px6eviQJXgKz++fIiOG8YiINnsTikzhhROTvgJ06+7vavTEkySXrtLBGf\nWEZDLVyCOr+apC+IVwR6IOxIK3oOqWcC9wMwIesuC4wlnC5dM2n2yGnjtXAFNfwQ\nFwG6l/jn7hqUp1O+sWYm9wb/X16+ySBkjSfp8KUG9hcS6F7nSuYaoXa8veXNTlbW\nXP22Kcx1hXqazs6/lJT4jqgz1qZpmfhtfhNKypzgw1Dfh3khtOqOOZc93oBddL8d\noWQfNjJ0hcXLvS9H78p3\n=YcsM\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree dd0c759b0ba1214f0639f22a1ac8d1e44f67c505\nparent 419b9e644f1ced2d120fada627bc3e9603556bd1\nauthor Alice <34962750+hensha256@users.noreply.github.com> 1730772598 -0800\ncommitter GitHub <noreply@github.com> 1730772598 -0800\n\nLatest v4 periphery (#420)\n\n* Latest v4 periphery\r\n\r\n* why didnt the linter catch this",
+        "verified_at": "2024-11-05T21:30:36Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/c63d611438852c2c05e71ecdabe81c20ae209d71",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/c63d611438852c2c05e71ecdabe81c20ae209d71",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/c63d611438852c2c05e71ecdabe81c20ae209d71/comments",
+    "author": {
+      "login": "hensha256",
+      "id": 34962750,
+      "node_id": "MDQ6VXNlcjM0OTYyNzUw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34962750?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hensha256",
+      "html_url": "https://github.com/hensha256",
+      "followers_url": "https://api.github.com/users/hensha256/followers",
+      "following_url": "https://api.github.com/users/hensha256/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hensha256/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hensha256/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hensha256/subscriptions",
+      "organizations_url": "https://api.github.com/users/hensha256/orgs",
+      "repos_url": "https://api.github.com/users/hensha256/repos",
+      "events_url": "https://api.github.com/users/hensha256/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hensha256/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "419b9e644f1ced2d120fada627bc3e9603556bd1",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/419b9e644f1ced2d120fada627bc3e9603556bd1",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/419b9e644f1ced2d120fada627bc3e9603556bd1"
+      }
+    ]
+  },
+  {
+    "sha": "419b9e644f1ced2d120fada627bc3e9603556bd1",
+    "node_id": "C_kwDOHulSC9oAKDQxOWI5ZTY0NGYxY2VkMmQxMjBmYWRhNjI3YmMzZTk2MDM1NTZiZDE",
+    "commit": {
+      "author": {
+        "name": "saucepoint",
+        "email": "98790946+saucepoint@users.noreply.github.com",
+        "date": "2024-10-18T21:05:42Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-10-18T21:05:42Z"
+      },
+      "message": "deploy script for Base Sepolia (#381)\n\n* Update .gitmodules (#337)\r\n\r\nThere is no need to use an account for GitHub.\r\n\r\n* deploy script for Base Sepolia\r\n\r\n* updating some deploys for sepolia L2s\r\n\r\n* include vanity/public RPCs for scripts\r\n\r\n* Update script/deployParameters/DeployOPSepolia.s.sol\r\n\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>\r\n\r\n* Update script/deployParameters/DeployUnichainSepolia.s.sol\r\n\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>\r\n\r\n---------\r\n\r\nCo-authored-by: Jonney <603073+Jonney@users.noreply.github.com>\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>",
+      "tree": {
+        "sha": "040d7e282f26bea156373b9df74cfd9f580d7670",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/040d7e282f26bea156373b9df74cfd9f580d7670"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/419b9e644f1ced2d120fada627bc3e9603556bd1",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnEs2mCRC1aQ7uu5UhlAAAqjsQAF5N6YYKNctLrum1ABwOjASP\nSwAwO9wsfKdsZ9yv3Ox2zY0KtRgpJocWr6U89F4Gt1QpNwxkPfUj9cx+8v0Balz1\nukvV12YXmYinpsCWMw8VawZQOzQHqlIhtFl9t12FA3HedDH/5avnM68aGnYQly3B\nxU+22ZG+0K2tSW9do93IH1lKOySaW1ot8UExZ5JWKVPd6OgN8ZXdDlRCp8a38KVD\nbGxyH4bDS8lVsRmNhldoGuA1aTxQzKRmuHCE/pCozxbwxk5VuTdns2eQeK39/23Y\nAfhrN1eKeNV75v3DEO3KkFCgIwhyFdFcbj94kLvwa/TnDi1KDoruZlx9tuCRZDdL\nV9XGvLWP+PaYvC9/FvDom8appuEXJhE/PtTeE5VXf/F3cslLjNHDjNbH4Lt/oM0W\nzOucrv9/3rlbiOBWoiy9u7XiACiDqKEMOtSerDnU7pXBV6AO5TwdNODOnX5U+Eui\nrDzwxWrcIp7VQLI6m07SE0Tt+bS1kMZXIm6kn2mle03D4/zpzukk+79pw4cBaj5t\nhzilXQqcMcHfHnI2m7/MSbC+b3dGWFGgCLK9BfOqWe6/5DocXTGUpFW7fQA/0K2t\ntLvH2EEcJRzWaGho7BWOUUMuRlu04JYVJ43lKYE34yIeRhI6NJX/io1r5qYSh8RT\nbu0XDTHkYdP4E5yGNitj\n=jfmv\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 040d7e282f26bea156373b9df74cfd9f580d7670\nparent 5db48b149a6654c96f89cc75e964b6d28b0362a6\nauthor saucepoint <98790946+saucepoint@users.noreply.github.com> 1729285542 -0400\ncommitter GitHub <noreply@github.com> 1729285542 -0400\n\ndeploy script for Base Sepolia (#381)\n\n* Update .gitmodules (#337)\r\n\r\nThere is no need to use an account for GitHub.\r\n\r\n* deploy script for Base Sepolia\r\n\r\n* updating some deploys for sepolia L2s\r\n\r\n* include vanity/public RPCs for scripts\r\n\r\n* Update script/deployParameters/DeployOPSepolia.s.sol\r\n\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>\r\n\r\n* Update script/deployParameters/DeployUnichainSepolia.s.sol\r\n\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>\r\n\r\n---------\r\n\r\nCo-authored-by: Jonney <603073+Jonney@users.noreply.github.com>\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>",
+        "verified_at": "2024-11-05T16:27:45Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/419b9e644f1ced2d120fada627bc3e9603556bd1",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/419b9e644f1ced2d120fada627bc3e9603556bd1",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/419b9e644f1ced2d120fada627bc3e9603556bd1/comments",
+    "author": {
+      "login": "saucepoint",
+      "id": 98790946,
+      "node_id": "U_kgDOBeNuIg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/98790946?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/saucepoint",
+      "html_url": "https://github.com/saucepoint",
+      "followers_url": "https://api.github.com/users/saucepoint/followers",
+      "following_url": "https://api.github.com/users/saucepoint/following{/other_user}",
+      "gists_url": "https://api.github.com/users/saucepoint/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/saucepoint/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/saucepoint/subscriptions",
+      "organizations_url": "https://api.github.com/users/saucepoint/orgs",
+      "repos_url": "https://api.github.com/users/saucepoint/repos",
+      "events_url": "https://api.github.com/users/saucepoint/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/saucepoint/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "5db48b149a6654c96f89cc75e964b6d28b0362a6",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/5db48b149a6654c96f89cc75e964b6d28b0362a6",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/5db48b149a6654c96f89cc75e964b6d28b0362a6"
+      }
+    ]
+  },
+  {
+    "sha": "5db48b149a6654c96f89cc75e964b6d28b0362a6",
+    "node_id": "C_kwDOHulSC9oAKDVkYjQ4YjE0OWE2NjU0Yzk2Zjg5Y2M3NWU5NjRiNmQyOGIwMzYyYTY",
+    "commit": {
+      "author": {
+        "name": "diana",
+        "email": "diana.kocsis@uniswap.org",
+        "date": "2024-10-17T23:22:35Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-10-17T23:22:35Z"
+      },
+      "message": "restrict increase, decrease, and burn and v4 initialize pool call (#416)\n\n* restrict increase, decrease, and burn\r\n\r\n* prettier\r\n\r\n* initialize v4 pool call\r\n\r\n* prettier\r\n\r\n* refactor logic into function, plus optimise decode\r\n\r\n* merge latest periphery\r\n\r\n* move v3 logic outside of dispatcher\r\n\r\n* initialize pool tests\r\n\r\n* sbapshot\r\n\r\n* larger refactor\r\n\r\n* pull v4 periphery and revert payments\r\n\r\n* make checkV4InitializeCall like the others\r\n\r\n* Call initialize directly\r\n\r\n* undo v3 refactor\r\n\r\n* imports\r\n\r\n* remove unused typescript type\r\n\r\n* remove unnecessary extra immutable\r\n\r\n* Bump beta version\r\n\r\n* Improve coments\r\n\r\n* Add pool intiialization to some tests\r\n\r\n---------\r\n\r\nCo-authored-by: Alice Henshaw <henshawalice@gmail.com>",
+      "tree": {
+        "sha": "f96cedac3f0e7a542214cb78359b8a64a1234afe",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/f96cedac3f0e7a542214cb78359b8a64a1234afe"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/5db48b149a6654c96f89cc75e964b6d28b0362a6",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnEZw7CRC1aQ7uu5UhlAAAl2AQAGDIUfktLsfcZmOtoNhPXnb5\nBSln474gUQsXgAG/z9EH4JqG4f/Varz+qixeYz+Y3//YvN/lJd3MAp453wxn/Uqc\nSIUaBJhUhpraFwB7LxLDEMPar27ZW0e0H2Hy2TIi93itutxokzlK1vYLRZpUJeFP\nRw3NyOGlNtnuAyhKFYb32oC7WKuKvNPCsO4Al4/b1vptS8UPR1jlKeuY014ZnK0S\nOhDMgjwYjB9xAtEKREfTBY9qAGIDrxH2U9aICVZI0kmDZEcpI+oCbBf/WDK2Yj9p\nWyPJFF4GW8+jUDX+TMjxubpw1F7XGU2RufxNbtA91BWtF5F9toJCzg6NtAN4zAzX\nuf74x6mcMfLoNsMkUCRHEMs738x/XUoN0cY1N+yn+oSEL5Ic3mLkrSDCOkgbjQa0\n5720ILuVix2c0a2ZEhxHOQoLT03kF6FGUf9ELHhrYuRrg9j505aF8lIFW8ciXgip\nHs4P0GFS4hf72Al5o1aWyZsNEQD44FvD3fG9WRGitE7bhuxFBY+eTjlmsCPpjnSL\nfeqATkRLebyAdgzwe810WGrdL6joTsPgSvGlGduNfItDQM2QE1FgamjH72weZjuG\n3elmGTt6MFIMmU8f1u2M9X/LgtSmDxmMi44AuSt9c7vmV4eSyfZiuW8ZHpXvLeta\nZbpPAt7L5lYKIPCiyj/c\n=1A7k\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree f96cedac3f0e7a542214cb78359b8a64a1234afe\nparent 1889511d8aada8c4ce7d1c9a4c27a764c8bf07b8\nauthor diana <diana.kocsis@uniswap.org> 1729207355 -0400\ncommitter GitHub <noreply@github.com> 1729207355 -0400\n\nrestrict increase, decrease, and burn and v4 initialize pool call (#416)\n\n* restrict increase, decrease, and burn\r\n\r\n* prettier\r\n\r\n* initialize v4 pool call\r\n\r\n* prettier\r\n\r\n* refactor logic into function, plus optimise decode\r\n\r\n* merge latest periphery\r\n\r\n* move v3 logic outside of dispatcher\r\n\r\n* initialize pool tests\r\n\r\n* sbapshot\r\n\r\n* larger refactor\r\n\r\n* pull v4 periphery and revert payments\r\n\r\n* make checkV4InitializeCall like the others\r\n\r\n* Call initialize directly\r\n\r\n* undo v3 refactor\r\n\r\n* imports\r\n\r\n* remove unused typescript type\r\n\r\n* remove unnecessary extra immutable\r\n\r\n* Bump beta version\r\n\r\n* Improve coments\r\n\r\n* Add pool intiialization to some tests\r\n\r\n---------\r\n\r\nCo-authored-by: Alice Henshaw <henshawalice@gmail.com>",
+        "verified_at": "2024-11-05T16:27:45Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/5db48b149a6654c96f89cc75e964b6d28b0362a6",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/5db48b149a6654c96f89cc75e964b6d28b0362a6",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/5db48b149a6654c96f89cc75e964b6d28b0362a6/comments",
+    "author": {
+      "login": "dianakocsis",
+      "id": 59492811,
+      "node_id": "MDQ6VXNlcjU5NDkyODEx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59492811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dianakocsis",
+      "html_url": "https://github.com/dianakocsis",
+      "followers_url": "https://api.github.com/users/dianakocsis/followers",
+      "following_url": "https://api.github.com/users/dianakocsis/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dianakocsis/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dianakocsis/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dianakocsis/subscriptions",
+      "organizations_url": "https://api.github.com/users/dianakocsis/orgs",
+      "repos_url": "https://api.github.com/users/dianakocsis/repos",
+      "events_url": "https://api.github.com/users/dianakocsis/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dianakocsis/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "1889511d8aada8c4ce7d1c9a4c27a764c8bf07b8",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/1889511d8aada8c4ce7d1c9a4c27a764c8bf07b8",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/1889511d8aada8c4ce7d1c9a4c27a764c8bf07b8"
+      }
+    ]
+  },
+  {
+    "sha": "ae8941899d91a39a611b285e7970707f9ec9dcad",
+    "node_id": "C_kwDOHulSC9oAKGFlODk0MTg5OWQ5MWEzOWE2MTFiMjg1ZTc5NzA3MDdmOWVjOWRjYWQ",
+    "commit": {
+      "author": {
+        "name": "mr-uniswap",
+        "email": "144828035+mr-uniswap@users.noreply.github.com",
+        "date": "2024-10-17T14:34:51Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-10-17T14:34:51Z"
+      },
+      "message": "Create CODEOWNERS (#419)",
+      "tree": {
+        "sha": "44c0a6ddd8e96a7d0e3f5c408871685fa3136f1a",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/44c0a6ddd8e96a7d0e3f5c408871685fa3136f1a"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/ae8941899d91a39a611b285e7970707f9ec9dcad",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnESCLCRC1aQ7uu5UhlAAAd3sQAD5L9GVTwJhECIJhf5rze7TC\nbWH3iW8DA9lMHjXnmHd4y6e8VXNkMUUFkrtxnIzmPJ5Dctij9wEfV+CocNLQWqtG\nQJowf9IYIgzCkIZ11UJOEsKuQMkcLhjgsDHouB9v+kvMFH3zlsCcxzjE5CMuRNyV\nd/WMeapy6k0/3KiWRfOW5qM08ivsgVDC0JM8L15uueMdeUZfIS4SOhXpQSEBKE96\ncJHW+lQiIEE0R8Tir7T6/qHT4BvRrqH9EgGbXo28atkkd+Tw2Y5npNNXYSmR56RQ\n1WXGIWyLkfhz0D38gyjWdomMhC5+v0Hiiigf39qRu/aSa1foVaCuoQ3XFm8OvPPU\neVbKE1OwD/7OkKx5dlD72mC/DzwVPgXs53/pbGDD0W5qsORxF1LpHNMX98eIFe4b\nCYo1rlhhtX8xW0IPyuHyg63Wi3dQfRRG2AaLwFUexd79l2B7EvtLt4SHMpm0Unoz\nGFMIZJORNeyquFUHwfsSaVSv9nJSWZpXX+vpNJd+i/Wl9ZxnE9pAxubRXEi27n+r\nrB1LNk6iEp+mmUBUZwKyIdrPaGTVfwnqYpydHyvUyJm4yN+DKrb3O1ZFvHIkCbTU\nPo1/eiyNhCnCLGwcr3O1Gu99LL0mUrRlZB63yGDVNlPp490g206NKvpLu4RLNBQv\nR6bSoOwjy1Do8Fituhla\n=a+Dr\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 44c0a6ddd8e96a7d0e3f5c408871685fa3136f1a\nparent f95928955d26ec2b6a74058c63fa8c2747c734f6\nauthor mr-uniswap <144828035+mr-uniswap@users.noreply.github.com> 1729175691 -0400\ncommitter GitHub <noreply@github.com> 1729175691 -0400\n\nCreate CODEOWNERS (#419)\n\n",
+        "verified_at": "2024-11-06T00:17:13Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/ae8941899d91a39a611b285e7970707f9ec9dcad",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/ae8941899d91a39a611b285e7970707f9ec9dcad",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/ae8941899d91a39a611b285e7970707f9ec9dcad/comments",
+    "author": {
+      "login": "hodl4fun",
+      "id": 144828035,
+      "node_id": "U_kgDOCKHmgw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/144828035?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hodl4fun",
+      "html_url": "https://github.com/hodl4fun",
+      "followers_url": "https://api.github.com/users/hodl4fun/followers",
+      "following_url": "https://api.github.com/users/hodl4fun/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hodl4fun/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hodl4fun/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hodl4fun/subscriptions",
+      "organizations_url": "https://api.github.com/users/hodl4fun/orgs",
+      "repos_url": "https://api.github.com/users/hodl4fun/repos",
+      "events_url": "https://api.github.com/users/hodl4fun/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hodl4fun/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "f95928955d26ec2b6a74058c63fa8c2747c734f6",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/f95928955d26ec2b6a74058c63fa8c2747c734f6",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/f95928955d26ec2b6a74058c63fa8c2747c734f6"
+      }
+    ]
+  },
+  {
+    "sha": "1889511d8aada8c4ce7d1c9a4c27a764c8bf07b8",
+    "node_id": "C_kwDOHulSC9oAKDE4ODk1MTFkOGFhZGE4YzRjZTdkMWM5YTRjMjdhNzY0YzhiZjA3Yjg",
+    "commit": {
+      "author": {
+        "name": "saucepoint",
+        "email": "98790946+saucepoint@users.noreply.github.com",
+        "date": "2024-10-15T17:33:38Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-10-15T17:33:38Z"
+      },
+      "message": "Update v4 initialize (#415)\n\n* update periphery\r\n\r\n* update initialize ABI\r\n\r\n* temporary position descriptor constructor arg\r\n\r\n* lint\r\n\r\n* updated snap",
+      "tree": {
+        "sha": "74e49d193231b9cc0d4ea685d6b2f60ab0d0a738",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/74e49d193231b9cc0d4ea685d6b2f60ab0d0a738"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/1889511d8aada8c4ce7d1c9a4c27a764c8bf07b8",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnDqdyCRC1aQ7uu5UhlAAAu0UQAGZ0evIZs5EoA8MLKoaQPmIm\nvSbJu3LVmOHdXeitSgfZZ/ACk51vOd6UgkU/2QnZJRSAxJjWeIQijyx20yvg2BMD\ngPz/080eMkqrTaW3Qy9vi+RUdkpflITzFTqt/JHsMvlsFT6/9mZ6Y0DNsf36xQUp\n08SiZEZv+XsYJojbTaW20yPn5LhIpsk1t09bn68L3zW/2vmTPW1jIku1qChqQr+B\ngRB6rTEHLueTjcScO9fkYPiVIXjK+sq/7X9WH/ZXQbKCGttkTSXw+Qh+BiZ44L9e\ndrX7zOROIYPdRpNBi1/YPYPWtS0Ev5Pw5zY45t2bEQrTD2QcWBBKruYB5pNXh1bm\nqqSSoIRq5Of8xqSP5IBWdfBVGgShFKMng2D+dGTuybFJrWe7oUnATE00SBjcfgUd\nACeE3OgOmM27VYfpgFuYiTLePWO3wpzyTdAPd4qVc3ROHB08VXOdX/gk1qxccqVU\nqAIE7pkrz50ayY9NJHoSr4o9+8T3VyjJ+NZpS/R1HWu/3Gqzqw9ld+BtKCYH9kkA\ntXSKtit4QBfhLtrlASaXI20y+yTi8eVxPLmvRgLxQih63Ae0WOYDBx88danST2AV\nxjFGl+cr4Psxma7nGDHH9r3Z42dMqAZGswR3Y31GlyMsnm77FrBQg8X/oIZONZzh\n8fsXDjhjYwHbNAx/INko\n=KHzS\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 74e49d193231b9cc0d4ea685d6b2f60ab0d0a738\nparent 5e9f4c9f063661bc43a3e5f2c0ef3d86612038ce\nauthor saucepoint <98790946+saucepoint@users.noreply.github.com> 1729013618 -0400\ncommitter GitHub <noreply@github.com> 1729013618 -0400\n\nUpdate v4 initialize (#415)\n\n* update periphery\r\n\r\n* update initialize ABI\r\n\r\n* temporary position descriptor constructor arg\r\n\r\n* lint\r\n\r\n* updated snap",
+        "verified_at": "2024-11-05T16:27:45Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/1889511d8aada8c4ce7d1c9a4c27a764c8bf07b8",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/1889511d8aada8c4ce7d1c9a4c27a764c8bf07b8",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/1889511d8aada8c4ce7d1c9a4c27a764c8bf07b8/comments",
+    "author": {
+      "login": "saucepoint",
+      "id": 98790946,
+      "node_id": "U_kgDOBeNuIg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/98790946?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/saucepoint",
+      "html_url": "https://github.com/saucepoint",
+      "followers_url": "https://api.github.com/users/saucepoint/followers",
+      "following_url": "https://api.github.com/users/saucepoint/following{/other_user}",
+      "gists_url": "https://api.github.com/users/saucepoint/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/saucepoint/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/saucepoint/subscriptions",
+      "organizations_url": "https://api.github.com/users/saucepoint/orgs",
+      "repos_url": "https://api.github.com/users/saucepoint/repos",
+      "events_url": "https://api.github.com/users/saucepoint/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/saucepoint/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "5e9f4c9f063661bc43a3e5f2c0ef3d86612038ce",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/5e9f4c9f063661bc43a3e5f2c0ef3d86612038ce",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/5e9f4c9f063661bc43a3e5f2c0ef3d86612038ce"
+      }
+    ]
+  },
+  {
+    "sha": "f95928955d26ec2b6a74058c63fa8c2747c734f6",
+    "node_id": "C_kwDOHulSC9oAKGY5NTkyODk1NWQyNmVjMmI2YTc0MDU4YzYzZmE4YzI3NDdjNzM0ZjY",
+    "commit": {
+      "author": {
+        "name": "marktoda",
+        "email": "toda.mark@gmail.com",
+        "date": "2024-09-30T18:14:47Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-09-30T18:14:47Z"
+      },
+      "message": "fix: update UR address on worldchain (#412)\n\nprevious accidentally set it to the unsupported protocol",
+      "tree": {
+        "sha": "ee73b6a80fbe6e0ede5058a70f789bf54a41e1ad",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/ee73b6a80fbe6e0ede5058a70f789bf54a41e1ad"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/f95928955d26ec2b6a74058c63fa8c2747c734f6",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJm+uqXCRC1aQ7uu5UhlAAANvYQAGYEYNjKhLJpa0MbuEJznqCq\n5YHzdLEYQmJfBs9RTrAqB34QpVtwzd/VKVnwlgPMohNov6SHtbUZj2sRlH5fb1bJ\nJr5MHP1XHDy5brawqnInQFPYhudCocID8LYAYhHRas4MbyQk9XXnEbGNG4O87wra\nv+JCu426smk1nXUk4oE10W3FuDy6J3lXWYcOJ/85C9HgcNQJt14j9M/8XbisBDt6\nt61RwHGvbFTWGaca/m3EvZ2WGHeymT9wVOCvn3/Wa1peV4hhQBlxfq7kriHNZFWD\n9r2wpA5D7loNX+dimZ3sU6XmRT9CN2N6RLxR1PBn7vK5lYv832L4SfoaYRei754r\nhZVc41baE0ZPI1HAoYJ2Y24Sdgdf954TrP31rBEWbYGaBJ9L1Y3Xtzm03RZaR6Os\n3FS9UayeZio4+kjflpoPYO7DblObQgXil5GUpm1C+Cwm5ygodRB+sa5BljmlrajW\nPTehCC7cXCbox2fVjccSP19os3+Jc4oaSBfC+rjQ09PP3Fc9KrZUb76ai/nVLAfQ\nrbE3j1b/rFaTG4uLNRHuM4w6y56m6CSHU3Nvzf425DZoe5+0V61UX9jLTtAUvbTB\nI8KYXfamUR7zQQpEGDxFA7260ld/C49KWV5shJEkG6QsFu3JodNmBofwIZlhW5zP\nmSS+okcKeAPccMC5jlwP\n=FQ93\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree ee73b6a80fbe6e0ede5058a70f789bf54a41e1ad\nparent 995e58f6f23cce0105fb93141e7231254aca3fce\nauthor marktoda <toda.mark@gmail.com> 1727720087 -0400\ncommitter GitHub <noreply@github.com> 1727720087 -0400\n\nfix: update UR address on worldchain (#412)\n\nprevious accidentally set it to the unsupported protocol",
+        "verified_at": "2024-11-06T06:15:33Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/f95928955d26ec2b6a74058c63fa8c2747c734f6",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/f95928955d26ec2b6a74058c63fa8c2747c734f6",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/f95928955d26ec2b6a74058c63fa8c2747c734f6/comments",
+    "author": {
+      "login": "marktoda",
+      "id": 40770586,
+      "node_id": "MDQ6VXNlcjQwNzcwNTg2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/40770586?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/marktoda",
+      "html_url": "https://github.com/marktoda",
+      "followers_url": "https://api.github.com/users/marktoda/followers",
+      "following_url": "https://api.github.com/users/marktoda/following{/other_user}",
+      "gists_url": "https://api.github.com/users/marktoda/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/marktoda/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/marktoda/subscriptions",
+      "organizations_url": "https://api.github.com/users/marktoda/orgs",
+      "repos_url": "https://api.github.com/users/marktoda/repos",
+      "events_url": "https://api.github.com/users/marktoda/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/marktoda/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "995e58f6f23cce0105fb93141e7231254aca3fce",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/995e58f6f23cce0105fb93141e7231254aca3fce",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/995e58f6f23cce0105fb93141e7231254aca3fce"
+      }
+    ]
+  },
+  {
+    "sha": "995e58f6f23cce0105fb93141e7231254aca3fce",
+    "node_id": "C_kwDOHulSC9oAKDk5NWU1OGY2ZjIzY2NlMDEwNWZiOTMxNDFlNzIzMTI1NGFjYTNmY2U",
+    "commit": {
+      "author": {
+        "name": "marktoda",
+        "email": "toda.mark@gmail.com",
+        "date": "2024-09-27T20:27:30Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-09-27T20:27:30Z"
+      },
+      "message": "feat: deploy worldchain (#411)",
+      "tree": {
+        "sha": "540bb2482a7f78f5478fc1d4cac241836f01ba39",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/540bb2482a7f78f5478fc1d4cac241836f01ba39"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/995e58f6f23cce0105fb93141e7231254aca3fce",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJm9xUyCRC1aQ7uu5UhlAAAIwUQABDLYClos6RZnVYpYZ26HckU\n5uhlBG1Q8tm2lmIi3DzAS+qy6gAhvjBItt5W+QuEKecPgeAR333Bo44U6fTwU1M7\novgXI3oVU4t7hBd9bhLHYk79DM+D3z6mkkshCfJCqEc3wXLe9guiy7xsbLDVx97w\nrnhoknvPEI1qhROtyc7ypyyq7IOOQ6kM52cmswmB/irdxTrdIWy5Z7TRRU8FcFIy\n/zYUL46QNqf4SJtVYPDyR/YID3JaUcWVmWp0Qqgq+IWxd/NfudatIes65LiwfUzZ\nXV0ZwZa6JKYxOAbD1cRl7K7c8JGxzLlT2D0nJqrWo/58mmxVi3AWdda1nrwVubd+\nWUlGfSzujNGjvjc37zUVL6F6r//WcxDXZBGdSGlRW6K2tXyiq+z9tOSN4lh6s+W4\njshqTyAXG4tSknxqfhLyLQlZhybrbKmdNZTscF5n3aKk7AyswGns+JqL6nKQ0pdF\no94nVAkECAXRUoT/qTt9YfAefrf6uBqi1ly+AqMOz2wES9tU1M7AEWP4PTycyzlV\nxDtckyQi+1WgNdyeqmf9YSqb4lxhpfkQxlKOrHtAK9yLO6bPS91jHnJyFee0P1q+\n1AuB/SM0w4rV0JUff81DZAf9guDEb++KeFLz2Ryye3WFbR/erbtYiCIQjtfNKizh\nvnN/6F7jp23/5LcZObHK\n=AXAL\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 540bb2482a7f78f5478fc1d4cac241836f01ba39\nparent 3abde877e60c070dc2a3dd296839e67c873d4da8\nauthor marktoda <toda.mark@gmail.com> 1727468850 -0400\ncommitter GitHub <noreply@github.com> 1727468850 -0400\n\nfeat: deploy worldchain (#411)\n\n",
+        "verified_at": "2024-11-06T06:15:33Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/995e58f6f23cce0105fb93141e7231254aca3fce",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/995e58f6f23cce0105fb93141e7231254aca3fce",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/995e58f6f23cce0105fb93141e7231254aca3fce/comments",
+    "author": {
+      "login": "marktoda",
+      "id": 40770586,
+      "node_id": "MDQ6VXNlcjQwNzcwNTg2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/40770586?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/marktoda",
+      "html_url": "https://github.com/marktoda",
+      "followers_url": "https://api.github.com/users/marktoda/followers",
+      "following_url": "https://api.github.com/users/marktoda/following{/other_user}",
+      "gists_url": "https://api.github.com/users/marktoda/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/marktoda/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/marktoda/subscriptions",
+      "organizations_url": "https://api.github.com/users/marktoda/orgs",
+      "repos_url": "https://api.github.com/users/marktoda/repos",
+      "events_url": "https://api.github.com/users/marktoda/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/marktoda/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "3abde877e60c070dc2a3dd296839e67c873d4da8",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/3abde877e60c070dc2a3dd296839e67c873d4da8",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/3abde877e60c070dc2a3dd296839e67c873d4da8"
+      }
+    ]
+  },
+  {
+    "sha": "5e9f4c9f063661bc43a3e5f2c0ef3d86612038ce",
+    "node_id": "C_kwDOHulSC9oAKDVlOWY0YzlmMDYzNjYxYmM0M2EzZTVmMmMwZWYzZDg2NjEyMDM4Y2U",
+    "commit": {
+      "author": {
+        "name": "Emily Williams",
+        "email": "emag3m@gmail.com",
+        "date": "2024-09-19T15:54:50Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-09-19T15:54:50Z"
+      },
+      "message": "gitmodules should use https (#410)",
+      "tree": {
+        "sha": "0deb918fd9da5a772837ff8b4b326f3c217abe10",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/0deb918fd9da5a772837ff8b4b326f3c217abe10"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/5e9f4c9f063661bc43a3e5f2c0ef3d86612038ce",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJm7ElKCRC1aQ7uu5UhlAAAjgUQADMaO1DEP1G1/3NFiwcTqdf3\nJVSRyrUChxrEYb40VpGlZoVeOMv5rft30cO6Ykxi0Bx3P2GQfdjVBATv5NCIWTrH\nC9Rqnls9m8CFV1YnYML0aPtWv7FvNDoQYVxcpdZwyBSxRsz/neWufNKuiK4+3KgL\nzKcgVD9DYNOFMkwA7cwJR9h/mW2cG0Fo+lpsQAsMFZlkkGOz/9lJ+J1yj0Gei9zo\nI6tgae1cRxkXYpqL5DzyovmtO9hXmR01CkyAf9nX49mBk2RBF/tcqFkFyZ/Qe8bF\n7Pyc4D4YrAhYeUmpTx54+44lnJE1mYPPhnj+ZJuqZYxD0MtTFAg28HP4g5IIFs8o\np0UFDiChduHKbJPJ4N/Wlfe64OVcIdNS+2ZNCZeG39ICf/Byl5i3eswrXjVjLhqN\nqGjB05cwi/8IgFpbfWkR9pcVwfXphf8ALDlUN4J/u+o1jzKCT/8qU8gf7noPVVJP\n30xo2b0n9Wb8JNt/xbpSX/TED0BqQENV8VdUVX6q+D89sZztYooG+x2g02A/MpDU\nABqOWa6rnSkTSM0HFr/Go2OM8LU1fJ46ZBtv++Ut3rOLqxF3B6sRHavY+DSUysRi\nyZsrFV8Zk/6okc0+FgL3zVFMP2AqT55/+qy8olNccuqNU1mXvuGEiV0pkAbV9Ycg\nyBvM8V3wMHPOewmBiW0G\n=acf+\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 0deb918fd9da5a772837ff8b4b326f3c217abe10\nparent adb863a762de2593691a1239cd476cd0ecba3f9c\nauthor Emily Williams <emag3m@gmail.com> 1726761290 -0400\ncommitter GitHub <noreply@github.com> 1726761290 -0400\n\ngitmodules should use https (#410)\n\n",
+        "verified_at": "2024-11-05T16:27:45Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/5e9f4c9f063661bc43a3e5f2c0ef3d86612038ce",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/5e9f4c9f063661bc43a3e5f2c0ef3d86612038ce",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/5e9f4c9f063661bc43a3e5f2c0ef3d86612038ce/comments",
+    "author": {
+      "login": "ewilz",
+      "id": 5539720,
+      "node_id": "MDQ6VXNlcjU1Mzk3MjA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5539720?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ewilz",
+      "html_url": "https://github.com/ewilz",
+      "followers_url": "https://api.github.com/users/ewilz/followers",
+      "following_url": "https://api.github.com/users/ewilz/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ewilz/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ewilz/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ewilz/subscriptions",
+      "organizations_url": "https://api.github.com/users/ewilz/orgs",
+      "repos_url": "https://api.github.com/users/ewilz/repos",
+      "events_url": "https://api.github.com/users/ewilz/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ewilz/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "adb863a762de2593691a1239cd476cd0ecba3f9c",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/adb863a762de2593691a1239cd476cd0ecba3f9c",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/adb863a762de2593691a1239cd476cd0ecba3f9c"
+      }
+    ]
+  },
+  {
+    "sha": "adb863a762de2593691a1239cd476cd0ecba3f9c",
+    "node_id": "C_kwDOHulSC9oAKGFkYjg2M2E3NjJkZTI1OTM2OTFhMTIzOWNkNDc2Y2QwZWNiYTNmOWM",
+    "commit": {
+      "author": {
+        "name": "Emily Williams",
+        "email": "emag3m@gmail.com",
+        "date": "2024-09-19T15:37:26Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-09-19T15:37:26Z"
+      },
+      "message": "init submodules in release workflow (#409)",
+      "tree": {
+        "sha": "d22433323be040b88fe74e4c744332ce9fdb7e1a",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/d22433323be040b88fe74e4c744332ce9fdb7e1a"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/adb863a762de2593691a1239cd476cd0ecba3f9c",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJm7EU2CRC1aQ7uu5UhlAAAtpUQAGSBLzZpiTLPR+dnidcH481k\n6Jc23kUCBX9u/i9Wi5gJOcRNi+XUZHZS+F16HtvHaRHfdvln8zS2wdkEQFIJuB2f\nrl0bEWFY1xuhXkyRjwymk7E0XJ6ZJb2vR7sQ1TT1XdBiKzbpL3TsTOHWacXXlUAV\n0yXLa6dS3tk6pS1DEiKBnJu//2pP0DLK7wpNR1P+26qqNuitygjUNlg1LD13rtmQ\n91MRvDnu2YNse1QKXig2roRc8DZWyoXpkuWks3A7z6IaVQZzxO/yHn3JnzsyRoff\n6h7YKPwmr0gWrsDLtS9mYWbMoMELJJC8gnbxfYj3XQflYGFT0ZkkB6YLmStFc/92\n4dicsayJdcdGBhYXGngZDMNjUPIPqVzSBtoAtth8r8c4/6lLN6bIJanb1pQNWS4e\nYlqKYTtRIKbTv8DaM96mCzQGKezXZ7FIODEQxnMJPkj7uRTSfH+CkXR9xzidPL9n\nKn0vST7d/TVHxg4yvm1dqYsIRyWzVfcLeVQgiLbiuDB1v3G6BwUOIPst1cFr4L1Y\n2lPq+JyY0POcZMDx2ZZC/273aRo0a4rzGZr1x33Nvfpvf2TAbz+nasR3VKJO/eZC\n9yI/chcmwNfsqqNsmDOXmqR++8YypuMnFwP8e84tdEXuT0o03RmY6sK+Z2xs4Kkv\nBQaMX7MEFpDAQUha6CEJ\n=f4hI\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree d22433323be040b88fe74e4c744332ce9fdb7e1a\nparent 9451282c6c38cf4d132f5db8e0ddb547756a39b8\nauthor Emily Williams <emag3m@gmail.com> 1726760246 -0400\ncommitter GitHub <noreply@github.com> 1726760246 -0400\n\ninit submodules in release workflow (#409)\n\n",
+        "verified_at": "2024-11-05T16:27:45Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/adb863a762de2593691a1239cd476cd0ecba3f9c",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/adb863a762de2593691a1239cd476cd0ecba3f9c",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/adb863a762de2593691a1239cd476cd0ecba3f9c/comments",
+    "author": {
+      "login": "ewilz",
+      "id": 5539720,
+      "node_id": "MDQ6VXNlcjU1Mzk3MjA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5539720?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ewilz",
+      "html_url": "https://github.com/ewilz",
+      "followers_url": "https://api.github.com/users/ewilz/followers",
+      "following_url": "https://api.github.com/users/ewilz/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ewilz/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ewilz/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ewilz/subscriptions",
+      "organizations_url": "https://api.github.com/users/ewilz/orgs",
+      "repos_url": "https://api.github.com/users/ewilz/repos",
+      "events_url": "https://api.github.com/users/ewilz/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ewilz/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "9451282c6c38cf4d132f5db8e0ddb547756a39b8",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/9451282c6c38cf4d132f5db8e0ddb547756a39b8",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/9451282c6c38cf4d132f5db8e0ddb547756a39b8"
+      }
+    ]
+  },
+  {
+    "sha": "9451282c6c38cf4d132f5db8e0ddb547756a39b8",
+    "node_id": "C_kwDOHulSC9oAKDk0NTEyODJjNmMzOGNmNGQxMzJmNWRiOGUwZGRiNTQ3NzU2YTM5Yjg",
+    "commit": {
+      "author": {
+        "name": "Emily Williams",
+        "email": "emag3m@gmail.com",
+        "date": "2024-09-19T15:03:15Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-09-19T15:03:15Z"
+      },
+      "message": "Release workflow needs forge install (#408)",
+      "tree": {
+        "sha": "2633e232a4c7daf95f39e69b17451d27d832a052",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/2633e232a4c7daf95f39e69b17451d27d832a052"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/9451282c6c38cf4d132f5db8e0ddb547756a39b8",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJm7D0zCRC1aQ7uu5UhlAAAHcAQAGnmgj6mlsMTqDl4YcAT5M2j\nnX5d7Xu9TyQTxSoPopa1StSwYYKttE4xCLd9qHY9zfrT5FWYlP69pSwmHURx/O1i\n1oUK3D4OnOFjCN3LHucp+sCfLz7fL6pOZcyOac8v0Fe31PGtWftYYP4cz7uRSI8L\njiYMNzvf1lMwaMucV0Sr0+IPNwUq/cTom+aCO4bLNVmLwODMc1LI1trjuASTj5qQ\naOyzaUeK4VcLs05olnMsRYV3A1e8ya65lRsTreAWJ8Nsx0nPb7FtZwZ1Xb6Byb7Q\nmJlUsKcNW52sJ0JoBi/DC3RQ0bL7NtJIDJfZ/r8WxLaNB+AVMkOWHus2n2D6a5/3\n2+zUwmvNTyCc7badkDjVcvqGgdQLXD6QJJH8LpGYSIuWH8mQ4yicqYc1QNs9pDme\neaV7ioAtvAqmwFdNiCc1PBOicZ/65LZQkiwmg8FpmpG3pyqnJncZbW8Zf1XKFHt8\n9rw9jy2MCtdmsDS6uvZRh+WgHDl1//VVn+wQ6Cye38WcCptMDqbmmSc8Bj5DTSem\no6Z3GvA+ihXSzikMiYCBchcjxv92g8VNlxsILHB3Yj86exC7rI/9GnxhaGsIbjkW\npcOVb33imzQ2HeBSKzSWHdyRJN+gxq385FAl92tKBfVdGQXimXuS3H/9DdiQMHWT\n7yPfakE8LY4nKNGsiiUR\n=PtB0\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 2633e232a4c7daf95f39e69b17451d27d832a052\nparent d569f63bd82b7084413a96ca72f47ef455aee955\nauthor Emily Williams <emag3m@gmail.com> 1726758195 -0400\ncommitter GitHub <noreply@github.com> 1726758195 -0400\n\nRelease workflow needs forge install (#408)\n\n",
+        "verified_at": "2024-11-05T16:27:45Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/9451282c6c38cf4d132f5db8e0ddb547756a39b8",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/9451282c6c38cf4d132f5db8e0ddb547756a39b8",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/9451282c6c38cf4d132f5db8e0ddb547756a39b8/comments",
+    "author": {
+      "login": "ewilz",
+      "id": 5539720,
+      "node_id": "MDQ6VXNlcjU1Mzk3MjA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5539720?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ewilz",
+      "html_url": "https://github.com/ewilz",
+      "followers_url": "https://api.github.com/users/ewilz/followers",
+      "following_url": "https://api.github.com/users/ewilz/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ewilz/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ewilz/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ewilz/subscriptions",
+      "organizations_url": "https://api.github.com/users/ewilz/orgs",
+      "repos_url": "https://api.github.com/users/ewilz/repos",
+      "events_url": "https://api.github.com/users/ewilz/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ewilz/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "d569f63bd82b7084413a96ca72f47ef455aee955",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/d569f63bd82b7084413a96ca72f47ef455aee955",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/d569f63bd82b7084413a96ca72f47ef455aee955"
+      }
+    ]
+  },
+  {
+    "sha": "d569f63bd82b7084413a96ca72f47ef455aee955",
+    "node_id": "C_kwDOHulSC9oAKGQ1NjlmNjNiZDgyYjcwODQ0MTNhOTZjYTcyZjQ3ZWY0NTVhZWU5NTU",
+    "commit": {
+      "author": {
+        "name": "Emily Williams",
+        "email": "emag3m@gmail.com",
+        "date": "2024-09-19T14:44:16Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-09-19T14:44:16Z"
+      },
+      "message": "2.0.0-beta.1 (#407)",
+      "tree": {
+        "sha": "da981b8ec2e42212e569aa01bfabb271194ce008",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/da981b8ec2e42212e569aa01bfabb271194ce008"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/d569f63bd82b7084413a96ca72f47ef455aee955",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJm7DjACRC1aQ7uu5UhlAAAjmkQAHqQNBXs1ZrHubBvptRkTRVk\nPo8fS/6L0E43dXH1X/TGTCAOuIPeHE75vMbZjB7S0mI6OE9Yy1uOjLmfGP5HbPh3\nLUHfKLq0qvmPvNYxL7dEtx9xVWOtsw8QDuk9Ll1XgWCBUvSusQVVzSDAD7ec+Ccg\npRbKcsRrF/KIcGLVbrOYJtjiROcRBSWcYAyQmwK5q6CARWM0xq2bjd6f0f+jLZ2b\nEwzph6O0PlDCqoWVgbLg6vA56oytIYUD696p3KXiVJHz8SdWCFQRvpacdSgFt7Ck\ntCYtmjwERqJPX/e9A00dD42EYPqXOzPz0qD318H0SnD2eMsBVBevTySliRiB8w2y\n37LBpnDLPAy1LLVtpIdxxzb1oJPTZpvDzDa01zUdfRN7dg3UhmcSihmrQoizsQ1v\nMB3RyY2XdixBGzkR9Cc24/hKJuobXp3Kbdpvg9MsXOoSoencu66JzQ5fa7dc3sFY\nTKbbZ+eRQNG3KzqhAWvsJ5tI5l5KbZw+YwkoF7ick3glpESaROW3TDJKXZOS68Z9\nRPwvyK6EZ4zpxSBoH/VQ5ZxQ/9/4G8IvweboxdOgZbggUPHRjnkjkov34zLUuG72\ns5lBzXGT2AJqSOIgLl6UDYnBz/5q2MJFChrUMpHKUwg+y/omUZ848oP+Kdw1V5ak\nuL1/r7ICwJJKeHB5JLAm\n=HkYo\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree da981b8ec2e42212e569aa01bfabb271194ce008\nparent 4552b93d132d81b87e488be5ed459120a75b0f0c\nauthor Emily Williams <emag3m@gmail.com> 1726757056 -0400\ncommitter GitHub <noreply@github.com> 1726757056 -0400\n\n2.0.0-beta.1 (#407)\n\n",
+        "verified_at": "2024-11-05T16:27:45Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/d569f63bd82b7084413a96ca72f47ef455aee955",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/d569f63bd82b7084413a96ca72f47ef455aee955",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/d569f63bd82b7084413a96ca72f47ef455aee955/comments",
+    "author": {
+      "login": "ewilz",
+      "id": 5539720,
+      "node_id": "MDQ6VXNlcjU1Mzk3MjA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5539720?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ewilz",
+      "html_url": "https://github.com/ewilz",
+      "followers_url": "https://api.github.com/users/ewilz/followers",
+      "following_url": "https://api.github.com/users/ewilz/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ewilz/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ewilz/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ewilz/subscriptions",
+      "organizations_url": "https://api.github.com/users/ewilz/orgs",
+      "repos_url": "https://api.github.com/users/ewilz/repos",
+      "events_url": "https://api.github.com/users/ewilz/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ewilz/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "4552b93d132d81b87e488be5ed459120a75b0f0c",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/4552b93d132d81b87e488be5ed459120a75b0f0c",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/4552b93d132d81b87e488be5ed459120a75b0f0c"
+      }
+    ]
+  },
+  {
+    "sha": "3abde877e60c070dc2a3dd296839e67c873d4da8",
+    "node_id": "C_kwDOHulSC9oAKDNhYmRlODc3ZTYwYzA3MGRjMmEzZGQyOTY4MzllNjdjODczZDRkYTg",
+    "commit": {
+      "author": {
+        "name": "Emily Williams",
+        "email": "emag3m@gmail.com",
+        "date": "2024-09-19T14:24:47Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-09-19T14:24:47Z"
+      },
+      "message": "compile contracts in workflow (#405)",
+      "tree": {
+        "sha": "337ebfa737f4ff643ad508a15207bc2e4a9807c8",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/337ebfa737f4ff643ad508a15207bc2e4a9807c8"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/3abde877e60c070dc2a3dd296839e67c873d4da8",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJm7DQwCRC1aQ7uu5UhlAAANwgQABWT6YCO0m6fjRd4DAxFU/Cj\nL8ktSF5uXzWvfSFYr1wC2CeiLdMAg/xDTJ2FDsWDyIZDalTnmqhF6evowXvDyI8d\nBklZzMOAAfg7iGcwJzn4IFWiS3PdJ+fzIu+pa1QOMLXwe8CahpbOFeOgF4AW4Fvi\nHzCQDDZIYG6ftb3Dq8SM1OHy+0p2GObIsEUmw4A/EXwxp2vhuZIAc8UikCGnJ0Nl\ni+CJ82ppVWsnZy1rylv+q9tgBm5mCzIZ5PR4sleadatExnq9IwhzLI4kfl6v+4tf\nK3UlNcCCD/AXNhTWW/7Z86Se8x1BVbXCOI61Zji0GDKNrC7tE94cDqvgTXSJU0+f\nNpt9ZiLi7b/DQ9sqQ5XqnyVEZCp3msUFqwxtD3CP7kT4vcxmgznCVMkFcfApB9ix\n+VnjQRu1mSP7Ws+MqNxCCFW5QcsD+nDGQ6CIVV1/SaPzga385/3f/1fe4jFP8JnV\nN06kDEDyK5lyacb8kjcY5qPn18O6eO8dbTXV05ONvXi/VURGRU/SWU9AvpVa/wOu\ngDttdLZQg5jup//rwqyppUC1/xSAdvqUkLwYxhgoRq7fQRxUa4Eix2KANGTssCng\nk9Hulsj2/kitZASH+Ebger6mdenkp8udxylLhg2pvpmavGFzLM5nDbcCrHR2kEZN\nkVOnKv44Mqr+r8GyKRFt\n=ftcz\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 337ebfa737f4ff643ad508a15207bc2e4a9807c8\nparent 8932a61910d9c4f8907ee9fe87e7368c8e14d92e\nauthor Emily Williams <emag3m@gmail.com> 1726755887 -0400\ncommitter GitHub <noreply@github.com> 1726755887 -0400\n\ncompile contracts in workflow (#405)\n\n",
+        "verified_at": "2024-11-06T06:15:33Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/3abde877e60c070dc2a3dd296839e67c873d4da8",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/3abde877e60c070dc2a3dd296839e67c873d4da8",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/3abde877e60c070dc2a3dd296839e67c873d4da8/comments",
+    "author": {
+      "login": "ewilz",
+      "id": 5539720,
+      "node_id": "MDQ6VXNlcjU1Mzk3MjA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5539720?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ewilz",
+      "html_url": "https://github.com/ewilz",
+      "followers_url": "https://api.github.com/users/ewilz/followers",
+      "following_url": "https://api.github.com/users/ewilz/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ewilz/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ewilz/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ewilz/subscriptions",
+      "organizations_url": "https://api.github.com/users/ewilz/orgs",
+      "repos_url": "https://api.github.com/users/ewilz/repos",
+      "events_url": "https://api.github.com/users/ewilz/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ewilz/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "8932a61910d9c4f8907ee9fe87e7368c8e14d92e",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/8932a61910d9c4f8907ee9fe87e7368c8e14d92e",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/8932a61910d9c4f8907ee9fe87e7368c8e14d92e"
+      }
+    ]
+  },
+  {
+    "sha": "4552b93d132d81b87e488be5ed459120a75b0f0c",
+    "node_id": "C_kwDOHulSC9oAKDQ1NTJiOTNkMTMyZDgxYjg3ZTQ4OGJlNWVkNDU5MTIwYTc1YjBmMGM",
+    "commit": {
+      "author": {
+        "name": "Emily Williams",
+        "email": "emag3m@gmail.com",
+        "date": "2024-09-17T21:44:16Z"
+      },
+      "committer": {
+        "name": "Emily Williams",
+        "email": "emag3m@gmail.com",
+        "date": "2024-09-17T21:44:16Z"
+      },
+      "message": "compile contracts in workflow",
+      "tree": {
+        "sha": "62515b678d7371440cf66ae0c7ff5d3f3a879686",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/62515b678d7371440cf66ae0c7ff5d3f3a879686"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/4552b93d132d81b87e488be5ed459120a75b0f0c",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niQGzBAABCAAdFiEE2ah32ZaA9u/9RvOeThG6XzRFVhwFAmbp+DAACgkQThG6XzRF\nVhwbtgv8D4ymKFimTayN2mLu8SSbApOGOZWLf74FjFR52iPKH78wwHXC7GIY8YI6\n1NpI3YFeeqFr2ovvEuNMD9KBeJtWB99UMszZ+ly2sjsNOVNboa//6q6Yshl7W2vc\ncpt7yFeg1hm4jtfzf/VjlGgpwOdPO33ZHWNMshxJ+19zN5bYI5RvXhUC2vQD7rZS\nUL99xqVFfl4aisXTjAEBw2W17aBi1hX/lEqSLV4KX+ih2OXhBWv5uENydyhDEwbx\n6K5KRODRCC2yDP77vkyMt3uBE1uuGnw4BGJNxIn40tex48LEkPsXxr5RWedEW0RZ\npPQCcLoJ8vP0SrXIA1U1TA3lOSa/xuY8yJ2qnPPDDnhlq84PD4tb8BoAzOBERYtl\ndLmCE0d71Lwsn+7tKPJr0ww6H4dTdarDKtSOdFFqN9UU8j5WOXMhQmDH7qwh8qhB\nxaF6zlNToNdtmOtCQZABm/14LPSeuQNBW+ErZdowdENCmXvkoNgp2cqL8Q4z7eHB\n3QjrxW6O\n=gJfR\n-----END PGP SIGNATURE-----",
+        "payload": "tree 62515b678d7371440cf66ae0c7ff5d3f3a879686\nparent 7f0cc5c86185ce4b249704f5bce9489b61861c15\nauthor Emily Williams <emag3m@gmail.com> 1726609456 -0400\ncommitter Emily Williams <emag3m@gmail.com> 1726609456 -0400\n\ncompile contracts in workflow\n",
+        "verified_at": "2024-11-05T16:27:45Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/4552b93d132d81b87e488be5ed459120a75b0f0c",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/4552b93d132d81b87e488be5ed459120a75b0f0c",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/4552b93d132d81b87e488be5ed459120a75b0f0c/comments",
+    "author": {
+      "login": "ewilz",
+      "id": 5539720,
+      "node_id": "MDQ6VXNlcjU1Mzk3MjA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5539720?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ewilz",
+      "html_url": "https://github.com/ewilz",
+      "followers_url": "https://api.github.com/users/ewilz/followers",
+      "following_url": "https://api.github.com/users/ewilz/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ewilz/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ewilz/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ewilz/subscriptions",
+      "organizations_url": "https://api.github.com/users/ewilz/orgs",
+      "repos_url": "https://api.github.com/users/ewilz/repos",
+      "events_url": "https://api.github.com/users/ewilz/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ewilz/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ewilz",
+      "id": 5539720,
+      "node_id": "MDQ6VXNlcjU1Mzk3MjA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5539720?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ewilz",
+      "html_url": "https://github.com/ewilz",
+      "followers_url": "https://api.github.com/users/ewilz/followers",
+      "following_url": "https://api.github.com/users/ewilz/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ewilz/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ewilz/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ewilz/subscriptions",
+      "organizations_url": "https://api.github.com/users/ewilz/orgs",
+      "repos_url": "https://api.github.com/users/ewilz/repos",
+      "events_url": "https://api.github.com/users/ewilz/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ewilz/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "7f0cc5c86185ce4b249704f5bce9489b61861c15",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/7f0cc5c86185ce4b249704f5bce9489b61861c15",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/7f0cc5c86185ce4b249704f5bce9489b61861c15"
+      }
+    ]
+  },
+  {
+    "sha": "7f0cc5c86185ce4b249704f5bce9489b61861c15",
+    "node_id": "C_kwDOHulSC9oAKDdmMGNjNWM4NjE4NWNlNGIyNDk3MDRmNWJjZTk0ODliNjE4NjFjMTU",
+    "commit": {
+      "author": {
+        "name": "mr-uniswap",
+        "email": "144828035+mr-uniswap@users.noreply.github.com",
+        "date": "2024-09-13T18:23:15Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-09-13T18:23:15Z"
+      },
+      "message": "Update package.json",
+      "tree": {
+        "sha": "1f12801bdd929a7f1e7eef6040b559b14ae11760",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/git/trees/1f12801bdd929a7f1e7eef6040b559b14ae11760"
+      },
+      "url": "https://api.github.com/repos/Uniswap/universal-router/git/commits/7f0cc5c86185ce4b249704f5bce9489b61861c15",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJm5IMTCRC1aQ7uu5UhlAAA0i4QADkkT2gkSQTcpSTvCmXrJk5B\nixm2jTdPj5r1yjm/6dzI3A3+rN98IDnLoHpF9E5UnN1vJXEvlBfPXbDslHIbu9c0\nCLx8aKYL4Q8tYs5zNzQwucmJ3cItNDtMiRphdjvpR/DHXjIwerB+9vZ1523znP+D\nurGS9TMq33gvJReha9ZwOsNDsSn2YL9vtTYk2PuqfzWfnvs200Yqbx4c/UNYYi16\nY0ZvPDIKgoNzJkog3Hhk5jEw/OB33Vgk6zMa8l+IlMMWnFv2ZSWjv7s/NJaM8od+\nEnl5a2a0CC3Bp6gx+2odRbbr77+3YYprQ40nksXMvlMWg1yRznXxe7vfrprV/8s5\ntQkHTlpPM16vdX5qX3kdxDKKvTXDHFpN54h0bQXbHPfBaigb97dolyy1GNpz8O+z\nR7X+CA00bz4zI/KyjCI5Tx2NxOOMDUDLAsTISGmMI0xLnyGTIEy2adT3PKVuAK/O\nJW6JMpjR6IFz1VAiT0N2PRkHsJ5EI/XXJCQSbiGSZ9Vof/zSb4n8dF0+zaxL9bkk\nO5MKPo285ypHOcPE9pyfDU+J4jtqkZ95oXoVhdKUgEwJKqKU0CqAOfXsgIaXc3ZU\nDFDaOrGdMH6Rk6osDsu9NkhheQ8uv0+aDEWvCAFcFs15B0NlAwiRUMJppWWYyfXM\nM/bfOVMK/j3TfQyOSiRA\n=urLl\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 1f12801bdd929a7f1e7eef6040b559b14ae11760\nparent 20dc7dccb24d3ffa61c045df29e3ac78455e6d71\nauthor mr-uniswap <144828035+mr-uniswap@users.noreply.github.com> 1726251795 -0400\ncommitter GitHub <noreply@github.com> 1726251795 -0400\n\nUpdate package.json",
+        "verified_at": "2024-11-05T16:27:45Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/universal-router/commits/7f0cc5c86185ce4b249704f5bce9489b61861c15",
+    "html_url": "https://github.com/Uniswap/universal-router/commit/7f0cc5c86185ce4b249704f5bce9489b61861c15",
+    "comments_url": "https://api.github.com/repos/Uniswap/universal-router/commits/7f0cc5c86185ce4b249704f5bce9489b61861c15/comments",
+    "author": {
+      "login": "hodl4fun",
+      "id": 144828035,
+      "node_id": "U_kgDOCKHmgw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/144828035?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hodl4fun",
+      "html_url": "https://github.com/hodl4fun",
+      "followers_url": "https://api.github.com/users/hodl4fun/followers",
+      "following_url": "https://api.github.com/users/hodl4fun/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hodl4fun/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hodl4fun/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hodl4fun/subscriptions",
+      "organizations_url": "https://api.github.com/users/hodl4fun/orgs",
+      "repos_url": "https://api.github.com/users/hodl4fun/repos",
+      "events_url": "https://api.github.com/users/hodl4fun/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hodl4fun/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "20dc7dccb24d3ffa61c045df29e3ac78455e6d71",
+        "url": "https://api.github.com/repos/Uniswap/universal-router/commits/20dc7dccb24d3ffa61c045df29e3ac78455e6d71",
+        "html_url": "https://github.com/Uniswap/universal-router/commit/20dc7dccb24d3ffa61c045df29e3ac78455e6d71"
+      }
+    ]
+  }
+]

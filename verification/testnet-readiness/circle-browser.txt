@@ -1,0 +1,73 @@
+Explore Docs
+Testnet Faucet
+Send testnet USDC, EURC, and cirBTC to your wallet to experiment with fund flows in your app or smart contract for free.
+USDC
+EURC
+cirBTC
+Network
+Arc Testnet
+Arc Testnet
+Ethereum Sepolia
+Algorand Testnet
+Aptos Testnet
+Arbitrum Sepolia
+Avalanche Fuji
+Base Sepolia
+Celo Sepolia
+Codex Sepolia
+Cronos Testnet
+Edge Testnet
+Hedera Testnet
+HyperEVM Testnet
+Injective Testnet
+Ink Sepolia
+Linea Sepolia
+Monad Testnet
+Morph Testnet
+Near Testnet
+Noble Testnet
+OP Sepolia
+Polkadot Westend
+Pharos Testnet
+Plasma Testnet
+Plume Testnet
+Polygon PoS Amoy
+Sei Testnet
+Solana Devnet
+Sonic Testnet
+Starknet Sepolia
+Sui Testnet
+Unichain Sepolia
+Worldchain Sepolia
+XDC Apothem
+X Layer Testnet
+Stellar Testnet
+XRP Ledger Testnet
+ZKsync Sepolia
+Send to
+Limit: One request per pairing of asset and test network every 2 hours
+
+This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+
+Send 20 USDC
+Frequently Asked Questions
+What is a testnet?
+A testnet is an instance of a blockchain used specifically for testing. In contrast to a mainnet blockchain, which represents a production environment, testnets allow developers to test their apps and smart contracts without risking assets with real-world value. Testnet tokens are assets that can be freely obtained from testnet faucets to experiment with funds flows on testnets.
+How can I get native tokens on testnet like ETH and POL?
+Developers can use Circle's Faucet in the Developer Console to obtain testnet ETH and POL. Testnet tokens generated from the Developer Console will be sent to wallet addresses created with Circle Wallets. Get started for free.
+What's the difference between this Faucet and the Faucet in the Developer Console?
+This Faucet is public and permissionless for anyone to use. There's no account required, and it can provide free access to testnet USDC and EURC on all supported blockchains.
+
+The Faucet in the Developer Console provides free access to both native tokens on testnet like ETH and POL and stablecoin tokens on testnet like USDC and EURC. It can only fund wallet addresses created with Circle Wallets. Get started for free.
+Which testnets does this Faucet support?
+This Faucet provides access to testnet tokens on supported blockchains. See our docs for USDC testnet addresses, EURC testnet addresses, and cirBTC testnet addresses.
+How much USDC can I get from this Faucet?
+Developers can request 20 USDC on testnet every 2 hours, per address, and per blockchain. If you need more, you can submit a request on Circle's Discord.
+Why am I seeing an error message of “Limit Exceeded”?
+This means that you have exceeded a limit and you will need to wait to try again. Developers can request 20 USDC on testnet every 2 hours, per address, and per blockchain. If you need more, you can submit a request on Circle's Discord.
+How can I get testnet USDC if the testnet I need it on isn't listed in the network dropdown?
+If the chain you're trying to access testnet USDC on isn't listed, you can use CCTP to move USDC from Ethereum Sepolia to your target chain (as long as the target is supported by CCTP). Follow the CCTP Quickstart Guide in the Developer Docs and make sure to select CCTP for testnet transfers across chains.
+Developer Terms
+Service Terms
+Privacy Policy
+Your Privacy Choices

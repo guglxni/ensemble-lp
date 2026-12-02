@@ -1,0 +1,2225 @@
+{
+  "sha": "24ae83fecbaef75bc53e73645199c09d88e5d76f",
+  "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/24ae83fecbaef75bc53e73645199c09d88e5d76f",
+  "tree": [
+    {
+      "path": ".forge-snapshots",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "01575c804b1112bc90602176690969eea1c6bbf9",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/01575c804b1112bc90602176690969eea1c6bbf9"
+    },
+    {
+      "path": ".forge-snapshots/BaseActionsRouter_mock10commands.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20e1c5f43d063565f602be54e03e8b4d552b3905",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/20e1c5f43d063565f602be54e03e8b4d552b3905"
+    },
+    {
+      "path": ".forge-snapshots/Payments_swap_settleFromCaller_takeAllToMsgSender.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "770caaf9982003dc0f513340ddcb13c9fe3bfdbf",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/770caaf9982003dc0f513340ddcb13c9fe3bfdbf"
+    },
+    {
+      "path": ".forge-snapshots/Payments_swap_settleFromCaller_takeAllToSpecifiedAddress.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3541eaf39b2da69650244fd9094f82e7c4707351",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/3541eaf39b2da69650244fd9094f82e7c4707351"
+    },
+    {
+      "path": ".forge-snapshots/Payments_swap_settleWithBalance_takeAllToMsgSender.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e05cffe7d932b4a967beef743bed0dcc3b0454e5",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e05cffe7d932b4a967beef743bed0dcc3b0454e5"
+    },
+    {
+      "path": ".forge-snapshots/Payments_swap_settleWithBalance_takeAllToSpecifiedAddress.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9166a87da4fd4aec35bb63a14a026c424127cdc6",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/9166a87da4fd4aec35bb63a14a026c424127cdc6"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_burn_empty.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88081af81600519d8e4e95f10c6cfe28105d841e",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/88081af81600519d8e4e95f10c6cfe28105d841e"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_burn_empty_native.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88081af81600519d8e4e95f10c6cfe28105d841e",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/88081af81600519d8e4e95f10c6cfe28105d841e"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_burn_nonEmpty_native_withClose.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8ad8f5e7b0dccefb0b3eda5df5a7b1127b07414",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/b8ad8f5e7b0dccefb0b3eda5df5a7b1127b07414"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_burn_nonEmpty_native_withTakePair.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f7fe3b44c8f122604f72d0531c1156fa9b990e4",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/5f7fe3b44c8f122604f72d0531c1156fa9b990e4"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_burn_nonEmpty_withClose.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f821b49cbd260c9cdc1b2abdfe3066dc780b31df",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f821b49cbd260c9cdc1b2abdfe3066dc780b31df"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_burn_nonEmpty_withTakePair.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46630b5d9cc15de3e86db925dd551b2740d2d764",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/46630b5d9cc15de3e86db925dd551b2740d2d764"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_collect_native.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86f965291b6151a7cad5b20eb4434fc164b6d51b",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/86f965291b6151a7cad5b20eb4434fc164b6d51b"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_collect_sameRange.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2b8005b9378c69ecd410e353008622529f8f4e2",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e2b8005b9378c69ecd410e353008622529f8f4e2"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_collect_withClose.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2b8005b9378c69ecd410e353008622529f8f4e2",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e2b8005b9378c69ecd410e353008622529f8f4e2"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_collect_withTakePair.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccb34392b5ab9bfa73f46d046a36a03d7bbb965d",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/ccb34392b5ab9bfa73f46d046a36a03d7bbb965d"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_decreaseLiquidity_native.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2b5120a178576ffcd5747fcc39a23607f07735c",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c2b5120a178576ffcd5747fcc39a23607f07735c"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_decreaseLiquidity_withClose.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdea68d3c78e58c06f10a8c53a38b1a0dc7268fa",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/bdea68d3c78e58c06f10a8c53a38b1a0dc7268fa"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_decreaseLiquidity_withTakePair.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c20e971ee44e0e2f4347637f8635790e5004a4c",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/8c20e971ee44e0e2f4347637f8635790e5004a4c"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_decrease_burnEmpty.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbd7a9ac1f0c78502adad0f67b6165a2f554ccad",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/dbd7a9ac1f0c78502adad0f67b6165a2f554ccad"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_decrease_burnEmpty_native.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4622f7b484e18a2214b96bd929d86707702f6aba",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/4622f7b484e18a2214b96bd929d86707702f6aba"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_decrease_sameRange_allLiquidity.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "105b30011088f5b8adf47476c743f8d917f158dc",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/105b30011088f5b8adf47476c743f8d917f158dc"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_decrease_take_take.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a34b498cd370d5ee95e83757fa9f5ce3a53d8fb0",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/a34b498cd370d5ee95e83757fa9f5ce3a53d8fb0"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_increaseLiquidity_erc20_withClose.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c144b4d20a85d8bc897f55c678c543009e8d68a",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0c144b4d20a85d8bc897f55c678c543009e8d68a"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_increaseLiquidity_erc20_withSettlePair.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b88c62137a861c14b91e444369de85ea09571cb",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/5b88c62137a861c14b91e444369de85ea09571cb"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_increaseLiquidity_native.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd90e5a5505520ebc6cafd7a7d671dbf755ea00d",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/dd90e5a5505520ebc6cafd7a7d671dbf755ea00d"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_increase_autocompoundExactUnclaimedFees.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6312e8ddf73bf581b9c4d0c6718cb1c2d9f27a2d",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/6312e8ddf73bf581b9c4d0c6718cb1c2d9f27a2d"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_increase_autocompoundExcessFeesCredit.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf908d5cfb2c178d3d85b7b05c4ee40a5a826ca5",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/cf908d5cfb2c178d3d85b7b05c4ee40a5a826ca5"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_increase_autocompound_clearExcess.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9779d027ea3be1ba69a504fdae9eddc2e0c80dd",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c9779d027ea3be1ba69a504fdae9eddc2e0c80dd"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_mint_native.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad9b48ffff0aa8732c5340cd5fa2673bad03e108",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/ad9b48ffff0aa8732c5340cd5fa2673bad03e108"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_mint_nativeWithSweep_withClose.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d4460fb9e128c21f0b5009117c695f6f2c3f541",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/6d4460fb9e128c21f0b5009117c695f6f2c3f541"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_mint_nativeWithSweep_withSettlePair.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "351997f8da19816c9c396488164a8d34020814ff",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/351997f8da19816c9c396488164a8d34020814ff"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_mint_onSameTickLower.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcb8d5ae55d31559046547d2135ccd048bf8e61e",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/dcb8d5ae55d31559046547d2135ccd048bf8e61e"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_mint_onSameTickUpper.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a7c7c34ade056e5b96f03480ce277af64998a77",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/3a7c7c34ade056e5b96f03480ce277af64998a77"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_mint_sameRange.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d8a26862111125b427a9f2e361e9c37885369d4",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/7d8a26862111125b427a9f2e361e9c37885369d4"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_mint_settleWithBalance_sweep.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d62f1da185e25d6933122c10364b1068193e23d",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/4d62f1da185e25d6933122c10364b1068193e23d"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_mint_warmedPool_differentRange.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcd47aaf32bba75b934f3e7de7d5e308ff4d0861",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/fcd47aaf32bba75b934f3e7de7d5e308ff4d0861"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_mint_withClose.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59610f85c463a37b399766e70aef0cbf9c4a84d1",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/59610f85c463a37b399766e70aef0cbf9c4a84d1"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_mint_withSettlePair.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3a6480c25454d3c1276653e10a0f188c0a66e98",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/b3a6480c25454d3c1276653e10a0f188c0a66e98"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_multicall_initialize_mint.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19380f4f436291bf2a9e2e1ac1d85ae3050c9852",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/19380f4f436291bf2a9e2e1ac1d85ae3050c9852"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_permit.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53dd01e770e14753cabd3b5b5794601b0c8dadf4",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/53dd01e770e14753cabd3b5b5794601b0c8dadf4"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_permit_secondPosition.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac17c65c1ccaa517e4479986f8a31f95f736441a",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/ac17c65c1ccaa517e4479986f8a31f95f736441a"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_permit_twice.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "532d2de91875751bb494efcfe616814d4f467ece",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/532d2de91875751bb494efcfe616814d4f467ece"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_subscribe.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6081d8d7c07ed15d6dd1f944c3b98ac3367bcb6",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f6081d8d7c07ed15d6dd1f944c3b98ac3367bcb6"
+    },
+    {
+      "path": ".forge-snapshots/PositionManager_unsubscribe.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3651ba8a53e60d05b0b87ce56bc32ec1a5795940",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/3651ba8a53e60d05b0b87ce56bc32ec1a5795940"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_exactInputSingle_oneForZero_multiplePositions.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb86556e8b08c28630a8b0ae2bdae8dba6fc3e27",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/cb86556e8b08c28630a8b0ae2bdae8dba6fc3e27"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_exactInputSingle_zeroForOne_multiplePositions.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cf53dc804b0fc8484de99269998c521467ed354",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/8cf53dc804b0fc8484de99269998c521467ed354"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_exactOutputSingle_oneForZero.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f2aa6ed8c4d90dd436f7c9b1df95f4198a5d8a3",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/2f2aa6ed8c4d90dd436f7c9b1df95f4198a5d8a3"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_exactOutputSingle_zeroForOne.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9606490a76c04223a4c28c1db347cc50e26df2a6",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/9606490a76c04223a4c28c1db347cc50e26df2a6"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_quoteExactInput_oneHop_1TickLoaded.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9aebeeca5595af7a205d17f841b86170d30cd496",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/9aebeeca5595af7a205d17f841b86170d30cd496"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_quoteExactInput_oneHop_initializedAfter.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a3ae71389e0fd148ea23d0aee60872db25e700b",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/1a3ae71389e0fd148ea23d0aee60872db25e700b"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_quoteExactInput_oneHop_startingInitialized.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ce389ff188b9cb38c4aecb9378ff1c53ddfa5bf",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/1ce389ff188b9cb38c4aecb9378ff1c53ddfa5bf"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_quoteExactInput_twoHops.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fe1af46a9a4a1d9c0fb52ae7b1f8606704166e5",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/7fe1af46a9a4a1d9c0fb52ae7b1f8606704166e5"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_quoteExactOutput_oneHop_1TickLoaded.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6233611dedafd3aada4d368b175ef43425bdddb2",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/6233611dedafd3aada4d368b175ef43425bdddb2"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_quoteExactOutput_oneHop_2TicksLoaded.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee524ce0dd2ccb68ca026ff7e3f1fe05b52e48c4",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/ee524ce0dd2ccb68ca026ff7e3f1fe05b52e48c4"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_quoteExactOutput_oneHop_initializedAfter.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f965907acc1d4d4136416d40a3c4f7d2cab1cb96",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f965907acc1d4d4136416d40a3c4f7d2cab1cb96"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_quoteExactOutput_oneHop_startingInitialized.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f813bc4bca34665fea47b4ba76378faf6ed03590",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f813bc4bca34665fea47b4ba76378faf6ed03590"
+    },
+    {
+      "path": ".forge-snapshots/Quoter_quoteExactOutput_twoHops.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "584ea1427f7866a845ff4b7c2e8202287a615267",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/584ea1427f7866a845ff4b7c2e8202287a615267"
+    },
+    {
+      "path": ".forge-snapshots/StateView_extsload_getFeeGrowthGlobals.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9e72c33af449b613407f49dfc0ec940f0d3e5fc",
+      "size": 4,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/a9e72c33af449b613407f49dfc0ec940f0d3e5fc"
+    },
+    {
+      "path": ".forge-snapshots/StateView_extsload_getFeeGrowthInside.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1b49287a003282d3743a80dc9f7f54c059d1d4d",
+      "size": 4,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/b1b49287a003282d3743a80dc9f7f54c059d1d4d"
+    },
+    {
+      "path": ".forge-snapshots/StateView_extsload_getLiquidity.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab57eb1e7e7949e64cd01bbdca6a5ba189e982f7",
+      "size": 4,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/ab57eb1e7e7949e64cd01bbdca6a5ba189e982f7"
+    },
+    {
+      "path": ".forge-snapshots/StateView_extsload_getPositionInfo.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a1ca398f85379cad0ed713364fd2a21ced60b55",
+      "size": 4,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0a1ca398f85379cad0ed713364fd2a21ced60b55"
+    },
+    {
+      "path": ".forge-snapshots/StateView_extsload_getPositionLiquidity.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d64308315d5de06290ad6871104c35321b7cb91",
+      "size": 4,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/8d64308315d5de06290ad6871104c35321b7cb91"
+    },
+    {
+      "path": ".forge-snapshots/StateView_extsload_getSlot0.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "466fe4026fa09e395d006055c125f9aa7b5a42a6",
+      "size": 4,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/466fe4026fa09e395d006055c125f9aa7b5a42a6"
+    },
+    {
+      "path": ".forge-snapshots/StateView_extsload_getTickBitmap.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e8ebf59f2689cb1501556ab09d4aee23414f450",
+      "size": 4,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0e8ebf59f2689cb1501556ab09d4aee23414f450"
+    },
+    {
+      "path": ".forge-snapshots/StateView_extsload_getTickFeeGrowthOutside.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c43ea017d61131ca9e4a82c5d012c2d095edc7f",
+      "size": 4,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/7c43ea017d61131ca9e4a82c5d012c2d095edc7f"
+    },
+    {
+      "path": ".forge-snapshots/StateView_extsload_getTickInfo.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3582118ccf7d1e0461edae258b88202a9e9a3aba",
+      "size": 4,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/3582118ccf7d1e0461edae258b88202a9e9a3aba"
+    },
+    {
+      "path": ".forge-snapshots/StateView_extsload_getTickLiquidity.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0504b068d9565c7b03b57c54648a8af0440e7b49",
+      "size": 4,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0504b068d9565c7b03b57c54648a8af0440e7b49"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_Bytecode.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec718f71fb5bb24695a275525ca39770afca1318",
+      "size": 4,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/ec718f71fb5bb24695a275525ca39770afca1318"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactIn1Hop_nativeIn.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56a7e65e8ca8bddee1b83ed855d9087b44cd434f",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/56a7e65e8ca8bddee1b83ed855d9087b44cd434f"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactIn1Hop_nativeOut.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbfeb1a9cd56f4821e722320898201eef674759b",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/cbfeb1a9cd56f4821e722320898201eef674759b"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactIn1Hop_oneForZero.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bf2eef7d361bab34e7e985a280b5442e0fc4995",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/6bf2eef7d361bab34e7e985a280b5442e0fc4995"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactIn1Hop_zeroForOne.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "891422a70826d15af25c38a98becf5b5b728e15d",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/891422a70826d15af25c38a98becf5b5b728e15d"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactIn2Hops.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7bc469ae638cfd093c5ed223b1dfe690f25a137",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/a7bc469ae638cfd093c5ed223b1dfe690f25a137"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactIn2Hops_nativeIn.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef0bcd5febc25f84090b7843334d4dd4310db822",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/ef0bcd5febc25f84090b7843334d4dd4310db822"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactIn3Hops.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89acd064f9c68f6c1db52aab6b1de19caf8c4dcc",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/89acd064f9c68f6c1db52aab6b1de19caf8c4dcc"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactIn3Hops_nativeIn.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a93abe9552022318fad3ad6ca19746270d45603c",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/a93abe9552022318fad3ad6ca19746270d45603c"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactInputSingle.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24fe6dec999198bbd8d4596d75c7f4a40867fadd",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/24fe6dec999198bbd8d4596d75c7f4a40867fadd"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactInputSingle_nativeIn.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f06d7f094fbcff16bae2293dd44b880b8fd918f",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/7f06d7f094fbcff16bae2293dd44b880b8fd918f"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactInputSingle_nativeOut.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e26e85324414aeebba4908056c0759074c894c2",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/4e26e85324414aeebba4908056c0759074c894c2"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOut1Hop_nativeIn_sweepETH.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fdaa9cd4420a7a33500299c8ebd4ccf8efe3d25",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/1fdaa9cd4420a7a33500299c8ebd4ccf8efe3d25"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOut1Hop_nativeOut.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5680b02718f5e97ac828281958799c39993d4bde",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/5680b02718f5e97ac828281958799c39993d4bde"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOut1Hop_oneForZero.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85542b79ff148d845033d650a89e710dd2a77ab4",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/85542b79ff148d845033d650a89e710dd2a77ab4"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOut1Hop_zeroForOne.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a883e8809a8a6293bc809300f6bc833a0306a419",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/a883e8809a8a6293bc809300f6bc833a0306a419"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOut2Hops.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb9099cb850e64033f0dac01cb97a33f6130165a",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/eb9099cb850e64033f0dac01cb97a33f6130165a"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOut2Hops_nativeIn.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2de3e9b9ac071d024418145e75b23fd9783fe39",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c2de3e9b9ac071d024418145e75b23fd9783fe39"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOut3Hops.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddf200aa97a0104dc7dda4fdbda44275f329852e",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/ddf200aa97a0104dc7dda4fdbda44275f329852e"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOut3Hops_nativeIn.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "583269aeaec463bf7144223b51ec3120d2029331",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/583269aeaec463bf7144223b51ec3120d2029331"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOut3Hops_nativeOut.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ff3d5c82c1415be0c3d44db0e93055eab63830f",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0ff3d5c82c1415be0c3d44db0e93055eab63830f"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOutputSingle.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d44e2734a7a01f360a064fb153609b816eeefe03",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/d44e2734a7a01f360a064fb153609b816eeefe03"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOutputSingle_nativeIn_sweepETH.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc1ac568984f4b969d36ffd5c4d545ca81d69236",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/fc1ac568984f4b969d36ffd5c4d545ca81d69236"
+    },
+    {
+      "path": ".forge-snapshots/V4Router_ExactOutputSingle_nativeOut.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dacad49f6b2e93ebe1dca336f2dbd8698a469946",
+      "size": 6,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/dacad49f6b2e93ebe1dca336f2dbd8698a469946"
+    },
+    {
+      "path": ".forge-snapshots/positionDescriptor bytecode size.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60d759c40a89fda70e9228a7e5fde2fdbcbbd94f",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/60d759c40a89fda70e9228a7e5fde2fdbcbbd94f"
+    },
+    {
+      "path": ".forge-snapshots/positionManager bytecode size.snap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "404029b94bc9b9153b3e2a0135f01df314071e9b",
+      "size": 5,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/404029b94bc9b9153b3e2a0135f01df314071e9b"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "82d27727f64ed37cef490d823e86dd74eba0538d",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/82d27727f64ed37cef490d823e86dd74eba0538d"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "302fdf33e800eaf7ca36bd44fb4e34cce978f7df",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/302fdf33e800eaf7ca36bd44fb4e34cce978f7df"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/BUG_REPORT.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17c5b5e9aaa48b7ddda0891ef63a649186151f8c",
+      "size": 1171,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/17c5b5e9aaa48b7ddda0891ef63a649186151f8c"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/FEATURE_IMPROVEMENT.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5f0b7fa21b411c65b4196edf9b40df0974b9d65",
+      "size": 1820,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e5f0b7fa21b411c65b4196edf9b40df0974b9d65"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d77b54100ec0911eaffba2a8078cc0e4a6779175",
+      "size": 87,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/d77b54100ec0911eaffba2a8078cc0e4a6779175"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5ebf58856a04c1d991fa1f172807d1c384bee1d9",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/5ebf58856a04c1d991fa1f172807d1c384bee1d9"
+    },
+    {
+      "path": ".github/workflows/lint.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0eb346e818630f24d36c4f445c636ab79b12215",
+      "size": 409,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/b0eb346e818630f24d36c4f445c636ab79b12215"
+    },
+    {
+      "path": ".github/workflows/semgrep.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c773069bd1dc69429836b89aa3a8e940215c9bff",
+      "size": 533,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c773069bd1dc69429836b89aa3a8e940215c9bff"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73de4cdbef24b6115872ccd207e13133386115df",
+      "size": 496,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/73de4cdbef24b6115872ccd207e13133386115df"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4ebe6d330f2082a59d47b6e19698f78c1a01175",
+      "size": 87,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f4ebe6d330f2082a59d47b6e19698f78c1a01175"
+    },
+    {
+      "path": ".gitmodules",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb9fdc7d42199ef63787e93372530f1fb601c2e6",
+      "size": 298,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/fb9fdc7d42199ef63787e93372530f1fb601c2e6"
+    },
+    {
+      "path": ".nvmrc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5edcff03642dbdd807897066639be8d0038fefb1",
+      "size": 3,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/5edcff03642dbdd807897066639be8d0038fefb1"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1364a2f814621f8a82e0a4b76b9ca4c07cc3cfc5",
+      "size": 4808,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/1364a2f814621f8a82e0a4b76b9ca4c07cc3cfc5"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45956f48239f341f6a918ff3d23f5690b7d71959",
+      "size": 1074,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/45956f48239f341f6a918ff3d23f5690b7d71959"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2322db2fe5a6537f11dbe301b12b6c8f4438e9ca",
+      "size": 1528,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/2322db2fe5a6537f11dbe301b12b6c8f4438e9ca"
+    },
+    {
+      "path": "audits",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "70b32f8cb67e9a8597eeb0f8ec4307677fc71a90",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/70b32f8cb67e9a8597eeb0f8ec4307677fc71a90"
+    },
+    {
+      "path": "audits/DRAFT_ABDK_audit_periphery_universal_router.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6fbb06a2e6aeb9637208a37efb3fd0ef4e5d8c7",
+      "size": 5018744,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/d6fbb06a2e6aeb9637208a37efb3fd0ef4e5d8c7"
+    },
+    {
+      "path": "audits/DRAFT_Spearbit_audit_periphery.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be2bf236cd7bed62d118f95ea071c4621c905f70",
+      "size": 264366,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/be2bf236cd7bed62d118f95ea071c4621c905f70"
+    },
+    {
+      "path": "audits/OpenZeppelin_audit_periphery_universal_router.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "794db691c2c0d10b6c992907b586afd7693f0ac3",
+      "size": 280445,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/794db691c2c0d10b6c992907b586afd7693f0ac3"
+    },
+    {
+      "path": "broadcast",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4e885d77dec0891a144afc17296f82de5518ccb7",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/4e885d77dec0891a144afc17296f82de5518ccb7"
+    },
+    {
+      "path": "broadcast/01_PoolManager.s.sol",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "422d96769e072faffa99a85302f614c5b8a510d3",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/422d96769e072faffa99a85302f614c5b8a510d3"
+    },
+    {
+      "path": "broadcast/01_PoolManager.s.sol/11155111",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f5dc805465bdd8527a327d0bf21615dd6719a42c",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/f5dc805465bdd8527a327d0bf21615dd6719a42c"
+    },
+    {
+      "path": "broadcast/01_PoolManager.s.sol/11155111/run-latest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "732bc8a75c0f8d16c510bf02d4128ffad4075ef5",
+      "size": 51959,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/732bc8a75c0f8d16c510bf02d4128ffad4075ef5"
+    },
+    {
+      "path": "broadcast/01_PoolManager.s.sol/84532",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "14edb7e3cd97ff784a73e1e6cf02ed24b53add56",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/14edb7e3cd97ff784a73e1e6cf02ed24b53add56"
+    },
+    {
+      "path": "broadcast/01_PoolManager.s.sol/84532/run-latest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cf013d8a047119a32b244ecf553aa9c6ca1b523",
+      "size": 52136,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/8cf013d8a047119a32b244ecf553aa9c6ca1b523"
+    },
+    {
+      "path": "broadcast/02_PoolModifyLiquidityTest.s.sol",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a1ac14363d35889413bb84d8e9518361321300f6",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/a1ac14363d35889413bb84d8e9518361321300f6"
+    },
+    {
+      "path": "broadcast/02_PoolModifyLiquidityTest.s.sol/11155111",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fa945ffb55d5da23ec98a8b386600b5a10b0a310",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/fa945ffb55d5da23ec98a8b386600b5a10b0a310"
+    },
+    {
+      "path": "broadcast/02_PoolModifyLiquidityTest.s.sol/11155111/run-latest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5a85f3da8605cfe84b2862299f142752daa91bd",
+      "size": 14960,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f5a85f3da8605cfe84b2862299f142752daa91bd"
+    },
+    {
+      "path": "broadcast/02_PoolModifyLiquidityTest.s.sol/84532",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7798bd79b98beaf296671704e7d59ade575cb824",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/7798bd79b98beaf296671704e7d59ade575cb824"
+    },
+    {
+      "path": "broadcast/02_PoolModifyLiquidityTest.s.sol/84532/run-latest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f277ff44eaf735500d65073204f4bc7b6065dc4",
+      "size": 16506,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/8f277ff44eaf735500d65073204f4bc7b6065dc4"
+    },
+    {
+      "path": "broadcast/03_PoolSwapTest.s.sol",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "588fb5261d7e7db42c6181c356e6cceda83d4410",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/588fb5261d7e7db42c6181c356e6cceda83d4410"
+    },
+    {
+      "path": "broadcast/03_PoolSwapTest.s.sol/11155111",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "905fb5a4f578cdcd2ebf6d8d8a639a0d5e66fb7c",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/905fb5a4f578cdcd2ebf6d8d8a639a0d5e66fb7c"
+    },
+    {
+      "path": "broadcast/03_PoolSwapTest.s.sol/11155111/run-latest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57bafe848e55266ccc730152060b465f2ac2b8b4",
+      "size": 15957,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/57bafe848e55266ccc730152060b465f2ac2b8b4"
+    },
+    {
+      "path": "broadcast/03_PoolSwapTest.s.sol/84532",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2d5639b9bdc219da75ca55d4adcee6ea34d8d2ee",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/2d5639b9bdc219da75ca55d4adcee6ea34d8d2ee"
+    },
+    {
+      "path": "broadcast/03_PoolSwapTest.s.sol/84532/run-latest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dcd2b2f62665f9d8105d280881d2e71574d3040",
+      "size": 18241,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0dcd2b2f62665f9d8105d280881d2e71574d3040"
+    },
+    {
+      "path": "broadcast/DeployPosm.s.sol",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c14e9b26f115cee5fea88a740b635203fc47da5a",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/c14e9b26f115cee5fea88a740b635203fc47da5a"
+    },
+    {
+      "path": "broadcast/DeployPosm.s.sol/84532",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "beb70fce8c507e312e027bdb9eb90bbf1b36c406",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/beb70fce8c507e312e027bdb9eb90bbf1b36c406"
+    },
+    {
+      "path": "broadcast/DeployPosm.s.sol/84532/run-latest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d96c8c6e160d0bedcbdbca699eaaa6babeb71b60",
+      "size": 48213,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/d96c8c6e160d0bedcbdbca699eaaa6babeb71b60"
+    },
+    {
+      "path": "broadcast/DeployQuoter.s.sol",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "03655cb0e57e5b3625461eda86b180a6e136fc84",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/03655cb0e57e5b3625461eda86b180a6e136fc84"
+    },
+    {
+      "path": "broadcast/DeployQuoter.s.sol/84532",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "34a747b656396377430d2dd0bc0ec36f087800d3",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/34a747b656396377430d2dd0bc0ec36f087800d3"
+    },
+    {
+      "path": "broadcast/DeployQuoter.s.sol/84532/run-latest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03e79da61684f72460669c515c03fc38c4ace595",
+      "size": 28026,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/03e79da61684f72460669c515c03fc38c4ace595"
+    },
+    {
+      "path": "broadcast/DeployStateView.s.sol",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "09da9f195e7ecfe78e413bb439b6ba897ea8b1b7",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/09da9f195e7ecfe78e413bb439b6ba897ea8b1b7"
+    },
+    {
+      "path": "broadcast/DeployStateView.s.sol/11155111",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8471ddab6c3b945a850d5b878b7c0229a19839cf",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/8471ddab6c3b945a850d5b878b7c0229a19839cf"
+    },
+    {
+      "path": "broadcast/DeployStateView.s.sol/11155111/run-latest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a4184792cb4619759b315f7a420117f804af055",
+      "size": 11459,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/2a4184792cb4619759b315f7a420117f804af055"
+    },
+    {
+      "path": "broadcast/DeployStateView.s.sol/84532",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f0b8a598609f8e123520e732fb463c1da6cf587e",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/f0b8a598609f8e123520e732fb463c1da6cf587e"
+    },
+    {
+      "path": "broadcast/DeployStateView.s.sol/84532/run-latest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fe34b0af4a17af2caa13d4910d260ba501ff725",
+      "size": 11770,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/6fe34b0af4a17af2caa13d4910d260ba501ff725"
+    },
+    {
+      "path": "foundry.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30dff3ef48c4a5d0a54fcc4038e42b8636f0d94f",
+      "size": 491,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/30dff3ef48c4a5d0a54fcc4038e42b8636f0d94f"
+    },
+    {
+      "path": "lib",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0dd5603aa11a3c2b1ab94b201b70fea2d905ed53",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/0dd5603aa11a3c2b1ab94b201b70fea2d905ed53"
+    },
+    {
+      "path": "lib/forge-gas-snapshot",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "9fc447c732c89b6dd6352c096042d8d82b44faed"
+    },
+    {
+      "path": "lib/permit2",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "cc56ad0f3439c502c246fc5cfcc3db92bb8b7219"
+    },
+    {
+      "path": "lib/v4-core",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "b619b6718e31aa5b4fa0286520c455ceb950276d"
+    },
+    {
+      "path": "remappings.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4f006e706247d70df43243d1ecc4ce15c9ea968",
+      "size": 271,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c4f006e706247d70df43243d1ecc4ce15c9ea968"
+    },
+    {
+      "path": "script",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ac6ce65a65e0a084815b349cd1e7f158723f0548",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/ac6ce65a65e0a084815b349cd1e7f158723f0548"
+    },
+    {
+      "path": "script/01_PoolManager.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d9d570d89e97bd03fc5258b6d4d2550419e6095",
+      "size": 571,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/3d9d570d89e97bd03fc5258b6d4d2550419e6095"
+    },
+    {
+      "path": "script/02_PoolModifyLiquidityTest.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2c4975ed4e39d2c69d163fccf64771d55d615d7",
+      "size": 684,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/a2c4975ed4e39d2c69d163fccf64771d55d615d7"
+    },
+    {
+      "path": "script/03_PoolSwapTest.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acd650d250bceb4ea5f75ccd017223eb4059ccc4",
+      "size": 612,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/acd650d250bceb4ea5f75ccd017223eb4059ccc4"
+    },
+    {
+      "path": "script/DeployPosm.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b87fbea0f3565eafe8c5c120d59ab180bd632b4c",
+      "size": 1524,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/b87fbea0f3565eafe8c5c120d59ab180bd632b4c"
+    },
+    {
+      "path": "script/DeployStateView.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9584099d286d818085100399fa71ac629801bb70",
+      "size": 817,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/9584099d286d818085100399fa71ac629801bb70"
+    },
+    {
+      "path": "script/DeployV4Quoter.s.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cc61d5f9550fe851561cbbd16e11a999053f0d3",
+      "size": 809,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/7cc61d5f9550fe851561cbbd16e11a999053f0d3"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "764504791f969b0c7628f3dddf1a5860c6d9f2cc",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/764504791f969b0c7628f3dddf1a5860c6d9f2cc"
+    },
+    {
+      "path": "src/PositionDescriptor.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "021cbd5e50366ae10488996f6a58058a1e61b3f3",
+      "size": 5960,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/021cbd5e50366ae10488996f6a58058a1e61b3f3"
+    },
+    {
+      "path": "src/PositionManager.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9dbd2e380d61e4a17e71bd077aec552a9e2b24f",
+      "size": 28122,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f9dbd2e380d61e4a17e71bd077aec552a9e2b24f"
+    },
+    {
+      "path": "src/UniswapV4DeployerCompetition.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "deec4177e85b55b4ff8d2c7947a38f56ad7a278f",
+      "size": 3358,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/deec4177e85b55b4ff8d2c7947a38f56ad7a278f"
+    },
+    {
+      "path": "src/V4Router.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e149da21582687d6ec15e2a9379438a23f047a18",
+      "size": 8789,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e149da21582687d6ec15e2a9379438a23f047a18"
+    },
+    {
+      "path": "src/base",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3ec74cd59659081f14696f132438aba7c17a7b21",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/3ec74cd59659081f14696f132438aba7c17a7b21"
+    },
+    {
+      "path": "src/base/BaseActionsRouter.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cb30f131be033f1545bc094b8171d97baacc98d",
+      "size": 3481,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/8cb30f131be033f1545bc094b8171d97baacc98d"
+    },
+    {
+      "path": "src/base/BaseV4Quoter.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52bacdb3fcd7a869079a366e0fa1e0cc927f2e63",
+      "size": 2485,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/52bacdb3fcd7a869079a366e0fa1e0cc927f2e63"
+    },
+    {
+      "path": "src/base/DeltaResolver.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd0d39bf0c07487775627dbfea92296027e89bfc",
+      "size": 5801,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/bd0d39bf0c07487775627dbfea92296027e89bfc"
+    },
+    {
+      "path": "src/base/EIP712_v4.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e66261aa5b630eb6d7fb9b77ac066fabcde31c2a",
+      "size": 2695,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e66261aa5b630eb6d7fb9b77ac066fabcde31c2a"
+    },
+    {
+      "path": "src/base/ERC721Permit_v4.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6ded04dda127efeb2951be2d8a7b6e08f0fd295",
+      "size": 4169,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e6ded04dda127efeb2951be2d8a7b6e08f0fd295"
+    },
+    {
+      "path": "src/base/ImmutableState.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "708a3d2811f909a7ec3e3f42cbe5c8d4b1042280",
+      "size": 544,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/708a3d2811f909a7ec3e3f42cbe5c8d4b1042280"
+    },
+    {
+      "path": "src/base/Multicall_v4.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4fb7dacb8e341ee51e91df895af870c8860fbc3",
+      "size": 836,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e4fb7dacb8e341ee51e91df895af870c8860fbc3"
+    },
+    {
+      "path": "src/base/NativeWrapper.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb4eba07336a95993c7e8ce8bb450ae0b4ef7de7",
+      "size": 1137,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/eb4eba07336a95993c7e8ce8bb450ae0b4ef7de7"
+    },
+    {
+      "path": "src/base/Notifier.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e755c6600ace23eaefcda5d964e2daeae88b58b",
+      "size": 4927,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/7e755c6600ace23eaefcda5d964e2daeae88b58b"
+    },
+    {
+      "path": "src/base/Permit2Forwarder.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5a749a8590725f7bdb84e033ac36317446523d6",
+      "size": 2033,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/d5a749a8590725f7bdb84e033ac36317446523d6"
+    },
+    {
+      "path": "src/base/PoolInitializer.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fea60340295667adb744b18a97b1e8b5c3d3c153",
+      "size": 994,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/fea60340295667adb744b18a97b1e8b5c3d3c153"
+    },
+    {
+      "path": "src/base/ReentrancyLock.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1abf028fb250da8ebb1bf7308a8e391c5a13595",
+      "size": 521,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c1abf028fb250da8ebb1bf7308a8e391c5a13595"
+    },
+    {
+      "path": "src/base/SafeCallback.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45e1c6bf94a7e193f28c4776a417b7f9a2bb7c75",
+      "size": 1358,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/45e1c6bf94a7e193f28c4776a417b7f9a2bb7c75"
+    },
+    {
+      "path": "src/base/UnorderedNonce.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b08b5d92c93fdb334d573fc2e44b43dba5b6de8b",
+      "size": 1447,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/b08b5d92c93fdb334d573fc2e44b43dba5b6de8b"
+    },
+    {
+      "path": "src/base/hooks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b460e7cc16e0c987256dcd8fa2e8f13a51c8432f",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/b460e7cc16e0c987256dcd8fa2e8f13a51c8432f"
+    },
+    {
+      "path": "src/base/hooks/BaseHook.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "635602a63a6695a62a505d806767d2837da9d8bb",
+      "size": 4895,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/635602a63a6695a62a505d806767d2837da9d8bb"
+    },
+    {
+      "path": "src/interfaces",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "acb85cca431167f49519e811d430a07ddf4d2718",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/acb85cca431167f49519e811d430a07ddf4d2718"
+    },
+    {
+      "path": "src/interfaces/IEIP712_v4.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70c4faa5e94d2a9931cfb68d9e5a4f4a6d21a6ad",
+      "size": 324,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/70c4faa5e94d2a9931cfb68d9e5a4f4a6d21a6ad"
+    },
+    {
+      "path": "src/interfaces/IERC721Permit_v4.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e15e00bd8809e04619283668a3d5b15b0dee7c3b",
+      "size": 2178,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e15e00bd8809e04619283668a3d5b15b0dee7c3b"
+    },
+    {
+      "path": "src/interfaces/IImmutableState.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83f7cf0346c5793e34211b0d7b8b0bf5cbb0e16f",
+      "size": 324,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/83f7cf0346c5793e34211b0d7b8b0bf5cbb0e16f"
+    },
+    {
+      "path": "src/interfaces/IMulticall_v4.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07c321b328543b036f73ec8fae2144d61f0ecddf",
+      "size": 809,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/07c321b328543b036f73ec8fae2144d61f0ecddf"
+    },
+    {
+      "path": "src/interfaces/INotifier.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a415e27b66e2914be757536533f99c24f1938925",
+      "size": 3259,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/a415e27b66e2914be757536533f99c24f1938925"
+    },
+    {
+      "path": "src/interfaces/IPositionDescriptor.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1736ceaba032834adbcf64d8798da73d02709d4",
+      "size": 682,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/a1736ceaba032834adbcf64d8798da73d02709d4"
+    },
+    {
+      "path": "src/interfaces/IPositionManager.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86df7bbf904928c45d91542eb8e36973f909d424",
+      "size": 2615,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/86df7bbf904928c45d91542eb8e36973f909d424"
+    },
+    {
+      "path": "src/interfaces/ISubscriber.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2fc94df6118a3ec420bb9875e1f5b067aa76542",
+      "size": 1743,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f2fc94df6118a3ec420bb9875e1f5b067aa76542"
+    },
+    {
+      "path": "src/interfaces/IUniswapV4DeployerCompetition.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bb1a4be1d50a490806859eb414fd8a0216cdb4d",
+      "size": 1252,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/5bb1a4be1d50a490806859eb414fd8a0216cdb4d"
+    },
+    {
+      "path": "src/interfaces/IV4Quoter.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f502a4f44ec54fdd3be646643f20abbfce29d3b0",
+      "size": 3573,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f502a4f44ec54fdd3be646643f20abbfce29d3b0"
+    },
+    {
+      "path": "src/interfaces/IV4Router.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f42715aa03c8c8db4d900bca425ff67e0e029204",
+      "size": 1681,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f42715aa03c8c8db4d900bca425ff67e0e029204"
+    },
+    {
+      "path": "src/interfaces/external",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bb20a3fe202e695e35db3c06e7224c8b923d2bb8",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/bb20a3fe202e695e35db3c06e7224c8b923d2bb8"
+    },
+    {
+      "path": "src/interfaces/external/IWETH9.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8e68b36344d7aad7d6ffe0090684fec46a55d6b",
+      "size": 377,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/b8e68b36344d7aad7d6ffe0090684fec46a55d6b"
+    },
+    {
+      "path": "src/lens",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f51cb247b69097c8196d919cbc25b45910082d0d",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/f51cb247b69097c8196d919cbc25b45910082d0d"
+    },
+    {
+      "path": "src/lens/StateView.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6527d2f7281b3d5e8089cb4482e002342391a348",
+      "size": 8602,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/6527d2f7281b3d5e8089cb4482e002342391a348"
+    },
+    {
+      "path": "src/lens/V4Quoter.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f6b7864895ad1effb58db444d1b63c368ccb002",
+      "size": 6297,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0f6b7864895ad1effb58db444d1b63c368ccb002"
+    },
+    {
+      "path": "src/libraries",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2d651043fcb3385e7e032a3697f8b8088f22c6db",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/2d651043fcb3385e7e032a3697f8b8088f22c6db"
+    },
+    {
+      "path": "src/libraries/ActionConstants.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c84e11a1c6985551de7c332d1d3fa689c2b28c0",
+      "size": 1040,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/4c84e11a1c6985551de7c332d1d3fa689c2b28c0"
+    },
+    {
+      "path": "src/libraries/Actions.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f870384767c907ffaa6b0136e2439f860fbb2d9e",
+      "size": 1806,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f870384767c907ffaa6b0136e2439f860fbb2d9e"
+    },
+    {
+      "path": "src/libraries/AddressStringUtil.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3add136f837c83e3653ed7cd1898dbf95078c089",
+      "size": 1881,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/3add136f837c83e3653ed7cd1898dbf95078c089"
+    },
+    {
+      "path": "src/libraries/BipsLibrary.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d85486a82bb2295af0b67409bbe6bad21f89bd3c",
+      "size": 625,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/d85486a82bb2295af0b67409bbe6bad21f89bd3c"
+    },
+    {
+      "path": "src/libraries/CalldataDecoder.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "496852bdc3c21304d0cb891459fe0b3f3ce1dacb",
+      "size": 16477,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/496852bdc3c21304d0cb891459fe0b3f3ce1dacb"
+    },
+    {
+      "path": "src/libraries/CurrencyRatioSortOrder.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c02d1084f8a305d0978a091ffeaddacee565bbc4",
+      "size": 654,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c02d1084f8a305d0978a091ffeaddacee565bbc4"
+    },
+    {
+      "path": "src/libraries/Descriptor.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "327937c8d47cace882608d1c6d3ccf13d850bffe",
+      "size": 22502,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/327937c8d47cace882608d1c6d3ccf13d850bffe"
+    },
+    {
+      "path": "src/libraries/ERC721PermitHash.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ead157a2cce58bf19de6717a016a0b99d08b731",
+      "size": 3732,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/3ead157a2cce58bf19de6717a016a0b99d08b731"
+    },
+    {
+      "path": "src/libraries/HexStrings.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "714a9c8ef5d58b8060014a24dbca3187d0bee525",
+      "size": 948,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/714a9c8ef5d58b8060014a24dbca3187d0bee525"
+    },
+    {
+      "path": "src/libraries/LiquidityAmounts.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6d2dd96d0d0ec641ae038da92c8f94c583a1964",
+      "size": 3774,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/d6d2dd96d0d0ec641ae038da92c8f94c583a1964"
+    },
+    {
+      "path": "src/libraries/Locker.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "246b10a9674af4fa63ae3a760194a0896ca9984b",
+      "size": 734,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/246b10a9674af4fa63ae3a760194a0896ca9984b"
+    },
+    {
+      "path": "src/libraries/PathKey.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "daa2fdd07302660108802e25c5e7d2360c6ab835",
+      "size": 1323,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/daa2fdd07302660108802e25c5e7d2360c6ab835"
+    },
+    {
+      "path": "src/libraries/PositionConfig.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fd6cd0d65e1223e10d1e6ff3d7caebc22b93324",
+      "size": 1776,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/2fd6cd0d65e1223e10d1e6ff3d7caebc22b93324"
+    },
+    {
+      "path": "src/libraries/PositionConfigId.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6bdf84d67641331e47762a6e0901cf73c02cf63",
+      "size": 1554,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e6bdf84d67641331e47762a6e0901cf73c02cf63"
+    },
+    {
+      "path": "src/libraries/PositionInfoLibrary.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2baba26a171b6d7195b89e46a2e1fb4ede79ea62",
+      "size": 3946,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/2baba26a171b6d7195b89e46a2e1fb4ede79ea62"
+    },
+    {
+      "path": "src/libraries/QuoterRevert.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d53ec844dd73cef1cc6cdc2c3e22ebc10a8876fc",
+      "size": 2180,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/d53ec844dd73cef1cc6cdc2c3e22ebc10a8876fc"
+    },
+    {
+      "path": "src/libraries/SVG.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03c4236cb088c3a3d131d20dbe84a08ef6f8d30a",
+      "size": 23999,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/03c4236cb088c3a3d131d20dbe84a08ef6f8d30a"
+    },
+    {
+      "path": "src/libraries/SafeCurrencyMetadata.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1a4c059cdac70997760888ee682c0b06f8c5eb6",
+      "size": 4524,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e1a4c059cdac70997760888ee682c0b06f8c5eb6"
+    },
+    {
+      "path": "src/libraries/SlippageCheck.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4c7e960e1c8469a13cee86ab5333bf51858e7c1",
+      "size": 3420,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e4c7e960e1c8469a13cee86ab5333bf51858e7c1"
+    },
+    {
+      "path": "src/libraries/VanityAddressLib.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0139aa54d515fc013642d3f1708b5b7c73137f34",
+      "size": 3875,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0139aa54d515fc013642d3f1708b5b7c73137f34"
+    },
+    {
+      "path": "test",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6507c05834a602dba5f7864834922789fc930b94",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/6507c05834a602dba5f7864834922789fc930b94"
+    },
+    {
+      "path": "test/BaseActionsRouter.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a6bbc76ff01be2fde4a79f46c0383f97f928775",
+      "size": 4602,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0a6bbc76ff01be2fde4a79f46c0383f97f928775"
+    },
+    {
+      "path": "test/DeltaResolver.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "212939b6f55a703f8eaae4954ff40b52c465e78a",
+      "size": 1542,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/212939b6f55a703f8eaae4954ff40b52c465e78a"
+    },
+    {
+      "path": "test/EIP712.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "390a7c9be645b424465189395302d41b37f78553",
+      "size": 1400,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/390a7c9be645b424465189395302d41b37f78553"
+    },
+    {
+      "path": "test/Multicall.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83503c005cc201c8bf2b5db130114e57115a7c6f",
+      "size": 8753,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/83503c005cc201c8bf2b5db130114e57115a7c6f"
+    },
+    {
+      "path": "test/PositionDescriptor.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b326814c8259ecbdae9c8930e952f790d674058",
+      "size": 16410,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/4b326814c8259ecbdae9c8930e952f790d674058"
+    },
+    {
+      "path": "test/SafeCallback.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e7673227402fedd676f1d49ba8d0fcccdeecd20",
+      "size": 1065,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/1e7673227402fedd676f1d49ba8d0fcccdeecd20"
+    },
+    {
+      "path": "test/StateViewTest.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c243f12faf66a607a08f50701380c420235ae901",
+      "size": 23832,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c243f12faf66a607a08f50701380c420235ae901"
+    },
+    {
+      "path": "test/UniswapV4DeployerCompetition.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "265d3b6fef38b7e3f69bc3bb514b9875d53f3acb",
+      "size": 7831,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/265d3b6fef38b7e3f69bc3bb514b9875d53f3acb"
+    },
+    {
+      "path": "test/UnorderedNonce.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7b46b2dafad4a0c64e13e183240ddb215e83b52",
+      "size": 4946,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f7b46b2dafad4a0c64e13e183240ddb215e83b52"
+    },
+    {
+      "path": "test/V4Quoter.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc91ce47a50ff8f96cca66408f533934581f947f",
+      "size": 21614,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/fc91ce47a50ff8f96cca66408f533934581f947f"
+    },
+    {
+      "path": "test/base64.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "811a8f09b8e2a878e2fe300ce866777f8afa8b7f",
+      "size": 2748,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/811a8f09b8e2a878e2fe300ce866777f8afa8b7f"
+    },
+    {
+      "path": "test/erc721Permit",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a0e3d34ad93770840e20512ed418329d2e46ed5d",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/a0e3d34ad93770840e20512ed418329d2e46ed5d"
+    },
+    {
+      "path": "test/erc721Permit/ERC721Permit.permit.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a741381e62c275be0ab0857bcae6bb03fa9d988",
+      "size": 11686,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0a741381e62c275be0ab0857bcae6bb03fa9d988"
+    },
+    {
+      "path": "test/erc721Permit/ERC721Permit.permitForAll.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8150895f7e3b56e838e06bae14296c1b097ea7c",
+      "size": 14827,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c8150895f7e3b56e838e06bae14296c1b097ea7c"
+    },
+    {
+      "path": "test/libraries",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4f0c69e5ca9f47136f902afa7a6e88b7fd05f907",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/4f0c69e5ca9f47136f902afa7a6e88b7fd05f907"
+    },
+    {
+      "path": "test/libraries/BipsLibrary.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02cc67d71e8d87d6b705e3a5d64f81a847d9b85e",
+      "size": 1741,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/02cc67d71e8d87d6b705e3a5d64f81a847d9b85e"
+    },
+    {
+      "path": "test/libraries/CalldataDecoder.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2aa2d78b5d88a4677ea3991374e04b7c2a0c400",
+      "size": 16918,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/b2aa2d78b5d88a4677ea3991374e04b7c2a0c400"
+    },
+    {
+      "path": "test/libraries/Descriptor.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f3d5fd805efae2668d1b77331ae85cc2a06827d",
+      "size": 8978,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/2f3d5fd805efae2668d1b77331ae85cc2a06827d"
+    },
+    {
+      "path": "test/libraries/PositionInfoLibrary.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12af50151cfe1c6f8ef5f7f5cbd2554117410b5a",
+      "size": 3249,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/12af50151cfe1c6f8ef5f7f5cbd2554117410b5a"
+    },
+    {
+      "path": "test/libraries/SVG.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "915557cbb76652c6998b339690285341fd5eb968",
+      "size": 2040,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/915557cbb76652c6998b339690285341fd5eb968"
+    },
+    {
+      "path": "test/libraries/SafeCurrencyMetadata.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15f6e0f5d60d77c63a7fc96a4c550cd720a89d45",
+      "size": 627,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/15f6e0f5d60d77c63a7fc96a4c550cd720a89d45"
+    },
+    {
+      "path": "test/libraries/VanityAddressLib.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9ae5474a6c7f65fe67161d78806388a258401e2",
+      "size": 6021,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/f9ae5474a6c7f65fe67161d78806388a258401e2"
+    },
+    {
+      "path": "test/mocks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6b1b8b594a9e2e1462e2b7cba557b6ae6a0dae68",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/6b1b8b594a9e2e1462e2b7cba557b6ae6a0dae68"
+    },
+    {
+      "path": "test/mocks/MockBadSubscribers.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9c99cbbee59ec4ef6e051235fb7d5ec28d7cac4",
+      "size": 2918,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/d9c99cbbee59ec4ef6e051235fb7d5ec28d7cac4"
+    },
+    {
+      "path": "test/mocks/MockBaseActionsRouter.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53b92a24a482438ab6a75d6469e2a5901d4648e6",
+      "size": 2938,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/53b92a24a482438ab6a75d6469e2a5901d4648e6"
+    },
+    {
+      "path": "test/mocks/MockCalldataDecoder.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "151b3c2473b97d9518b4cefee4e649ff78feb3a4",
+      "size": 5821,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/151b3c2473b97d9518b4cefee4e649ff78feb3a4"
+    },
+    {
+      "path": "test/mocks/MockDeltaResolver.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6de67fbb742278d9bcfb21cf76a307ba6bf88e1f",
+      "size": 1930,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/6de67fbb742278d9bcfb21cf76a307ba6bf88e1f"
+    },
+    {
+      "path": "test/mocks/MockERC721Permit.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cd2a77890a7d328c030cec68bb6a722f856dd56",
+      "size": 541,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0cd2a77890a7d328c030cec68bb6a722f856dd56"
+    },
+    {
+      "path": "test/mocks/MockFeeOnTransfer.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7488a5d87ee7f737ea9cb1467f75111995694f36",
+      "size": 1248,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/7488a5d87ee7f737ea9cb1467f75111995694f36"
+    },
+    {
+      "path": "test/mocks/MockMulticall.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bae4d1f01215afd63d64e5f492952c39751a34d",
+      "size": 2356,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/1bae4d1f01215afd63d64e5f492952c39751a34d"
+    },
+    {
+      "path": "test/mocks/MockReenterHook.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6d6f2db576e5c741044bfbb19a8756490d68e16",
+      "size": 1400,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/e6d6f2db576e5c741044bfbb19a8756490d68e16"
+    },
+    {
+      "path": "test/mocks/MockSafeCallback.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4739a146178d75f52d157b31d79fb055f7f6efd6",
+      "size": 559,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/4739a146178d75f52d157b31d79fb055f7f6efd6"
+    },
+    {
+      "path": "test/mocks/MockSubscriber.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64a167abb21c4a75a9bcff188b82da43ffcddf84",
+      "size": 1728,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/64a167abb21c4a75a9bcff188b82da43ffcddf84"
+    },
+    {
+      "path": "test/mocks/MockUnorderedNonce.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "338b8f2d23bfbab2bf66adcd5aea2e6e400e8f17",
+      "size": 478,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/338b8f2d23bfbab2bf66adcd5aea2e6e400e8f17"
+    },
+    {
+      "path": "test/mocks/MockV4Router.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc935bb399dfe2a901bce82b5bc2e7e0ffa5fbf2",
+      "size": 1509,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/fc935bb399dfe2a901bce82b5bc2e7e0ffa5fbf2"
+    },
+    {
+      "path": "test/mocks/ReentrantToken.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "522d76fba56e2d32c0885bee0a84c57185f51b68",
+      "size": 663,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/522d76fba56e2d32c0885bee0a84c57185f51b68"
+    },
+    {
+      "path": "test/position-managers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1811d0ac3a72b42ce8356ec9b0f42c095a332700",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/1811d0ac3a72b42ce8356ec9b0f42c095a332700"
+    },
+    {
+      "path": "test/position-managers/Execute.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd99d86b1dfe5b7f8fd77103313063bbb99782d6",
+      "size": 11007,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/dd99d86b1dfe5b7f8fd77103313063bbb99782d6"
+    },
+    {
+      "path": "test/position-managers/FeeCollection.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2508536555ec3fd467a0e3406ce1fb30df68b4d",
+      "size": 16117,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c2508536555ec3fd467a0e3406ce1fb30df68b4d"
+    },
+    {
+      "path": "test/position-managers/IncreaseLiquidity.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0264d2b1cc8fe293d7cf28f8d2bcffe2f509c47",
+      "size": 36481,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/a0264d2b1cc8fe293d7cf28f8d2bcffe2f509c47"
+    },
+    {
+      "path": "test/position-managers/NativeToken.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c79f74deaf59892f28b170d435d9dad296590bc6",
+      "size": 38553,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c79f74deaf59892f28b170d435d9dad296590bc6"
+    },
+    {
+      "path": "test/position-managers/Permit.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ce9a5b9af82a937bcdd4d6f22db01d52d8af812",
+      "size": 11662,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0ce9a5b9af82a937bcdd4d6f22db01d52d8af812"
+    },
+    {
+      "path": "test/position-managers/Permit2Forwarder.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "958cba3b39d19e916bf488782e7bc57e2a545280",
+      "size": 2901,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/958cba3b39d19e916bf488782e7bc57e2a545280"
+    },
+    {
+      "path": "test/position-managers/PositionManager.gas.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf27604f9b658eeab98682924d8ce8ff3da8eab7",
+      "size": 37239,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/bf27604f9b658eeab98682924d8ce8ff3da8eab7"
+    },
+    {
+      "path": "test/position-managers/PositionManager.modifyLiquidities.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "664758616b5908ca1551fe8237e86e5e0d6147dd",
+      "size": 41051,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/664758616b5908ca1551fe8237e86e5e0d6147dd"
+    },
+    {
+      "path": "test/position-managers/PositionManager.multicall.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "087c2102711a637166d0dac0e5ea7e0728243b95",
+      "size": 21913,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/087c2102711a637166d0dac0e5ea7e0728243b95"
+    },
+    {
+      "path": "test/position-managers/PositionManager.notifier.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de25bc41227408ffaba8b8c86c799ac20d21c89c",
+      "size": 26422,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/de25bc41227408ffaba8b8c86c799ac20d21c89c"
+    },
+    {
+      "path": "test/position-managers/PositionManager.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7db64e9b9d667dccb5e88d53841e3113c9c0688f",
+      "size": 45733,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/7db64e9b9d667dccb5e88d53841e3113c9c0688f"
+    },
+    {
+      "path": "test/router",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7559b18fe350d607f8fb90d53703920a6ac4b8b5",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/7559b18fe350d607f8fb90d53703920a6ac4b8b5"
+    },
+    {
+      "path": "test/router/Payments.gas.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ee98bffc9decc5d7888924b51daefe7304e36de",
+      "size": 3821,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/6ee98bffc9decc5d7888924b51daefe7304e36de"
+    },
+    {
+      "path": "test/router/Payments.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb50c1728948c0519767b4c524ee3a120204e480",
+      "size": 8850,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/cb50c1728948c0519767b4c524ee3a120204e480"
+    },
+    {
+      "path": "test/router/V4Router.gas.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c49f96dcf2da21f1e6940d1767a4602b52adbe83",
+      "size": 15102,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/c49f96dcf2da21f1e6940d1767a4602b52adbe83"
+    },
+    {
+      "path": "test/router/V4Router.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c74e0046fe2aed5837302fc8c353c713e325c55",
+      "size": 37124,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0c74e0046fe2aed5837302fc8c353c713e325c55"
+    },
+    {
+      "path": "test/script",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3f4fe1ecb29d3eb5c49668afdd0594c4a7c5d02b",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/3f4fe1ecb29d3eb5c49668afdd0594c4a7c5d02b"
+    },
+    {
+      "path": "test/script/DeployPoolManager.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19159c266bd7c2b52bc39194f9f2b21446c84f62",
+      "size": 910,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/19159c266bd7c2b52bc39194f9f2b21446c84f62"
+    },
+    {
+      "path": "test/script/DeployPoolMofifyLiquidityTest.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6da02e0123e400f5bd6a5a705af77680f0e946c7",
+      "size": 979,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/6da02e0123e400f5bd6a5a705af77680f0e946c7"
+    },
+    {
+      "path": "test/script/DeployPoolSwapTest.t.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de9ca350bbecd549401271cbdf4510206487e887",
+      "size": 862,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/de9ca350bbecd549401271cbdf4510206487e887"
+    },
+    {
+      "path": "test/shared",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f9e86e68d9c44b711209fa226b23c57975bc7a9a",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/f9e86e68d9c44b711209fa226b23c57975bc7a9a"
+    },
+    {
+      "path": "test/shared/FeeMath.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72ad5659a3ed04d04fd86e21011aff9a7da40204",
+      "size": 3001,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/72ad5659a3ed04d04fd86e21011aff9a7da40204"
+    },
+    {
+      "path": "test/shared/HookModifyLiquidities.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e9b5ecf5de7ca489933e3c9dfbc067aed98d031",
+      "size": 3403,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/2e9b5ecf5de7ca489933e3c9dfbc067aed98d031"
+    },
+    {
+      "path": "test/shared/HookSavesDelta.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa11a90b9926c8c8c75e784165a03d035236dccb",
+      "size": 1787,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/fa11a90b9926c8c8c75e784165a03d035236dccb"
+    },
+    {
+      "path": "test/shared/LiquidityOperations.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80d2d81e762098ba62dbcf8f74b3b622dc4d8f04",
+      "size": 7898,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/80d2d81e762098ba62dbcf8f74b3b622dc4d8f04"
+    },
+    {
+      "path": "test/shared/Permit2SignatureHelpers.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f5d075bbb88e58ae01287f81654f97974181c6c",
+      "size": 5266,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/1f5d075bbb88e58ae01287f81654f97974181c6c"
+    },
+    {
+      "path": "test/shared/Planner.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d5ca4fc14fabb8063f007a2ea1e10bbac59bf09",
+      "size": 3566,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/0d5ca4fc14fabb8063f007a2ea1e10bbac59bf09"
+    },
+    {
+      "path": "test/shared/PositionConfig.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d0a5a5ad12e0eca54049ee29789fd0a297188c1",
+      "size": 246,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/1d0a5a5ad12e0eca54049ee29789fd0a297188c1"
+    },
+    {
+      "path": "test/shared/PosmTestSetup.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bce86b97b9d5e125c143109f1c221ef84d79a07e",
+      "size": 6740,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/bce86b97b9d5e125c143109f1c221ef84d79a07e"
+    },
+    {
+      "path": "test/shared/RoutingTestHelpers.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67b8f6011e9a7261299d908ba9483c83328c71ca",
+      "size": 7577,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/67b8f6011e9a7261299d908ba9483c83328c71ca"
+    },
+    {
+      "path": "test/shared/fuzz",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "722ace6856f4e77c4570f49c01921899097c05f7",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/722ace6856f4e77c4570f49c01921899097c05f7"
+    },
+    {
+      "path": "test/shared/fuzz/LiquidityFuzzers.sol",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62f3f87bf951a2bffb85f6a17d7d268e78ca0d27",
+      "size": 1772,
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/blobs/62f3f87bf951a2bffb85f6a17d7d268e78ca0d27"
+    }
+  ],
+  "truncated": false
+}

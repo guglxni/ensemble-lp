@@ -1,0 +1,16 @@
+{
+  "url": "https://ethglobal.com/events/hackmoney2026/prizes/uniswap-foundation",
+  "final_url": "https://ethglobal.com/events/hackmoney2026/prizes/uniswap-foundation",
+  "http_status": "403",
+  "content_type": "text/html; charset=UTF-8",
+  "retrieved_at": "2026-12-01T20:29:16.229852+00:00",
+  "raw_capture": "captures/ethglobal-com-events-hackmoney2026-prizes-uniswap-foundation.raw",
+  "raw_sha256": "433f7a8ef3493f4b4d974e50dd49c731c122dd923fda509d6a0bf28d830df6d5",
+  "raw_bytes": 5488,
+  "text_capture": "captures/ethglobal-com-events-hackmoney2026-prizes-uniswap-foundation.txt",
+  "text_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "text_chars": 1,
+  "title": "Just a moment...",
+  "curl_stderr": "",
+  "parse_error": null
+}

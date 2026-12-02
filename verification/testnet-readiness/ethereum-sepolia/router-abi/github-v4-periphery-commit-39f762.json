@@ -1,0 +1,163 @@
+{
+  "sha": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+  "node_id": "C_kwDOHV9GfNoAKDM5Zjc2MmJlNGRhOGZkYWM0OWUxZDFlMDY3YTQ0YTk4ZDNkZmViYmM",
+  "commit": {
+    "author": {
+      "name": "diana",
+      "email": "diana.kocsis@uniswap.org",
+      "date": "2024-12-10T17:45:28Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2024-12-10T17:45:28Z"
+    },
+    "message": "change name for UR (#413)",
+    "tree": {
+      "sha": "603f8d038318e624141a4bec167b7af48c732574",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/603f8d038318e624141a4bec167b7af48c732574"
+    },
+    "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/commits/39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnWH44CRC1aQ7uu5UhlAAALgcQAJmGdDz4sPQL3J4xx/ZLVQMs\nGmAv0OiB5RgGZoj4WhNIyqIpKzo4dDs5GHsnriKoxolS5S/mCOmeW16S/Hl1h4NF\n4Vh0E6RgDJyejRtGa7gxXrxVG2kbYezeiqIG/XLS7ouoMVGTqdIknBvbbOrV4P9l\nFJHatPuSqajS2M0PH6tQSJ2Lp8foBxcb9a8Yhkq/IY/ueiLnRc7AfHZrgNYay8K8\nhRW8GL0mxjK/RaFL9ba1hdsYNeAHHADjXAb5Oc+OVtI9a1eWUG9vysDeTPA/42qc\nlRoid0JkXtwW2QPI5641FeCiz9sbucZQHThSKsBmzCgsIVFaIWgnC+K2VozM2Hiw\nnDro8BBDd02scwbxJg43RD1rAbhjX8YrpXGps517MGFkS1i7MTg/0V1jPBv6hpM6\ntQCUDEVi9xqua4eiffLn5m+mtnCfZzxn/8WamKtF5gOt4QetwoonAvet6BEOnraj\ntW8V9R0hNBOvA5X5Tw8Wk3GPl6CDDU+4HvFAT+0QFWHXSHLVfM5UGFcs5yn2iqDB\nlssupKmv6IdAqHGGOm28+TulrpaR9eIFYXCpomEUX0D+4Yl/bxMNF0rCrMNU8hj1\nIkrOTlTZJhdLY6148ca8qQi+hMRv2mJkeunLxQpDyAK3nbui2ofxyUuOAoB4pBLR\n/RQ0/okmpEEeS6MD/yDd\n=Y0Dd\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 603f8d038318e624141a4bec167b7af48c732574\nparent ab76d3b1dfd0e75a113e873eac4b5d5787b33193\nauthor diana <diana.kocsis@uniswap.org> 1733852728 -0500\ncommitter GitHub <noreply@github.com> 1733852728 -0500\n\nchange name for UR (#413)\n\n",
+      "verified_at": "2024-12-10T17:45:32Z"
+    }
+  },
+  "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+  "html_url": "https://github.com/Uniswap/v4-periphery/commit/39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+  "comments_url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/comments",
+  "author": {
+    "login": "dianakocsis",
+    "id": 59492811,
+    "node_id": "MDQ6VXNlcjU5NDkyODEx",
+    "avatar_url": "https://avatars.githubusercontent.com/u/59492811?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/dianakocsis",
+    "html_url": "https://github.com/dianakocsis",
+    "followers_url": "https://api.github.com/users/dianakocsis/followers",
+    "following_url": "https://api.github.com/users/dianakocsis/following{/other_user}",
+    "gists_url": "https://api.github.com/users/dianakocsis/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/dianakocsis/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/dianakocsis/subscriptions",
+    "organizations_url": "https://api.github.com/users/dianakocsis/orgs",
+    "repos_url": "https://api.github.com/users/dianakocsis/repos",
+    "events_url": "https://api.github.com/users/dianakocsis/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/dianakocsis/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "web-flow",
+    "id": 19864447,
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/web-flow",
+    "html_url": "https://github.com/web-flow",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "ab76d3b1dfd0e75a113e873eac4b5d5787b33193",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/ab76d3b1dfd0e75a113e873eac4b5d5787b33193",
+      "html_url": "https://github.com/Uniswap/v4-periphery/commit/ab76d3b1dfd0e75a113e873eac4b5d5787b33193"
+    }
+  ],
+  "stats": {
+    "total": 28,
+    "additions": 14,
+    "deletions": 14
+  },
+  "files": [
+    {
+      "sha": "be718d4d7f3c7701a2ae177b51b95344cfdf067b",
+      "filename": "src/PositionManager.sol",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/Uniswap/v4-periphery/blob/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/src%2FPositionManager.sol",
+      "raw_url": "https://github.com/Uniswap/v4-periphery/raw/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/src%2FPositionManager.sol",
+      "contents_url": "https://api.github.com/repos/Uniswap/v4-periphery/contents/src%2FPositionManager.sol?ref=39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "patch": "@@ -18,7 +18,7 @@ import {ERC721Permit_v4} from \"./base/ERC721Permit_v4.sol\";\n import {ReentrancyLock} from \"./base/ReentrancyLock.sol\";\n import {IPositionManager} from \"./interfaces/IPositionManager.sol\";\n import {Multicall_v4} from \"./base/Multicall_v4.sol\";\n-import {PoolInitializer} from \"./base/PoolInitializer.sol\";\n+import {PoolInitializer_v4} from \"./base/PoolInitializer_v4.sol\";\n import {DeltaResolver} from \"./base/DeltaResolver.sol\";\n import {BaseActionsRouter} from \"./base/BaseActionsRouter.sol\";\n import {Actions} from \"./libraries/Actions.sol\";\n@@ -100,7 +100,7 @@ import {IWETH9} from \"./interfaces/external/IWETH9.sol\";\n contract PositionManager is\n     IPositionManager,\n     ERC721Permit_v4,\n-    PoolInitializer,\n+    PoolInitializer_v4,\n     Multicall_v4,\n     DeltaResolver,\n     ReentrancyLock,"
+    },
+    {
+      "sha": "a95cdd8884685ae110872d9315fc374bc97bf1bb",
+      "filename": "src/base/PoolInitializer_v4.sol",
+      "status": "renamed",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "blob_url": "https://github.com/Uniswap/v4-periphery/blob/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/src%2Fbase%2FPoolInitializer_v4.sol",
+      "raw_url": "https://github.com/Uniswap/v4-periphery/raw/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/src%2Fbase%2FPoolInitializer_v4.sol",
+      "contents_url": "https://api.github.com/repos/Uniswap/v4-periphery/contents/src%2Fbase%2FPoolInitializer_v4.sol?ref=39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "patch": "@@ -3,13 +3,13 @@ pragma solidity ^0.8.0;\n \n import {ImmutableState} from \"./ImmutableState.sol\";\n import {PoolKey} from \"@uniswap/v4-core/src/types/PoolKey.sol\";\n-import {IPoolInitializer} from \"../interfaces/IPoolInitializer.sol\";\n+import {IPoolInitializer_v4} from \"../interfaces/IPoolInitializer_v4.sol\";\n \n /// @title Pool Initializer\n /// @notice Initializes a Uniswap v4 Pool\n /// @dev Enables create pool + mint liquidity in a single transaction with multicall\n-abstract contract PoolInitializer is ImmutableState, IPoolInitializer {\n-    /// @inheritdoc IPoolInitializer\n+abstract contract PoolInitializer_v4 is ImmutableState, IPoolInitializer_v4 {\n+    /// @inheritdoc IPoolInitializer_v4\n     function initializePool(PoolKey calldata key, uint160 sqrtPriceX96) external payable returns (int24) {\n         try poolManager.initialize(key, sqrtPriceX96) returns (int24 tick) {\n             return tick;",
+      "previous_filename": "src/base/PoolInitializer.sol"
+    },
+    {
+      "sha": "7a68678ac5f74f6564f71896a0290dd2fd61d7af",
+      "filename": "src/interfaces/IPoolInitializer_v4.sol",
+      "status": "renamed",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/Uniswap/v4-periphery/blob/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/src%2Finterfaces%2FIPoolInitializer_v4.sol",
+      "raw_url": "https://github.com/Uniswap/v4-periphery/raw/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/src%2Finterfaces%2FIPoolInitializer_v4.sol",
+      "contents_url": "https://api.github.com/repos/Uniswap/v4-periphery/contents/src%2Finterfaces%2FIPoolInitializer_v4.sol?ref=39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "patch": "@@ -3,7 +3,7 @@ pragma solidity ^0.8.0;\n \n import {PoolKey} from \"@uniswap/v4-core/src/types/PoolKey.sol\";\n \n-interface IPoolInitializer {\n+interface IPoolInitializer_v4 {\n     /// @notice Initialize a Uniswap v4 Pool\n     /// @dev If the pool is already initialized, this function will not revert and just return type(int24).max\n     /// @param key The PoolKey of the pool to initialize",
+      "previous_filename": "src/interfaces/IPoolInitializer.sol"
+    },
+    {
+      "sha": "03cb25a46da3d83dc13b15d2ce17845e174ba6eb",
+      "filename": "src/interfaces/IPositionManager.sol",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/Uniswap/v4-periphery/blob/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/src%2Finterfaces%2FIPositionManager.sol",
+      "raw_url": "https://github.com/Uniswap/v4-periphery/raw/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/src%2Finterfaces%2FIPositionManager.sol",
+      "contents_url": "https://api.github.com/repos/Uniswap/v4-periphery/contents/src%2Finterfaces%2FIPositionManager.sol?ref=39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "patch": "@@ -9,7 +9,7 @@ import {IImmutableState} from \"./IImmutableState.sol\";\n import {IERC721Permit_v4} from \"./IERC721Permit_v4.sol\";\n import {IEIP712_v4} from \"./IEIP712_v4.sol\";\n import {IMulticall_v4} from \"./IMulticall_v4.sol\";\n-import {IPoolInitializer} from \"./IPoolInitializer.sol\";\n+import {IPoolInitializer_v4} from \"./IPoolInitializer_v4.sol\";\n import {IUnorderedNonce} from \"./IUnorderedNonce.sol\";\n import {IPermit2Forwarder} from \"./IPermit2Forwarder.sol\";\n \n@@ -21,7 +21,7 @@ interface IPositionManager is\n     IERC721Permit_v4,\n     IEIP712_v4,\n     IMulticall_v4,\n-    IPoolInitializer,\n+    IPoolInitializer_v4,\n     IUnorderedNonce,\n     IPermit2Forwarder\n {"
+    },
+    {
+      "sha": "c43d68057baf23957e85c12a9fe26200f04f6804",
+      "filename": "test/position-managers/PositionManager.gas.t.sol",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/Uniswap/v4-periphery/blob/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/test%2Fposition-managers%2FPositionManager.gas.t.sol",
+      "raw_url": "https://github.com/Uniswap/v4-periphery/raw/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/test%2Fposition-managers%2FPositionManager.gas.t.sol",
+      "contents_url": "https://api.github.com/repos/Uniswap/v4-periphery/contents/test%2Fposition-managers%2FPositionManager.gas.t.sol?ref=39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "patch": "@@ -15,7 +15,7 @@ import {StateLibrary} from \"@uniswap/v4-core/src/libraries/StateLibrary.sol\";\n \n import {IERC20} from \"forge-std/interfaces/IERC20.sol\";\n \n-import {IPositionManager, IPoolInitializer} from \"../../src/interfaces/IPositionManager.sol\";\n+import {IPositionManager, IPoolInitializer_v4} from \"../../src/interfaces/IPositionManager.sol\";\n import {Actions} from \"../../src/libraries/Actions.sol\";\n import {PositionConfig} from \"../shared/PositionConfig.sol\";\n import {IMulticall_v4} from \"../../src/interfaces/IMulticall_v4.sol\";\n@@ -395,7 +395,7 @@ contract PosMGasTest is Test, PosmTestSetup {\n \n         // Use multicall to initialize a pool and mint liquidity\n         bytes[] memory calls = new bytes[](2);\n-        calls[0] = abi.encodeWithSelector(IPoolInitializer.initializePool.selector, key, SQRT_PRICE_1_1);\n+        calls[0] = abi.encodeWithSelector(IPoolInitializer_v4.initializePool.selector, key, SQRT_PRICE_1_1);\n \n         config = PositionConfig({\n             poolKey: key,"
+    },
+    {
+      "sha": "70dd852c43499d719dda27772e9ebe0aff80188a",
+      "filename": "test/position-managers/PositionManager.multicall.t.sol",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "blob_url": "https://github.com/Uniswap/v4-periphery/blob/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/test%2Fposition-managers%2FPositionManager.multicall.t.sol",
+      "raw_url": "https://github.com/Uniswap/v4-periphery/raw/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/test%2Fposition-managers%2FPositionManager.multicall.t.sol",
+      "contents_url": "https://api.github.com/repos/Uniswap/v4-periphery/contents/test%2Fposition-managers%2FPositionManager.multicall.t.sol?ref=39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "patch": "@@ -18,7 +18,7 @@ import {StateLibrary} from \"@uniswap/v4-core/src/libraries/StateLibrary.sol\";\n import {IERC20} from \"forge-std/interfaces/IERC20.sol\";\n import {IERC721} from \"forge-std/interfaces/IERC721.sol\";\n \n-import {IPositionManager, IPoolInitializer} from \"../../src/interfaces/IPositionManager.sol\";\n+import {IPositionManager, IPoolInitializer_v4} from \"../../src/interfaces/IPositionManager.sol\";\n import {Actions} from \"../../src/libraries/Actions.sol\";\n import {PositionConfig} from \"../shared/PositionConfig.sol\";\n import {IMulticall_v4} from \"../../src/interfaces/IMulticall_v4.sol\";\n@@ -97,7 +97,7 @@ contract PositionManagerMulticallTest is Test, Permit2SignatureHelpers, PosmTest\n \n         // Use multicall to initialize a pool and mint liquidity\n         bytes[] memory calls = new bytes[](2);\n-        calls[0] = abi.encodeWithSelector(IPoolInitializer.initializePool.selector, key, SQRT_PRICE_1_1);\n+        calls[0] = abi.encodeWithSelector(IPoolInitializer_v4.initializePool.selector, key, SQRT_PRICE_1_1);\n \n         config = PositionConfig({\n             poolKey: key,\n@@ -138,7 +138,7 @@ contract PositionManagerMulticallTest is Test, Permit2SignatureHelpers, PosmTest\n \n         // Use multicall to initialize the pool again.\n         bytes[] memory calls = new bytes[](2);\n-        calls[0] = abi.encodeWithSelector(IPoolInitializer.initializePool.selector, key, SQRT_PRICE_1_1);\n+        calls[0] = abi.encodeWithSelector(IPoolInitializer_v4.initializePool.selector, key, SQRT_PRICE_1_1);\n \n         config = PositionConfig({\n             poolKey: key,\n@@ -184,7 +184,7 @@ contract PositionManagerMulticallTest is Test, Permit2SignatureHelpers, PosmTest\n \n         // Use multicall to initialize a pool and mint liquidity\n         bytes[] memory calls = new bytes[](2);\n-        calls[0] = abi.encodeWithSelector(IPoolInitializer.initializePool.selector, key, SQRT_PRICE_1_1);\n+        calls[0] = abi.encodeWithSelector(IPoolInitializer_v4.initializePool.selector, key, SQRT_PRICE_1_1);\n \n         config = PositionConfig({\n             poolKey: key,"
+    }
+  ]
+}

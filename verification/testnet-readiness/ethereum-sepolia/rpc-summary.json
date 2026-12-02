@@ -1,0 +1,155 @@
+{
+  "rpc_url": "https://ethereum-sepolia-rpc.publicnode.com",
+  "request_count": 20,
+  "chain_id_hex": "0xaa36a7",
+  "chain_id": 11155111,
+  "observed_block": 12252941,
+  "observed_block_hex": "0xbaf70d",
+  "block_hash": "0x86f472442dc0c6e20e1ae3da826d6d568e957b5a143091f6ff86ff00c043012e",
+  "block_timestamp_unix": 1796163216,
+  "block_timestamp_utc": "2026-12-01T22:13:36Z",
+  "gas_limit": 199609569,
+  "gas_used": 24567210,
+  "base_fee_per_gas_wei": "8",
+  "gas_price_wei": "10",
+  "gas_price_gwei": "0.00000001",
+  "max_priority_fee_per_gas_wei": "2",
+  "safe_block": 12252907,
+  "finalized_block": 12252877,
+  "latest_minus_finalized": 64,
+  "code": {
+    "PoolManager": {
+      "address": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+      "block": "0xbaf70d",
+      "bytes": 24009,
+      "sha256": "3696cbfe46ea47cba6b21efda7ef3e5340cb45327923bfc029ef63c6652197b5",
+      "nonempty": true
+    },
+    "StateView": {
+      "address": "0xe1dd9c3fa50edb962e442f60dfbc432e24537e4c",
+      "block": "0xbaf70d",
+      "bytes": 3531,
+      "sha256": "305e8bff2295466d069738f5d9932ece9788e3fe456e82e2aa585cf29d62f5db",
+      "nonempty": true
+    },
+    "Permit2": {
+      "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "block": "0xbaf70d",
+      "bytes": 9152,
+      "sha256": "6d20e2ac68e651c195d261e36a41022a5f1572f653e57d8cd2ee6af4f4971c82",
+      "nonempty": true
+    },
+    "UniversalRouter_current_unversioned": {
+      "address": "0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b",
+      "block": "0xbaf70d",
+      "bytes": 19540,
+      "sha256": "eb3c56c399548364f753d0e8a363dcdbc626127e3000fdc589e93d31f1513786",
+      "nonempty": true
+    },
+    "CREATE2DeployerProxy": {
+      "address": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+      "block": "0xbaf70d",
+      "bytes": 69,
+      "sha256": "e0af82ad2e5188285db8ba0b2ae054d13f0fd4fe325c48c7f2dace48454404b9",
+      "nonempty": true
+    },
+    "ReactiveLasnaCallbackProxy": {
+      "address": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+      "block": "0xbaf70d",
+      "bytes": 218,
+      "sha256": "f5938b3271bd8a450c33e7f0a0930da35e0cb7a1b00183ebd81bf4a0438a13b3",
+      "nonempty": true
+    }
+  },
+  "balances": {
+    "deployer": {
+      "address": "0x503906a0743D146cb0202b7De09e1218bd05285d",
+      "block": "0xbaf70d",
+      "balance_wei": "2500000000000000000",
+      "balance_eth": "2.5",
+      "transaction_count": 0
+    },
+    "curatorA": {
+      "address": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC",
+      "block": "0xbaf70d",
+      "balance_wei": "0",
+      "balance_eth": "0",
+      "transaction_count": 0
+    },
+    "curatorB": {
+      "address": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F",
+      "block": "0xbaf70d",
+      "balance_wei": "0",
+      "balance_eth": "0",
+      "transaction_count": 0
+    }
+  },
+  "address_match": {
+    "PoolManager": true,
+    "StateView": true,
+    "Permit2": true,
+    "UniversalRouter_current_unversioned": true,
+    "CREATE2DeployerProxy": true,
+    "ReactiveLasnaCallbackProxy": true
+  },
+  "fee_history": {
+    "baseFeePerGas": [
+      "0x8",
+      "0x8",
+      "0x8",
+      "0x8",
+      "0x8",
+      "0x8"
+    ],
+    "gasUsedRatio": [
+      0.093887765,
+      0.04098303,
+      0.10813275,
+      0.04972000431881756,
+      0.12307631404183834
+    ],
+    "baseFeePerBlobGas": [
+      "0x40c66a050",
+      "0x400d71021",
+      "0x3d3df47b0",
+      "0x400d71021",
+      "0x3deecfbcf",
+      "0x42fdf23e1"
+    ],
+    "blobGasUsedRatio": [
+      0.6190476190476191,
+      0.47619047619047616,
+      0.8571428571428571,
+      0.5238095238095238,
+      1.0
+    ],
+    "oldestBlock": "0xbaf709",
+    "reward": [
+      [
+        "0x3",
+        "0x3e8",
+        "0x989680"
+      ],
+      [
+        "0x2",
+        "0xf4240",
+        "0x5f5e100"
+      ],
+      [
+        "0x2",
+        "0x2",
+        "0x2faf080"
+      ],
+      [
+        "0x2",
+        "0x989680",
+        "0xbebc200"
+      ],
+      [
+        "0x3e0",
+        "0x7bfa480",
+        "0x3b9aca00"
+      ]
+    ]
+  }
+}

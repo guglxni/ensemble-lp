@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://sourcify.dev/server/v2/contract/11155111/0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b?fields=all",
+      "title": "Sourcify exact-match verified UniversalRouter contract",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "matchId\":\"6204790\",\"creationMatch\":\"exact_match\",\"runtimeMatch\":\"exact_match",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "struct ExactInputSingleParams {\nPoolKey poolKey;\nbool zeroForOne;\nuint128 amountIn;\nuint128 amountOutMinimum;\nbytes hookData;\n    }",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://eth-sepolia.blockscout.com/api/v2/smart-contracts/0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b",
+      "title": "Blockscout fully verified UniversalRouter contract",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "name\":\"UniversalRouter",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "is_verified\":true\n    > \"is_fully_verified\":true\n    > \"struct ExactInputSingleParams {\nPoolKey poolKey;\nbool zeroForOne;\nuint128 amountIn;\nuint128 amountOutMinimum;\nbytes hookData;\n    }",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/Uniswap/universal-router/tree/6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f",
+      "title": "Universal Router official source pin",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "lib/v4-periphery 39f762be4da8fdac49e1d1e067a44a98d3dfebbc commit",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/Uniswap/v4-periphery/tree/39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+      "title": "v4-periphery official source pin",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "src/interfaces/IV4Router.sol f42715aa03c8c8db4d900bca425ff67e0e029204 blob",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://raw.githubusercontent.com/Uniswap/v4-periphery/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/src/interfaces/IV4Router.sol",
+      "title": "Pinned IV4Router source",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "struct ExactInputSingleParams {\nPoolKey poolKey;\nbool zeroForOne;\nuint128 amountIn;\nuint128 amountOutMinimum;\nbytes hookData;\n    }",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://raw.githubusercontent.com/Uniswap/v4-periphery/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/src/V4Router.sol",
+      "title": "Pinned V4Router source",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "if (action == Actions.SETTLE_ALL) {\n(Currency currency, uint256 maxAmount) = params.decodeCurrencyAndUint256();\nuint256 amount = _getFullDebt(currency);\nif (amount > maxAmount) revert V4TooMuchRequested(maxAmount, amount);\n_settle(currency, msgSender(), amount);\nreturn;\n    } else if (action == Actions.TAKE_ALL) {\n(Currency currency, uint256 minAmount) = params.decodeCurrencyAndUint256();\nuint256 amount = _getFullCredit(currency);\nif (amount < minAmount) revert V4TooLittleReceived(minAmount, amount);\n_take(currency, msgSender(), amount);",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "if (amountOut < params.amountOutMinimum) revert V4TooLittleReceived(params.amountOutMinimum, amountOut);",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://raw.githubusercontent.com/Uniswap/v4-periphery/39f762be4da8fdac49e1d1e067a44a98d3dfebbc/src/libraries/Actions.sol",
+      "title": "Pinned Actions source",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "uint256 constant SWAP_EXACT_IN_SINGLE = 0x06;",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "uint256 constant DONATE = 0x0a;",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "uint256 constant SETTLE_ALL = 0x0c;",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "uint256 constant TAKE_ALL = 0x0f;",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://raw.githubusercontent.com/Uniswap/universal-router/6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f/contracts/base/Dispatcher.sol",
+      "title": "Pinned Dispatcher source",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "uint256 command = uint8(commandType & Commands.COMMAND_TYPE_MASK);",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "if (command == Commands.V4_SWAP) {\n// pass the calldata provided to V4SwapRouter._executeActions (defined in BaseActionsRouter)\n_executeActions(inputs);",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "function msgSender() public view override returns (address) {\nreturn _getLocker();\n    }",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://developers.uniswap.org/docs/protocols/v4/deployments.md",
+      "title": "Official Uniswap v4 deployments",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "| Universal Router | `0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b` |",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://raw.githubusercontent.com/Uniswap/universal-router/6a43ced9f7caa7d35cac4bd4fa7da7cf7fc07a1f/contracts/UniversalRouter.sol",
+      "title": "Pinned UniversalRouter entrypoint source",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "function execute(bytes calldata commands, bytes[] calldata inputs, uint256 deadline)\nexternal\npayable\ncheckDeadline(deadline)",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "function execute(bytes calldata commands, bytes[] calldata inputs) public payable override isNotLocked {",
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}

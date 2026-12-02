@@ -1,0 +1,11 @@
+Project Name
+EnsembleLP
+
+Project Description
+EnsembleLP is a forecast-scored liquidity curator for Uniswap v4. Instead of giving one manager custody of depositor funds or running separate strategy vaults, curators submit a normalized probability distribution over which tick ranges will contain the pool price during the next epoch. The hook combines those distributions using each curator's historical logarithmic score and allocates one shared set of tick-range positions.
+
+At epoch close, the protocol measures actual tick occupancy and updates curator influence with a bounded exponential-weight rule. It separately tracks economic performance: inventory value, fees, reference-price markouts, gas, and slippage. A high-water-mark performance fee is charged only on positive actual NAV relative to a deposit-matched HODL benchmark after costs. Forecast accuracy and trading profitability remain two separate scorecards rather than being conflated.
+
+Users hold ERC-4626 shares. Only the hook-controlled vault can move the pooled LP positions, while forecasts and weight changes are public and reproducible. Curators never receive withdrawal rights. Rebalances are bounded by tick-range, allocation, and gas limits, and are skipped inside a configurable no-trade band.
+
+The MVP will use one pool, fixed tick buckets, two curator forecasts, and deterministic epoch settlement on Unichain Sepolia. Reactive Network will schedule epoch boundaries and delayed markout callbacks. Chainlink Data Feeds will provide external reference marks with stale-data and sequencer checks. The demo will show two different forecasts, the combined allocation before swaps, realized occupancy afterward, a change in curator weight, and an oracle-failure case where fee settlement pauses but user withdrawals remain available.

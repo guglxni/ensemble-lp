@@ -1,0 +1,46 @@
+{
+  "schema": "ensemblelp.hook3-review-manifest.v1",
+  "scope": "HOOK-3 real pinned-v4 AFTER_SWAP hook and narrow direct-core center-position router integration",
+  "root_git": false,
+  "recovery": {
+    "delegation": "deleg_b4d19b32",
+    "worker_terminal_result": "missing; owner exited during removal-limit test",
+    "coordinator_receipt": "verification/HOOK-3-IMPLEMENTATION.md",
+    "repair_receipt": "verification/HOOK-3-REPAIR-01.md",
+    "repair_02_receipt": "verification/HOOK-3-REPAIR-02.md",
+    "pre_format_snapshot": "/Volumes/MacExt/Backups/dotfiles/hermes/cache/scratch/hook3-verified-pre-review.pVOu5h"
+  },
+  "coordinator_verification": {
+    "integration_tests": "26 passed; 0 failed; 0 skipped after repair 02",
+    "full_suite": "79 passed; 0 failed; 0 skipped after repair 02",
+    "fmt": "pass after mechanical formatting",
+    "lint": "exit 0 with warnings/notes; not warning-free",
+    "forced_build": "pass; 79 files",
+    "runtime_sizes": {"EnsembleHook": 19950, "EnsembleRouter": 6893, "EnsembleEpochController": 11274},
+    "dependencies": "exact HEADs and clean status verified"
+  },
+  "files": [
+    {"path": "protocol/src/EnsembleHook.sol", "sha256": "3249b6807b57ccdedc4e3a8571257a8086c7d22dbdb4c96d8e17ad42b111209d"},
+    {"path": "protocol/src/EnsembleRouter.sol", "sha256": "fb552949a65bcdb33f96d02159554aca17a2e1ec10d9fbaeb5c9a2d410512d23"},
+    {"path": "protocol/src/libraries/DirectPositionRegistry.sol", "sha256": "8eecce7abd0167df241abf9a3345cec49f6c05da6a8c21d42c20da54eb3c326e"},
+    {"path": "protocol/src/types/EnsembleTypes.sol", "sha256": "167eb566fd608d81c986e00621a6bc3b14e1248f435624f926ef6f7021a09b36"},
+    {"path": "protocol/src/EnsembleEpochController.sol", "sha256": "a6995c1920fb62549d659bee1ee5cc4836394fd83f9f2b808cc3ab8e025e8efe"},
+    {"path": "protocol/test/integration/V4HarnessBase.t.sol", "sha256": "117df11c787606541c2e4b0c959359e3cef16ff707131ec3d8d4c740fb5ebd65"},
+    {"path": "protocol/test/integration/DirectPositionLifecycle.t.sol", "sha256": "a0156c61b1bb2e26b5661dbdd0bd1d644085a2e11b0c7428f2c13978bdf772f0"},
+    {"path": "protocol/src/libraries/CommitReveal.sol", "sha256": "b1e57712e25165cd45ebf48311206a65e828f3e60206cc8ef2432edc85c210a2"},
+    {"path": "protocol/src/libraries/ForecastValidation.sol", "sha256": "3b7f705f3ae4e66dd8e31ccf91b1a0951c88488e5d1d3af7c7f3ebff664992ce"},
+    {"path": "protocol/test/unit/EpochLifecycle.t.sol", "sha256": "fabf17b2294b01775f8691865f079618b39c87fe8b0ac0da0126440b1ca0f491"},
+    {"path": "protocol/test/unit/ForecastValidation.t.sol", "sha256": "96e98d69274a5e9f2ec9e235409f51865e4bb778b9e61d245810edf13fc9fe94"},
+    {"path": "protocol/test/Toolchain.t.sol", "sha256": "bfbd0cb2fc15136ba607c72d9f27d1c5d1ad994f3ea1e648846edc3bcecf25bd"},
+    {"path": "protocol/foundry.toml", "sha256": "75f414b8f9fcde2d1a6dd917477c9cd462ccf7abb325ced83f324638e6f8ba39"},
+    {"path": "protocol/remappings.txt", "sha256": "f3e3cd37968dd4361dc707e5e26bb942476f278f5be6bdcc5dcfc5f05c798f46"},
+    {"path": "protocol/dependencies.lock.json", "sha256": "a86b86bc8faf08cb2860cc3a6f2c633deab3f47cebaa3967a91d6ecf247a935c"}
+  ],
+  "intentional_boundaries": [
+    "K=1 deterministic center-position integration tracer, not five-range forecast allocation",
+    "owner-selected liquidity is harness capital input, not fit/allocation evidence",
+    "afterSwap emits actual tick evidence but does not yet accrue occupancy",
+    "direct protocol-owned mint/remove only; no user vault or pro-rata exit",
+    "local pinned-v4 execution only; no deployment, transaction, publication or submission"
+  ]
+}

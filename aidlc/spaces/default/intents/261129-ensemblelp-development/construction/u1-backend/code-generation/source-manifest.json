@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "unit": "U1-backend",
+  "snapshot_status": "IMPLEMENTED_PENDING_SPEC_REVIEW_07",
+  "workspace": "/Users/aaryanguglani/Projects/ensemble-lp",
+  "repository": {"git_metadata": false, "commit": null, "branch": null},
+  "contract": {
+    "path": "docs/development/API-CONTRACT.md",
+    "sha256": "d225c41f8ed6ccee4e238d1b2ba6aec502f8988888c9fe26450eab932f7939a7"
+  },
+  "canonical_fixture": {
+    "path": "research/integrator/math-fixture.json",
+    "sha256": "3e7edd07a12bf59ac84d8a02a8707ec3681d1d3e1994856748b0403aeddb1a93"
+  },
+  "source_manifest": {
+    "backend/ensemblelp/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/ensemblelp/api.py": "e1212661b1dd1cab2352636610dd0f639bc6d07c750714b8dee3f68d65d986d1",
+    "backend/ensemblelp/calibration.py": "56859615e8f706a15bc8174bcbfe7539738a718633708fb5d86dc7fd0e46fce9",
+    "backend/ensemblelp/domain.py": "76d6f32b21c04f1647b69b670d33a5f37e25d9ec7e632c6b508881b2bcea1221",
+    "backend/ensemblelp/fixtures.py": "fa85500d6155893f8b55036453e798ffc916e5a328e0c8c125c53c3aabe192e4",
+    "backend/requirements.txt": "dae09064c0a1684b58e47a2cae40b36f7d7e66a113dc7f974082006e47901bf0",
+    "backend/requirements.lock.txt": "a85c3e1ffd9aeff7047c8e5e4d8d08a80cad5a6eaf30ffa24ff7b5ee6a1d8088",
+    "backend/README.md": "46390840d9ff72d9b74b903f592ecb2c01a7cb337e24d01b7c79b7e3d3e2bbf7"
+  },
+  "test_manifest": {
+    "backend/tests/test_api.py": "6b5975d33c90046dd6e63f0e630db9727ca2f29a855763c7c9b499bf3288fbe8",
+    "backend/tests/test_calibration.py": "700495bd0feba586d7bd618774508d66a92dcbaad9ad6bc51805fbb950beaa4c",
+    "backend/tests/test_calibration_boundaries.py": "9e75515fa0c14b5103a0dbcaab6c7d472b3b7337c6a6d69dc84d1540a2d45c8b",
+    "backend/tests/test_calibration_fixture.py": "9a1ee0be626d44de88c9cf2ba9e394a432239440f289fd68af00a1d8d28896f2",
+    "backend/tests/test_calibration_validation.py": "906ba5853e3ed7697b1b7e6ac4425a6d5dbb64d12d5afd8dd5b70ff96fe28ccc",
+    "backend/tests/test_fixture.py": "67af1f2e60630addd0c05d58485e2857d5d96f02b42d81a727e0294970cfeb34",
+    "backend/tests/test_forecast.py": "6ec12e578aff39438ddf5965d717dcbc20e864929ee5b73db9c1cc24acccbe11",
+    "backend/tests/test_forecast_validation.py": "de85bd7521fe34d0f7eba3ca10a9e7bdbef4269a81a856a6ca9d4b361a2e2d27"
+  },
+  "verification": {
+    "backend_command": "backend/.venv/bin/python -m pytest backend/tests -q",
+    "backend_result": "64 passed; coordinator rerun exit 0",
+    "helper_command": "python -m unittest discover -s tools/tests -v",
+    "helper_result": "55 passed; coordinator rerun exit 0",
+    "dependency_command": "backend/.venv/bin/python -m pip install -r backend/requirements.lock.txt && backend/.venv/bin/python -m pip check",
+    "dependency_result": "install exit 0; No broken requirements found; pip-audit: No known vulnerabilities found",
+    "live_public_probes": "extreme weights and vector entries return structured 400 errors; former exponent-boundary calibration returns defined WAD result"
+  },
+  "reviews": {
+    "spec_01": "REQUEST_CHANGES",
+    "spec_02": "REQUEST_CHANGES",
+    "spec_03": "REQUEST_CHANGES",
+    "spec_04": "REQUEST_CHANGES",
+    "spec_05": "REQUEST_CHANGES",
+    "spec_06": "PASS",
+    "spec_07": "PENDING",
+    "quality_01": "REQUEST_CHANGES",
+    "quality": "BLOCKED_UNTIL_SPEC_PASS"
+  },
+  "boundaries": [
+    "Synthetic local arithmetic and HTTP only; no chain, wallet, transaction, deployment, external API or economic result.",
+    "Passing tests and this manifest are not specification or quality approval.",
+    "Any subsequent byte change invalidates this snapshot and requires a new manifest/review binding."
+  ]
+}

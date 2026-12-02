@@ -1,0 +1,38 @@
+[
+  {
+    "bodyPath": "sources/atrium-uhi9-reactive-winners.html",
+    "bodySha256": "62d7b34027271d394e449dcd50c93100b91af542b292886ecc935aee07a14891",
+    "name": "atrium-uhi9-reactive-winners",
+    "retrievedAt": "2026-12-02T09:27:25Z",
+    "textPath": "sources/atrium-uhi9-reactive-winners.txt",
+    "textSha256": "06e8693acdd215c46c09d32556b517111f7102e4b763608c81ce7eed4d96070a",
+    "url": "https://x.com/AtriumAcademy/status/2068004606781862237"
+  },
+  {
+    "bodyPath": "sources/atrium-uhi8-reactive-winners.html",
+    "bodySha256": "23dc3f74f0e5b9348b3b707abbacd04e476ab091546260c3cf534fe88b3f0cd9",
+    "name": "atrium-uhi8-reactive-winners",
+    "retrievedAt": "2026-12-02T09:27:25Z",
+    "textPath": "sources/atrium-uhi8-reactive-winners.txt",
+    "textSha256": "58ce60846bd70c622a25c0e1c5b3c18934ab9e763a717d6af6e1226cde13a380",
+    "url": "https://x.com/AtriumAcademy/status/2037567254955802878"
+  },
+  {
+    "bodyPath": "sources/reactive-uhi9-usage.html",
+    "bodySha256": "8f88a1b068613242727cc73a7bc486e01cdfc56e7ff7ad2d7a6c7be8faa82050",
+    "name": "reactive-uhi9-usage",
+    "retrievedAt": "2026-12-02T09:27:25Z",
+    "textPath": "sources/reactive-uhi9-usage.txt",
+    "textSha256": "5279886f9458bb05934a6a4147a8e231015715c2dcb3b5919a8f6dbe96ba438c",
+    "url": "https://blog.reactive.network/reactive-contracts-uniswap-hooks-the-first-wave-from-the-uhi9-hookathon"
+  },
+  {
+    "bodyPath": "sources/atrium-current-rfh.html",
+    "bodySha256": "1da64669f072b5629eb3ff3918d25b0fe5f054cd741314bf894b3bf2f50303ab",
+    "name": "atrium-current-rfh",
+    "retrievedAt": "2026-12-02T09:27:25Z",
+    "textPath": "sources/atrium-current-rfh.txt",
+    "textSha256": "73bcfe98830b53a1cabd2fa68c6ba8819adcfb9b0566f7ed5d455582d47973ed",
+    "url": "https://atriumacademy.notion.site/Request-for-Hooks-20f5f0444abe80588371e59b27a3e714"
+  }
+]

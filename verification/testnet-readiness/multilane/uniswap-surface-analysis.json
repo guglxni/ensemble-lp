@@ -1,0 +1,109 @@
+{
+  "feedGeneratedAt": "2026-11-09T21:49:59.000Z",
+  "feedRecordCount": 1243,
+  "feedSha256": "6fc8c19a65cf0df1789f540a0e7764e2cbc3bc24f9c2602ce71aaf6df403b8d3",
+  "feedSource": {
+    "commit": "3b872969fff4f5d807db916564f79843d722af36",
+    "repo": "https://github.com/Uniswap/contracts"
+  },
+  "feedVersion": "1.0.0",
+  "lanes": {
+    "Base Sepolia": {
+      "chainId": 84532,
+      "feedPoolManagers": [
+        {
+          "address": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+          "chain": "Base Sepolia",
+          "chainId": 84532,
+          "contract": "PoolManager",
+          "env": "testnet",
+          "explorerUrl": "https://sepolia.basescan.org/address/0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+          "id": "v4-poolmanager-base-sepolia",
+          "protocol": "v4",
+          "sourceCodeUrl": "https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol",
+          "sourceRef": "v4-core@1.0.0",
+          "sourceRepo": "https://github.com/Uniswap/v4-core",
+          "status": "active",
+          "tier": "labs-supported"
+        }
+      ],
+      "feedRecordCount": 32,
+      "feedUniversalRouters": [
+        {
+          "address": "0x492E6456D9528771018DeB9E87ef7750EF184104",
+          "chain": "Base Sepolia",
+          "chainId": 84532,
+          "contract": "UniversalRouter",
+          "env": "testnet",
+          "explorerUrl": "https://sepolia.basescan.org/address/0x492E6456D9528771018DeB9E87ef7750EF184104",
+          "id": "universal-router-universalrouter-base-sepolia",
+          "protocol": "universal-router",
+          "sourceCodeUrl": "https://github.com/Uniswap/universal-router/blob/main/contracts/UniversalRouter.sol",
+          "sourceRef": "universal-router@2.0.0",
+          "sourceRepo": "https://github.com/Uniswap/universal-router",
+          "status": "active",
+          "tier": "labs-supported"
+        }
+      ],
+      "pageContracts": {
+        "Permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+        "PoolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+        "StateView": "0x571291b572ed32ce6751a2cb2486ebee8defb9b4",
+        "Universal Router": "0x492e6456d9528771018deb9e87ef7750ef184104"
+      }
+    },
+    "Reactive Lasna": {
+      "chainId": 5318007,
+      "conclusion": "No official Uniswap v4 deployment or PoolManager listing for Lasna in either captured first-party catalogue; this is not proof that no arbitrary lookalike contract exists.",
+      "feedMatchingRecords": [],
+      "officialV4PoolManagerListed": false,
+      "pageNameOccurrences": 0
+    },
+    "Unichain Sepolia": {
+      "chainId": 1301,
+      "feedPoolManagers": [
+        {
+          "address": "0x00B036B58a818B1BC34d502D3fE730Db729e62AC",
+          "chain": "Unichain Sepolia",
+          "chainId": 1301,
+          "contract": "PoolManager",
+          "env": "testnet",
+          "explorerUrl": "https://sepolia.uniscan.xyz/address/0x00B036B58a818B1BC34d502D3fE730Db729e62AC",
+          "id": "v4-poolmanager-unichain-sepolia",
+          "protocol": "v4",
+          "sourceCodeUrl": "https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol",
+          "sourceRef": "v4-core@1.0.0",
+          "sourceRepo": "https://github.com/Uniswap/v4-core",
+          "status": "active",
+          "tier": "labs-launched"
+        }
+      ],
+      "feedRecordCount": 27,
+      "feedUniversalRouters": [
+        {
+          "address": "0xDf38F24fE153761634Be942F9d859f3DBA857E95",
+          "chain": "Unichain Sepolia",
+          "chainId": 1301,
+          "contract": "UniversalRouter",
+          "env": "testnet",
+          "explorerUrl": "https://sepolia.uniscan.xyz/address/0xDf38F24fE153761634Be942F9d859f3DBA857E95",
+          "id": "universal-router-universalrouter-unichain-sepolia",
+          "protocol": "universal-router",
+          "sourceCodeUrl": "https://github.com/Uniswap/universal-router/blob/main/contracts/UniversalRouter.sol",
+          "sourceRef": "802fe4c",
+          "sourceRepo": "https://github.com/Uniswap/universal-router",
+          "status": "active",
+          "tier": "labs-launched"
+        }
+      ],
+      "pageContracts": {
+        "Permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+        "PoolManager": "0x00b036b58a818b1bc34d502d3fe730db729e62ac",
+        "StateView": "0xc199f1072a74d4e905aba1a84d9a45e2546b6222",
+        "Universal Router": "0xf70536b3bcc1bd1a972dc186a2cf84cc6da6be5d"
+      }
+    }
+  },
+  "pageSha256": "2fc566fefe6a378cea1c3ee7d6204d6db809efb2a0898e926e24f375f168b7d0",
+  "schema": "ensemblelp.multilane.uniswap-surface-analysis.v1"
+}

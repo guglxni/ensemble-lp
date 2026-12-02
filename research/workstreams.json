@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project": "EnsembleLP",
+  "status": "research-dispatched",
+  "current_date": "2026-11-19",
+  "root_git_initialized": false,
+  "implementation_present": false,
+  "integration_or_deployment_executed": false,
+  "publisher_or_form_actions_executed": false,
+  "external_contact_approved": false,
+  "project_id_state": "not-verified",
+  "baseline_citation_ledger": "research/citations.json",
+  "fixed_name_legal_clearance": false,
+  "product_license_selected": false,
+  "parallel_workstreams": [
+    {"delegation_id":"deleg_09f20904","subagent_id":"sa-0-329b4ee9","domain":"Uniswap protocol/core","writes":"research/uniswap-stack/"},
+    {"delegation_id":"deleg_09f20904","subagent_id":"sa-1-12bd0db2","domain":"UHI sponsors and winners","writes":"research/uhi-sponsors/"},
+    {"delegation_id":"deleg_09f20904","subagent_id":"sa-2-18715a1a","domain":"ETHGlobal Uniswap winners","writes":"research/ethglobal-winners/"},
+    {"delegation_id":"deleg_09f20904","subagent_id":"sa-3-ea994599","domain":"Academic and TradFi mechanisms","writes":"research/research-tradfi/"},
+    {"delegation_id":"deleg_09f20904","subagent_id":"sa-4-7b89cfd5","domain":"Current competitors and adversarial security","writes":"research/competitor-security/"},
+    {"delegation_id":"deleg_09f20904","subagent_id":"sa-5-95e7c886","domain":"GitHub reuse, licenses, pins and instructions","writes":"research/reuse-toolchain/"},
+    {"delegation_id":"deleg_09f20904","subagent_id":"sa-6-2ffd58be","domain":"Uniswap developer platform and data APIs","writes":"research/developer-api/"}
+  ],
+  "protected_instruction_file_attempts": [
+    {"path":"AGENTS.md","status":"blocked-approval-timeout","file_created":false},
+    {"path":"CLAUDE.md","status":"blocked-approval-timeout","file_created":false}
+  ],
+  "acceptance_semantics": "Worker self-reports are inputs for coordinator verification, not acceptance. Local docs and cited source reads do not imply tested code or approved publication."
+}

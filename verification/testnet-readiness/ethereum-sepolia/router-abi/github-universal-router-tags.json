@@ -1,0 +1,172 @@
+[
+  {
+    "name": "v1.6.0",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.6.0",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.6.0",
+    "commit": {
+      "sha": "41183d6eb154f0ab0e74a0e911a5ef9ea51fc4bd",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/41183d6eb154f0ab0e74a0e911a5ef9ea51fc4bd"
+    },
+    "node_id": "REF_kwDOHulSC7ByZWZzL3RhZ3MvdjEuNi4w"
+  },
+  {
+    "name": "v1.4.3",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.4.3",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.4.3",
+    "commit": {
+      "sha": "471d99ba276c383d2353d065f7a682e710ca7bdc",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/471d99ba276c383d2353d065f7a682e710ca7bdc"
+    },
+    "node_id": "REF_kwDOHulSC7ByZWZzL3RhZ3MvdjEuNC4z"
+  },
+  {
+    "name": "v1.4.2",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.4.2",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.4.2",
+    "commit": {
+      "sha": "db4eb5f85b30b548611d26d2e0f2388318802f6b",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/db4eb5f85b30b548611d26d2e0f2388318802f6b"
+    },
+    "node_id": "REF_kwDOHulSC7ByZWZzL3RhZ3MvdjEuNC4y"
+  },
+  {
+    "name": "v1.4.1",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.4.1",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.4.1",
+    "commit": {
+      "sha": "b01e71f8ea6458ce86cb94ad68b5d4d92d3a7382",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/b01e71f8ea6458ce86cb94ad68b5d4d92d3a7382"
+    },
+    "node_id": "REF_kwDOHulSC7ByZWZzL3RhZ3MvdjEuNC4x"
+  },
+  {
+    "name": "v1.4.0",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.4.0",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.4.0",
+    "commit": {
+      "sha": "4fa3d1f85130c96e172737203690576439222c7b",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/4fa3d1f85130c96e172737203690576439222c7b"
+    },
+    "node_id": "REF_kwDOHulSC7ByZWZzL3RhZ3MvdjEuNC4w"
+  },
+  {
+    "name": "v1.2.2",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.2.2",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.2.2",
+    "commit": {
+      "sha": "fdc4ab80482252c25c6c31398694a1dd4776e458",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/fdc4ab80482252c25c6c31398694a1dd4776e458"
+    },
+    "node_id": "REF_kwDOHulSC7ByZWZzL3RhZ3MvdjEuMi4y"
+  },
+  {
+    "name": "v1.1.0",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.1.0",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.1.0",
+    "commit": {
+      "sha": "cda697da221e24ca143bc4f55023694a2a16796f",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/cda697da221e24ca143bc4f55023694a2a16796f"
+    },
+    "node_id": "REF_kwDOHulSC7ByZWZzL3RhZ3MvdjEuMS4w"
+  },
+  {
+    "name": "v1.0.1",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.0.1",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.0.1",
+    "commit": {
+      "sha": "5e237dea5cd4deb47097105d7be28e0f28490a2e",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/5e237dea5cd4deb47097105d7be28e0f28490a2e"
+    },
+    "node_id": "REF_kwDOHulSC7ByZWZzL3RhZ3MvdjEuMC4x"
+  },
+  {
+    "name": "v1.0.0",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.0.0",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.0.0",
+    "commit": {
+      "sha": "f7af245e8a80b45b0e67554a9855656d98af7fbb",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/f7af245e8a80b45b0e67554a9855656d98af7fbb"
+    },
+    "node_id": "REF_kwDOHulSC7ByZWZzL3RhZ3MvdjEuMC4w"
+  },
+  {
+    "name": "v1.0.0-beta.5",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.0.0-beta.5",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.0.0-beta.5",
+    "commit": {
+      "sha": "cb765186a74cb45f8cf730203d7fc678e0bd8253",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/cb765186a74cb45f8cf730203d7fc678e0bd8253"
+    },
+    "node_id": "REF_kwDOHulSC7dyZWZzL3RhZ3MvdjEuMC4wLWJldGEuNQ"
+  },
+  {
+    "name": "v1.0.0-beta.4",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.0.0-beta.4",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.0.0-beta.4",
+    "commit": {
+      "sha": "155f05f8fcc82a183bb56c18163d6e079e71ee17",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/155f05f8fcc82a183bb56c18163d6e079e71ee17"
+    },
+    "node_id": "REF_kwDOHulSC7dyZWZzL3RhZ3MvdjEuMC4wLWJldGEuNA"
+  },
+  {
+    "name": "v1.0.0-beta.3",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/v1.0.0-beta.3",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/v1.0.0-beta.3",
+    "commit": {
+      "sha": "de4b04aa5fb579c62baa60b4d01d6f86a00bd65e",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/de4b04aa5fb579c62baa60b4d01d6f86a00bd65e"
+    },
+    "node_id": "REF_kwDOHulSC7dyZWZzL3RhZ3MvdjEuMC4wLWJldGEuMw"
+  },
+  {
+    "name": "untagged-113a08e01b37dc8c66d8",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/untagged-113a08e01b37dc8c66d8",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/untagged-113a08e01b37dc8c66d8",
+    "commit": {
+      "sha": "aebfa391d3e3466fb083f5c03aad53ff7d76361c",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/aebfa391d3e3466fb083f5c03aad53ff7d76361c"
+    },
+    "node_id": "REF_kwDOHulSC9oAJ3JlZnMvdGFncy91bnRhZ2dlZC0xMTNhMDhlMDFiMzdkYzhjNjZkOA"
+  },
+  {
+    "name": "2.2.0",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/2.2.0",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/2.2.0",
+    "commit": {
+      "sha": "64027f3372aa235734207c4e05667204f6f927e1",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/64027f3372aa235734207c4e05667204f6f927e1"
+    },
+    "node_id": "REF_kwDOHulSC69yZWZzL3RhZ3MvMi4yLjA"
+  },
+  {
+    "name": "2.1.2",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/2.1.2",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/2.1.2",
+    "commit": {
+      "sha": "802fe4c18f47300e0f183e2a42e9146ec2ea9fc3",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/802fe4c18f47300e0f183e2a42e9146ec2ea9fc3"
+    },
+    "node_id": "REF_kwDOHulSC69yZWZzL3RhZ3MvMi4xLjI"
+  },
+  {
+    "name": "2.1.1",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/2.1.1",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/2.1.1",
+    "commit": {
+      "sha": "999d561c3ad58fb5cab91b602911f3c75591a9c7",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/999d561c3ad58fb5cab91b602911f3c75591a9c7"
+    },
+    "node_id": "REF_kwDOHulSC69yZWZzL3RhZ3MvMi4xLjE"
+  },
+  {
+    "name": "2.0.0",
+    "zipball_url": "https://api.github.com/repos/Uniswap/universal-router/zipball/refs/tags/2.0.0",
+    "tarball_url": "https://api.github.com/repos/Uniswap/universal-router/tarball/refs/tags/2.0.0",
+    "commit": {
+      "sha": "3663f6db6e2fe121753cd2d899699c2dc75dca86",
+      "url": "https://api.github.com/repos/Uniswap/universal-router/commits/3663f6db6e2fe121753cd2d899699c2dc75dca86"
+    },
+    "node_id": "REF_kwDOHulSC69yZWZzL3RhZ3MvMi4wLjA"
+  }
+]

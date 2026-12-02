@@ -1,0 +1,101 @@
+{
+  "sha": "24ae83fecbaef75bc53e73645199c09d88e5d76f",
+  "node_id": "C_kwDOHV9GfNoAKDI0YWU4M2ZlY2JhZWY3NWJjNTNlNzM2NDUxOTljMDlkODhlNWQ3NmY",
+  "commit": {
+    "author": {
+      "name": "Sara Reynolds",
+      "email": "30504811+snreynolds@users.noreply.github.com",
+      "date": "2024-12-02T20:32:28Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2024-12-02T20:32:28Z"
+    },
+    "message": "actions clarification natspec (#409)\n\n* natspec\r\n\r\n* Update src/libraries/Actions.sol\r\n\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>\r\n\r\n---------\r\n\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>",
+    "tree": {
+      "sha": "17db7bf245354978a7b05e0d616329bc4fbae932",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/17db7bf245354978a7b05e0d616329bc4fbae932"
+    },
+    "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/commits/24ae83fecbaef75bc53e73645199c09d88e5d76f",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnThlcCRC1aQ7uu5UhlAAANCoQACTbxoFNg5Wo+Mp3rG5gfndI\nx1+k1N0TbS08iD/9LNEcvKpL2eiKvjigHbyQX5Z8S65nidCYkpye8Yd/Ef0M6Q8A\nSjch5JDBJw0r31agTdIDWC/lBlg6zEzX1GrKkogSySpN3rgN3cLBO5Yh20TP4SvH\nJixhz5qoKOV29Hg3YZz2w7H1oo38+vCF+Vz2hyKUcDVK/HO7U+pKHzolIfrYOXfe\n+P2jtblymTyuh+2obKnK/Jw5ssB55vHEB0wT/ptVJfJ2bpKQQXwC0GQhiE/ajxGM\naulaDlGzuu9sX06Vc86lqTbc4ZJNVmlEa6Cl/AjtvVJgoK7brSNXK28iQ2xIvbgH\nG7WU1Z7wfk+fCOjdD2JJ2MkITJyXqRahh6MNV4JJDjrI/5ZdegHHm40MB2GAWDM2\nLA1u7jO2dCJzJEbNjg7bhfdNSzWUd/vCT2rk7iCvIrFDXP3okRXe0tRhqOb9LVMe\nIqYS9gNJdWJbY7fuprrEKbo0nHhOCX6rCnS+/PG0iUdcbdGu38+IeiWDBy6TtZWb\nI/uzK4TJlACPCkwLpYdpuzNKZTNZe7yhk2PHYNvQ2MNRjlYVo1UhQ+iLdvOQkYXT\n+4NPJS2jMJx/VdOKEiBQaAQOM5BCwAicJfiYRFpmao3sN1DGA0IEETxKANvlSomm\ne+ZUR16gziVVAXSzCWX2\n=KvH/\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 17db7bf245354978a7b05e0d616329bc4fbae932\nparent 05ede298e04a44a4dfa8beb04d4b3d121b127e68\nauthor Sara Reynolds <30504811+snreynolds@users.noreply.github.com> 1733171548 +0000\ncommitter GitHub <noreply@github.com> 1733171548 -0500\n\nactions clarification natspec (#409)\n\n* natspec\r\n\r\n* Update src/libraries/Actions.sol\r\n\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>\r\n\r\n---------\r\n\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>",
+      "verified_at": "2024-12-02T20:32:32Z"
+    }
+  },
+  "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/24ae83fecbaef75bc53e73645199c09d88e5d76f",
+  "html_url": "https://github.com/Uniswap/v4-periphery/commit/24ae83fecbaef75bc53e73645199c09d88e5d76f",
+  "comments_url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/24ae83fecbaef75bc53e73645199c09d88e5d76f/comments",
+  "author": {
+    "login": "snreynolds",
+    "id": 30504811,
+    "node_id": "MDQ6VXNlcjMwNTA0ODEx",
+    "avatar_url": "https://avatars.githubusercontent.com/u/30504811?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/snreynolds",
+    "html_url": "https://github.com/snreynolds",
+    "followers_url": "https://api.github.com/users/snreynolds/followers",
+    "following_url": "https://api.github.com/users/snreynolds/following{/other_user}",
+    "gists_url": "https://api.github.com/users/snreynolds/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/snreynolds/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/snreynolds/subscriptions",
+    "organizations_url": "https://api.github.com/users/snreynolds/orgs",
+    "repos_url": "https://api.github.com/users/snreynolds/repos",
+    "events_url": "https://api.github.com/users/snreynolds/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/snreynolds/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "web-flow",
+    "id": 19864447,
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/web-flow",
+    "html_url": "https://github.com/web-flow",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "05ede298e04a44a4dfa8beb04d4b3d121b127e68",
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/05ede298e04a44a4dfa8beb04d4b3d121b127e68",
+      "html_url": "https://github.com/Uniswap/v4-periphery/commit/05ede298e04a44a4dfa8beb04d4b3d121b127e68"
+    }
+  ],
+  "stats": {
+    "total": 4,
+    "additions": 4,
+    "deletions": 0
+  },
+  "files": [
+    {
+      "sha": "f870384767c907ffaa6b0136e2439f860fbb2d9e",
+      "filename": "src/libraries/Actions.sol",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "blob_url": "https://github.com/Uniswap/v4-periphery/blob/24ae83fecbaef75bc53e73645199c09d88e5d76f/src%2Flibraries%2FActions.sol",
+      "raw_url": "https://github.com/Uniswap/v4-periphery/raw/24ae83fecbaef75bc53e73645199c09d88e5d76f/src%2Flibraries%2FActions.sol",
+      "contents_url": "https://api.github.com/repos/Uniswap/v4-periphery/contents/src%2Flibraries%2FActions.sol?ref=24ae83fecbaef75bc53e73645199c09d88e5d76f",
+      "patch": "@@ -3,6 +3,7 @@ pragma solidity ^0.8.0;\n \n /// @notice Library to define different pool actions.\n /// @dev These are suggested common commands, however additional commands should be defined as required\n+/// Some of these actions are not supported in the Router contracts or Position Manager contracts, but are left as they may be helpful commands for other peripheral contracts.\n library Actions {\n     // pool actions\n     // liquidity actions\n@@ -18,7 +19,9 @@ library Actions {\n     uint256 constant SWAP_EXACT_IN = 0x07;\n     uint256 constant SWAP_EXACT_OUT_SINGLE = 0x08;\n     uint256 constant SWAP_EXACT_OUT = 0x09;\n+\n     // donate\n+    // note this is not supported in the position manager or router\n     uint256 constant DONATE = 0x0a;\n \n     // closing deltas on the pool manager\n@@ -40,6 +43,7 @@ library Actions {\n     uint256 constant UNWRAP = 0x16;\n \n     // minting/burning 6909s to close deltas\n+    // note this is not supported in the position manager or router\n     uint256 constant MINT_6909 = 0x17;\n     uint256 constant BURN_6909 = 0x18;\n }"
+    }
+  ]
+}

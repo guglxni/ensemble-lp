@@ -1,0 +1,19 @@
+{
+  "rpc_url": "https://rpc.sepolia.org",
+  "block": "0xbaf70d",
+  "calls": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_chainId",
+        "params": []
+      },
+      "retrieved_at": "2026-12-01T22:16:54.711706Z",
+      "http_status": 404,
+      "response": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n<p>The requested URL was not found on this server.</p>\n<hr>\n<address>Apache/2.4.58 (Ubuntu) Server at rpc.sepolia.org Port 80</address>\n</body></html>\n"
+    }
+  ],
+  "error": "RuntimeError('<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\\n<html><head>\\n<title>404 Not Found</title>\\n</head><body>\\n<h1>Not Found</h1>\\n<p>The requested URL was not found on this server.</p>\\n<hr>\\n<address>Apache/2.4.58 (Ubuntu) Server at rpc.sepolia.org Port 80</address>\\n</body></html>\\n')",
+  "all_comparisons_match": false
+}

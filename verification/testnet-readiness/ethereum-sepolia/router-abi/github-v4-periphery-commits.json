@@ -1,0 +1,740 @@
+[
+  {
+    "sha": "2827167f8bff2b6e7125e9bccbf9d03149e0d262",
+    "node_id": "C_kwDOHV9GfNoAKDI4MjcxNjdmOGJmZjJiNmU3MTI1ZTliY2NiZjlkMDMxNDllMGQyNjI",
+    "commit": {
+      "author": {
+        "name": "diana",
+        "email": "diana.kocsis@uniswap.org",
+        "date": "2024-12-10T19:51:44Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-12-10T19:51:44Z"
+      },
+      "message": "make natspec consistent (#414)",
+      "tree": {
+        "sha": "5b9c4a3a17ac74dc05279dcac9d4efee2d7423cd",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/5b9c4a3a17ac74dc05279dcac9d4efee2d7423cd"
+      },
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/commits/2827167f8bff2b6e7125e9bccbf9d03149e0d262",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnWJvQCRC1aQ7uu5UhlAAAMvIQABl7R9u8ERcGxbIofymlTgq2\nu2SgAejVzKfzLMl1geDcGHIYRX8uAAB1nBXvHkl+AqZAvoTmRbkwFox58CiPl9Xm\n7UGvjxTy9bRo+n0JN8U7VWmSnTNiNnESdDLskMtdZQs29GkivTdjtPhdKwOTVNmm\nnaVG5YQep2BPUcgTjFVxsWyxtu1m5ddc6gyqPSBXsOI+jNSVcW60BEysm3MaG56E\ns3+1ie3P8dcPm7Q1ugZUH5CRQ886hyI9OeqEly6cVqnF9wNEoRnX7Asoxe6Rw+Px\nv8zk5TZzHuRgeD+jHN6GG/y0UF0rJRoICOppuUTL37LSrB79LeIjfS28QZh+79By\nDj1zaBVzfkxCm5j1nVbwYh3LOWjRq0COUAR4NpD1Y+WNrdUN8MqwdXk+ubpPxby6\n6/bNG0IsXzdO7FPVmrwYMBXNEZ/QaareoIAYmXC1azXz3DqkQfkfXwobr/tnrPA6\nNh8K9tD6XJb3v/0/bO2C4VL5KcWxV4oUokGrLFele9cPy3cIitZdz8tdAJ2qEB61\nDcHmAglGnisTzgTwJXHMRBaj4N9hqQcYLhRi7TJoFRwmvesRjcmkbq/xC81aFN2l\nVxsynfDLvFFg3n0bwrhLxrdfON5UnTAPWVuUESeTfjUHhK8u+eDY2TntXSafQ4aH\nn9ld8cfpF8gKudEzAgyo\n=M5Tw\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 5b9c4a3a17ac74dc05279dcac9d4efee2d7423cd\nparent 39f762be4da8fdac49e1d1e067a44a98d3dfebbc\nauthor diana <diana.kocsis@uniswap.org> 1733860304 -0500\ncommitter GitHub <noreply@github.com> 1733860304 -0500\n\nmake natspec consistent (#414)\n\n",
+        "verified_at": "2024-12-10T19:51:48Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/2827167f8bff2b6e7125e9bccbf9d03149e0d262",
+    "html_url": "https://github.com/Uniswap/v4-periphery/commit/2827167f8bff2b6e7125e9bccbf9d03149e0d262",
+    "comments_url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/2827167f8bff2b6e7125e9bccbf9d03149e0d262/comments",
+    "author": {
+      "login": "dianakocsis",
+      "id": 59492811,
+      "node_id": "MDQ6VXNlcjU5NDkyODEx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59492811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dianakocsis",
+      "html_url": "https://github.com/dianakocsis",
+      "followers_url": "https://api.github.com/users/dianakocsis/followers",
+      "following_url": "https://api.github.com/users/dianakocsis/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dianakocsis/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dianakocsis/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dianakocsis/subscriptions",
+      "organizations_url": "https://api.github.com/users/dianakocsis/orgs",
+      "repos_url": "https://api.github.com/users/dianakocsis/repos",
+      "events_url": "https://api.github.com/users/dianakocsis/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dianakocsis/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/39f762be4da8fdac49e1d1e067a44a98d3dfebbc",
+        "html_url": "https://github.com/Uniswap/v4-periphery/commit/39f762be4da8fdac49e1d1e067a44a98d3dfebbc"
+      }
+    ]
+  },
+  {
+    "sha": "e75fd8878c70d18234cdf9d0bfeeae6e16713037",
+    "node_id": "C_kwDOHV9GfNoAKGU3NWZkODg3OGM3MGQxODIzNGNkZjlkMGJmZWVhZTZlMTY3MTMwMzc",
+    "commit": {
+      "author": {
+        "name": "Sara Reynolds",
+        "email": "30504811+snreynolds@users.noreply.github.com",
+        "date": "2024-11-25T19:35:07Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-11-25T19:35:07Z"
+      },
+      "message": "update license (#400)\n\n* update license\r\n\r\n* remove gpl\r\n\r\n* add mit license\r\n\r\n* update\r\n\r\n* fix\r\n\r\n* new line\r\n\r\n* rename",
+      "tree": {
+        "sha": "1dbf8d0b0463ee62457cc13f2fe423c05e547295",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/1dbf8d0b0463ee62457cc13f2fe423c05e547295"
+      },
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/commits/e75fd8878c70d18234cdf9d0bfeeae6e16713037",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnRNFrCRC1aQ7uu5UhlAAAnz8QAAyjZJ3L1OdRimWcqgU/2IaQ\nkXVYha0TuX7t7TBAtcmj2sHvdy4dh+Ib3gX70DRzSTiRRDaY6MxpP1m+Glvbzwq4\ngq7bMC0GLs3VFLna1eqwx48Z4LxmFAHHTdYzzrp2QGb1Gmj5Q4nlwKvr8ZMsLeAg\nCX2bAFf1IZPV+M1sqp/Nnq2z2GAh2lqBXyXwID/pKe2WKfnBBTT2aV/fvrw11CsC\nLJKTE+WW58gZg49TzSey2KbegbjTlF3Cma+btaLvKiniHHmMpXW4PZhf/WWSIMsp\nXDAhxCXt1GdnBXIhF3+n4Uy6HyP0gMmiJsSXMzsBhIac9WUbI9WXyEnqPfWQWKC+\nZYOWQWynSZQvm5PXckURpAW4HQ2YGixsPgR0x6tmuOEw29037m7v8h/0rGhL0uIV\nx+ntf21x8Ad5EUY2Q8uAVfa6xm8uGZxK4VdvTpj03mxA1zk1hPOV5eyrafYsWoaC\nHestAZ5Cf3dnTKXbI/qfAQTRei3xzyrd/GOAQB3i5pTkZroOzBHEQQAMFPyQvo5P\neQpwggpicuoPuUANeFg6FMOYmqq3i8rqJlqF2h7VwBZ1mktqZcYQd6i83JW7ict+\n9vQrY+Mxpt3Hw1JvA7HdwiFdOXyURM9ZzbM2kQ3DhmVsVZ49aNI2RUYCmWjhWL4I\n+mJGsfPbdPAHwS6VNInx\n=kxUq\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 1dbf8d0b0463ee62457cc13f2fe423c05e547295\nparent 4ac5f57a5dab46ba4c818f7b88992a6aca3b6419\nauthor Sara Reynolds <30504811+snreynolds@users.noreply.github.com> 1732563307 +0000\ncommitter GitHub <noreply@github.com> 1732563307 -0500\n\nupdate license (#400)\n\n* update license\r\n\r\n* remove gpl\r\n\r\n* add mit license\r\n\r\n* update\r\n\r\n* fix\r\n\r\n* new line\r\n\r\n* rename",
+        "verified_at": "2024-11-25T19:35:10Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/e75fd8878c70d18234cdf9d0bfeeae6e16713037",
+    "html_url": "https://github.com/Uniswap/v4-periphery/commit/e75fd8878c70d18234cdf9d0bfeeae6e16713037",
+    "comments_url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/e75fd8878c70d18234cdf9d0bfeeae6e16713037/comments",
+    "author": {
+      "login": "snreynolds",
+      "id": 30504811,
+      "node_id": "MDQ6VXNlcjMwNTA0ODEx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/30504811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/snreynolds",
+      "html_url": "https://github.com/snreynolds",
+      "followers_url": "https://api.github.com/users/snreynolds/followers",
+      "following_url": "https://api.github.com/users/snreynolds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/snreynolds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/snreynolds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/snreynolds/subscriptions",
+      "organizations_url": "https://api.github.com/users/snreynolds/orgs",
+      "repos_url": "https://api.github.com/users/snreynolds/repos",
+      "events_url": "https://api.github.com/users/snreynolds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/snreynolds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "4ac5f57a5dab46ba4c818f7b88992a6aca3b6419",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/4ac5f57a5dab46ba4c818f7b88992a6aca3b6419",
+        "html_url": "https://github.com/Uniswap/v4-periphery/commit/4ac5f57a5dab46ba4c818f7b88992a6aca3b6419"
+      }
+    ]
+  },
+  {
+    "sha": "0c162a0cec2bf9184ce97e19f710fbc657ae7a5a",
+    "node_id": "C_kwDOHV9GfNoAKDBjMTYyYTBjZWMyYmY5MTg0Y2U5N2UxOWY3MTBmYmM2NTdhZTdhNWE",
+    "commit": {
+      "author": {
+        "name": "Alice",
+        "email": "34962750+hensha256@users.noreply.github.com",
+        "date": "2024-10-18T00:41:05Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-10-18T00:41:05Z"
+      },
+      "message": "Remove sqrtpricelimit from v4 router (#365)\n\n* remove sqrtpricelimit from v4 router\r\n\r\n* add comment about sqrtpricelimit\r\n\r\n---------\r\n\r\nCo-authored-by: Sara Reynolds <30504811+snreynolds@users.noreply.github.com>",
+      "tree": {
+        "sha": "f07adfd06ebf69864b1fd274f7bdbc466b8726f2",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/f07adfd06ebf69864b1fd274f7bdbc466b8726f2"
+      },
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/commits/0c162a0cec2bf9184ce97e19f710fbc657ae7a5a",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnEa6hCRC1aQ7uu5UhlAAAF84QAFUTF+PO6n+gasaXe8wPedcc\nXn3bWxOuqJ8ayHdV51MN5qBjySJ0yaNzSm+wdQaC1tcTAv5VUcQMqK6iq87ZkDvc\nvPZ2Ia/kY/1+gXzywYQ1qUMKIMo/LnCkLF33//Zi1IUbn8lW6/2zzhv1DpdGfoTw\ncWcPt29Sj6tWpJy2qHuOiNRS0Yc2JW4I9/Ch1KOy7S1RuRpwn0n3CPeSgcoyBDZB\nskxFScna8EeSHKMrjFeyyz2/Jdr3mRrvIafDVWwry+bGSVxAj+iLbY2cvbGB2VKc\n+0mHBVnXcfP+1CfIXuEpQjKFolwyDC2rdjWIaK9w9me4LI2dU0JIvtm1vMsSy1aj\nuVRQdMYDvMh7vWcnH3G7a2QKbCKWXtyoR82qXw/c4kStMt3DUEqttCi0J5QltSP9\nnbzCbrSsG/i6Sq2wybBhir4NDpQpLk65ArpMX4koQVr4uNoaFUmPWa8gal2zvb3E\nO8ZiseoFlzMdk9LcSvyt6cDezYENyaiRWAdt27MiawvrwGSzHnSkWruxq/TN+a7b\nfacGV3INU8SVb2JYqlbAUvdteiKt8bdVqnunnYYEboeS8GKWZQV0FiPccMW577h2\nsZhoB0GwPpE3H1OQ0begBSHOdxZOePJ1sCB6T79yS2pXanPDX5e9wyOe0L86Fi4F\n63c1k37SvoIGVznQk+OS\n=EtK7\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree f07adfd06ebf69864b1fd274f7bdbc466b8726f2\nparent 40c9260745657193f99c8db85653a95f76ff40ed\nauthor Alice <34962750+hensha256@users.noreply.github.com> 1729212065 -0400\ncommitter GitHub <noreply@github.com> 1729212065 -0400\n\nRemove sqrtpricelimit from v4 router (#365)\n\n* remove sqrtpricelimit from v4 router\r\n\r\n* add comment about sqrtpricelimit\r\n\r\n---------\r\n\r\nCo-authored-by: Sara Reynolds <30504811+snreynolds@users.noreply.github.com>",
+        "verified_at": "2024-11-07T19:26:05Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/0c162a0cec2bf9184ce97e19f710fbc657ae7a5a",
+    "html_url": "https://github.com/Uniswap/v4-periphery/commit/0c162a0cec2bf9184ce97e19f710fbc657ae7a5a",
+    "comments_url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/0c162a0cec2bf9184ce97e19f710fbc657ae7a5a/comments",
+    "author": {
+      "login": "hensha256",
+      "id": 34962750,
+      "node_id": "MDQ6VXNlcjM0OTYyNzUw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34962750?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hensha256",
+      "html_url": "https://github.com/hensha256",
+      "followers_url": "https://api.github.com/users/hensha256/followers",
+      "following_url": "https://api.github.com/users/hensha256/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hensha256/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hensha256/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hensha256/subscriptions",
+      "organizations_url": "https://api.github.com/users/hensha256/orgs",
+      "repos_url": "https://api.github.com/users/hensha256/repos",
+      "events_url": "https://api.github.com/users/hensha256/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hensha256/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "40c9260745657193f99c8db85653a95f76ff40ed",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/40c9260745657193f99c8db85653a95f76ff40ed",
+        "html_url": "https://github.com/Uniswap/v4-periphery/commit/40c9260745657193f99c8db85653a95f76ff40ed"
+      }
+    ]
+  },
+  {
+    "sha": "dd76ef0fc94bac93cd40e57b01c9395f54bb924c",
+    "node_id": "C_kwDOHV9GfNoAKGRkNzZlZjBmYzk0YmFjOTNjZDQwZTU3YjAxYzkzOTVmNTRiYjkyNGM",
+    "commit": {
+      "author": {
+        "name": "Alice",
+        "email": "34962750+hensha256@users.noreply.github.com",
+        "date": "2024-10-16T20:04:34Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-10-16T20:04:34Z"
+      },
+      "message": "add interface for immutable state (#368)",
+      "tree": {
+        "sha": "c8a5b9d0438a44829abcbe03416491b993faeb51",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/c8a5b9d0438a44829abcbe03416491b993faeb51"
+      },
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/commits/dd76ef0fc94bac93cd40e57b01c9395f54bb924c",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJnEBxSCRC1aQ7uu5UhlAAAEUEQAHowr3I6ytZQyMffVHjLFekY\nDYxS/IpKL9yIX+41ZwYiKBxxlNWj17D2SxnRuOQdb51rRmwr2gRu3Pc3FCD2LXfO\noTtOE9dztIOCnPCtDGg9NaPJChUSbwmTZFUBkxCE9lnhnYL86FBMC9tFKR4ZvWjg\ncx7n9F8QNiCJGbr8le5kEWL0ix+exEQIgn2Fv8fKZ4jYzXiD1ego8FKZwzUixdGQ\nR4s6hZgd/FvxgND3MfsQpCZBbqNdzZt+UUnMolE/bgxxzOm4cKxlKUnZrs3D9b8I\nU0Ld3dX6K+YW/NAhQvtNgk0zEtc7GakJmlKBwE0+GM+9zAKzzsusa5K1HP6COes0\nCSck3C2yEaSh2Lt8Xi/mZT2nZTXvMdQQCEoo7EJROTMeyvZckfjejOynpAGM4l6S\nCa8q0DhaL/g5IXaz07LgBoXs4HDfP9b8HsObpQpB5EiyVR6V1ESRwj7iUXFtvZdN\nkn6FD4jhJEGSx0Z3PqlSj3VTv4NnpGZE6ULu3Ybudc7SdyEnqJ7FrY6/Yiq9kX9M\nmZzJAcz52TbT/jqKb5ri/7Rb9DismlGYRYfzL4sWMWFA58t120v7+y90n8KqJMKL\nIkGv0rfXGq8olQpDLUSRc/1xdz4PafxxLvy1DYz558PhbKm0jiFsSc4m9zKJYlV2\nF916RJvrx8TwfZYBjKe5\n=hDJk\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree c8a5b9d0438a44829abcbe03416491b993faeb51\nparent 74caaa6acf1bf112d6f07350e9abab6ffcd57910\nauthor Alice <34962750+hensha256@users.noreply.github.com> 1729109074 -0400\ncommitter GitHub <noreply@github.com> 1729109074 -0400\n\nadd interface for immutable state (#368)\n\n",
+        "verified_at": "2024-11-07T19:26:05Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/dd76ef0fc94bac93cd40e57b01c9395f54bb924c",
+    "html_url": "https://github.com/Uniswap/v4-periphery/commit/dd76ef0fc94bac93cd40e57b01c9395f54bb924c",
+    "comments_url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/dd76ef0fc94bac93cd40e57b01c9395f54bb924c/comments",
+    "author": {
+      "login": "hensha256",
+      "id": 34962750,
+      "node_id": "MDQ6VXNlcjM0OTYyNzUw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34962750?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hensha256",
+      "html_url": "https://github.com/hensha256",
+      "followers_url": "https://api.github.com/users/hensha256/followers",
+      "following_url": "https://api.github.com/users/hensha256/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hensha256/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hensha256/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hensha256/subscriptions",
+      "organizations_url": "https://api.github.com/users/hensha256/orgs",
+      "repos_url": "https://api.github.com/users/hensha256/repos",
+      "events_url": "https://api.github.com/users/hensha256/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hensha256/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "74caaa6acf1bf112d6f07350e9abab6ffcd57910",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/74caaa6acf1bf112d6f07350e9abab6ffcd57910",
+        "html_url": "https://github.com/Uniswap/v4-periphery/commit/74caaa6acf1bf112d6f07350e9abab6ffcd57910"
+      }
+    ]
+  },
+  {
+    "sha": "0f0b6b65e2dfa3e7d3014143b0665cce931ba023",
+    "node_id": "C_kwDOHV9GfNoAKDBmMGI2YjY1ZTJkZmEzZTdkMzAxNDE0M2IwNjY1Y2NlOTMxYmEwMjM",
+    "commit": {
+      "author": {
+        "name": "Alice",
+        "email": "34962750+hensha256@users.noreply.github.com",
+        "date": "2024-09-03T19:54:43Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-09-03T19:54:43Z"
+      },
+      "message": "Various abdk issues (#326)\n\n* CVF 71\r\n\r\n* ABDK 95\r\n\r\n* CVF 83\r\n\r\n* CVF 79, 80\r\n\r\n* CVF 78\r\n\r\n* Tests for CVF78, and move events & error to interface\r\n\r\n* CVF 74\r\n\r\n* CVF 65\r\n\r\n* CVF 12 and 15\r\n\r\n* CVF 57 and test\r\n\r\n* CVF 54 plus test updates",
+      "tree": {
+        "sha": "56831036c1de62ae70a400861c9dbbf17c515833",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/56831036c1de62ae70a400861c9dbbf17c515833"
+      },
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/commits/0f0b6b65e2dfa3e7d3014143b0665cce931ba023",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJm12mDCRC1aQ7uu5UhlAAAy94QAIR2QKZIdQ474Qbi/4mXBI8x\nghkuAjrdPAdcb/XHHX2dPjn4fLORbn2MP9P6aK/vJVZua6F9NUTnOh7MQtCNkA33\ni6kU7U6IH5bZoewgCi/8DBhtbInFgBe10jHpu122s2mJLIZYpUm7Jf2WJFmzIYD+\nW5fLgR3Pnw376kXRTN0MnqEcmp4Onr7xOEpMC0d4H/c02ZS3UM8wfkzdegfBYgzG\nUcb/WNlbv/6JfiXHO0y2ZqxLMfJUJzc5Y70Dct41AiU7SBCfulrAA1p3HqJi5SoM\nyt5r8fiJJFlPk7xdBVQPzvnZ2z+0BIUbhg1HDeST5noy6wO97cxtG9EgzSsoyZXd\nYjdUIvkt3nU+fRu2TdjtCDGBP1s1f3iOfqIO11/lmXB7kf1qo1pz3HOgDV19NzU4\ntUizQYa53lEXxFE2tujJfmyxs1gJ0+f6nNp0GGsdiVwyb60UVFxzIT2F+o2B6naY\ny5QOHwxlC6N+6GXfwSCJaP1KqLABK5/n83qhzXWG9J6w3S4fggLYsgRhezBRV5KZ\nLccC406/oE/bh3rKHN8JiPrPPtsko91xterHCesZTlb3ncG3okRSRyhsni5F1eSC\nOeBJkci3iv+9vTrxW0IreE8SoK+mtF95fJTNUfGVjW1FDpM4mbbChx/r53U3bbGg\njMvOPJbwwTzg3qLNIxFG\n=V7Xo\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 56831036c1de62ae70a400861c9dbbf17c515833\nparent 65d3aaad10fc3a021cf36c26362fa68323c85424\nauthor Alice <34962750+hensha256@users.noreply.github.com> 1725393283 -0400\ncommitter GitHub <noreply@github.com> 1725393283 -0400\n\nVarious abdk issues (#326)\n\n* CVF 71\r\n\r\n* ABDK 95\r\n\r\n* CVF 83\r\n\r\n* CVF 79, 80\r\n\r\n* CVF 78\r\n\r\n* Tests for CVF78, and move events & error to interface\r\n\r\n* CVF 74\r\n\r\n* CVF 65\r\n\r\n* CVF 12 and 15\r\n\r\n* CVF 57 and test\r\n\r\n* CVF 54 plus test updates",
+        "verified_at": "2024-11-06T19:34:26Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/0f0b6b65e2dfa3e7d3014143b0665cce931ba023",
+    "html_url": "https://github.com/Uniswap/v4-periphery/commit/0f0b6b65e2dfa3e7d3014143b0665cce931ba023",
+    "comments_url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/0f0b6b65e2dfa3e7d3014143b0665cce931ba023/comments",
+    "author": {
+      "login": "hensha256",
+      "id": 34962750,
+      "node_id": "MDQ6VXNlcjM0OTYyNzUw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34962750?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hensha256",
+      "html_url": "https://github.com/hensha256",
+      "followers_url": "https://api.github.com/users/hensha256/followers",
+      "following_url": "https://api.github.com/users/hensha256/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hensha256/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hensha256/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hensha256/subscriptions",
+      "organizations_url": "https://api.github.com/users/hensha256/orgs",
+      "repos_url": "https://api.github.com/users/hensha256/repos",
+      "events_url": "https://api.github.com/users/hensha256/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hensha256/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "65d3aaad10fc3a021cf36c26362fa68323c85424",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/65d3aaad10fc3a021cf36c26362fa68323c85424",
+        "html_url": "https://github.com/Uniswap/v4-periphery/commit/65d3aaad10fc3a021cf36c26362fa68323c85424"
+      }
+    ]
+  },
+  {
+    "sha": "203a97731fdaafdc731838af8d88c62bee898dc1",
+    "node_id": "C_kwDOHV9GfNoAKDIwM2E5NzczMWZkYWFmZGM3MzE4MzhhZjhkODhjNjJiZWU4OThkYzE",
+    "commit": {
+      "author": {
+        "name": "Alice",
+        "email": "34962750+hensha256@users.noreply.github.com",
+        "date": "2024-09-03T15:22:55Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-09-03T15:22:55Z"
+      },
+      "message": "OZ15 consistent pragma versions (#332)\n\n* consistent pragma versions\r\n\r\n* PR comments",
+      "tree": {
+        "sha": "7cb0e2fabbb2c1748680599210d4b7dbcc0a3b4f",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/7cb0e2fabbb2c1748680599210d4b7dbcc0a3b4f"
+      },
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/commits/203a97731fdaafdc731838af8d88c62bee898dc1",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJm1ynPCRC1aQ7uu5UhlAAAxbUQAKi65MXKw+QRDCtHHQ3au7wx\nGnDnKOvMybRIwFDHpZuqm8edTI+Ch27tKuFtz2+PhLVjQhz/aV7KPF8mLM1fIo0i\nvgw49tjX9MpkFDTkrxLzizJogG1PiCFcvSrOZxiC790f7ePMvaFuIcA8qAySIeWC\n+94FemGfiZvh46+M7FidnO16YsB0QJYPtoH02P87dKaknPY1HyuP2RSxf++vZuZ3\nI2zdlBtGgks30pky9h8Y+7jI57+57mXFDzXe39JiiWSCQz9xLC/AGWhzixUj/UMb\n0ov9weHKVU5RwNJG7WhIvfr87hFTd9y6x0Ip0JxlRhiuhkfGSV+7l77iJvFge3Qc\nxHSQ3ptmXD8eLux54CQSuHGlttgb6qKU7ugGkjB9GuqkULr4G9mMI08gYQq/7Rcu\nUv4bnQxOfPjRfCHRGAxkjB1V49nshexDepJo9SyyBEf3nAL59JYYPSp1t799mEM2\nJv5iMyJPNiwZ6eIAXietlXH152x5jj9xX6o4UU1k3iZTBOiVmm52quq4ZX6CYUkT\nXpDPYFi+sYQrBxY1MMgARghFeUoWFyiwFfIG1A6ZWTFJFOexev0Zcw0d9YQVfVa1\nXged9n1qNgn1PajWzdsyf+QQNvNb4hHLplugo2ThjszreXs3TUwRBFGnLW1auyaq\nhUKTGGTEzr5X3dwENvIy\n=Bika\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 7cb0e2fabbb2c1748680599210d4b7dbcc0a3b4f\nparent b6d07dc19d33fe13384c67dc9314abd8635d3363\nauthor Alice <34962750+hensha256@users.noreply.github.com> 1725376975 -0400\ncommitter GitHub <noreply@github.com> 1725376975 -0400\n\nOZ15 consistent pragma versions (#332)\n\n* consistent pragma versions\r\n\r\n* PR comments",
+        "verified_at": "2024-11-06T19:34:26Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/203a97731fdaafdc731838af8d88c62bee898dc1",
+    "html_url": "https://github.com/Uniswap/v4-periphery/commit/203a97731fdaafdc731838af8d88c62bee898dc1",
+    "comments_url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/203a97731fdaafdc731838af8d88c62bee898dc1/comments",
+    "author": {
+      "login": "hensha256",
+      "id": 34962750,
+      "node_id": "MDQ6VXNlcjM0OTYyNzUw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34962750?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hensha256",
+      "html_url": "https://github.com/hensha256",
+      "followers_url": "https://api.github.com/users/hensha256/followers",
+      "following_url": "https://api.github.com/users/hensha256/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hensha256/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hensha256/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hensha256/subscriptions",
+      "organizations_url": "https://api.github.com/users/hensha256/orgs",
+      "repos_url": "https://api.github.com/users/hensha256/repos",
+      "events_url": "https://api.github.com/users/hensha256/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hensha256/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "b6d07dc19d33fe13384c67dc9314abd8635d3363",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/b6d07dc19d33fe13384c67dc9314abd8635d3363",
+        "html_url": "https://github.com/Uniswap/v4-periphery/commit/b6d07dc19d33fe13384c67dc9314abd8635d3363"
+      }
+    ]
+  },
+  {
+    "sha": "b1ef1c668aaf468765620805545be44c98feebfc",
+    "node_id": "C_kwDOHV9GfNoAKGIxZWYxYzY2OGFhZjQ2ODc2NTYyMDgwNTU0NWJlNDRjOThmZWViZmM",
+    "commit": {
+      "author": {
+        "name": "saucepoint",
+        "email": "98790946+saucepoint@users.noreply.github.com",
+        "date": "2024-08-28T15:53:39Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-08-28T15:53:39Z"
+      },
+      "message": "OZ-N08: unused imports (#306)\n\n* unused imports\r\n\r\n* other imports\r\n\r\n* more unused import",
+      "tree": {
+        "sha": "eb1a220835d878a9ff45b6af911a6cefc1dc0929",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/eb1a220835d878a9ff45b6af911a6cefc1dc0929"
+      },
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/commits/b1ef1c668aaf468765620805545be44c98feebfc",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJmz0gDCRC1aQ7uu5UhlAAAOaIQAJaSe9Drs+d4DjWISVWDrfO/\nNbBTKCY+vFuh4vJGQLuRTS6DnFlTXy1l9MPxkpu6biEUYgJGQMgOr1Ix5hCx8Jgb\nEBCQa+na8eeog1w58PpDChrJku17r9NoK+WFdPZB28UvBRrvfJK9Io8wxxk3QeDx\n6dV4c860G8PXSVXr4+IEhwDDdO1bkrUx+jMhGIDR1+pHRCsvv4hGeiqLrlZI45bz\n4b1t2fv+H5ZYoVBQKT56G+Bqk6nkAepJhuOhBoNgalGwsImqeTjIf4xtwnwZdwnj\niQtNdGKaHTCJESIkR/Z3QqqDGWUC74BUo13LpmjNnem6w2nLCMBTd3rFQ7eAFjS1\ntXmvVSdOXqARZyePb5D27h5WHxBBL2wY1bDIC/RMk32Tvv4hJvlfMH3P0BVP9hQT\nzQbJcoeCs4XWnWuFUl9bfUMlv+U/KF+DxKqvsNRC3O77xRW2P5YXWz7U3twlDfDM\noi7MRfq3zsDL7Yh6rTgw+uRlhe2t/4dV0AcsV01obxjLN1oSBGSR37xto/hFvWX4\nwSnbJ3YDEdowvFqTjjLbsX8G9cZxg7tNodkgA00un4ROrE+F/Pt3wzklsKVTyTLZ\nUUHqQYu7snhQoqjxzpHEhNf61+ej3D5vq98eu+oB0XD1ZNo+KK/shmuhcVeK5MxW\nG7lrv9BkumpPmiw/6BwZ\n=K7Fp\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree eb1a220835d878a9ff45b6af911a6cefc1dc0929\nparent fab30d8b16f936ed8d77a6275656a8c5341e76ee\nauthor saucepoint <98790946+saucepoint@users.noreply.github.com> 1724860419 -0400\ncommitter GitHub <noreply@github.com> 1724860419 -0400\n\nOZ-N08: unused imports (#306)\n\n* unused imports\r\n\r\n* other imports\r\n\r\n* more unused import",
+        "verified_at": "2024-11-06T19:34:26Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/b1ef1c668aaf468765620805545be44c98feebfc",
+    "html_url": "https://github.com/Uniswap/v4-periphery/commit/b1ef1c668aaf468765620805545be44c98feebfc",
+    "comments_url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/b1ef1c668aaf468765620805545be44c98feebfc/comments",
+    "author": {
+      "login": "saucepoint",
+      "id": 98790946,
+      "node_id": "U_kgDOBeNuIg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/98790946?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/saucepoint",
+      "html_url": "https://github.com/saucepoint",
+      "followers_url": "https://api.github.com/users/saucepoint/followers",
+      "following_url": "https://api.github.com/users/saucepoint/following{/other_user}",
+      "gists_url": "https://api.github.com/users/saucepoint/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/saucepoint/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/saucepoint/subscriptions",
+      "organizations_url": "https://api.github.com/users/saucepoint/orgs",
+      "repos_url": "https://api.github.com/users/saucepoint/repos",
+      "events_url": "https://api.github.com/users/saucepoint/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/saucepoint/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "fab30d8b16f936ed8d77a6275656a8c5341e76ee",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/fab30d8b16f936ed8d77a6275656a8c5341e76ee",
+        "html_url": "https://github.com/Uniswap/v4-periphery/commit/fab30d8b16f936ed8d77a6275656a8c5341e76ee"
+      }
+    ]
+  },
+  {
+    "sha": "eb0cf58b240e235b9d3b660366634ab74cb903de",
+    "node_id": "C_kwDOHV9GfNoAKGViMGNmNThiMjQwZTIzNWI5ZDNiNjYwMzY2NjM0YWI3NGNiOTAzZGU",
+    "commit": {
+      "author": {
+        "name": "Alice",
+        "email": "34962750+hensha256@users.noreply.github.com",
+        "date": "2024-08-04T22:53:12Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-08-04T22:53:12Z"
+      },
+      "message": "slippage params routing (#264)\n\n* slippage params routing\r\n\r\n* tests\r\n\r\n* PR comment\r\n\r\n* exact out tests",
+      "tree": {
+        "sha": "282da75e5955e59a87c710ef5c5695271c302d5c",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/282da75e5955e59a87c710ef5c5695271c302d5c"
+      },
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/commits/eb0cf58b240e235b9d3b660366634ab74cb903de",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJmsAZYCRC1aQ7uu5UhlAAAM60QAD5mxwVl9r9mzfK+Hw3byXmf\nAbsLwD7fAyi7YsorQ1Sso94KaW6FID+QJXJu1bOFrrr5sc6srPCvdRvzbLzi41q3\nMhbx60kp2cUP00jwhjoWQYhntLYNYyOQ0GykVfGQt/nElx86YtsbMKq+j5TlE73x\nmA15hlui/qCc2kTar7PH48B5jmPDlWLKC2F/x51ZwQ8QQ5fLDpNE9JOrdNN5dzUR\nevRdwQX9D4Xwez+dGOaiJgUvzujLZOWcTsERxD/x83xqqkxUFAfU9OIdMcsGJHL3\n62pqJmgpYpSqHIG2xt610k3mtRm22vyLVxv+GlhNIACLdUM+z4x3umf8+ptpJolR\ndAV+5pdYBjxnrix19OkzcfBRjLrrrsUyKJtILCJ0SPUK6zh/xuXqSaHZirj4f7eH\n2ra4f4XffP0yPrT3XGnQhUa6Ls6OiwKuTfl0RcNQq1jjugexiXBW/1e1DIoLXXYG\nufOFJOXPf66kL72Yn68Dhl1u533PFL141iL1+5Z5FOMM0b8ygFN1W56sDMtOVRUC\ndvmdiilQ3LB8cB0EKcmpliyrW2/vmbHmI9G7fv1qDOBB+aiHycwXCjemm0Od1EOv\nqMDVjDn2TEfy+2ClSQAy6AhZEn2yXo/rMSca1hRSzx8+fHXc+q5/sNWgT5AV78mN\niTypRySgfMd5zg9aYkPe\n=AjZ7\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 282da75e5955e59a87c710ef5c5695271c302d5c\nparent e2d250892f61449b4a2c5221da546f0dfd71be7f\nauthor Alice <34962750+hensha256@users.noreply.github.com> 1722811992 +0100\ncommitter GitHub <noreply@github.com> 1722811992 +0100\n\nslippage params routing (#264)\n\n* slippage params routing\r\n\r\n* tests\r\n\r\n* PR comment\r\n\r\n* exact out tests",
+        "verified_at": "2024-11-06T19:34:26Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/eb0cf58b240e235b9d3b660366634ab74cb903de",
+    "html_url": "https://github.com/Uniswap/v4-periphery/commit/eb0cf58b240e235b9d3b660366634ab74cb903de",
+    "comments_url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/eb0cf58b240e235b9d3b660366634ab74cb903de/comments",
+    "author": {
+      "login": "hensha256",
+      "id": 34962750,
+      "node_id": "MDQ6VXNlcjM0OTYyNzUw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34962750?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hensha256",
+      "html_url": "https://github.com/hensha256",
+      "followers_url": "https://api.github.com/users/hensha256/followers",
+      "following_url": "https://api.github.com/users/hensha256/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hensha256/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hensha256/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hensha256/subscriptions",
+      "organizations_url": "https://api.github.com/users/hensha256/orgs",
+      "repos_url": "https://api.github.com/users/hensha256/repos",
+      "events_url": "https://api.github.com/users/hensha256/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hensha256/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "e2d250892f61449b4a2c5221da546f0dfd71be7f",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/e2d250892f61449b4a2c5221da546f0dfd71be7f",
+        "html_url": "https://github.com/Uniswap/v4-periphery/commit/e2d250892f61449b4a2c5221da546f0dfd71be7f"
+      }
+    ]
+  },
+  {
+    "sha": "de79c940a228a85e8a0493b7a5f3798db4cdff7b",
+    "node_id": "C_kwDOHV9GfNoAKGRlNzljOTQwYTIyOGE4NWU4YTA0OTNiN2E1ZjM3OThkYjRjZGZmN2I",
+    "commit": {
+      "author": {
+        "name": "Emily Williams",
+        "email": "emag3m@gmail.com",
+        "date": "2024-07-29T22:09:23Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2024-07-29T22:09:23Z"
+      },
+      "message": "Routing (#58)\n\n* start routing\r\n\r\n* start routing contract\r\n\r\n* naive swapExactIn impl\r\n\r\n* lint + bytecode snapshot\r\n\r\n* change concept of hops to token hops\r\n\r\n* UniswapV4Routing --> Routing\r\n\r\n* use PathKey\r\n\r\n* exactInputSingle\r\n\r\n* save DRY progress\r\n\r\n* no sqrtPriceLimit for multipool hops\r\n\r\n* exactOut implemented w awkward loops/int conversions\r\n\r\nsingle hops passing on exactOut\r\n\r\n* gas savings from not doing  double negative number\r\n\r\n* gas savings from unchecked math\r\n\r\n* add swapExactOuputSingle\r\n\r\n* break out structs into interface\r\n\r\n* PR comments\r\n\r\n* pass hook data along\r\n\r\n* gas and coherency optimization\r\n\r\n* updated lib/v4-core submodule to main branch\r\n\r\n* feat: abstract router (#86)\r\n\r\n* add PoolTicksCounter library\r\n\r\n* quoter exact input single\r\n\r\n* quoter test\r\n\r\n* return deltas instead\r\n\r\n* safe casting to correct types\r\n\r\n* QuoteExactInput skeleton\r\n\r\n* multiple entries\r\n\r\n* break handleRevert by type\r\n\r\n* quoteExactInput and unit tests\r\n\r\n* more QuoteExactInput tests\r\n\r\n* remove lgos\r\n\r\n* remove commented out struct\r\n\r\n* via-ir in ci\r\n\r\n* remove unused imports/functions\r\n\r\n* store iteration params locally instead of editing function input\r\n\r\n* pull out sqrtPriceLimit to its own function\r\n\r\n* PathKey to its own library\r\n\r\n* rename initializedTicksCrossed to initializedTicksLoaded\r\n\r\n* remove manual abi encoding in yul :p\r\n\r\n* fix linter warnings for Quoter\r\n\r\n* natspec for IQuoter\r\n\r\n* feat: update v4-core\r\n\r\nThis commit updates v4 core to latest and fixes integration issues\r\n\r\n* fix: tests\r\n\r\n* style fixes\r\n\r\n* inheritdoc\r\n\r\n* ExactInSingleBatch\r\n\r\n* fix: update tests\r\n\r\n* fix: test router was borked\r\n\r\n* exact out\r\n\r\n* fix: alice comments\r\n\r\n* fix ExactOutput\r\n\r\n* add ExactOput unit tests\r\n\r\n* add quoteExactOutputBatch\r\n\r\n* remove solhint config\r\n\r\n* remove newline\r\n\r\n* add QuoteExactOutput in interface\r\n\r\n* refactor lockAcquired\r\n\r\n* move magic numbers to constants + doc\r\n\r\n* add more natspec\r\n\r\n* natspec\r\n\r\n* named imports\r\n\r\n* self-call branching\r\n\r\n* remove old code\r\n\r\n* remove console2 import\r\n\r\n* refactor PathKeyLib\r\n\r\n* amountOutCached\r\n\r\n* inherit ILockCallback\r\n\r\n* add base contracts and interfaces (#75)\r\n\r\n* remove unused errors\r\n\r\n* test lockAcquired reverts\r\n\r\n* remove ...Batch interface\r\n\r\n* REASON -> RESPONSE when valid\r\n\r\n* complete natspec\r\n\r\n* remove SwapInfo imports\r\n\r\n* rename to SwapParameters\r\n\r\n* move quoter structs into IQuoter interface\r\n\r\n* update to latest core\r\n\r\n* use prev values\r\n\r\n* change twamm to use pool getters\r\n\r\n* changes after merging main\r\n\r\n* use --via-ir in cli\r\n\r\n* fix formatting\r\n\r\n* fix FullRange/TWAMM hook\r\n\r\n* update ticks counter\r\n\r\n* update Quoter test\r\n\r\n* typo\r\n\r\n* typo\r\n\r\n* simplify handleRevertSingle\r\n\r\n* merge QuoteInput/OutputSingle structs\r\n\r\n* combine IQuoter structs\r\n\r\n* using ... ordering\r\n\r\n* update snapshots\r\n\r\n* start routing\r\n\r\n* start routing contract\r\n\r\n* naive swapExactIn impl\r\n\r\n* lint + bytecode snapshot\r\n\r\n* change concept of hops to token hops\r\n\r\n* UniswapV4Routing --> Routing\r\n\r\n* use PathKey\r\n\r\n* exactInputSingle\r\n\r\n* save DRY progress\r\n\r\n* no sqrtPriceLimit for multipool hops\r\n\r\n* exactOut implemented w awkward loops/int conversions\r\n\r\nsingle hops passing on exactOut\r\n\r\n* gas savings from not doing  double negative number\r\n\r\n* gas savings from unchecked math\r\n\r\n* add swapExactOuputSingle\r\n\r\n* break out structs into interface\r\n\r\n* PR comments\r\n\r\n* pass hook data along\r\n\r\n* gas and coherency optimization\r\n\r\n* merge Quoter\r\n\r\n* remove SwapIntention\r\n\r\n* IV4Router structs\r\n\r\n* remove SwapIntention\r\n\r\n* remove logs\r\n\r\n* natspec\r\n\r\n* rebase onto latest core\r\n\r\n* simplify function naming\r\n\r\n* Routing diana (#104)\r\n\r\n* feat: Revert style quoter (#73)\r\n\r\n* add PoolTicksCounter library\r\n\r\n* quoter exact input single\r\n\r\n* quoter test\r\n\r\n* return deltas instead\r\n\r\n* safe casting to correct types\r\n\r\n* QuoteExactInput skeleton\r\n\r\n* multiple entries\r\n\r\n* break handleRevert by type\r\n\r\n* quoteExactInput and unit tests\r\n\r\n* more QuoteExactInput tests\r\n\r\n* remove lgos\r\n\r\n* remove commented out struct\r\n\r\n* via-ir in ci\r\n\r\n* remove unused imports/functions\r\n\r\n* store iteration params locally instead of editing function input\r\n\r\n* pull out sqrtPriceLimit to its own function\r\n\r\n* PathKey to its own library\r\n\r\n* rename initializedTicksCrossed to initializedTicksLoaded\r\n\r\n* remove manual abi encoding in yul :p\r\n\r\n* fix linter warnings for Quoter\r\n\r\n* natspec for IQuoter\r\n\r\n* feat: update v4-core\r\n\r\nThis commit updates v4 core to latest and fixes integration issues\r\n\r\n* fix: tests\r\n\r\n* style fixes\r\n\r\n* inheritdoc\r\n\r\n* ExactInSingleBatch\r\n\r\n* fix: update tests\r\n\r\n* fix: test router was borked\r\n\r\n* exact out\r\n\r\n* fix: alice comments\r\n\r\n* fix ExactOutput\r\n\r\n* add ExactOput unit tests\r\n\r\n* add quoteExactOutputBatch\r\n\r\n* remove solhint config\r\n\r\n* remove newline\r\n\r\n* add QuoteExactOutput in interface\r\n\r\n* refactor lockAcquired\r\n\r\n* move magic numbers to constants + doc\r\n\r\n* add more natspec\r\n\r\n* natspec\r\n\r\n* named imports\r\n\r\n* self-call branching\r\n\r\n* remove old code\r\n\r\n* remove console2 import\r\n\r\n* refactor PathKeyLib\r\n\r\n* amountOutCached\r\n\r\n* inherit ILockCallback\r\n\r\n* add base contracts and interfaces (#75)\r\n\r\n* remove unused errors\r\n\r\n* test lockAcquired reverts\r\n\r\n* remove ...Batch interface\r\n\r\n* REASON -> RESPONSE when valid\r\n\r\n* complete natspec\r\n\r\n* remove SwapInfo imports\r\n\r\n* rename to SwapParameters\r\n\r\n* move quoter structs into IQuoter interface\r\n\r\n* update to latest core\r\n\r\n* use prev values\r\n\r\n* change twamm to use pool getters\r\n\r\n* changes after merging main\r\n\r\n* use --via-ir in cli\r\n\r\n* fix formatting\r\n\r\n* fix FullRange/TWAMM hook\r\n\r\n* update ticks counter\r\n\r\n* update Quoter test\r\n\r\n* typo\r\n\r\n* typo\r\n\r\n* simplify handleRevertSingle\r\n\r\n* merge QuoteInput/OutputSingle structs\r\n\r\n* combine IQuoter structs\r\n\r\n* using ... ordering\r\n\r\n* update snapshots\r\n\r\n* move amountOutCached into inner call\r\n\r\n* using PathKeyLib for PathKey\r\n\r\n* fix amountOutCached\r\n\r\n* remove console2 import\r\n\r\n* resurface revert reason\r\n\r\n* clean up validateRevert\r\n\r\n* update natsppec\r\n\r\n* remove unused\r\n\r\n---------\r\n\r\nCo-authored-by: Mark Toda <toda.mark@gmail.com>\r\nCo-authored-by: Tina <59578595+tinaszheng@users.noreply.github.com>\r\nCo-authored-by: Sara Reynolds <snreynolds2506@gmail.com>\r\n\r\n* (Quoter) Avoid IR (#93)\r\n\r\n* avoid stack too deep\r\n\r\n* pack local variables into structs; remove need for IR\r\n\r\n* reorg struct\r\n\r\n* snapshots\r\n\r\n* forge fmt\r\n\r\n* restore settings\r\n\r\n* remove IR\r\n\r\n* ensure tokens are ordered properly by using salts\r\n\r\n* gas snapshot\r\n\r\n* remove console logs\r\n\r\n* chore: update v4-core:latest (#89)\r\n\r\n* update v4-core\r\n\r\n* update to new liquidity hooks\r\n\r\n* forge fmt; reuse v4-core justfile\r\n\r\n* snapshots\r\n\r\n* rename getHooksCalls --> getHookPermissions\r\n\r\n* enforce permanent liquidity with beforeRemoveLiquidity\r\n\r\n* snapshot\r\n\r\n* update v4-core (again)\r\n\r\n* snapshots with new v4-core\r\n\r\n* v4-core:latest\r\n\r\n* pin 0.8.24\r\n\r\n* merge in remote; regenerate snapshots\r\n\r\n* remove justfile\r\n\r\n* repin cancun\r\n\r\n* pin token addresses using vm.etch\r\n\r\n* snapshots\r\n\r\n* forge fmt\r\n\r\n* remove via-ir and custom solc from CI\r\n\r\n* test nit\r\n\r\n* Update v4-core submodule to use https (#97)\r\n\r\nCo-authored-by: saucepoint <98790946+saucepoint@users.noreply.github.com>\r\n\r\n* chore: add semgrep (#94)\r\n\r\n* [Chore] Update v4-core:latest (#100)\r\n\r\n* Update v4-core\r\n\r\n* Update various examples, BaseHook, Quoter and tests\r\n\r\n* Remove nested locking for LimitOrder\r\n\r\n* Fix Quoter\r\n\r\n* update v4-core\r\n\r\n* fix: remove getLocker as its a bool now\r\n\r\n* update v4-core: flipped signs, push dynamic fees\r\n\r\n* fix: flip delta signs\r\n\r\n* flip delta signs\r\n\r\n* flip delta signs\r\n\r\n* flip delta signs\r\n\r\n* fix getSlot0 calls\r\n\r\n* snapshots\r\n\r\n* remove deadcode\r\n\r\n* remove unused param\r\n\r\n* update core\r\n\r\n* update for modifyLiquidity; misc doc updates\r\n\r\n* correct min int256\r\n\r\n* allow for manual fee updates\r\n\r\n---------\r\n\r\nCo-authored-by: saucepoint <saucepoint@protonmail.com>\r\n\r\n* changes with core update\r\n\r\n* fix casing\r\n\r\n* switch versions back\r\n\r\n* Updated lib/v4-core submodule to main branch\r\n\r\n* switch to 0.8.19\r\n\r\n---------\r\n\r\nCo-authored-by: Zach Yang <zhiyuan.zach.yang@gmail.com>\r\nCo-authored-by: Mark Toda <toda.mark@gmail.com>\r\nCo-authored-by: Tina <59578595+tinaszheng@users.noreply.github.com>\r\nCo-authored-by: Sara Reynolds <snreynolds2506@gmail.com>\r\nCo-authored-by: saucepoint <98790946+saucepoint@users.noreply.github.com>\r\nCo-authored-by: 0x57 <wqi@umich.edu>\r\nCo-authored-by: mr-uniswap <144828035+mr-uniswap@users.noreply.github.com>\r\nCo-authored-by: 0x57 <qi.wu@coinbase.com>\r\nCo-authored-by: saucepoint <saucepoint@protonmail.com>\r\nCo-authored-by: Alice Henshaw <henshawalice@gmail.com>\r\n\r\n* update imports\r\n\r\n---------\r\n\r\nCo-authored-by: Mark Toda <toda.mark@gmail.com>\r\nCo-authored-by: Tina <59578595+tinaszheng@users.noreply.github.com>\r\nCo-authored-by: Sara Reynolds <snreynolds2506@gmail.com>\r\nCo-authored-by: Emily Williams <emag3m@gmail.com>\r\nCo-authored-by: Alice Henshaw <henshawalice@gmail.com>\r\nCo-authored-by: diana <dlkocsis04@gmail.com>\r\nCo-authored-by: saucepoint <98790946+saucepoint@users.noreply.github.com>\r\nCo-authored-by: 0x57 <wqi@umich.edu>\r\nCo-authored-by: mr-uniswap <144828035+mr-uniswap@users.noreply.github.com>\r\nCo-authored-by: 0x57 <qi.wu@coinbase.com>\r\nCo-authored-by: saucepoint <saucepoint@protonmail.com>\r\n\r\n* allow payer and recipient to be different\r\n\r\n* try to fix ci\r\n\r\n* improve casting\r\n\r\n* reverting 3 commits to make branch\r\n\r\n* remove unused recipient param\r\n\r\n* remove payment logic from swap logic\r\n\r\n* factor out payment functions\r\n\r\n* gas opt removing struct\r\n\r\n* gas opt: decode in assembly\r\n\r\n* merge error\r\n\r\n* use base actions router in v4router\r\n\r\n* use isolate\r\n\r\n* merge conflicts\r\n\r\n* removing submodules\r\n\r\n* renaming to stop clashes in UR\r\n\r\n* PR comments and gas optimisations\r\n\r\n* add _getLocker\r\n\r\n* Amount field on settle and take\r\n\r\n* rename snaps\r\n\r\n* correcy casting order\r\n\r\n* Add deltaresolver to router\r\n\r\n* take_all command, remove from delta resolver\r\n\r\n* Routing test helper\r\n\r\n* Separate gas tests and regular tests\r\n\r\n* remove duplicate snapshot name\r\n\r\n* another gas test\r\n\r\n* PR comments\r\n\r\n* remove unused function\r\n\r\n* PR cmments\r\n\r\n* handle hook edgecase\r\n\r\n---------\r\n\r\nCo-authored-by: Diana Kocsis <diana.kocsis@uniswap.org>\r\nCo-authored-by: Alice Henshaw <henshawalice@gmail.com>\r\nCo-authored-by: Zach Yang <zhiyuan.zach.yang@gmail.com>\r\nCo-authored-by: Mark Toda <toda.mark@gmail.com>\r\nCo-authored-by: Tina <59578595+tinaszheng@users.noreply.github.com>\r\nCo-authored-by: Sara Reynolds <snreynolds2506@gmail.com>\r\nCo-authored-by: diana <dlkocsis04@gmail.com>\r\nCo-authored-by: saucepoint <98790946+saucepoint@users.noreply.github.com>\r\nCo-authored-by: 0x57 <wqi@umich.edu>\r\nCo-authored-by: mr-uniswap <144828035+mr-uniswap@users.noreply.github.com>\r\nCo-authored-by: 0x57 <qi.wu@coinbase.com>\r\nCo-authored-by: saucepoint <saucepoint@protonmail.com>\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>",
+      "tree": {
+        "sha": "8d59cd05fb4ed281fe16df05651b9c694e6b9830",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/trees/8d59cd05fb4ed281fe16df05651b9c694e6b9830"
+      },
+      "url": "https://api.github.com/repos/Uniswap/v4-periphery/git/commits/de79c940a228a85e8a0493b7a5f3798db4cdff7b",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJmqBMTCRC1aQ7uu5UhlAAAIoQQAB6ReX5OUYOwjBFjj2f1FhIB\nqpNLPWqdO6IqQi990pRK+DN9xAk33meLhtUapA1BDoFND+dpmDbMuXrFQTFJIm1h\nm3D00UawGe41Tv39+9c/eND6acEpCO78a0xq+pJTh/jdZCHkXgSj0ae+Jcg0gJRx\ndoQVchPFTWt4zCw0diIeCYONEQQK3TwoQtKPP2xzgl4JW4xYFth1ltegF9Lb4QIY\ngQN95bM05BV/j/D2gz6EWX+7in4wmsiFaWteXJCfCURE7+Yk1jwwmxzKd2wIWOEr\nGpVvd9oP1nOgh21TklAI6kIZXAtmAFYCdsHhMwSZabIkqi4ask0P3bGldJ0lb0eL\nYgJdjT6tH8+RJt5vjIw0jqaWWgTrKiIdQ51duk1LBKbuj2wvTq3hgTUOx9pPMb/g\n0poGueIe52VJfL/8Vr7e9zXF6hicqnx75fxD30C0edhiSlra19mGKKJpOe71LJa5\ncL7lby/HDGlKOF+efr/zBbtqZnRDSXNBAsGlEcculzW0z1vbyWhsu+K1FtYhmfA3\nbOg+ki2MK02U1CSEyybeE4nQ32JxvWcX+TdhtM7GogzrIy/Y/ofOH2eQlOXqtest\n3UUS/WN2a6DxEPgguFQL/YBsw13qmLBF0zpR72lw/FJ4vjb/i3WU5SSujdoRYVRp\nplhxHPg5ICbXms2mYtZn\n=qD5U\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 8d59cd05fb4ed281fe16df05651b9c694e6b9830\nparent 2603731c6bb67a60d548c66d04ad876727b72091\nauthor Emily Williams <emag3m@gmail.com> 1722290963 -0400\ncommitter GitHub <noreply@github.com> 1722290963 -0400\n\nRouting (#58)\n\n* start routing\r\n\r\n* start routing contract\r\n\r\n* naive swapExactIn impl\r\n\r\n* lint + bytecode snapshot\r\n\r\n* change concept of hops to token hops\r\n\r\n* UniswapV4Routing --> Routing\r\n\r\n* use PathKey\r\n\r\n* exactInputSingle\r\n\r\n* save DRY progress\r\n\r\n* no sqrtPriceLimit for multipool hops\r\n\r\n* exactOut implemented w awkward loops/int conversions\r\n\r\nsingle hops passing on exactOut\r\n\r\n* gas savings from not doing  double negative number\r\n\r\n* gas savings from unchecked math\r\n\r\n* add swapExactOuputSingle\r\n\r\n* break out structs into interface\r\n\r\n* PR comments\r\n\r\n* pass hook data along\r\n\r\n* gas and coherency optimization\r\n\r\n* updated lib/v4-core submodule to main branch\r\n\r\n* feat: abstract router (#86)\r\n\r\n* add PoolTicksCounter library\r\n\r\n* quoter exact input single\r\n\r\n* quoter test\r\n\r\n* return deltas instead\r\n\r\n* safe casting to correct types\r\n\r\n* QuoteExactInput skeleton\r\n\r\n* multiple entries\r\n\r\n* break handleRevert by type\r\n\r\n* quoteExactInput and unit tests\r\n\r\n* more QuoteExactInput tests\r\n\r\n* remove lgos\r\n\r\n* remove commented out struct\r\n\r\n* via-ir in ci\r\n\r\n* remove unused imports/functions\r\n\r\n* store iteration params locally instead of editing function input\r\n\r\n* pull out sqrtPriceLimit to its own function\r\n\r\n* PathKey to its own library\r\n\r\n* rename initializedTicksCrossed to initializedTicksLoaded\r\n\r\n* remove manual abi encoding in yul :p\r\n\r\n* fix linter warnings for Quoter\r\n\r\n* natspec for IQuoter\r\n\r\n* feat: update v4-core\r\n\r\nThis commit updates v4 core to latest and fixes integration issues\r\n\r\n* fix: tests\r\n\r\n* style fixes\r\n\r\n* inheritdoc\r\n\r\n* ExactInSingleBatch\r\n\r\n* fix: update tests\r\n\r\n* fix: test router was borked\r\n\r\n* exact out\r\n\r\n* fix: alice comments\r\n\r\n* fix ExactOutput\r\n\r\n* add ExactOput unit tests\r\n\r\n* add quoteExactOutputBatch\r\n\r\n* remove solhint config\r\n\r\n* remove newline\r\n\r\n* add QuoteExactOutput in interface\r\n\r\n* refactor lockAcquired\r\n\r\n* move magic numbers to constants + doc\r\n\r\n* add more natspec\r\n\r\n* natspec\r\n\r\n* named imports\r\n\r\n* self-call branching\r\n\r\n* remove old code\r\n\r\n* remove console2 import\r\n\r\n* refactor PathKeyLib\r\n\r\n* amountOutCached\r\n\r\n* inherit ILockCallback\r\n\r\n* add base contracts and interfaces (#75)\r\n\r\n* remove unused errors\r\n\r\n* test lockAcquired reverts\r\n\r\n* remove ...Batch interface\r\n\r\n* REASON -> RESPONSE when valid\r\n\r\n* complete natspec\r\n\r\n* remove SwapInfo imports\r\n\r\n* rename to SwapParameters\r\n\r\n* move quoter structs into IQuoter interface\r\n\r\n* update to latest core\r\n\r\n* use prev values\r\n\r\n* change twamm to use pool getters\r\n\r\n* changes after merging main\r\n\r\n* use --via-ir in cli\r\n\r\n* fix formatting\r\n\r\n* fix FullRange/TWAMM hook\r\n\r\n* update ticks counter\r\n\r\n* update Quoter test\r\n\r\n* typo\r\n\r\n* typo\r\n\r\n* simplify handleRevertSingle\r\n\r\n* merge QuoteInput/OutputSingle structs\r\n\r\n* combine IQuoter structs\r\n\r\n* using ... ordering\r\n\r\n* update snapshots\r\n\r\n* start routing\r\n\r\n* start routing contract\r\n\r\n* naive swapExactIn impl\r\n\r\n* lint + bytecode snapshot\r\n\r\n* change concept of hops to token hops\r\n\r\n* UniswapV4Routing --> Routing\r\n\r\n* use PathKey\r\n\r\n* exactInputSingle\r\n\r\n* save DRY progress\r\n\r\n* no sqrtPriceLimit for multipool hops\r\n\r\n* exactOut implemented w awkward loops/int conversions\r\n\r\nsingle hops passing on exactOut\r\n\r\n* gas savings from not doing  double negative number\r\n\r\n* gas savings from unchecked math\r\n\r\n* add swapExactOuputSingle\r\n\r\n* break out structs into interface\r\n\r\n* PR comments\r\n\r\n* pass hook data along\r\n\r\n* gas and coherency optimization\r\n\r\n* merge Quoter\r\n\r\n* remove SwapIntention\r\n\r\n* IV4Router structs\r\n\r\n* remove SwapIntention\r\n\r\n* remove logs\r\n\r\n* natspec\r\n\r\n* rebase onto latest core\r\n\r\n* simplify function naming\r\n\r\n* Routing diana (#104)\r\n\r\n* feat: Revert style quoter (#73)\r\n\r\n* add PoolTicksCounter library\r\n\r\n* quoter exact input single\r\n\r\n* quoter test\r\n\r\n* return deltas instead\r\n\r\n* safe casting to correct types\r\n\r\n* QuoteExactInput skeleton\r\n\r\n* multiple entries\r\n\r\n* break handleRevert by type\r\n\r\n* quoteExactInput and unit tests\r\n\r\n* more QuoteExactInput tests\r\n\r\n* remove lgos\r\n\r\n* remove commented out struct\r\n\r\n* via-ir in ci\r\n\r\n* remove unused imports/functions\r\n\r\n* store iteration params locally instead of editing function input\r\n\r\n* pull out sqrtPriceLimit to its own function\r\n\r\n* PathKey to its own library\r\n\r\n* rename initializedTicksCrossed to initializedTicksLoaded\r\n\r\n* remove manual abi encoding in yul :p\r\n\r\n* fix linter warnings for Quoter\r\n\r\n* natspec for IQuoter\r\n\r\n* feat: update v4-core\r\n\r\nThis commit updates v4 core to latest and fixes integration issues\r\n\r\n* fix: tests\r\n\r\n* style fixes\r\n\r\n* inheritdoc\r\n\r\n* ExactInSingleBatch\r\n\r\n* fix: update tests\r\n\r\n* fix: test router was borked\r\n\r\n* exact out\r\n\r\n* fix: alice comments\r\n\r\n* fix ExactOutput\r\n\r\n* add ExactOput unit tests\r\n\r\n* add quoteExactOutputBatch\r\n\r\n* remove solhint config\r\n\r\n* remove newline\r\n\r\n* add QuoteExactOutput in interface\r\n\r\n* refactor lockAcquired\r\n\r\n* move magic numbers to constants + doc\r\n\r\n* add more natspec\r\n\r\n* natspec\r\n\r\n* named imports\r\n\r\n* self-call branching\r\n\r\n* remove old code\r\n\r\n* remove console2 import\r\n\r\n* refactor PathKeyLib\r\n\r\n* amountOutCached\r\n\r\n* inherit ILockCallback\r\n\r\n* add base contracts and interfaces (#75)\r\n\r\n* remove unused errors\r\n\r\n* test lockAcquired reverts\r\n\r\n* remove ...Batch interface\r\n\r\n* REASON -> RESPONSE when valid\r\n\r\n* complete natspec\r\n\r\n* remove SwapInfo imports\r\n\r\n* rename to SwapParameters\r\n\r\n* move quoter structs into IQuoter interface\r\n\r\n* update to latest core\r\n\r\n* use prev values\r\n\r\n* change twamm to use pool getters\r\n\r\n* changes after merging main\r\n\r\n* use --via-ir in cli\r\n\r\n* fix formatting\r\n\r\n* fix FullRange/TWAMM hook\r\n\r\n* update ticks counter\r\n\r\n* update Quoter test\r\n\r\n* typo\r\n\r\n* typo\r\n\r\n* simplify handleRevertSingle\r\n\r\n* merge QuoteInput/OutputSingle structs\r\n\r\n* combine IQuoter structs\r\n\r\n* using ... ordering\r\n\r\n* update snapshots\r\n\r\n* move amountOutCached into inner call\r\n\r\n* using PathKeyLib for PathKey\r\n\r\n* fix amountOutCached\r\n\r\n* remove console2 import\r\n\r\n* resurface revert reason\r\n\r\n* clean up validateRevert\r\n\r\n* update natsppec\r\n\r\n* remove unused\r\n\r\n---------\r\n\r\nCo-authored-by: Mark Toda <toda.mark@gmail.com>\r\nCo-authored-by: Tina <59578595+tinaszheng@users.noreply.github.com>\r\nCo-authored-by: Sara Reynolds <snreynolds2506@gmail.com>\r\n\r\n* (Quoter) Avoid IR (#93)\r\n\r\n* avoid stack too deep\r\n\r\n* pack local variables into structs; remove need for IR\r\n\r\n* reorg struct\r\n\r\n* snapshots\r\n\r\n* forge fmt\r\n\r\n* restore settings\r\n\r\n* remove IR\r\n\r\n* ensure tokens are ordered properly by using salts\r\n\r\n* gas snapshot\r\n\r\n* remove console logs\r\n\r\n* chore: update v4-core:latest (#89)\r\n\r\n* update v4-core\r\n\r\n* update to new liquidity hooks\r\n\r\n* forge fmt; reuse v4-core justfile\r\n\r\n* snapshots\r\n\r\n* rename getHooksCalls --> getHookPermissions\r\n\r\n* enforce permanent liquidity with beforeRemoveLiquidity\r\n\r\n* snapshot\r\n\r\n* update v4-core (again)\r\n\r\n* snapshots with new v4-core\r\n\r\n* v4-core:latest\r\n\r\n* pin 0.8.24\r\n\r\n* merge in remote; regenerate snapshots\r\n\r\n* remove justfile\r\n\r\n* repin cancun\r\n\r\n* pin token addresses using vm.etch\r\n\r\n* snapshots\r\n\r\n* forge fmt\r\n\r\n* remove via-ir and custom solc from CI\r\n\r\n* test nit\r\n\r\n* Update v4-core submodule to use https (#97)\r\n\r\nCo-authored-by: saucepoint <98790946+saucepoint@users.noreply.github.com>\r\n\r\n* chore: add semgrep (#94)\r\n\r\n* [Chore] Update v4-core:latest (#100)\r\n\r\n* Update v4-core\r\n\r\n* Update various examples, BaseHook, Quoter and tests\r\n\r\n* Remove nested locking for LimitOrder\r\n\r\n* Fix Quoter\r\n\r\n* update v4-core\r\n\r\n* fix: remove getLocker as its a bool now\r\n\r\n* update v4-core: flipped signs, push dynamic fees\r\n\r\n* fix: flip delta signs\r\n\r\n* flip delta signs\r\n\r\n* flip delta signs\r\n\r\n* flip delta signs\r\n\r\n* fix getSlot0 calls\r\n\r\n* snapshots\r\n\r\n* remove deadcode\r\n\r\n* remove unused param\r\n\r\n* update core\r\n\r\n* update for modifyLiquidity; misc doc updates\r\n\r\n* correct min int256\r\n\r\n* allow for manual fee updates\r\n\r\n---------\r\n\r\nCo-authored-by: saucepoint <saucepoint@protonmail.com>\r\n\r\n* changes with core update\r\n\r\n* fix casing\r\n\r\n* switch versions back\r\n\r\n* Updated lib/v4-core submodule to main branch\r\n\r\n* switch to 0.8.19\r\n\r\n---------\r\n\r\nCo-authored-by: Zach Yang <zhiyuan.zach.yang@gmail.com>\r\nCo-authored-by: Mark Toda <toda.mark@gmail.com>\r\nCo-authored-by: Tina <59578595+tinaszheng@users.noreply.github.com>\r\nCo-authored-by: Sara Reynolds <snreynolds2506@gmail.com>\r\nCo-authored-by: saucepoint <98790946+saucepoint@users.noreply.github.com>\r\nCo-authored-by: 0x57 <wqi@umich.edu>\r\nCo-authored-by: mr-uniswap <144828035+mr-uniswap@users.noreply.github.com>\r\nCo-authored-by: 0x57 <qi.wu@coinbase.com>\r\nCo-authored-by: saucepoint <saucepoint@protonmail.com>\r\nCo-authored-by: Alice Henshaw <henshawalice@gmail.com>\r\n\r\n* update imports\r\n\r\n---------\r\n\r\nCo-authored-by: Mark Toda <toda.mark@gmail.com>\r\nCo-authored-by: Tina <59578595+tinaszheng@users.noreply.github.com>\r\nCo-authored-by: Sara Reynolds <snreynolds2506@gmail.com>\r\nCo-authored-by: Emily Williams <emag3m@gmail.com>\r\nCo-authored-by: Alice Henshaw <henshawalice@gmail.com>\r\nCo-authored-by: diana <dlkocsis04@gmail.com>\r\nCo-authored-by: saucepoint <98790946+saucepoint@users.noreply.github.com>\r\nCo-authored-by: 0x57 <wqi@umich.edu>\r\nCo-authored-by: mr-uniswap <144828035+mr-uniswap@users.noreply.github.com>\r\nCo-authored-by: 0x57 <qi.wu@coinbase.com>\r\nCo-authored-by: saucepoint <saucepoint@protonmail.com>\r\n\r\n* allow payer and recipient to be different\r\n\r\n* try to fix ci\r\n\r\n* improve casting\r\n\r\n* reverting 3 commits to make branch\r\n\r\n* remove unused recipient param\r\n\r\n* remove payment logic from swap logic\r\n\r\n* factor out payment functions\r\n\r\n* gas opt removing struct\r\n\r\n* gas opt: decode in assembly\r\n\r\n* merge error\r\n\r\n* use base actions router in v4router\r\n\r\n* use isolate\r\n\r\n* merge conflicts\r\n\r\n* removing submodules\r\n\r\n* renaming to stop clashes in UR\r\n\r\n* PR comments and gas optimisations\r\n\r\n* add _getLocker\r\n\r\n* Amount field on settle and take\r\n\r\n* rename snaps\r\n\r\n* correcy casting order\r\n\r\n* Add deltaresolver to router\r\n\r\n* take_all command, remove from delta resolver\r\n\r\n* Routing test helper\r\n\r\n* Separate gas tests and regular tests\r\n\r\n* remove duplicate snapshot name\r\n\r\n* another gas test\r\n\r\n* PR comments\r\n\r\n* remove unused function\r\n\r\n* PR cmments\r\n\r\n* handle hook edgecase\r\n\r\n---------\r\n\r\nCo-authored-by: Diana Kocsis <diana.kocsis@uniswap.org>\r\nCo-authored-by: Alice Henshaw <henshawalice@gmail.com>\r\nCo-authored-by: Zach Yang <zhiyuan.zach.yang@gmail.com>\r\nCo-authored-by: Mark Toda <toda.mark@gmail.com>\r\nCo-authored-by: Tina <59578595+tinaszheng@users.noreply.github.com>\r\nCo-authored-by: Sara Reynolds <snreynolds2506@gmail.com>\r\nCo-authored-by: diana <dlkocsis04@gmail.com>\r\nCo-authored-by: saucepoint <98790946+saucepoint@users.noreply.github.com>\r\nCo-authored-by: 0x57 <wqi@umich.edu>\r\nCo-authored-by: mr-uniswap <144828035+mr-uniswap@users.noreply.github.com>\r\nCo-authored-by: 0x57 <qi.wu@coinbase.com>\r\nCo-authored-by: saucepoint <saucepoint@protonmail.com>\r\nCo-authored-by: Alice <34962750+hensha256@users.noreply.github.com>",
+        "verified_at": "2024-11-06T19:34:26Z"
+      }
+    },
+    "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/de79c940a228a85e8a0493b7a5f3798db4cdff7b",
+    "html_url": "https://github.com/Uniswap/v4-periphery/commit/de79c940a228a85e8a0493b7a5f3798db4cdff7b",
+    "comments_url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/de79c940a228a85e8a0493b7a5f3798db4cdff7b/comments",
+    "author": {
+      "login": "ewilz",
+      "id": 5539720,
+      "node_id": "MDQ6VXNlcjU1Mzk3MjA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5539720?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ewilz",
+      "html_url": "https://github.com/ewilz",
+      "followers_url": "https://api.github.com/users/ewilz/followers",
+      "following_url": "https://api.github.com/users/ewilz/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ewilz/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ewilz/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ewilz/subscriptions",
+      "organizations_url": "https://api.github.com/users/ewilz/orgs",
+      "repos_url": "https://api.github.com/users/ewilz/repos",
+      "events_url": "https://api.github.com/users/ewilz/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ewilz/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "2603731c6bb67a60d548c66d04ad876727b72091",
+        "url": "https://api.github.com/repos/Uniswap/v4-periphery/commits/2603731c6bb67a60d548c66d04ad876727b72091",
+        "html_url": "https://github.com/Uniswap/v4-periphery/commit/2603731c6bb67a60d548c66d04ad876727b72091"
+      }
+    ]
+  }
+]
