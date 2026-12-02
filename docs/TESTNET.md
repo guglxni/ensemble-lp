@@ -235,6 +235,77 @@ Hook salt `0x000000000000000000000000000000000000000000000000000000000000138d` m
 | Score epoch, update weights | [`0x82a29b6424928d6abad1574e4e3791e9979c5bf1ade51133a9d36d331d5953e6`](https://sepolia.basescan.org/tx/0x82a29b6424928d6abad1574e4e3791e9979c5bf1ade51133a9d36d331d5953e6) | 66592137 | 474240 | yes |
 | Remove five positions | [`0x609968cc4e1ae422574978dac87fcc59222d7c2812ebd6a16c213050a35c5d4f`](https://sepolia.basescan.org/tx/0x609968cc4e1ae422574978dac87fcc59222d7c2812ebd6a16c213050a35c5d4f) | 66592325 | 485942 | yes |
 
+## Reactive keeper (Lasna RC + destination adapter)
+
+Issue [#6](https://github.com/guglxni/ensemble-lp/issues/6). The Reactive contract (RC) lives on Reactive Lasna (`5318007`); Lasna has no official Uniswap v4 `PoolManager`, so the adapter lives on the existing ethereum-sepolia lane (`11155111`), which was chosen because it is the lane with the funded deployer, is the reference lane of the frozen keeper spec, and has the lowest gas price. Generated from `deployments/reactive/summary.json` and `verify.json`.
+
+**Result: DEPLOYED AND ARMED, BUT NO REACTIVE CALLBACK WAS EVER REQUESTED OR DELIVERED.** The RC recorded 0 callback requests; the epoch was finalized by a clearly labelled **manual fallback** (`fallback-*` rows below), not by the keeper. See the finding below.
+
+### Keeper contracts
+
+| Item | Value |
+|---|---|
+| RC `EnsembleEpochReactive` (Lasna) | [`0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF`](https://lasna.reactscan.net/address/0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF) |
+| Adapter `EnsembleReactiveAdapter` (ethereum-sepolia) | [`0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81`](https://sepolia.etherscan.io/address/0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81) |
+| Callback proxy (Reactive docs, code hash checked) | [`0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4`](https://sepolia.etherscan.io/address/0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4) |
+| Lasna system contract | [`0x8888888888888888888888888888888888888888`](https://lasna.reactscan.net/address/0x8888888888888888888888888888888888888888) |
+| Cron100 emitter / topic0 | `0x0000000000000000000000000000000000fffFfF` / `0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70` |
+| Target hook / pool | [`0xD519E52279248fa5D1e64B9201535C295fBB8040`](https://sepolia.etherscan.io/address/0xD519E52279248fa5D1e64B9201535C295fBB8040) / `0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6` |
+| Target epoch / config hash | `2` / `0x0ccadea0cd55f70584079d7820faf71ae594a7087db44949cd463f5fd516f881` |
+| Callback | `keepEpoch(address,address,uint64,bytes32,bytes32)` = `0xeecbeb07`, gas limit `600000`, request cap `20` |
+
+Immutables read back on chain after arming: RC `callback` = adapter (`0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81`), RC `subscribed` = `true`, adapter `_CALLBACK_SENDER` = RC (`0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF`), adapter `_SERVICE_PROVIDER` = callback proxy (`0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4`), RC/adapter hook, pool, epoch and config hash identical. Runtime code SHA-256: RC `7c40eb23c456caf230c8711310e573512ddcab2e2970cfca3eb29d605fb2e0be`, adapter `413a1c8c8fe0bcc646937fa07a799ac8b94695af0fd9b83ee91bf37cdf21c7c7`.
+
+### Funding
+
+- Official Reactive faucet [`0x9b9BB25f1A81078C544C829c5EB7822d747Cf434`](https://sepolia.etherscan.io/address/0x9b9BB25f1A81078C544C829c5EB7822d747Cf434) `request(address)` with **0.050 ETH**: [`0x832c24a938f364bbc06dabea650fff2e7b71841045f575dc112288ed46761b37`](https://sepolia.etherscan.io/tx/0x832c24a938f364bbc06dabea650fff2e7b71841045f575dc112288ed46761b37)
+- Lasna deployer balance before `0.000` lREACT; the runner's check passed at `5.000` lREACT (documented rate 1 ETH to 100 lREACT). See `deployments/reactive/funding-observation.json`: a further 0.25 lREACT arrived one block later and is not explained by the docs.
+- RC reserves deposited at the system contract: 2.000 lREACT; adapter reserves at the callback proxy: 0.005 ETH.
+
+### Cron ticks versus callbacks
+
+RC callback requests recorded: **0**. Adapter `EpochKeepApplied`/`EpochKeepIgnored` events: **0**. RC `remainingRequests` at the end: `20` of `20`; `subscribed` after owner `pause()`: `false`.
+
+### Finding: the frozen RC filter rejects every real Cron100 tick
+
+Cron tx [`0xf2cf8f1ade436e3d4d5a9e29d6ef81553106d95adc22d7c51636f5fae4c8d713`](https://lasna.reactscan.net/tx/0xf2cf8f1ade436e3d4d5a9e29d6ef81553106d95adc22d7c51636f5fae4c8d713) (block 9804500) was delivered to the RC in Reactive tx [`0x7e8b1471878c3df0b417a9f8849656d71b41d2a08da67b5d3b27385c140cb05c`](https://lasna.reactscan.net/tx/0x7e8b1471878c3df0b417a9f8849656d71b41d2a08da67b5d3b27385c140cb05c) (status success, 65803 gas). The `LogRecord` passed to `react()` had `opCode = 2`, `topic1 = 0x959ad4` (the block number, indexed), `dataLength = 0`; the frozen `react()` requires `opCode == 1`, `topic1 == 0`, `data.length == 32`, so it returned without a callback on every tick. Raw evidence: `deployments/reactive/diagnosis/`, `verification/reactive-mcp/lasna-testnet/`, and [`verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md`](../verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md).
+
+### Keeper transactions
+
+| Stage | Chain | Transaction | Block | Gas used | Finalized |
+|---|---|---|---:|---:|:---:|
+| Faucet request (ETH to lREACT) | ethereum-sepolia | [`0x832c24a938f364bbc06dabea650fff2e7b71841045f575dc112288ed46761b37`](https://sepolia.etherscan.io/tx/0x832c24a938f364bbc06dabea650fff2e7b71841045f575dc112288ed46761b37) | 12259006 | 25428 | yes |
+| Reset finalized epoch to IDLE | ethereum-sepolia | [`0xb35c196e2feb917e0df273182c5f00c3179daf2a8c80b054c02831b31d343cf9`](https://sepolia.etherscan.io/tx/0xb35c196e2feb917e0df273182c5f00c3179daf2a8c80b054c02831b31d343cf9) | 12259009 | 1504475 | yes |
+| Open epoch 2 (new epoch) | ethereum-sepolia | [`0xa63d7b8b1996c8b2a6f96cab6c211439dff61b9585b0999dae96c3b9511eabfe`](https://sepolia.etherscan.io/tx/0xa63d7b8b1996c8b2a6f96cab6c211439dff61b9585b0999dae96c3b9511eabfe) | 12259012 | 242917 | yes |
+| Curator A commits | ethereum-sepolia | [`0x552b5cc3de111d5da11eac112731b07ee15e7c9630058397cd12ce573b2cdf21`](https://sepolia.etherscan.io/tx/0x552b5cc3de111d5da11eac112731b07ee15e7c9630058397cd12ce573b2cdf21) | 12259015 | 133581 | yes |
+| Curator B commits | ethereum-sepolia | [`0x6b8902a899a632be68622f740963f1c9f8afb84607b8b0db8648533fa12de92a`](https://sepolia.etherscan.io/tx/0x6b8902a899a632be68622f740963f1c9f8afb84607b8b0db8648533fa12de92a) | 12259018 | 135724 | yes |
+| Start reveal phase | ethereum-sepolia | [`0x371bd7d619888d6f710531dce532241caea5011a8c79e3ac580233446e641b62`](https://sepolia.etherscan.io/tx/0x371bd7d619888d6f710531dce532241caea5011a8c79e3ac580233446e641b62) | 12259044 | 30624 | yes |
+| Curator A reveals | ethereum-sepolia | [`0x6adeaa0699dd169082953ae8d4fe5897247703e95a0694d35262d90136feb5e6`](https://sepolia.etherscan.io/tx/0x6adeaa0699dd169082953ae8d4fe5897247703e95a0694d35262d90136feb5e6) | 12259046 | 700171 | yes |
+| Curator B reveals | ethereum-sepolia | [`0xe29bc1cebcdd409a9201a5e213d31b6dba277064156af041d97494e072b56f83`](https://sepolia.etherscan.io/tx/0xe29bc1cebcdd409a9201a5e213d31b6dba277064156af041d97494e072b56f83) | 12259049 | 702314 | yes |
+| Lock valid cohort | ethereum-sepolia | [`0x6ea1c0aabf895c30c0d8b65c907da784102db980fc8ed71e7a901044922f7e10`](https://sepolia.etherscan.io/tx/0x6ea1c0aabf895c30c0d8b65c907da784102db980fc8ed71e7a901044922f7e10) | 12259084 | 1293758 | yes |
+| Apply five-range allocation | ethereum-sepolia | [`0xf80238b39d8aad0d4c1e8983f456701feb43c4ff2df0c2553a5116ba8eb06cfe`](https://sepolia.etherscan.io/tx/0xf80238b39d8aad0d4c1e8983f456701feb43c4ff2df0c2553a5116ba8eb06cfe) | 12259088 | 4351168 | yes |
+| Deploy adapter | ethereum-sepolia | [`0x0c4b34d71c76bdf194b9c9a5605bde451d3915fda74b2b76cc438528869f5cf1`](https://sepolia.etherscan.io/tx/0x0c4b34d71c76bdf194b9c9a5605bde451d3915fda74b2b76cc438528869f5cf1) | 12259091 | 6722456 | yes |
+| Adapter reserves (proxy depositTo) | ethereum-sepolia | [`0xf154ccca5f019555116fb9634f8efec2056cd30c3ee2d69d7b21f8972ebf886c`](https://sepolia.etherscan.io/tx/0xf154ccca5f019555116fb9634f8efec2056cd30c3ee2d69d7b21f8972ebf886c) | 12259094 | 140409 | yes |
+| Swap 1 (observed) | ethereum-sepolia | [`0x3245da52e6afa981a6f5aa471d465bd2804a3c93403d46f155f82fe7a04342e5`](https://sepolia.etherscan.io/tx/0x3245da52e6afa981a6f5aa471d465bd2804a3c93403d46f155f82fe7a04342e5) | 12259100 | 293870 | yes |
+| Swap 2, opposite direction (observed) | ethereum-sepolia | [`0x77dfd4a38500d327e25b8d9bd9105033ab8805941b830318a5ef9e4089fdcd09`](https://sepolia.etherscan.io/tx/0x77dfd4a38500d327e25b8d9bd9105033ab8805941b830318a5ef9e4089fdcd09) | 12259103 | 195674 | yes |
+| **MANUAL FALLBACK** close | ethereum-sepolia | [`0x97b810ea4133ad96bfac2d8beb06b10c1986cd683c3ffb9c1e477fff34d35692`](https://sepolia.etherscan.io/tx/0x97b810ea4133ad96bfac2d8beb06b10c1986cd683c3ffb9c1e477fff34d35692) | 12259137 | 74087 | yes |
+| **MANUAL FALLBACK** finalize | ethereum-sepolia | [`0xf496451c935b73ad42a2d5878af70c31f88bdb3a642c6a2a9c2bf49b4c0d7874`](https://sepolia.etherscan.io/tx/0xf496451c935b73ad42a2d5878af70c31f88bdb3a642c6a2a9c2bf49b4c0d7874) | 12259140 | 1574480 | yes |
+| Remove five positions | ethereum-sepolia | [`0x2b2c96a82df6e1d71ea832b9aacd6779c1af0d25f0b306759358a05d864af2b7`](https://sepolia.etherscan.io/tx/0x2b2c96a82df6e1d71ea832b9aacd6779c1af0d25f0b306759358a05d864af2b7) | 12259146 | 843042 | yes |
+| Deploy RC (Lasna) | Lasna | [`0x73cf91fc6993a782531f2e1fdf2ff85466a280702477b5c4dceae4c4688da042`](https://lasna.reactscan.net/tx/0x73cf91fc6993a782531f2e1fdf2ff85466a280702477b5c4dceae4c4688da042) | 9804133 | 926248 | yes |
+| RC setCallback(adapter) | Lasna | [`0x81f8cf744b4eff2ad282a278eef6e865a5dc0c47b4e16d4e6e044c328a40dd18`](https://lasna.reactscan.net/tx/0x81f8cf744b4eff2ad282a278eef6e865a5dc0c47b4e16d4e6e044c328a40dd18) | 9804175 | 46551 | yes |
+| RC reserves (depositTo) | Lasna | [`0x255d0f5ad6a3a7c70a9a71cfd4b351248f7a53a1b9f467f514a31b9b29484890`](https://lasna.reactscan.net/tx/0x255d0f5ad6a3a7c70a9a71cfd4b351248f7a53a1b9f467f514a31b9b29484890) | 9804184 | 51795 | yes |
+| RC pause() (stop Cron100 billing) | Lasna | [`0x920c961ea7ff2789f022837909cc5bcc552ffbf1bc160a8b5b345c72a32275fa`](https://lasna.reactscan.net/tx/0x920c961ea7ff2789f022837909cc5bcc552ffbf1bc160a8b5b345c72a32275fa) | 9804788 | 35776 | yes |
+
+Receipts verified: **21/21** at or below the chain's `finalized` head (success status, unchanged block hash); Lasna has instant finality.
+
+### What this does and does not prove
+
+- Proven by retained receipts: the RC and adapter deploy and cross-bind as specified; the RC holds an active RC-owned Cron100 subscription (Reactive MCP `list_subscriptions` = `OK_SUBSCRIBED`, `get_rc_health` = `HEALTHY` with zero debt, both read while armed and before the final owner `pause()`); real cron ticks reach `react()` on Lasna and are charged.
+- NOT proven: that a Reactive callback closes or finalizes an epoch. No `requestCallbackV_1_0` was issued, so delivery through the callback proxy, the adapter's `onlyServiceProvider`/`onlyCallbackSender` path on a real proxy, replay protection under real delivery, and callback gas/debt behaviour remain untested on a live network. The adapter's rejection of a direct EOA call and of a wrong injected RC is shown only by `eth_call` simulation (`diagnosis/adapter-auth-eth-call.json`).
+- Not claimed: validator decentralization, delivery guarantees, mainnet readiness, or that the Lasna fee figures hold beyond the observed run.
+- The `tools.reactive` monitor returned `UNAVAILABLE` for subscriptions, health, trace-origin and trace-reactive because its MCP parsers did not accept the live verdicts; its `network` component was `OK`. `decode-callback`, `destination` and the aggregate `report` were not run because there was no callback.
+
+
 ## Reproduce
 
 ```bash

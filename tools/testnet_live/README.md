@@ -50,3 +50,25 @@ below the freshly queried `finalized` head with an unchanged block hash. It writ
 ```bash
 python3 -m unittest tools.testnet_live.test_lane -v
 ```
+
+## Reactive keeper runner
+
+`python3 -m tools.testnet_live.reactive_lane` exercises the Reactive keeper (issue #6) on top of an existing live lane: it funds Lasna
+through the official faucet, resets and reopens a new epoch, drives it to ACTIVE, deploys the Lasna RC and the lane adapter in the
+frozen order, and waits for Reactive callbacks without ever calling `requestClose`/`finalizeManual` itself.
+
+```bash
+python3 -m tools.testnet_live.reactive_lane --fork       # lane side on an Anvil fork (proxy impersonated, no Lasna)
+python3 -m tools.testnet_live.reactive_lane --live       # resumable; state in deployments/reactive/state.json
+python3 -m tools.testnet_live.reactive_lane --collect    # callback events + receipts from both chains
+python3 -m tools.testnet_live.reactive_lane --fallback   # LABELLED manual close/finalize after a documented callback failure
+python3 -m tools.testnet_live.reactive_lane --finish     # pause the RC (stops Cron100 billing) and remove the epoch's positions
+python3 -m tools.testnet_live.reactive_lane --summary    # write deployments/reactive/summary.json
+python3 -m tools.testnet_live.reactive_lane --verify     # receipts + finalized-head check -> verify.json
+python3 -m unittest tools.testnet_live.test_reactive_lane -v
+```
+
+It refuses to send value unless the faucet and callback-proxy runtime hashes match the reviewed constants, caps a faucet purchase at
+0.1 ETH, and checks the chain ID before every signature. Outcome of the first run: `deployments/reactive/` and
+`verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md`.
+

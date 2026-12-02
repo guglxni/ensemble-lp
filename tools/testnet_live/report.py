@@ -31,6 +31,14 @@ STAGE_LABELS = {
     "close": "Flush occupancy at exclusive end",
     "finalize": "Score epoch, update weights",
     "remove": "Remove five positions",
+    "fund-lasna": "Faucet request (ETH to lREACT)",
+    "reset-epoch": "Reset finalized epoch to IDLE",
+    "deploy-rc": "Deploy RC (Lasna)",
+    "deploy-adapter": "Deploy adapter",
+    "set-callback": "RC setCallback(adapter)",
+    "fund-rc-reserves": "RC reserves (depositTo)",
+    "fund-adapter-reserves": "Adapter reserves (proxy depositTo)",
+    "pause-rc": "RC pause() (stop Cron100 billing)",
 }
 
 
@@ -81,6 +89,108 @@ def render_lane(name: str, summary: dict, verify: dict | None) -> str:
                      f"{'yes' if row.get('finalized') else ''} |")
     return "\n".join(lines) + "\n"
 
+REACTIVE_DIR = ROOT / "deployments" / "reactive"
+PHASE_NAMES = ["IDLE", "COMMIT", "REVEAL", "ACTIVE", "CLOSING", "FINALIZED"]
+
+
+def fmt_units(wei: int | str, places: int = 6) -> str:
+    return f"{int(wei) / 1e18:.{places}f}"
+
+
+def render_reactive(summary: dict, verify: dict | None, diagnosis: dict | None) -> str:
+    """Reactive keeper section, generated only from ``deployments/reactive/*.json``; nothing typed by hand."""
+    lane_explorer, lasna_explorer = summary["explorers"]["lane"], summary["explorers"]["lasna"]
+    keeper = summary["keeper"]
+    rc, adapter = keeper["rc"], keeper["adapter"]
+    funding = summary["funding"]
+    requests = keeper.get("rcRequests", [])
+    events = keeper.get("destinationEvents", [])
+    applied = [event for event in events if event["event"] == "EpochKeepApplied"]
+    callback_proven = bool(requests) and bool(applied)
+    lines = ["## Reactive keeper (Lasna RC + destination adapter)", ""]
+    lines += [
+        "Issue [#6](https://github.com/guglxni/ensemble-lp/issues/6). The Reactive contract (RC) lives on Reactive Lasna "
+        f"(`{summary['lasnaChainId']}`); Lasna has no official Uniswap v4 `PoolManager`, so the adapter lives on the existing "
+        f"{summary['lane']} lane (`{summary['laneChainId']}`), which was chosen because it is the lane with the funded deployer, is the "
+        "reference lane of the frozen keeper spec, and has the lowest gas price. Generated from "
+        "`deployments/reactive/summary.json` and `verify.json`.", ""]
+    if callback_proven:
+        lines += [f"**Result: {len(applied)} Reactive callback(s) were delivered and applied to the lane.**", ""]
+    else:
+        lines += ["**Result: DEPLOYED AND ARMED, BUT NO REACTIVE CALLBACK WAS EVER REQUESTED OR DELIVERED.** "
+                  f"The RC recorded {len(requests)} callback requests; the epoch was finalized by a "
+                  "clearly labelled **manual fallback** (`fallback-*` rows below), not by the keeper. See the finding below.", ""]
+    lines += ["### Keeper contracts", "", "| Item | Value |", "|---|---|",
+              f"| RC `EnsembleEpochReactive` (Lasna) | [`{rc['address']}`]({lasna_explorer}/address/{rc['address']}) |",
+              f"| Adapter `EnsembleReactiveAdapter` ({summary['lane']}) | {link(lane_explorer, 'address', adapter['address'])} |",
+              f"| Callback proxy (Reactive docs, code hash checked) | {link(lane_explorer, 'address', summary['reactiveNetwork']['callbackProxy'])} |",
+              f"| Lasna system contract | [`{summary['reactiveNetwork']['system']}`]({lasna_explorer}/address/{summary['reactiveNetwork']['system']}) |",
+              f"| Cron100 emitter / topic0 | `{summary['reactiveNetwork']['cronEmitter']}` / `{summary['reactiveNetwork']['cron100Topic0']}` |",
+              f"| Target hook / pool | {link(lane_explorer, 'address', summary['hook'])} / `{summary['poolId']}` |",
+              f"| Target epoch / config hash | `{summary['epoch']['epoch']}` / `{summary['epoch']['configHash']}` |",
+              f"| Callback | `{summary['parameters']['callbackSignature']}` = `{summary['parameters']['callbackSelector']}`, gas limit `{summary['parameters']['callbackGasLimit']}`, request cap `{summary['parameters']['maxRequests']}` |", ""]
+    read = keeper["readback"]
+    lines += ["Immutables read back on chain after arming: RC `callback` = adapter "
+              f"(`{read['rc']['callback']}`), RC `subscribed` = `{read['rc']['subscribed']}`, adapter `_CALLBACK_SENDER` = RC "
+              f"(`{read['adapter']['_CALLBACK_SENDER']}`), adapter `_SERVICE_PROVIDER` = callback proxy "
+              f"(`{read['adapter']['_SERVICE_PROVIDER']}`), RC/adapter hook, pool, epoch and config hash identical. "
+              f"Runtime code SHA-256: RC `{read['rc']['runtimeSha256']}`, adapter `{read['adapter']['runtimeSha256']}`.", ""]
+    lines += ["### Funding", "",
+              f"- Official Reactive faucet [`{funding['faucet']}`]({lane_explorer}/address/{funding['faucet']}) `request(address)` with "
+              f"**{fmt_units(funding['valueWei'], 3)} ETH**: {link(lane_explorer, 'tx', funding['transaction'])}",
+              f"- Lasna deployer balance before `{fmt_units(funding['lasnaBalanceBeforeWei'], 3)}` lREACT; the runner's check passed at "
+              f"`{fmt_units(funding['lasnaBalanceAfterWei'], 3)}` lREACT (documented rate 1 ETH to 100 lREACT). "
+              "See `deployments/reactive/funding-observation.json`: a further 0.25 lREACT arrived one block later and is not explained by the docs.",
+              f"- RC reserves deposited at the system contract: {fmt_units(summary['parameters']['rcReserveWei'], 3)} lREACT; adapter reserves at the callback proxy: "
+              f"{fmt_units(summary['parameters']['adapterReserveWei'], 3)} ETH.", ""]
+    lines += ["### Cron ticks versus callbacks", "",
+              f"RC callback requests recorded: **{len(requests)}**. Adapter `EpochKeepApplied`/`EpochKeepIgnored` events: **{len(events)}**. "
+              f"RC `remainingRequests` at the end: `{keeper['finalReadback']['rcStatus']['remainingRequests']}` of `{summary['parameters']['maxRequests']}`; "
+              f"`subscribed` after owner `pause()`: `{keeper['finalReadback']['rcStatus']['subscribed']}`.", ""]
+    if events:
+        lines += ["| Kind | Request key | Destination tx | Block | Gas |", "|---|---|---|---:|---:|"]
+        for event in events:
+            kind = event.get("action") or event.get("outcome")
+            lines.append(f"| {kind} | `{event['requestKey']}` | {link(lane_explorer, 'tx', event['transactionHash'])} | {event['blockNumber']} | {event['gasUsed']} |")
+        lines.append("")
+    if diagnosis:
+        for tick in diagnosis["observedTicks"]:
+            record = tick["logRecordAsDeliveredToReact"]
+            lines += ["### Finding: the frozen RC filter rejects every real Cron100 tick", "",
+                      f"Cron tx [`{tick['cronTransaction']}`]({lasna_explorer}/tx/{tick['cronTransaction']}) (block {tick['cronBlock']}) was delivered to the RC in Reactive tx "
+                      f"[`{tick['reactiveTransaction']}`]({lasna_explorer}/tx/{tick['reactiveTransaction']}) (status success, {tick['reactiveGasUsed']} gas). The `LogRecord` passed to `react()` had "
+                      f"`opCode = {record['opCode']}`, `topic1 = {record['topic1']}` (the block number, indexed), `dataLength = {record['dataLength']}`; the frozen `react()` requires "
+                      f"`opCode == {diagnosis['expectedByFrozenRc']['opCode']}`, `topic1 == 0`, `data.length == 32`, so it returned without a callback on every tick. "
+                      "Raw evidence: `deployments/reactive/diagnosis/`, `verification/reactive-mcp/lasna-testnet/`, and "
+                      "[`verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md`](../verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md).", ""]
+    lines += ["### Keeper transactions", "", "| Stage | Chain | Transaction | Block | Gas used | Finalized |", "|---|---|---|---:|---:|:---:|"]
+    detail = {tx["hash"]: tx for tx in (verify or {}).get("transactions", [])}
+    for tx in summary["transactions"]:
+        row = detail.get(tx["hash"], {})
+        chain = tx.get("chain", "lane")
+        explorer = lasna_explorer if chain == "lasna" else lane_explorer
+        label = {**STAGE_LABELS, "open-epoch": f"Open epoch {summary['epoch']['epoch']} (new epoch)"}.get(tx["stage"], tx["stage"])
+        if tx["stage"].startswith("fallback-"):
+            label = f"**MANUAL FALLBACK** {tx['stage'].removeprefix('fallback-')}"
+        lines.append(f"| {label} | {'Lasna' if chain == 'lasna' else summary['lane']} | {link(explorer, 'tx', tx['hash'])} | {row.get('block', '')} | "
+                     f"{row.get('gasUsed', '')} | {'yes' if row.get('finalized') else ''} |")
+    if verify:
+        finalized = sum(1 for tx in verify["transactions"] if tx.get("finalized"))
+        lines += ["", f"Receipts verified: **{finalized}/{len(verify['transactions'])}** at or below the chain's `finalized` head (success status, unchanged block hash); Lasna has instant finality."]
+    lines += ["", "### What this does and does not prove", "",
+              "- Proven by retained receipts: the RC and adapter deploy and cross-bind as specified; the RC holds an active RC-owned Cron100 subscription "
+              "(Reactive MCP `list_subscriptions` = `OK_SUBSCRIBED`, `get_rc_health` = `HEALTHY` with zero debt, both read while armed and before the final owner `pause()`); "
+              "real cron ticks reach `react()` on Lasna and are charged.",
+              "- NOT proven: that a Reactive callback closes or finalizes an epoch. No `requestCallbackV_1_0` was issued, so delivery through the callback proxy, "
+              "the adapter's `onlyServiceProvider`/`onlyCallbackSender` path on a real proxy, replay protection under real delivery, and callback gas/debt "
+              "behaviour remain untested on a live network. The adapter's rejection of a direct EOA call and of a wrong injected RC is shown only by `eth_call` "
+              "simulation (`diagnosis/adapter-auth-eth-call.json`).",
+              "- Not claimed: validator decentralization, delivery guarantees, mainnet readiness, or that the Lasna fee figures hold beyond the observed run.",
+              "- The `tools.reactive` monitor returned `UNAVAILABLE` for subscriptions, health, trace-origin and trace-reactive because its MCP parsers did not accept the "
+              "live verdicts; its `network` component was `OK`. `decode-callback`, `destination` and the aggregate `report` were not run because there was no callback.", ""]
+    return "\n".join(lines) + "\n"
+
+
 
 def main() -> None:
     parts = [
@@ -103,6 +213,13 @@ def main() -> None:
         parts.append(render_lane(name, summary, verify))
     if not found:
         parts.append("_No completed live run is retained yet._\n")
+    reactive_summary = REACTIVE_DIR / "summary.json"
+    if reactive_summary.exists():
+        verify_path = REACTIVE_DIR / "verify.json"
+        diagnosis_path = REACTIVE_DIR / "diagnosis" / "cron100-record-vs-react-filter.json"
+        parts.append(render_reactive(json.loads(reactive_summary.read_text()),
+                                     json.loads(verify_path.read_text()) if verify_path.exists() else None,
+                                     json.loads(diagnosis_path.read_text()) if diagnosis_path.exists() else None))
     parts += [
         "## Reproduce", "",
         "```bash", "python3 -m tools.testnet_live.lane --lane ethereum-sepolia --fork     # rehearsal on an owned Anvil fork",

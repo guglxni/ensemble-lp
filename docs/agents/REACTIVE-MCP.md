@@ -1,7 +1,7 @@
 ---
 document: ensemblelp-reactive-mcp-runbook
 date: 2026-12-02
-status: configured and previously verified; no new MCP call in this task
+status: configured and verified; Lasna testnet exercise run 2026-12-03 (see section 12)
 ---
 
 # Reactive MCP runbook for EnsembleLP
@@ -233,7 +233,7 @@ None of these labels implies current UHI11 sponsorship, a prize, production read
 
 ## 11. Current unknowns
 
-- No EnsembleLP Reactive source, deployed RC, active subscription, callback, or funded RC is verified.
+- A deployed RC with an active subscription and a funded budget now exists on Lasna testnet (section 12); no callback has been requested or delivered.
 - The plan's origin address is a placeholder and all live addresses require fresh resolution.
 - Current Lasna/Unichain Sepolia lane health, finality behavior, fees, and RPC availability are not established by the old probe.
 - The exact current Omni library pin and callback ABI must be compiled and differentially tested before use.
@@ -254,6 +254,16 @@ The following groups preserve every current-ledger ID and identify the evidence 
 - Stylus, Flaunch capture status, and XChainWatcher: [22][23][24]
 - Accounting, conditional transactions, and XIR: [25][26][27]
 - Reactive MCP operating limits: [28]
+
+## 12. Lasna testnet exercise status (2026-12-03, issue #6)
+
+Read-only MCP captures from this exercise are in `verification/reactive-mcp/lasna-testnet/` (`get_network_info`, `plan_rc`, `check_rc_source` with explicit kinds, `list_subscriptions`, `get_rc_health`, `trace_origin_event`, `validate_subscription`; no keys, no transactions). Result:
+
+- Static source checks: RC `OK_SOURCE`, adapter `OK_SOURCE`; `plan_rc` `OK_PLAN`.
+- The RC (Lasna) and adapter (Ethereum Sepolia) were deployed and armed; `list_subscriptions` `OK_SUBSCRIBED`, `get_rc_health` `HEALTHY`.
+- `trace_origin_event` returned `REACTED_NO_CALLBACK` for real Cron100 ticks: **the frozen `react()` filter does not match the live Cron100 log** (indexed block number in `topic1`, empty `data`, `opCode 2`). No callback was requested or delivered. See `verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md`.
+- Tool caveats seen live: `validate_subscription` returned `NO_RECENT_EVENTS` while ticks were occurring; the `tools.reactive` monitor's parsers did not accept the live MCP verdicts.
+- Still unknown/unproven: callback delivery through the proxy, replay protection under real delivery, delivery guarantees, validator decentralization, anything on mainnet.
 
 ## Sources
 

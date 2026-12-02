@@ -531,6 +531,8 @@ python3 -m tools.testnet_live.lane --lane ethereum-sepolia --live     # real tes
 python3 -m tools.testnet_live.lane --lane ethereum-sepolia --verify   # receipts + finalized-head check
 ```
 
+**Reactive keeper (issue [#6](https://github.com/guglxni/ensemble-lp/issues/6)) - deployed on testnet, callback path NOT proven.** An RC (`EnsembleEpochReactive`) on Reactive Lasna and an adapter (`EnsembleReactiveAdapter`) on the Ethereum Sepolia lane were deployed, cross-bound and funded, and the RC's Cron100 subscription was active. No Reactive callback was ever requested: the frozen `react()` filter expects a Cron event with empty topics and a 32-byte data payload, but the live Lasna emitter puts the block number in an indexed `topic1` with empty data, so every tick was ignored. The new epoch was finished by a clearly labelled manual fallback. Evidence, the defect analysis and a proposed (unapplied) repair are in [`deployments/reactive/`](deployments/reactive), [`verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md`](verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md) and the Reactive section of the [live deployment page](docs/TESTNET.md). Not proven: callback delivery, replay protection under real delivery, validator decentralization, mainnet behavior.
+
 ## Evidence and replay
 
 `demo/vault/` contains the integrated candidate run. `demo/vault-replay/` contains a separately generated fresh-chain run. The trees do not overlap.
