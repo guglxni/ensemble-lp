@@ -1,0 +1,256 @@
+# Live testnet deployment
+
+> **Testnet only.** Demo tokens are disposable mintable mocks, price marks are owner-supplied demo inputs, and nothing here is production liquidity, an audit, or an economic-performance claim.
+
+This page is **generated** by `python3 -m tools.testnet_live.report` from the retained run summaries under [`deployments/`](../deployments). Re-run `--verify` on the lane runner to re-check every receipt against the chain's finalized head.
+
+## ethereum-sepolia
+
+Chain ID `11155111` · canonical PoolManager [`0xE03A1074c86CFeDd5C142C4F04F1a1536e203543`](https://sepolia.etherscan.io/address/0xE03A1074c86CFeDd5C142C4F04F1a1536e203543)
+
+### Contracts
+
+| Contract | Address |
+|---|---|
+| `EnsembleHook` (AFTER_SWAP only, CREATE2) | [`0xD519E52279248fa5D1e64B9201535C295fBB8040`](https://sepolia.etherscan.io/address/0xD519E52279248fa5D1e64B9201535C295fBB8040) |
+| `EnsembleRouter` | [`0x810fa240b2a644da1e5a8bc6C9C06136E94ef164`](https://sepolia.etherscan.io/address/0x810fa240b2a644da1e5a8bc6C9C06136E94ef164) |
+| `EnsembleScoring` | [`0xe5B6E5f83525dB11Aa2DC6D63C2A01AD2D690EBB`](https://sepolia.etherscan.io/address/0xe5B6E5f83525dB11Aa2DC6D63C2A01AD2D690EBB) |
+| Swap helper (unlock callback) | [`0xAa60d0Aa4D96A92EFFd691e5d6E462149d8AE603`](https://sepolia.etherscan.io/address/0xAa60d0Aa4D96A92EFFd691e5d6E462149d8AE603) |
+| Demo token0 | [`0x3E3Cf50F76E3d387b3130a0901E8f1D834f13683`](https://sepolia.etherscan.io/address/0x3E3Cf50F76E3d387b3130a0901E8f1D834f13683) |
+| Demo token1 | [`0x6f1B7D37259D8dEbCC9690e966Ba9588cB494DAA`](https://sepolia.etherscan.io/address/0x6f1B7D37259D8dEbCC9690e966Ba9588cB494DAA) |
+| Library `DirectExitEvidenceLib` | [`0x9b5E9c365F74FeA300e759F617f8e9d785BdD591`](https://sepolia.etherscan.io/address/0x9b5E9c365F74FeA300e759F617f8e9d785BdD591) |
+| Library `DirectExitExecution` | [`0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b`](https://sepolia.etherscan.io/address/0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b) |
+| Library `DirectExitLegacy` | [`0x19401526D11aDC4eEf71cA1295584a3d79e11384`](https://sepolia.etherscan.io/address/0x19401526D11aDC4eEf71cA1295584a3d79e11384) |
+| Library `FiveRangeAllocationExecution` | [`0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe`](https://sepolia.etherscan.io/address/0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe) |
+| Library `ForecastValidation` | [`0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF`](https://sepolia.etherscan.io/address/0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF) |
+
+Pool ID: `0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6`
+
+Hook salt `0x00000000000000000000000000000000000000000000000000000000000002f7` mined in 760 attempts (low 14 address bits = `0x40`, AFTER_SWAP only).
+
+### Roles
+
+| Role | Address |
+|---|---|
+| curatorA | [`0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC`](https://sepolia.etherscan.io/address/0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC) |
+| curatorB | [`0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F`](https://sepolia.etherscan.io/address/0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F) |
+| deployer | [`0x503906a0743D146cb0202b7De09e1218bd05285d`](https://sepolia.etherscan.io/address/0x503906a0743D146cb0202b7De09e1218bd05285d) |
+
+### Outcome
+
+- Final phase: **FINALIZED**
+- Observed swaps: **2**
+- Observation window: `1796236200` to `1796236620` (exclusive end)
+- Active position-set hash: `0xecf678a0bb5b97f1495b81d588f63405d23fd584612559cf74e1ee8155993510`
+- Allocation evidence hash: `0x4799c0926ab1c934748ca80d45506a31560b49ed9ccc4e548772e2b1c78a5650`
+
+- Receipts verified: **30/30** at or below finalized head `12258651` (success status, unchanged block hash)
+
+### Transactions
+
+| Stage | Transaction | Block | Gas used | Finalized |
+|---|---|---:|---:|:---:|
+| Library ForecastValidation | [`0x72521290528fc5c7a403f136373389126eff7d5c8cb7887d8357f1bfdaf90b47`](https://sepolia.etherscan.io/tx/0x72521290528fc5c7a403f136373389126eff7d5c8cb7887d8357f1bfdaf90b47) | 12258108 | 2726857 | yes |
+| Library FiveRangeAllocationExecution | [`0x6d47d141d0969a6747f143de8b007dc7438fef08a45d2552d63a13d3d76d470e`](https://sepolia.etherscan.io/tx/0x6d47d141d0969a6747f143de8b007dc7438fef08a45d2552d63a13d3d76d470e) | 12258109 | 22121784 | yes |
+| Library DirectExitExecution | [`0xad59e2a9c587731076e3bcbce5c5a87cdd1076304bd063fe2d72563544710e5e`](https://sepolia.etherscan.io/tx/0xad59e2a9c587731076e3bcbce5c5a87cdd1076304bd063fe2d72563544710e5e) | 12258110 | 23802070 | yes |
+| Library DirectExitLegacy | [`0x81e04455e18bb3341e09ac49fb008a8783391d35a395b1f43df00b22ec8e905e`](https://sepolia.etherscan.io/tx/0x81e04455e18bb3341e09ac49fb008a8783391d35a395b1f43df00b22ec8e905e) | 12258111 | 23501441 | yes |
+| Library DirectExitEvidenceLib | [`0x6a70375e25585f00cf37cf0b9fb3ca498c1373d820bc152d506e75c80f72aef3`](https://sepolia.etherscan.io/tx/0x6a70375e25585f00cf37cf0b9fb3ca498c1373d820bc152d506e75c80f72aef3) | 12258112 | 14032242 | yes |
+| Tokens, Router, Scoring | [`0xb6010e3f5c7757d76b2c9e4c915814012aca9468fd09094e4173896064ad236b`](https://sepolia.etherscan.io/tx/0xb6010e3f5c7757d76b2c9e4c915814012aca9468fd09094e4173896064ad236b) | 12258209 | 4617874 | yes |
+| Tokens, Router, Scoring | [`0xe900d6aa039536509eb39646defccad6f23c3993970917771aea3baa18c7b74b`](https://sepolia.etherscan.io/tx/0xe900d6aa039536509eb39646defccad6f23c3993970917771aea3baa18c7b74b) | 12258210 | 4617850 | yes |
+| Tokens, Router, Scoring | [`0xeeb715adfe2f94aea43c35de61d9d2842f18bb7a6f75c83e0b11d4636e809e29`](https://sepolia.etherscan.io/tx/0xeeb715adfe2f94aea43c35de61d9d2842f18bb7a6f75c83e0b11d4636e809e29) | 12258211 | 37468200 | yes |
+| Tokens, Router, Scoring | [`0x7d37fc891a68eb9024e7695af239487d96ccea615c42088786f183eb52f1d0bf`](https://sepolia.etherscan.io/tx/0x7d37fc891a68eb9024e7695af239487d96ccea615c42088786f183eb52f1d0bf) | 12258212 | 5384556 | yes |
+| Hook (CREATE2), Router wiring, swap helper | [`0x68fb3cb74280b19e7a963418f33756962fcbc5e5c2d8d216b21b0c75393619eb`](https://sepolia.etherscan.io/tx/0x68fb3cb74280b19e7a963418f33756962fcbc5e5c2d8d216b21b0c75393619eb) | 12258214 | 38747761 | yes |
+| Hook (CREATE2), Router wiring, swap helper | [`0x9e5987544f4cea39a32977b63fe8f8b17564935f92609ad80ab378cc4cd4714b`](https://sepolia.etherscan.io/tx/0x9e5987544f4cea39a32977b63fe8f8b17564935f92609ad80ab378cc4cd4714b) | 12258215 | 131272 | yes |
+| Hook (CREATE2), Router wiring, swap helper | [`0x48c5a8ed60ee49ceff66666662a5fb3894c8250ed4bd5f641c25e29544b9c641`](https://sepolia.etherscan.io/tx/0x48c5a8ed60ee49ceff66666662a5fb3894c8250ed4bd5f641c25e29544b9c641) | 12258217 | 3703938 | yes |
+| Initialise canonical v4 pool | [`0x7f81e3e29b9fe2a7ab962c3e09a2b256a355202d9aeec1b4e76dbac3681a0744`](https://sepolia.etherscan.io/tx/0x7f81e3e29b9fe2a7ab962c3e09a2b256a355202d9aeec1b4e76dbac3681a0744) | 12258218 | 145430 | yes |
+| Open epoch 1 | [`0xa5e311c1dcb4d6fcc6bb9302d1389a29449139f6181a5bfe2e9d52ce082a989a`](https://sepolia.etherscan.io/tx/0xa5e311c1dcb4d6fcc6bb9302d1389a29449139f6181a5bfe2e9d52ce082a989a) | 12258220 | 1050765 | yes |
+| Curator A commits | [`0x9a76135921105c588b6dc80de63492d48c06dd050fc69243b94d741bf7afd9a7`](https://sepolia.etherscan.io/tx/0x9a76135921105c588b6dc80de63492d48c06dd050fc69243b94d741bf7afd9a7) | 12258226 | 133581 | yes |
+| Curator B commits | [`0x85a17d49df8011e60909e5b1001fd25dcf78317cef310d52c52f3537749dad3c`](https://sepolia.etherscan.io/tx/0x85a17d49df8011e60909e5b1001fd25dcf78317cef310d52c52f3537749dad3c) | 12258228 | 135724 | yes |
+| Mint demo inventory | [`0xa81e98c30eec06c8ef988e37a24532fca92dfcd86c6e5b5785be8b3b0ccda6dd`](https://sepolia.etherscan.io/tx/0xa81e98c30eec06c8ef988e37a24532fca92dfcd86c6e5b5785be8b3b0ccda6dd) | 12258230 | 238194 | yes |
+| Mint demo inventory | [`0x89ea4287ef1e04fe565e50f5ab60638abe7e4d8a62b405c80bc680896a465027`](https://sepolia.etherscan.io/tx/0x89ea4287ef1e04fe565e50f5ab60638abe7e4d8a62b405c80bc680896a465027) | 12258231 | 238194 | yes |
+| Mint demo inventory | [`0x3c23e32f7bcb2f9a838db51313264a73ed1a0a868555ca91d06697aca91ca96b`](https://sepolia.etherscan.io/tx/0x3c23e32f7bcb2f9a838db51313264a73ed1a0a868555ca91d06697aca91ca96b) | 12258232 | 140274 | yes |
+| Mint demo inventory | [`0x3b1472a4139e7c1d706ea3b7772b229c61c80a68148b6757c72c903ea3b7f687`](https://sepolia.etherscan.io/tx/0x3b1472a4139e7c1d706ea3b7772b229c61c80a68148b6757c72c903ea3b7f687) | 12258233 | 140274 | yes |
+| Start reveal phase | [`0x6d536e979ea262235ef44498c2680ab227b80a4ee6a03685b2836f1c1a7ef9db`](https://sepolia.etherscan.io/tx/0x6d536e979ea262235ef44498c2680ab227b80a4ee6a03685b2836f1c1a7ef9db) | 12258254 | 30624 | yes |
+| Curator A reveals | [`0xf805c7c1bf81c08e8fb07e587448d345d24add5cdaa219841c05e81e75bcff6c`](https://sepolia.etherscan.io/tx/0xf805c7c1bf81c08e8fb07e587448d345d24add5cdaa219841c05e81e75bcff6c) | 12258255 | 700171 | yes |
+| Curator B reveals | [`0x09f02782932e6f007808548276f2c0bb1c0858d0ed0f1be9ad3aa1408537ae0c`](https://sepolia.etherscan.io/tx/0x09f02782932e6f007808548276f2c0bb1c0858d0ed0f1be9ad3aa1408537ae0c) | 12258259 | 702314 | yes |
+| Lock valid cohort | [`0xc3d06096f5f66f2f3dfc31d07c9d62e7d32f6c3bd4097d06a8bcc22dab06a9bd`](https://sepolia.etherscan.io/tx/0xc3d06096f5f66f2f3dfc31d07c9d62e7d32f6c3bd4097d06a8bcc22dab06a9bd) | 12258289 | 1290126 | yes |
+| Apply five-range allocation | [`0x302f13b3af7160153f809dea8fde5667ed9190ea508c43e9973fedee2f550dcb`](https://sepolia.etherscan.io/tx/0x302f13b3af7160153f809dea8fde5667ed9190ea508c43e9973fedee2f550dcb) | 12258315 | 3899380 | yes |
+| Swap 1 (observed) | [`0x01d5bc71c6b9b33a50fd18f264ac066401cd0459bd239051f257985783158fd3`](https://sepolia.etherscan.io/tx/0x01d5bc71c6b9b33a50fd18f264ac066401cd0459bd239051f257985783158fd3) | 12258319 | 391794 | yes |
+| Swap 2, opposite direction (observed) | [`0x5f31aa759c927f7915e11039fd4fe3b31ca4a0568b3131d5af50d4606e25d135`](https://sepolia.etherscan.io/tx/0x5f31aa759c927f7915e11039fd4fe3b31ca4a0568b3131d5af50d4606e25d135) | 12258322 | 293594 | yes |
+| Flush occupancy at exclusive end | [`0x748718f2bdf71d57521f8a52219d1e17c41a58a2b2ca85cfee0e3953c0bd2751`](https://sepolia.etherscan.io/tx/0x748718f2bdf71d57521f8a52219d1e17c41a58a2b2ca85cfee0e3953c0bd2751) | 12258347 | 74087 | yes |
+| Score epoch, update weights | [`0x869dcc7acd9a3fe56277cebac65f22571137adb621e01446a24ebd12dbdd9512`](https://sepolia.etherscan.io/tx/0x869dcc7acd9a3fe56277cebac65f22571137adb621e01446a24ebd12dbdd9512) | 12258351 | 1574480 | yes |
+| Remove five positions | [`0x20931458b50dac47fb61f29a5b95e65322f11022cea32236cf2ea6ab81667dc8`](https://sepolia.etherscan.io/tx/0x20931458b50dac47fb61f29a5b95e65322f11022cea32236cf2ea6ab81667dc8) | 12258355 | 795052 | yes |
+
+## unichain-sepolia
+
+Chain ID `1301` · canonical PoolManager [`0x00B036B58a818B1BC34d502D3fE730Db729e62AC`](https://sepolia.uniscan.xyz/address/0x00B036B58a818B1BC34d502D3fE730Db729e62AC)
+
+### Contracts
+
+| Contract | Address |
+|---|---|
+| `EnsembleHook` (AFTER_SWAP only, CREATE2) | [`0xecAC20969ABf12542B1B5F28aF4931f3bE464040`](https://sepolia.uniscan.xyz/address/0xecAC20969ABf12542B1B5F28aF4931f3bE464040) |
+| `EnsembleRouter` | [`0x4709CC6F4d439C03e40bAAa76dbFA2e999c7BceB`](https://sepolia.uniscan.xyz/address/0x4709CC6F4d439C03e40bAAa76dbFA2e999c7BceB) |
+| `EnsembleScoring` | [`0x86B17Bf9eA1029dE5974f7e460dAcf5860100553`](https://sepolia.uniscan.xyz/address/0x86B17Bf9eA1029dE5974f7e460dAcf5860100553) |
+| Swap helper (unlock callback) | [`0x2009707Ea99E6D41Cdeb1673A656D9d297B5184f`](https://sepolia.uniscan.xyz/address/0x2009707Ea99E6D41Cdeb1673A656D9d297B5184f) |
+| Demo token0 | [`0x1f2680bA2A8DF0380058f55dBF3f9e20333C71D7`](https://sepolia.uniscan.xyz/address/0x1f2680bA2A8DF0380058f55dBF3f9e20333C71D7) |
+| Demo token1 | [`0x797054D8eC2238E1C66cF34631832f4e483350C5`](https://sepolia.uniscan.xyz/address/0x797054D8eC2238E1C66cF34631832f4e483350C5) |
+| Library `DirectExitEvidenceLib` | [`0x9b5E9c365F74FeA300e759F617f8e9d785BdD591`](https://sepolia.uniscan.xyz/address/0x9b5E9c365F74FeA300e759F617f8e9d785BdD591) |
+| Library `DirectExitExecution` | [`0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b`](https://sepolia.uniscan.xyz/address/0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b) |
+| Library `DirectExitLegacy` | [`0x19401526D11aDC4eEf71cA1295584a3d79e11384`](https://sepolia.uniscan.xyz/address/0x19401526D11aDC4eEf71cA1295584a3d79e11384) |
+| Library `FiveRangeAllocationExecution` | [`0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe`](https://sepolia.uniscan.xyz/address/0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe) |
+| Library `ForecastValidation` | [`0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF`](https://sepolia.uniscan.xyz/address/0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF) |
+
+Pool ID: `0xc882f47cce10e11434f1530a0d7026a1c84b8162d46e6823a7b7ad442f0d43ae`
+
+Hook salt `0x0000000000000000000000000000000000000000000000000000000000000801` mined in 2050 attempts (low 14 address bits = `0x40`, AFTER_SWAP only).
+
+### Roles
+
+| Role | Address |
+|---|---|
+| curatorA | [`0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC`](https://sepolia.uniscan.xyz/address/0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC) |
+| curatorB | [`0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F`](https://sepolia.uniscan.xyz/address/0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F) |
+| deployer | [`0x503906a0743D146cb0202b7De09e1218bd05285d`](https://sepolia.uniscan.xyz/address/0x503906a0743D146cb0202b7De09e1218bd05285d) |
+
+### Outcome
+
+- Final phase: **FINALIZED**
+- Observed swaps: **2**
+- Observation window: `1796239863` to `1796240283` (exclusive end)
+- Active position-set hash: `0x67794be7f7336cc1173826b468c67fa6ee6235b70072c3d4d7d46905acf24e22`
+- Allocation evidence hash: `0xc09cf7a7f7911988a59dff6cf6f202389bf7c2388a3dc0be3ca4aaa3bc387cdf`
+
+- Receipts verified: **30/30** at or below finalized head `69388003` (success status, unchanged block hash)
+
+### Transactions
+
+| Stage | Transaction | Block | Gas used | Finalized |
+|---|---|---:|---:|:---:|
+| Library ForecastValidation | [`0x3c46384c79ae9bfa24796a924f1da092a880ed022fcbc742186318c305c70602`](https://sepolia.uniscan.xyz/tx/0x3c46384c79ae9bfa24796a924f1da092a880ed022fcbc742186318c305c70602) | 69386302 | 405381 | yes |
+| Library FiveRangeAllocationExecution | [`0x63b84964dc1395866449a131c3ca2b56b77dbff487ebb017cdee35fef3776fe3`](https://sepolia.uniscan.xyz/tx/0x63b84964dc1395866449a131c3ca2b56b77dbff487ebb017cdee35fef3776fe3) | 69386307 | 3115766 | yes |
+| Library DirectExitExecution | [`0xd997645042c23a057d12558267e4f7bda43521ade121da0dd76148c1c4b83d40`](https://sepolia.uniscan.xyz/tx/0xd997645042c23a057d12558267e4f7bda43521ade121da0dd76148c1c4b83d40) | 69386313 | 3351468 | yes |
+| Library DirectExitLegacy | [`0xf33bb3abc0659dcf3cb9edd37bdb3c40507c48ee6a137bdc943a1d42ba8413ff`](https://sepolia.uniscan.xyz/tx/0xf33bb3abc0659dcf3cb9edd37bdb3c40507c48ee6a137bdc943a1d42ba8413ff) | 69386318 | 3310225 | yes |
+| Library DirectExitEvidenceLib | [`0xf70b80c26bad01002650c4d2ce42d50d3d2f2f85ec3513e6916d44d5f506da3f`](https://sepolia.uniscan.xyz/tx/0xf70b80c26bad01002650c4d2ce42d50d3d2f2f85ec3513e6916d44d5f506da3f) | 69386323 | 1985762 | yes |
+| Tokens, Router, Scoring | [`0x39da22127ce5b0625cb4e79a2e4be0d48eb3a8d0b27b4e83c67b1ef290df1f85`](https://sepolia.uniscan.xyz/tx/0x39da22127ce5b0625cb4e79a2e4be0d48eb3a8d0b27b4e83c67b1ef290df1f85) | 69386347 | 702374 | yes |
+| Tokens, Router, Scoring | [`0xfecdf46db81554923fd9247c369b1107893e5fdcdceebbc739e724ef0474a025`](https://sepolia.uniscan.xyz/tx/0xfecdf46db81554923fd9247c369b1107893e5fdcdceebbc739e724ef0474a025) | 69386351 | 702350 | yes |
+| Tokens, Router, Scoring | [`0x73bf10a6cc2b8e32b10f13b9f6c376da20495d75769a7c34cf0f260106517f3b`](https://sepolia.uniscan.xyz/tx/0x73bf10a6cc2b8e32b10f13b9f6c376da20495d75769a7c34cf0f260106517f3b) | 69386354 | 5262720 | yes |
+| Tokens, Router, Scoring | [`0x22f83892ba192f5892e050bfd6ac1b6b2763f703f4d8ff2c9ab2fa119a70858b`](https://sepolia.uniscan.xyz/tx/0x22f83892ba192f5892e050bfd6ac1b6b2763f703f4d8ff2c9ab2fa119a70858b) | 69386357 | 776486 | yes |
+| Hook (CREATE2), Router wiring, swap helper | [`0x6294643b288e54992abefdcae8206de447fa4ba78d102940234f61ca422b245e`](https://sepolia.uniscan.xyz/tx/0x6294643b288e54992abefdcae8206de447fa4ba78d102940234f61ca422b245e) | 69386388 | 5538977 | yes |
+| Hook (CREATE2), Router wiring, swap helper | [`0x9abd6a97c8f1e3debc3be17085457b35859032233ee6129d37d9dda5f97a0dc7`](https://sepolia.uniscan.xyz/tx/0x9abd6a97c8f1e3debc3be17085457b35859032233ee6129d37d9dda5f97a0dc7) | 69386392 | 48852 | yes |
+| Hook (CREATE2), Router wiring, swap helper | [`0x38cafd5af9ece1571108b6943460e2f9d9e380ce157798fa8e08657536ec629e`](https://sepolia.uniscan.xyz/tx/0x38cafd5af9ece1571108b6943460e2f9d9e380ce157798fa8e08657536ec629e) | 69386395 | 543100 | yes |
+| Initialise canonical v4 pool | [`0x7f69ee1648c06cd0cb441952e5be9a675f94e70da1e185c1b6d678f910de1be5`](https://sepolia.uniscan.xyz/tx/0x7f69ee1648c06cd0cb441952e5be9a675f94e70da1e185c1b6d678f910de1be5) | 69386418 | 63010 | yes |
+| Open epoch 1 | [`0x90bbbf21e942604dc7f8e4bce220cf572e2745919ddc1ad3eecdff693b75e5c7`](https://sepolia.uniscan.xyz/tx/0x90bbbf21e942604dc7f8e4bce220cf572e2745919ddc1ad3eecdff693b75e5c7) | 69386446 | 265385 | yes |
+| Curator A commits | [`0xc72be4ed02c5bdb5b0f01672f98efe2a176400633161f1731e2f53656814a3f2`](https://sepolia.uniscan.xyz/tx/0xc72be4ed02c5bdb5b0f01672f98efe2a176400633161f1731e2f53656814a3f2) | 69386481 | 51561 | yes |
+| Curator B commits | [`0x48785855212ac759f01a68d28d5d46aa803977c08a985cb326dc1a2dced83002`](https://sepolia.uniscan.xyz/tx/0x48785855212ac759f01a68d28d5d46aa803977c08a985cb326dc1a2dced83002) | 69386509 | 53704 | yes |
+| Mint demo inventory | [`0xd31ac835f126b0630f164e56b1ad2ccc94f9262841427f437aadfc97a19a69f1`](https://sepolia.uniscan.xyz/tx/0xd31ac835f126b0630f164e56b1ad2ccc94f9262841427f437aadfc97a19a69f1) | 69386532 | 68154 | yes |
+| Mint demo inventory | [`0xd628ec6b67f7ab1498a8a10bfda9e5830542ca6a1775097549af996e1bcd1742`](https://sepolia.uniscan.xyz/tx/0xd628ec6b67f7ab1498a8a10bfda9e5830542ca6a1775097549af996e1bcd1742) | 69386535 | 68154 | yes |
+| Mint demo inventory | [`0xa21b5754e9551fddf8ff654e2b98345bd4b8169b1e965cb3db0be3e8e01f6d8d`](https://sepolia.uniscan.xyz/tx/0xa21b5754e9551fddf8ff654e2b98345bd4b8169b1e965cb3db0be3e8e01f6d8d) | 69386539 | 51054 | yes |
+| Mint demo inventory | [`0x76d82abf864fb145282cbe80e64059360bd54fc47420ec4dbf3110ddb8e2c27d`](https://sepolia.uniscan.xyz/tx/0x76d82abf864fb145282cbe80e64059360bd54fc47420ec4dbf3110ddb8e2c27d) | 69386543 | 51054 | yes |
+| Start reveal phase | [`0x1e654d1e6af956639383830850102fe13c497209a6b95738875d0defb3118ac3`](https://sepolia.uniscan.xyz/tx/0x1e654d1e6af956639383830850102fe13c497209a6b95738875d0defb3118ac3) | 69386893 | 29424 | yes |
+| Curator A reveals | [`0xcfbf5077c9f11c3ee84423271231e8fd656dd8a04e8eb8488b1675b5b84aaa86`](https://sepolia.uniscan.xyz/tx/0xcfbf5077c9f11c3ee84423271231e8fd656dd8a04e8eb8488b1675b5b84aaa86) | 69386920 | 178051 | yes |
+| Curator B reveals | [`0x708837c81f25e0df417368126b776a4a470b9deb77a370a6889264fb0c575509`](https://sepolia.uniscan.xyz/tx/0x708837c81f25e0df417368126b776a4a470b9deb77a370a6889264fb0c575509) | 69386946 | 180194 | yes |
+| Lock valid cohort | [`0x903f4e1e6fe68fd2190d6b7d51790f26bd5c1fb3e16202a2ede26b51eba7bc53`](https://sepolia.uniscan.xyz/tx/0x903f4e1e6fe68fd2190d6b7d51790f26bd5c1fb3e16202a2ede26b51eba7bc53) | 69387386 | 328406 | yes |
+| Apply five-range allocation | [`0xf687a367b3cd1f03714afab7985bf50700389bd72f5fccf8746c28f8e2c07c7b`](https://sepolia.uniscan.xyz/tx/0xf687a367b3cd1f03714afab7985bf50700389bd72f5fccf8746c28f8e2c07c7b) | 69387435 | 1424236 | yes |
+| Swap 1 (observed) | [`0xe47b2ba5fb5bdafdf726dca3b82d7461b827db025935411215c14635108c84fa`](https://sepolia.uniscan.xyz/tx/0xe47b2ba5fb5bdafdf726dca3b82d7461b827db025935411215c14635108c84fa) | 69387483 | 176742 | yes |
+| Swap 2, opposite direction (observed) | [`0xccb13c65caae23bbc6ec7c172b676993253954e6632212966b419a94ba880166`](https://sepolia.uniscan.xyz/tx/0xccb13c65caae23bbc6ec7c172b676993253954e6632212966b419a94ba880166) | 69387529 | 159362 | yes |
+| Flush occupancy at exclusive end | [`0xffcf6840264b43f960602ec5cb8df2c0095e471eb9158cb8c940d4d65918a109`](https://sepolia.uniscan.xyz/tx/0xffcf6840264b43f960602ec5cb8df2c0095e471eb9158cb8c940d4d65918a109) | 69387884 | 58487 | yes |
+| Score epoch, update weights | [`0x1e4c634b0207c5c36cbe88dbb9b29315b1bf67b3d3567e8396501b98ee808653`](https://sepolia.uniscan.xyz/tx/0x1e4c634b0207c5c36cbe88dbb9b29315b1bf67b3d3567e8396501b98ee808653) | 69387927 | 474240 | yes |
+| Remove five positions | [`0xb4f79f10092e45814e1d18c00fb8bc53e6073fef5f296290b8f70763648fb023`](https://sepolia.uniscan.xyz/tx/0xb4f79f10092e45814e1d18c00fb8bc53e6073fef5f296290b8f70763648fb023) | 69387972 | 485954 | yes |
+
+## base-sepolia
+
+Chain ID `84532` · canonical PoolManager [`0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408`](https://sepolia.basescan.org/address/0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408)
+
+### Contracts
+
+| Contract | Address |
+|---|---|
+| `EnsembleHook` (AFTER_SWAP only, CREATE2) | [`0x26E1868D9A037C642DC85e9f96874Bb9858d4040`](https://sepolia.basescan.org/address/0x26E1868D9A037C642DC85e9f96874Bb9858d4040) |
+| `EnsembleRouter` | [`0x4709CC6F4d439C03e40bAAa76dbFA2e999c7BceB`](https://sepolia.basescan.org/address/0x4709CC6F4d439C03e40bAAa76dbFA2e999c7BceB) |
+| `EnsembleScoring` | [`0x86B17Bf9eA1029dE5974f7e460dAcf5860100553`](https://sepolia.basescan.org/address/0x86B17Bf9eA1029dE5974f7e460dAcf5860100553) |
+| Swap helper (unlock callback) | [`0x2009707Ea99E6D41Cdeb1673A656D9d297B5184f`](https://sepolia.basescan.org/address/0x2009707Ea99E6D41Cdeb1673A656D9d297B5184f) |
+| Demo token0 | [`0x1f2680bA2A8DF0380058f55dBF3f9e20333C71D7`](https://sepolia.basescan.org/address/0x1f2680bA2A8DF0380058f55dBF3f9e20333C71D7) |
+| Demo token1 | [`0x797054D8eC2238E1C66cF34631832f4e483350C5`](https://sepolia.basescan.org/address/0x797054D8eC2238E1C66cF34631832f4e483350C5) |
+| Library `DirectExitEvidenceLib` | [`0x9b5E9c365F74FeA300e759F617f8e9d785BdD591`](https://sepolia.basescan.org/address/0x9b5E9c365F74FeA300e759F617f8e9d785BdD591) |
+| Library `DirectExitExecution` | [`0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b`](https://sepolia.basescan.org/address/0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b) |
+| Library `DirectExitLegacy` | [`0x19401526D11aDC4eEf71cA1295584a3d79e11384`](https://sepolia.basescan.org/address/0x19401526D11aDC4eEf71cA1295584a3d79e11384) |
+| Library `FiveRangeAllocationExecution` | [`0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe`](https://sepolia.basescan.org/address/0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe) |
+| Library `ForecastValidation` | [`0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF`](https://sepolia.basescan.org/address/0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF) |
+
+Pool ID: `0xef203ddb2461b3340d832778232f9fe8652d331df43a5fdea2899e1ba8636507`
+
+Hook salt `0x000000000000000000000000000000000000000000000000000000000000138d` mined in 5006 attempts (low 14 address bits = `0x40`, AFTER_SWAP only).
+
+### Roles
+
+| Role | Address |
+|---|---|
+| curatorA | [`0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC`](https://sepolia.basescan.org/address/0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC) |
+| curatorB | [`0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F`](https://sepolia.basescan.org/address/0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F) |
+| deployer | [`0x503906a0743D146cb0202b7De09e1218bd05285d`](https://sepolia.basescan.org/address/0x503906a0743D146cb0202b7De09e1218bd05285d) |
+
+### Outcome
+
+- Final phase: **FINALIZED**
+- Observed swaps: **2**
+- Observation window: `1796239812` to `1796240232` (exclusive end)
+- Active position-set hash: `0x5a0d3f18e952376ea6a538278750e0f845b5f28fc24b3f7b2c8d897213020b3c`
+- Allocation evidence hash: `0x92aa27f0b6ae49c9eaa5832a63cae65800b8422467e1078d9a0003c8ce296163`
+
+- Receipts verified: **30/30** at or below finalized head `66593306` (success status, unchanged block hash)
+
+### Transactions
+
+| Stage | Transaction | Block | Gas used | Finalized |
+|---|---|---:|---:|:---:|
+| Library ForecastValidation | [`0xd547f54f538c5cb041f2c48929d2d8095e995c616d7769526557922f8ad92e50`](https://sepolia.basescan.org/tx/0xd547f54f538c5cb041f2c48929d2d8095e995c616d7769526557922f8ad92e50) | 66584184 | 405381 | yes |
+| Library FiveRangeAllocationExecution | [`0x64024a605430fbdec0e68dd21bce2eec5e2bd27491dfd791eda56aab34ea69e2`](https://sepolia.basescan.org/tx/0x64024a605430fbdec0e68dd21bce2eec5e2bd27491dfd791eda56aab34ea69e2) | 66584203 | 3115766 | yes |
+| Library DirectExitExecution | [`0xce17df46fb7d048cfd498960cae78915c151d9ec065d4c6a2ebe439c828b62bf`](https://sepolia.basescan.org/tx/0xce17df46fb7d048cfd498960cae78915c151d9ec065d4c6a2ebe439c828b62bf) | 66584228 | 3351468 | yes |
+| Library DirectExitLegacy | [`0x96dfea7479076b2a8b8cac6a87c85e6f3e17f51f7820502698fbc745626fc64a`](https://sepolia.basescan.org/tx/0x96dfea7479076b2a8b8cac6a87c85e6f3e17f51f7820502698fbc745626fc64a) | 66584253 | 3310225 | yes |
+| Library DirectExitEvidenceLib | [`0x211978cce41ab516fcf9fa5f2600f79031c02867f645c16769bdb1d02f1141b7`](https://sepolia.basescan.org/tx/0x211978cce41ab516fcf9fa5f2600f79031c02867f645c16769bdb1d02f1141b7) | 66584271 | 1985762 | yes |
+| Tokens, Router, Scoring | [`0x471b19115ff66d39eb72f0c2b4edfb8a3ac042d887d9b4431ebbde5a92ab47b5`](https://sepolia.basescan.org/tx/0x471b19115ff66d39eb72f0c2b4edfb8a3ac042d887d9b4431ebbde5a92ab47b5) | 66584495 | 702374 | yes |
+| Tokens, Router, Scoring | [`0x20ff5b466ab1cb649b8a0b62144edef1b37c32e44e5f0c185af26de8082e13c3`](https://sepolia.basescan.org/tx/0x20ff5b466ab1cb649b8a0b62144edef1b37c32e44e5f0c185af26de8082e13c3) | 66584503 | 702350 | yes |
+| Tokens, Router, Scoring | [`0xef713142a31a71a105b4d99f16e14d085295a48e65fe5e14d0183b3346a7172e`](https://sepolia.basescan.org/tx/0xef713142a31a71a105b4d99f16e14d085295a48e65fe5e14d0183b3346a7172e) | 66584512 | 5262732 | yes |
+| Tokens, Router, Scoring | [`0x2c912462d7b423feb1e3e02a179a0ac42d7393e1776cc22f44598ddf02f6da60`](https://sepolia.basescan.org/tx/0x2c912462d7b423feb1e3e02a179a0ac42d7393e1776cc22f44598ddf02f6da60) | 66584519 | 776486 | yes |
+| Hook (CREATE2), Router wiring, swap helper | [`0xe525807dc47bd7f649ca0da1dce75ae811151de2660f1641aa3a21f9f1dce929`](https://sepolia.basescan.org/tx/0xe525807dc47bd7f649ca0da1dce75ae811151de2660f1641aa3a21f9f1dce929) | 66584637 | 5538989 | yes |
+| Hook (CREATE2), Router wiring, swap helper | [`0x61eefb68c6a8af7480ff036ed7faf29810b4fb887777f5a10d50287fe6de7f9a`](https://sepolia.basescan.org/tx/0x61eefb68c6a8af7480ff036ed7faf29810b4fb887777f5a10d50287fe6de7f9a) | 66584644 | 48852 | yes |
+| Hook (CREATE2), Router wiring, swap helper | [`0x9eef751599fd9a0cbe50d61de012ad7e2b5d57f4d22ca81e80be698a59e48ad1`](https://sepolia.basescan.org/tx/0x9eef751599fd9a0cbe50d61de012ad7e2b5d57f4d22ca81e80be698a59e48ad1) | 66584651 | 543112 | yes |
+| Initialise canonical v4 pool | [`0xda365d12a96b54c071bf95dbbc402ccfb591b9efef480697031c5d5147e2f3bb`](https://sepolia.basescan.org/tx/0xda365d12a96b54c071bf95dbbc402ccfb591b9efef480697031c5d5147e2f3bb) | 66584745 | 63010 | yes |
+| Open epoch 1 | [`0x7578512b3d3f8cac5fb68cc2921e3f021ef62363a5e9c6f03b0e27467db47583`](https://sepolia.basescan.org/tx/0x7578512b3d3f8cac5fb68cc2921e3f021ef62363a5e9c6f03b0e27467db47583) | 66584859 | 265385 | yes |
+| Curator A commits | [`0xd63c5568dabaacc3bedc2657c870fd35c4d00a4750e484c3706ea714e573c5fa`](https://sepolia.basescan.org/tx/0xd63c5568dabaacc3bedc2657c870fd35c4d00a4750e484c3706ea714e573c5fa) | 66584975 | 51561 | yes |
+| Curator B commits | [`0xc027ce098f4ddfd605264eba079276fd0ee3abbb5dbc43504fd077865f4d277a`](https://sepolia.basescan.org/tx/0xc027ce098f4ddfd605264eba079276fd0ee3abbb5dbc43504fd077865f4d277a) | 66585089 | 53704 | yes |
+| Mint demo inventory | [`0x8574d8128913ebe7ebfae320175551004dbe4e8adef9009bfd765ad9e09f1c53`](https://sepolia.basescan.org/tx/0x8574d8128913ebe7ebfae320175551004dbe4e8adef9009bfd765ad9e09f1c53) | 66585184 | 68154 | yes |
+| Mint demo inventory | [`0xe134c2e2f69679b0102d3d5be8915bc30a81f05126d27f7e68deff22114eb3f4`](https://sepolia.basescan.org/tx/0xe134c2e2f69679b0102d3d5be8915bc30a81f05126d27f7e68deff22114eb3f4) | 66585192 | 68154 | yes |
+| Mint demo inventory | [`0xe6331f585b9f915597dad6ea8fea1c2c5183806fe88363d72f1339211e45413c`](https://sepolia.basescan.org/tx/0xe6331f585b9f915597dad6ea8fea1c2c5183806fe88363d72f1339211e45413c) | 66585200 | 51054 | yes |
+| Mint demo inventory | [`0x99ac9dacb23bf3e58fe6df62247794b2986f98605b430a1d1892f391761fd3d0`](https://sepolia.basescan.org/tx/0x99ac9dacb23bf3e58fe6df62247794b2986f98605b430a1d1892f391761fd3d0) | 66585207 | 51054 | yes |
+| Start reveal phase | [`0x009471bae6db1ef3b205a8dccf1f6cfdf631934603505c078ce4df5d13259a19`](https://sepolia.basescan.org/tx/0x009471bae6db1ef3b205a8dccf1f6cfdf631934603505c078ce4df5d13259a19) | 66587060 | 29424 | yes |
+| Curator A reveals | [`0x604f12ae78b5fb99c27f5e565225e736cac16223405f6ba7081184303cd5e36a`](https://sepolia.basescan.org/tx/0x604f12ae78b5fb99c27f5e565225e736cac16223405f6ba7081184303cd5e36a) | 66587165 | 178051 | yes |
+| Curator B reveals | [`0xc83c600a60d6821702a127a8b12823b2aa1a09758d00ea25b678731ffa9a599d`](https://sepolia.basescan.org/tx/0xc83c600a60d6821702a127a8b12823b2aa1a09758d00ea25b678731ffa9a599d) | 66587272 | 180194 | yes |
+| Lock valid cohort | [`0x5a7faf6416e804eaf19cd10b0fa613ff8ecdf8f680272f58170f7b673a57e05e`](https://sepolia.basescan.org/tx/0x5a7faf6416e804eaf19cd10b0fa613ff8ecdf8f680272f58170f7b673a57e05e) | 66589497 | 328406 | yes |
+| Apply five-range allocation | [`0xabc2514043741f68b576f4072c4e62c5f2059ae4dd5593a0bc14e7404be9f9c1`](https://sepolia.basescan.org/tx/0xabc2514043741f68b576f4072c4e62c5f2059ae4dd5593a0bc14e7404be9f9c1) | 66589718 | 1424224 | yes |
+| Swap 1 (observed) | [`0x3bc7bfd923c86b84fcc894ff3aed48acd0cf9eae9c3cd0a5ba2dd2067a84ed95`](https://sepolia.basescan.org/tx/0x3bc7bfd923c86b84fcc894ff3aed48acd0cf9eae9c3cd0a5ba2dd2067a84ed95) | 66589910 | 176742 | yes |
+| Swap 2, opposite direction (observed) | [`0x0678ef19a1a492c5e5d8d59e7a5f882624b0313f09c5d4df2ff904c53d0e07bb`](https://sepolia.basescan.org/tx/0x0678ef19a1a492c5e5d8d59e7a5f882624b0313f09c5d4df2ff904c53d0e07bb) | 66590142 | 159362 | yes |
+| Flush occupancy at exclusive end | [`0x29a159cb14bb01ce8c13a77a03e333f2ac1b2d7ba79fde27740aafde6020934c`](https://sepolia.basescan.org/tx/0x29a159cb14bb01ce8c13a77a03e333f2ac1b2d7ba79fde27740aafde6020934c) | 66591922 | 58487 | yes |
+| Score epoch, update weights | [`0x82a29b6424928d6abad1574e4e3791e9979c5bf1ade51133a9d36d331d5953e6`](https://sepolia.basescan.org/tx/0x82a29b6424928d6abad1574e4e3791e9979c5bf1ade51133a9d36d331d5953e6) | 66592137 | 474240 | yes |
+| Remove five positions | [`0x609968cc4e1ae422574978dac87fcc59222d7c2812ebd6a16c213050a35c5d4f`](https://sepolia.basescan.org/tx/0x609968cc4e1ae422574978dac87fcc59222d7c2812ebd6a16c213050a35c5d4f) | 66592325 | 485942 | yes |
+
+## Reproduce
+
+```bash
+python3 -m tools.testnet_live.lane --lane ethereum-sepolia --fork     # rehearsal on an owned Anvil fork
+python3 -m tools.testnet_live.lane --lane ethereum-sepolia --live     # send real testnet transactions
+python3 -m tools.testnet_live.lane --lane ethereum-sepolia --verify   # receipts + finalized-head check
+python3 -m tools.testnet_live.report                                  # regenerate this page
+```
+
+See [`tools/testnet_live/README.md`](../tools/testnet_live/README.md) for the safety model.
+
+## Lessons recorded during the run
+
+- **Fork rehearsal is necessary but not sufficient.** Ethereum Sepolia prices contract creation far above the local EVM's schedule: a 4 KB token deployment needs about 4.7M gas on the live node versus about 0.7M in Forge's local simulation. The runner therefore lets the node estimate gas per transaction.
+- **One dependent transaction per script call.** Node-side estimation happens before earlier transactions in the same call are mined, so dependent steps (open epoch, then commit) are separate stages.
+- **Windows must cover real block times and tool start-up.** The commit/reveal windows are 420 s / 480 s.
+- **Public RPCs are load balanced.** Transient `block not found`, stale-nonce and stale-state reads before broadcast are retried after a short settle delay; anything after a transaction is sent is not, and post-transaction state reads poll until the node reflects the new phase.
+- **Bridge deposits need node-estimated gas too.** A first Sepolia-to-L2 deposit with a hard-coded 300k gas limit reverted (it used all 283k); the ETH was returned and only wei were spent. The helper now estimates gas and requires a successful receipt.
+- **One abandoned attempt is retained.** The first Ethereum Sepolia run opened an epoch, then the commit window expired while tooling errors were being fixed. It was archived under `deployments/ethereum-sepolia/live/attempts/` and a fresh lifecycle was run, reusing the five already-deployed (stateless) libraries.

@@ -1,0 +1,86 @@
+{
+  "chainId": 11155111,
+  "done": [
+    "library-ForecastValidation",
+    "library-FiveRangeAllocationExecution",
+    "library-DirectExitExecution",
+    "library-DirectExitLegacy",
+    "library-DirectExitEvidenceLib",
+    "core",
+    "hook"
+  ],
+  "env": {
+    "LIVE_HOOK": "0x0679b7cCE1870EFaAbbC4b6DE822c5E2e0FCc040",
+    "LIVE_ROUTER": "0x86B17Bf9eA1029dE5974f7e460dAcf5860100553",
+    "LIVE_SCORING": "0x627421FC20bCCeE14b5Df0bCb8e0E5395143Df42",
+    "LIVE_SWAP_ROUTER": "0x06CC112e3aD2003499e8eA91837e2dDf0A12f77C",
+    "LIVE_TOKEN0": "0x1f2680bA2A8DF0380058f55dBF3f9e20333C71D7",
+    "LIVE_TOKEN1": "0x4709CC6F4d439C03e40bAAa76dbFA2e999c7BceB",
+    "LIVE_TOKEN_A": "0x1f2680bA2A8DF0380058f55dBF3f9e20333C71D7",
+    "LIVE_TOKEN_B": "0x4709CC6F4d439C03e40bAAa76dbFA2e999c7BceB"
+  },
+  "hookMining": {
+    "attempts": 29035,
+    "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "predicted": "0x0679b7cce1870efaabbc4b6de822c5e2e0fcc040",
+    "salt": "0x000000000000000000000000000000000000000000000000000000000000716a"
+  },
+  "libraries": {
+    "DirectExitEvidenceLib": "0x9b5E9c365F74FeA300e759F617f8e9d785BdD591",
+    "DirectExitExecution": "0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b",
+    "DirectExitLegacy": "0x19401526D11aDC4eEf71cA1295584a3d79e11384",
+    "FiveRangeAllocationExecution": "0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe",
+    "ForecastValidation": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF"
+  },
+  "pool_id": "0x4f76b6624c979d54ff77ae8676089e367293be5202090912a19d9178fe8d3dce",
+  "txs": [
+    {
+      "hash": "0x72521290528fc5c7a403f136373389126eff7d5c8cb7887d8357f1bfdaf90b47",
+      "stage": "library-ForecastValidation"
+    },
+    {
+      "hash": "0x6d47d141d0969a6747f143de8b007dc7438fef08a45d2552d63a13d3d76d470e",
+      "stage": "library-FiveRangeAllocationExecution"
+    },
+    {
+      "hash": "0xad59e2a9c587731076e3bcbce5c5a87cdd1076304bd063fe2d72563544710e5e",
+      "stage": "library-DirectExitExecution"
+    },
+    {
+      "hash": "0x81e04455e18bb3341e09ac49fb008a8783391d35a395b1f43df00b22ec8e905e",
+      "stage": "library-DirectExitLegacy"
+    },
+    {
+      "hash": "0x6a70375e25585f00cf37cf0b9fb3ca498c1373d820bc152d506e75c80f72aef3",
+      "stage": "library-DirectExitEvidenceLib"
+    },
+    {
+      "hash": "0x46ca38c084df65e7f2c646756790b5cba6d9c5db689aa8a64effc9c0a93a6d18",
+      "stage": "core"
+    },
+    {
+      "hash": "0x7fc45cbfadf817eb748925d52d507f7e712de6d877e694f9474e479bdeb74392",
+      "stage": "core"
+    },
+    {
+      "hash": "0x72ff05b1211c329ac29b5eee6bfced3a76fbf26d0813c2a8fd09f79267392f4e",
+      "stage": "core"
+    },
+    {
+      "hash": "0x6098d02e923a32cd9801ce6e508a88db4b61cad9a086a3ebb562faefed2f759d",
+      "stage": "core"
+    },
+    {
+      "hash": "0x3f69e90ef5e5836b01e25b6d1bb1d9b172632fd3b8c6497f7892fb836518a474",
+      "stage": "hook"
+    },
+    {
+      "hash": "0xc12d517fa09ba6fb1b9220a5745b0b65394aecaf05a851b98100d53e93fd0f66",
+      "stage": "hook"
+    },
+    {
+      "hash": "0xd93358cdd0532095bb6809dcbecad3b5909c41c6c02dc397dd32360a0688e7b2",
+      "stage": "hook"
+    }
+  ]
+}

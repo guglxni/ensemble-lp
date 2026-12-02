@@ -1,0 +1,280 @@
+{
+  "allFinalized": true,
+  "chainId": 11155111,
+  "finalizedHead": 12258651,
+  "lane": "ethereum-sepolia",
+  "observationSwapCount": 2,
+  "phase": "FINALIZED",
+  "transactions": [
+    {
+      "block": 12258108,
+      "blockHash": "0x206873c3978419f9c35d08e3afffe96a38bc2b63f98afbd22f595a224f9734c2",
+      "finalized": true,
+      "gasUsed": 2726857,
+      "hash": "0x72521290528fc5c7a403f136373389126eff7d5c8cb7887d8357f1bfdaf90b47",
+      "stage": "library-ForecastValidation",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258109,
+      "blockHash": "0xe00c5c38136122c63dda6da20498f53573488db5336951a0461a8df453a10d3b",
+      "finalized": true,
+      "gasUsed": 22121784,
+      "hash": "0x6d47d141d0969a6747f143de8b007dc7438fef08a45d2552d63a13d3d76d470e",
+      "stage": "library-FiveRangeAllocationExecution",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258110,
+      "blockHash": "0x1b99feb8e1f675cf11da0f197996452acfef0848c677c69f7a25fa1c9a248da9",
+      "finalized": true,
+      "gasUsed": 23802070,
+      "hash": "0xad59e2a9c587731076e3bcbce5c5a87cdd1076304bd063fe2d72563544710e5e",
+      "stage": "library-DirectExitExecution",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258111,
+      "blockHash": "0xc5c6b1ee3d3a7d09ae3e32be1dd2aace29b600ba78f4e81fac990a07159e4f14",
+      "finalized": true,
+      "gasUsed": 23501441,
+      "hash": "0x81e04455e18bb3341e09ac49fb008a8783391d35a395b1f43df00b22ec8e905e",
+      "stage": "library-DirectExitLegacy",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258112,
+      "blockHash": "0xeed6eadc6775e4af12962308d8529a6efa0c33c0150f7b167bae082433b71da6",
+      "finalized": true,
+      "gasUsed": 14032242,
+      "hash": "0x6a70375e25585f00cf37cf0b9fb3ca498c1373d820bc152d506e75c80f72aef3",
+      "stage": "library-DirectExitEvidenceLib",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258209,
+      "blockHash": "0x9dc46be08407e3b3a4fa1861b644f4178baf9ef763cf4b81618a3ad8fc43f4da",
+      "finalized": true,
+      "gasUsed": 4617874,
+      "hash": "0xb6010e3f5c7757d76b2c9e4c915814012aca9468fd09094e4173896064ad236b",
+      "stage": "core",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258210,
+      "blockHash": "0xe9477a0b28ba690542ce2eb49b095dc298bfd29d176764d9ee736ee66376d090",
+      "finalized": true,
+      "gasUsed": 4617850,
+      "hash": "0xe900d6aa039536509eb39646defccad6f23c3993970917771aea3baa18c7b74b",
+      "stage": "core",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258211,
+      "blockHash": "0x76d39ae7cb74cfee00411b78f45f2d1ddcb53a22893bfb7394e0afd107b0558d",
+      "finalized": true,
+      "gasUsed": 37468200,
+      "hash": "0xeeb715adfe2f94aea43c35de61d9d2842f18bb7a6f75c83e0b11d4636e809e29",
+      "stage": "core",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258212,
+      "blockHash": "0xea5159e3cd0d820d9ad48e34cb4c7ddf284c0e8f401ed9d38b7c2a177731d17d",
+      "finalized": true,
+      "gasUsed": 5384556,
+      "hash": "0x7d37fc891a68eb9024e7695af239487d96ccea615c42088786f183eb52f1d0bf",
+      "stage": "core",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258214,
+      "blockHash": "0x18076883248fffb5e27e6df0998d0d186bc36f5644c6b2cd6ba4882dcad3eac8",
+      "finalized": true,
+      "gasUsed": 38747761,
+      "hash": "0x68fb3cb74280b19e7a963418f33756962fcbc5e5c2d8d216b21b0c75393619eb",
+      "stage": "hook",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258215,
+      "blockHash": "0x9d549c532beacc7024846fc6464dc6a2558843401909de5ced9430a48acb7c56",
+      "finalized": true,
+      "gasUsed": 131272,
+      "hash": "0x9e5987544f4cea39a32977b63fe8f8b17564935f92609ad80ab378cc4cd4714b",
+      "stage": "hook",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258217,
+      "blockHash": "0xedefb0bd81c601a8c93ad97eb434abe266d95864142d85461cfce888f60ba146",
+      "finalized": true,
+      "gasUsed": 3703938,
+      "hash": "0x48c5a8ed60ee49ceff66666662a5fb3894c8250ed4bd5f641c25e29544b9c641",
+      "stage": "hook",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258218,
+      "blockHash": "0xa295bd75686e0b5163895f80db3563859519b81cbd8dde72cecd7ca8d88fb848",
+      "finalized": true,
+      "gasUsed": 145430,
+      "hash": "0x7f81e3e29b9fe2a7ab962c3e09a2b256a355202d9aeec1b4e76dbac3681a0744",
+      "stage": "pool-init",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258220,
+      "blockHash": "0xa2dd74eb6aaf089a43d73a7bfbae4e1439839f5a88802e1cabb589edefcc4c67",
+      "finalized": true,
+      "gasUsed": 1050765,
+      "hash": "0xa5e311c1dcb4d6fcc6bb9302d1389a29449139f6181a5bfe2e9d52ce082a989a",
+      "stage": "open-epoch",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258226,
+      "blockHash": "0x379a342210564b6bce75595699943b7149e416445dff2f32b963d16e9a342306",
+      "finalized": true,
+      "gasUsed": 133581,
+      "hash": "0x9a76135921105c588b6dc80de63492d48c06dd050fc69243b94d741bf7afd9a7",
+      "stage": "commit-alice",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258228,
+      "blockHash": "0x3741ff33312cd9ba9f8853b7462722be930d0f985e9ea47e561ae244b305f459",
+      "finalized": true,
+      "gasUsed": 135724,
+      "hash": "0x85a17d49df8011e60909e5b1001fd25dcf78317cef310d52c52f3537749dad3c",
+      "stage": "commit-bob",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258230,
+      "blockHash": "0x8c0ea7e39b0b69625643cb28664c218135d1343d05648a5b95c8fd68af715a8b",
+      "finalized": true,
+      "gasUsed": 238194,
+      "hash": "0xa81e98c30eec06c8ef988e37a24532fca92dfcd86c6e5b5785be8b3b0ccda6dd",
+      "stage": "mint-inventory",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258231,
+      "blockHash": "0xda4986367c4fc9cfa48d1e03c98ef93dbd2458b7ad11ab5c808ddb8ef3e4947c",
+      "finalized": true,
+      "gasUsed": 238194,
+      "hash": "0x89ea4287ef1e04fe565e50f5ab60638abe7e4d8a62b405c80bc680896a465027",
+      "stage": "mint-inventory",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258232,
+      "blockHash": "0x46e3f52b8aad3c820929a87aeda849cd9e0d2e41505a3ce67acca1cba04847b3",
+      "finalized": true,
+      "gasUsed": 140274,
+      "hash": "0x3c23e32f7bcb2f9a838db51313264a73ed1a0a868555ca91d06697aca91ca96b",
+      "stage": "mint-inventory",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258233,
+      "blockHash": "0xb0b67e01e73307fd10cf87e1fe53b79d959bd9b0e7feccd82b9cb7389787893c",
+      "finalized": true,
+      "gasUsed": 140274,
+      "hash": "0x3b1472a4139e7c1d706ea3b7772b229c61c80a68148b6757c72c903ea3b7f687",
+      "stage": "mint-inventory",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258254,
+      "blockHash": "0x60be9f344a702c0e2e82b895aa4403fa95958f1dfec00c5440fa83662d4c647b",
+      "finalized": true,
+      "gasUsed": 30624,
+      "hash": "0x6d536e979ea262235ef44498c2680ab227b80a4ee6a03685b2836f1c1a7ef9db",
+      "stage": "begin-reveal",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258255,
+      "blockHash": "0x10156bbde90b6b6c250650076e6f3056009bca5478adaa80d308f1ce64947b83",
+      "finalized": true,
+      "gasUsed": 700171,
+      "hash": "0xf805c7c1bf81c08e8fb07e587448d345d24add5cdaa219841c05e81e75bcff6c",
+      "stage": "reveal-alice",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258259,
+      "blockHash": "0x79a69412482ffb035812e7b9e785f2af32e04229def09f0c50e6071a0c21ea0e",
+      "finalized": true,
+      "gasUsed": 702314,
+      "hash": "0x09f02782932e6f007808548276f2c0bb1c0858d0ed0f1be9ad3aa1408537ae0c",
+      "stage": "reveal-bob",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258289,
+      "blockHash": "0x0f1b451a05172c0143ca9eaadf662aa294e7084b5192034734dbd327ee15a0c7",
+      "finalized": true,
+      "gasUsed": 1290126,
+      "hash": "0xc3d06096f5f66f2f3dfc31d07c9d62e7d32f6c3bd4097d06a8bcc22dab06a9bd",
+      "stage": "lock",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258315,
+      "blockHash": "0x6257a794a314cc9f1d1215214e5921a50feedefafa7a31f527ae4eb693bf4b1b",
+      "finalized": true,
+      "gasUsed": 3899380,
+      "hash": "0x302f13b3af7160153f809dea8fde5667ed9190ea508c43e9973fedee2f550dcb",
+      "stage": "apply",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258319,
+      "blockHash": "0xa3cf6b7c8bac3c60743de6b49f75f631650ab1a84ebff44cbd0cda7565750126",
+      "finalized": true,
+      "gasUsed": 391794,
+      "hash": "0x01d5bc71c6b9b33a50fd18f264ac066401cd0459bd239051f257985783158fd3",
+      "stage": "swap-one",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258322,
+      "blockHash": "0x435d04e59b243987e07021a6797a84846e4eaab00fff9fc9b498940f35ddc51b",
+      "finalized": true,
+      "gasUsed": 293594,
+      "hash": "0x5f31aa759c927f7915e11039fd4fe3b31ca4a0568b3131d5af50d4606e25d135",
+      "stage": "swap-two",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258347,
+      "blockHash": "0x5d678af87a2220d3e061bfea3ab4366b1e5b75280361038430488bee7b893f3d",
+      "finalized": true,
+      "gasUsed": 74087,
+      "hash": "0x748718f2bdf71d57521f8a52219d1e17c41a58a2b2ca85cfee0e3953c0bd2751",
+      "stage": "close",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258351,
+      "blockHash": "0x4a5cc96486e795492a62e6b99cd3f6fc06b6c0c960c4bb948c8dd99f70404a58",
+      "finalized": true,
+      "gasUsed": 1574480,
+      "hash": "0x869dcc7acd9a3fe56277cebac65f22571137adb621e01446a24ebd12dbdd9512",
+      "stage": "finalize",
+      "status": "SUCCESS"
+    },
+    {
+      "block": 12258355,
+      "blockHash": "0x41352862903578461f4df5947fe5d23084e9eb8e958d965c7118e406002964a3",
+      "finalized": true,
+      "gasUsed": 795052,
+      "hash": "0x20931458b50dac47fb61f29a5b95e65322f11022cea32236cf2ea6ab81667dc8",
+      "stage": "remove",
+      "status": "SUCCESS"
+    }
+  ]
+}

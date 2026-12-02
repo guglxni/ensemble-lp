@@ -1,0 +1,214 @@
+{
+  "allocation": {
+    "activeSetHash": "0x67794be7f7336cc1173826b468c67fa6ee6235b70072c3d4d7d46905acf24e22",
+    "evidenceHash": "0xc09cf7a7f7911988a59dff6cf6f202389bf7c2388a3dc0be3ca4aaa3bc387cdf"
+  },
+  "chainId": 1301,
+  "contracts": {
+    "EnsembleHook": "0xecAC20969ABf12542B1B5F28aF4931f3bE464040",
+    "EnsembleRouter": "0x4709CC6F4d439C03e40bAAa76dbFA2e999c7BceB",
+    "EnsembleScoring": "0x86B17Bf9eA1029dE5974f7e460dAcf5860100553",
+    "SwapHelper": "0x2009707Ea99E6D41Cdeb1673A656D9d297B5184f",
+    "libraries": {
+      "DirectExitEvidenceLib": "0x9b5E9c365F74FeA300e759F617f8e9d785BdD591",
+      "DirectExitExecution": "0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b",
+      "DirectExitLegacy": "0x19401526D11aDC4eEf71cA1295584a3d79e11384",
+      "FiveRangeAllocationExecution": "0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe",
+      "ForecastValidation": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF"
+    },
+    "tokens": {
+      "token0": "0x1f2680bA2A8DF0380058f55dBF3f9e20333C71D7",
+      "token1": "0x797054D8eC2238E1C66cF34631832f4e483350C5"
+    }
+  },
+  "explorer": "https://sepolia.uniscan.xyz",
+  "finalEpochState": {
+    "activationDeadline": 1796240657,
+    "activePositionSetHash": "0x67794be7f7336cc1173826b468c67fa6ee6235b70072c3d4d7d46905acf24e22",
+    "allocationHash": "0xc09cf7a7f7911988a59dff6cf6f202389bf7c2388a3dc0be3ca4aaa3bc387cdf",
+    "commitDeadline": 1796239294,
+    "configHash": "0x67e1b1dae9bebb67be9aca64bc9c07998277e7fac6f4d2869a5014ad574a35bf",
+    "elapsedSeconds": "[0, 0, 420, 0, 0]",
+    "epoch": 1,
+    "finalizeReason": "2",
+    "fixedCloseCap": 1796241857,
+    "generation": "1",
+    "gridHash": "0x2f6b14adaecbbc914a20f0a4f6efe28dea11f3730de9fa49272e6146f1355bc6",
+    "lastObservedAt": "1796240283 [1.796e9]",
+    "lastTick": "-120",
+    "observationEndsAt": 1796240283,
+    "observationInitialized": "true",
+    "observationStartedAt": 1796239863,
+    "observationSwapCount": 2,
+    "openedAt": 1796238874,
+    "openingReferenceTick": "-120",
+    "phase": 5,
+    "policyDigest": "0xccff9d8b2813bba7c19865e1de6a290cdfede8cc2b98ebba7e9a01192762ebfb",
+    "revealDeadline": 1796239774,
+    "rosterHash": "0xc419c69be83b20216750fe6f363334bae767ed053673e2dbbd1f4232195d031f",
+    "startingTick": "-120",
+    "validCohortLocked": "true"
+  },
+  "hookMining": {
+    "attempts": 2050,
+    "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "predicted": "0xecac20969abf12542b1b5f28af4931f3be464040",
+    "salt": "0x0000000000000000000000000000000000000000000000000000000000000801"
+  },
+  "lane": "unichain-sepolia",
+  "mode": "live",
+  "poolId": "0xc882f47cce10e11434f1530a0d7026a1c84b8162d46e6823a7b7ad442f0d43ae",
+  "poolManager": "0x00B036B58a818B1BC34d502D3fE730Db729e62AC",
+  "roles": {
+    "curatorA": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC",
+    "curatorB": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F",
+    "deployer": "0x503906a0743D146cb0202b7De09e1218bd05285d"
+  },
+  "schema": "ensemblelp-testnet-lane/v1",
+  "stages": [
+    "library-ForecastValidation",
+    "library-FiveRangeAllocationExecution",
+    "library-DirectExitExecution",
+    "library-DirectExitLegacy",
+    "library-DirectExitEvidenceLib",
+    "core",
+    "hook",
+    "pool-init",
+    "open-epoch",
+    "commit-alice",
+    "commit-bob",
+    "mint-inventory",
+    "begin-reveal",
+    "reveal-alice",
+    "reveal-bob",
+    "lock",
+    "apply",
+    "swap-one",
+    "swap-two",
+    "close",
+    "finalize",
+    "remove"
+  ],
+  "transactions": [
+    {
+      "hash": "0x3c46384c79ae9bfa24796a924f1da092a880ed022fcbc742186318c305c70602",
+      "stage": "library-ForecastValidation"
+    },
+    {
+      "hash": "0x63b84964dc1395866449a131c3ca2b56b77dbff487ebb017cdee35fef3776fe3",
+      "stage": "library-FiveRangeAllocationExecution"
+    },
+    {
+      "hash": "0xd997645042c23a057d12558267e4f7bda43521ade121da0dd76148c1c4b83d40",
+      "stage": "library-DirectExitExecution"
+    },
+    {
+      "hash": "0xf33bb3abc0659dcf3cb9edd37bdb3c40507c48ee6a137bdc943a1d42ba8413ff",
+      "stage": "library-DirectExitLegacy"
+    },
+    {
+      "hash": "0xf70b80c26bad01002650c4d2ce42d50d3d2f2f85ec3513e6916d44d5f506da3f",
+      "stage": "library-DirectExitEvidenceLib"
+    },
+    {
+      "hash": "0x39da22127ce5b0625cb4e79a2e4be0d48eb3a8d0b27b4e83c67b1ef290df1f85",
+      "stage": "core"
+    },
+    {
+      "hash": "0xfecdf46db81554923fd9247c369b1107893e5fdcdceebbc739e724ef0474a025",
+      "stage": "core"
+    },
+    {
+      "hash": "0x73bf10a6cc2b8e32b10f13b9f6c376da20495d75769a7c34cf0f260106517f3b",
+      "stage": "core"
+    },
+    {
+      "hash": "0x22f83892ba192f5892e050bfd6ac1b6b2763f703f4d8ff2c9ab2fa119a70858b",
+      "stage": "core"
+    },
+    {
+      "hash": "0x6294643b288e54992abefdcae8206de447fa4ba78d102940234f61ca422b245e",
+      "stage": "hook"
+    },
+    {
+      "hash": "0x9abd6a97c8f1e3debc3be17085457b35859032233ee6129d37d9dda5f97a0dc7",
+      "stage": "hook"
+    },
+    {
+      "hash": "0x38cafd5af9ece1571108b6943460e2f9d9e380ce157798fa8e08657536ec629e",
+      "stage": "hook"
+    },
+    {
+      "hash": "0x7f69ee1648c06cd0cb441952e5be9a675f94e70da1e185c1b6d678f910de1be5",
+      "stage": "pool-init"
+    },
+    {
+      "hash": "0x90bbbf21e942604dc7f8e4bce220cf572e2745919ddc1ad3eecdff693b75e5c7",
+      "stage": "open-epoch"
+    },
+    {
+      "hash": "0xc72be4ed02c5bdb5b0f01672f98efe2a176400633161f1731e2f53656814a3f2",
+      "stage": "commit-alice"
+    },
+    {
+      "hash": "0x48785855212ac759f01a68d28d5d46aa803977c08a985cb326dc1a2dced83002",
+      "stage": "commit-bob"
+    },
+    {
+      "hash": "0xd31ac835f126b0630f164e56b1ad2ccc94f9262841427f437aadfc97a19a69f1",
+      "stage": "mint-inventory"
+    },
+    {
+      "hash": "0xd628ec6b67f7ab1498a8a10bfda9e5830542ca6a1775097549af996e1bcd1742",
+      "stage": "mint-inventory"
+    },
+    {
+      "hash": "0xa21b5754e9551fddf8ff654e2b98345bd4b8169b1e965cb3db0be3e8e01f6d8d",
+      "stage": "mint-inventory"
+    },
+    {
+      "hash": "0x76d82abf864fb145282cbe80e64059360bd54fc47420ec4dbf3110ddb8e2c27d",
+      "stage": "mint-inventory"
+    },
+    {
+      "hash": "0x1e654d1e6af956639383830850102fe13c497209a6b95738875d0defb3118ac3",
+      "stage": "begin-reveal"
+    },
+    {
+      "hash": "0xcfbf5077c9f11c3ee84423271231e8fd656dd8a04e8eb8488b1675b5b84aaa86",
+      "stage": "reveal-alice"
+    },
+    {
+      "hash": "0x708837c81f25e0df417368126b776a4a470b9deb77a370a6889264fb0c575509",
+      "stage": "reveal-bob"
+    },
+    {
+      "hash": "0x903f4e1e6fe68fd2190d6b7d51790f26bd5c1fb3e16202a2ede26b51eba7bc53",
+      "stage": "lock"
+    },
+    {
+      "hash": "0xf687a367b3cd1f03714afab7985bf50700389bd72f5fccf8746c28f8e2c07c7b",
+      "stage": "apply"
+    },
+    {
+      "hash": "0xe47b2ba5fb5bdafdf726dca3b82d7461b827db025935411215c14635108c84fa",
+      "stage": "swap-one"
+    },
+    {
+      "hash": "0xccb13c65caae23bbc6ec7c172b676993253954e6632212966b419a94ba880166",
+      "stage": "swap-two"
+    },
+    {
+      "hash": "0xffcf6840264b43f960602ec5cb8df2c0095e471eb9158cb8c940d4d65918a109",
+      "stage": "close"
+    },
+    {
+      "hash": "0x1e4c634b0207c5c36cbe88dbb9b29315b1bf67b3d3567e8396501b98ee808653",
+      "stage": "finalize"
+    },
+    {
+      "hash": "0xb4f79f10092e45814e1d18c00fb8bc53e6073fef5f296290b8f70763648fb023",
+      "stage": "remove"
+    }
+  ]
+}
