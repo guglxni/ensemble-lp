@@ -579,6 +579,25 @@ class ReactiveRun(Lane):
         self.save()
         self.mark("pause-rc")
 
+    def fallback_manual(self) -> None:
+        """LABELLED FALLBACK, only after a documented callback failure: the permissionless manual close and finalize.
+
+        Not part of the Reactive proof. Stages are prefixed ``fallback-`` everywhere they are recorded.
+        """
+        active = self.reactive()["active"]
+        if not self.done("fallback-close"):
+            self.wait_until(active["observationEndsAt"])
+            self.script_stage("fallback-close", "closeEpoch()")
+            self.mark("fallback-close")
+        if not self.done("fallback-finalize"):
+            self.wait_until(active["observationEndsAt"] + 31)
+            self.script_stage("fallback-finalize", "finalizeEpoch()")
+            self.mark("fallback-finalize")
+        final = self.wait_state(5)
+        self.reactive()["finalState"] = final
+        self.reactive()["fallback"] = {"reason": "no Reactive callback was requested (see diagnosis/)", "manual": True}
+        self.save()
+
     def write_summary(self) -> dict:
         """Write the retained ``summary.json`` (all addresses, hashes, blocks, gas) from the journal."""
         reactive = self.reactive()
@@ -718,6 +737,7 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--fork", action="store_true", help="rehearse the lane side on an owned Anvil fork (no Lasna)")
     group.add_argument("--live", action="store_true", help="send real testnet transactions (resumable)")
     group.add_argument("--collect", action="store_true", help="gather callback evidence from both chains into state.json")
+    group.add_argument("--fallback", action="store_true", help="LABELLED manual close/finalize after a documented callback failure")
     group.add_argument("--finish", action="store_true", help="pause the RC (stops Cron100 billing) and remove the epoch's positions")
     group.add_argument("--summary", action="store_true", help="write summary.json from the journal")
     group.add_argument("--verify", action="store_true", help="receipts + finalized-head check; writes verify.json")
@@ -746,6 +766,8 @@ def main(argv: list[str] | None = None) -> int:
                 runner.collect()
             elif args.summary:
                 runner.write_summary()
+            elif args.fallback:
+                runner.fallback_manual()
             elif args.finish:
                 runner.pause_keeper()
                 if not runner.done("remove"):
