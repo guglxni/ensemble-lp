@@ -1,0 +1,175 @@
+test_aggregate_requires_indexed_topic_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_aggregate_requires_indexed_topic_policy) ... ok
+test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) ...
+  test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='trace-origin', mutation='event') ... FAIL
+  test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='trace-origin', mutation='policy') ... FAIL
+  test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='trace-reactive', mutation='event') ... FAIL
+  test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='trace-reactive', mutation='policy') ... FAIL
+  test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='decode-callback', mutation='event') ... FAIL
+  test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='decode-callback', mutation='policy') ... FAIL
+test_event_topic_policy_binds_every_event_backed_component (test_monitor_repair05.TopicPolicyRepair05Tests.test_event_topic_policy_binds_every_event_backed_component) ... ok
+test_full_topic_policy_positive_control_and_noncanonical_wildcards (test_monitor_repair05.TopicPolicyRepair05Tests.test_full_topic_policy_positive_control_and_noncanonical_wildcards) ... ok
+test_missing_source_hashes_are_unavailable_direct_and_actual_cli (test_monitor_repair05.TopicPolicyRepair05Tests.test_missing_source_hashes_are_unavailable_direct_and_actual_cli) ...
+  test_missing_source_hashes_are_unavailable_direct_and_actual_cli (test_monitor_repair05.TopicPolicyRepair05Tests.test_missing_source_hashes_are_unavailable_direct_and_actual_cli) (indexes=(3,)) ... FAIL
+  test_missing_source_hashes_are_unavailable_direct_and_actual_cli (test_monitor_repair05.TopicPolicyRepair05Tests.test_missing_source_hashes_are_unavailable_direct_and_actual_cli) (indexes=(4,)) ... FAIL
+  test_missing_source_hashes_are_unavailable_direct_and_actual_cli (test_monitor_repair05.TopicPolicyRepair05Tests.test_missing_source_hashes_are_unavailable_direct_and_actual_cli) (indexes=(3, 4)) ... FAIL
+test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded (test_monitor_repair05.TopicPolicyRepair05Tests.test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded) ...
+  test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded (test_monitor_repair05.TopicPolicyRepair05Tests.test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded) (kind='subscriptions') ... FAIL
+  test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded (test_monitor_repair05.TopicPolicyRepair05Tests.test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded) (kind='trace-origin') ... FAIL
+  test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded (test_monitor_repair05.TopicPolicyRepair05Tests.test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded) (kind='trace-reactive') ... FAIL
+  test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded (test_monitor_repair05.TopicPolicyRepair05Tests.test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded) (kind='decode-callback') ... FAIL
+test_rehashed_raw_topic_hash_and_key_tampering_cannot_accept (test_monitor_repair05.TopicPolicyRepair05Tests.test_rehashed_raw_topic_hash_and_key_tampering_cannot_accept) ... ok
+test_zero_request_key_actual_trace_cli_and_report_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_zero_request_key_actual_trace_cli_and_report_policy) ... FAIL
+test_zero_request_keys_are_rejected_by_normalizer_schema_and_expected_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_zero_request_keys_are_rejected_by_normalizer_schema_and_expected_policy) ... FAIL
+
+======================================================================
+FAIL: test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='trace-origin', mutation='event')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 138, in test_direct_aggregate_enforces_event_topics_and_component_policy
+    self.assertEqual(report_for(components)["verdict"], "FAIL")
+AssertionError: 'OK' != 'FAIL'
+- OK
++ FAIL
+
+
+======================================================================
+FAIL: test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='trace-origin', mutation='policy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 138, in test_direct_aggregate_enforces_event_topics_and_component_policy
+    self.assertEqual(report_for(components)["verdict"], "FAIL")
+AssertionError: 'OK' != 'FAIL'
+- OK
++ FAIL
+
+
+======================================================================
+FAIL: test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='trace-reactive', mutation='event')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 138, in test_direct_aggregate_enforces_event_topics_and_component_policy
+    self.assertEqual(report_for(components)["verdict"], "FAIL")
+AssertionError: 'OK' != 'FAIL'
+- OK
++ FAIL
+
+
+======================================================================
+FAIL: test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='trace-reactive', mutation='policy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 138, in test_direct_aggregate_enforces_event_topics_and_component_policy
+    self.assertEqual(report_for(components)["verdict"], "FAIL")
+AssertionError: 'OK' != 'FAIL'
+- OK
++ FAIL
+
+
+======================================================================
+FAIL: test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='decode-callback', mutation='event')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 138, in test_direct_aggregate_enforces_event_topics_and_component_policy
+    self.assertEqual(report_for(components)["verdict"], "FAIL")
+AssertionError: 'OK' != 'FAIL'
+- OK
++ FAIL
+
+
+======================================================================
+FAIL: test_direct_aggregate_enforces_event_topics_and_component_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_direct_aggregate_enforces_event_topics_and_component_policy) (kind='decode-callback', mutation='policy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 138, in test_direct_aggregate_enforces_event_topics_and_component_policy
+    self.assertEqual(report_for(components)["verdict"], "FAIL")
+AssertionError: 'OK' != 'FAIL'
+- OK
++ FAIL
+
+
+======================================================================
+FAIL: test_missing_source_hashes_are_unavailable_direct_and_actual_cli (test_monitor_repair05.TopicPolicyRepair05Tests.test_missing_source_hashes_are_unavailable_direct_and_actual_cli) (indexes=(3,))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 193, in test_missing_source_hashes_are_unavailable_direct_and_actual_cli
+    self.assertEqual(report["verdict"], "UNAVAILABLE", report["findings"])
+AssertionError: 'OK' != 'UNAVAILABLE'
+- OK
++ UNAVAILABLE
+ : []
+
+======================================================================
+FAIL: test_missing_source_hashes_are_unavailable_direct_and_actual_cli (test_monitor_repair05.TopicPolicyRepair05Tests.test_missing_source_hashes_are_unavailable_direct_and_actual_cli) (indexes=(4,))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 193, in test_missing_source_hashes_are_unavailable_direct_and_actual_cli
+    self.assertEqual(report["verdict"], "UNAVAILABLE", report["findings"])
+AssertionError: 'OK' != 'UNAVAILABLE'
+- OK
++ UNAVAILABLE
+ : []
+
+======================================================================
+FAIL: test_missing_source_hashes_are_unavailable_direct_and_actual_cli (test_monitor_repair05.TopicPolicyRepair05Tests.test_missing_source_hashes_are_unavailable_direct_and_actual_cli) (indexes=(3, 4))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 193, in test_missing_source_hashes_are_unavailable_direct_and_actual_cli
+    self.assertEqual(report["verdict"], "UNAVAILABLE", report["findings"])
+AssertionError: 'OK' != 'UNAVAILABLE'
+- OK
++ UNAVAILABLE
+ : []
+
+======================================================================
+FAIL: test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded (test_monitor_repair05.TopicPolicyRepair05Tests.test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded) (kind='subscriptions')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 148, in test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded
+    self.assertEqual(status, 2, output)
+AssertionError: 0 != 2 : b'{"data":{"deployer":null,"deployer_check":"not-configured","deployer_subscriptions":[],"diagnostic_verdict":"OK_SUBSCRIPTIONS","expected_filter":{"origin_chain_id":1301,"origin_contract":"0x0000000000000000000000000000000000000001","topic0":"0x6666666666666666666666666666666666666666666666666666666666666666","topic1":"any","topic2":"any","topic3":"any"},"rc":"0x00000000000000000000000000000000000000aa","subscriptions":[{"active":true,"origin_chain_id":1301,"origin_contract":"0x0000000000000000000000000000000000000001","topics":["0x6666666666666666666666666666666666666666666666666666666666666666","any","any","any"]}]},"evidence":[{"id":"evidence-0001","metadata_file":"evidence/0001-metadata.json","metadata_sha256":"2e0cfc7c562b5daa1da5fd74af577c629c1b0373966f69308743d11b8b114937","request_file":"evidence/0001-request.json","request_sha256":"5195e67b14bba099461540b1d42e65af62910f5fd220ca20c50f3eaae58ecf09","response_file":"evidence/0001-response.bin","response_sha256":"a2cec106a3b6400b5521278066cffce92e45f7a358c591b2c4e63d3b9fd1d61a","transport":"mcp-diagnostic"}],"findings":[],"kind":"subscriptions","mode":"synthetic","schema_version":1,"summary":"SUBSCRIPTIONS OK: checks-passed","verdict":"OK"}\n'
+
+======================================================================
+FAIL: test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded (test_monitor_repair05.TopicPolicyRepair05Tests.test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded) (kind='trace-origin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 148, in test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded
+    self.assertEqual(status, 2, output)
+AssertionError: 0 != 2 : b'{"data":{"callbacks":[{"destination_chain_id":1301,"proxy":"0x775c9b990ade401060b78d0e98684eef8d2466c1","recipient":"0x0000000000000000000000000000000000000001","request_key":"0x7777777777777777777777777777777777777777777777777777777777777777","sender":"0x00000000000000000000000000000000000000aa","status":"success","transaction_hash":"0x3333333333333333333333333333333333333333333333333333333333333333"}],"diagnostic_verdict":"OK_TRACE","expected_filter":{"origin_chain_id":1301,"origin_contract":"0x0000000000000000000000000000000000000001","topic0":"0x6666666666666666666666666666666666666666666666666666666666666666","topic1":"any","topic2":"any","topic3":"any"},"log_index":0,"origin_chain_id":1301,"origin_event":{"chain_id":1301,"contract":"0x0000000000000000000000000000000000000001","topics":["0x6666666666666666666666666666666666666666666666666666666666666666"]},"rc":"0x00000000000000000000000000000000000000aa","reactive_transaction_hashes":["0x2222222222222222222222222222222222222222222222222222222222222222"],"source_block_hash":"0x4444444444444444444444444444444444444444444444444444444444444444","source_block_number":90,"source_finalized":true,"source_timestamp":1000,"transaction_hash":"0x1111111111111111111111111111111111111111111111111111111111111111"},"evidence":[{"id":"evidence-0001","metadata_file":"evidence/0001-metadata.json","metadata_sha256":"2e0cfc7c562b5daa1da5fd74af577c629c1b0373966f69308743d11b8b114937","request_file":"evidence/0001-request.json","request_sha256":"6fcb82a1ac394d9c54f95925c0a4de339ffdfe16ba74d3a914148ceab357cc28","response_file":"evidence/0001-response.bin","response_sha256":"6030d9f9b0a2056761f9a0b99dbd7551d8171f89308f09205b837959c88a1a3f","transport":"mcp-diagnostic"}],"findings":[],"kind":"trace-origin","mode":"synthetic","schema_version":1,"summary":"TRACE-ORIGIN OK: checks-passed","verdict":"OK"}\n'
+
+======================================================================
+FAIL: test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded (test_monitor_repair05.TopicPolicyRepair05Tests.test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded) (kind='trace-reactive')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 148, in test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded
+    self.assertEqual(status, 2, output)
+AssertionError: 0 != 2 : b'{"data":{"callbacks":[{"destination_chain_id":1301,"proxy":"0x775c9b990ade401060b78d0e98684eef8d2466c1","recipient":"0x0000000000000000000000000000000000000001","request_key":"0x7777777777777777777777777777777777777777777777777777777777777777","sender":"0x00000000000000000000000000000000000000aa","status":"success","transaction_hash":"0x3333333333333333333333333333333333333333333333333333333333333333"}],"diagnostic_verdict":"OK_TRACE","expected_filter":{"origin_chain_id":1301,"origin_contract":"0x0000000000000000000000000000000000000001","topic0":"0x6666666666666666666666666666666666666666666666666666666666666666","topic1":"any","topic2":"any","topic3":"any"},"origin":{"block_hash":"0x4444444444444444444444444444444444444444444444444444444444444444","chain_id":1301,"contract":"0x0000000000000000000000000000000000000001","log_index":0,"topics":["0x6666666666666666666666666666666666666666666666666666666666666666"],"transaction_hash":"0x1111111111111111111111111111111111111111111111111111111111111111"},"react_succeeded":true,"reactive_transaction_hash":"0x2222222222222222222222222222222222222222222222222222222222222222"},"evidence":[{"id":"evidence-0001","metadata_file":"evidence/0001-metadata.json","metadata_sha256":"2e0cfc7c562b5daa1da5fd74af577c629c1b0373966f69308743d11b8b114937","request_file":"evidence/0001-request.json","request_sha256":"0fde181497169681bbb17b8231c1208aebf79a0adb9d9c382eb61478287d429f","response_file":"evidence/0001-response.bin","response_sha256":"f02c1a6352101e84eb04046d6f90778d365a051982c130f678f1783e2db3bd47","transport":"mcp-diagnostic"}],"findings":[],"kind":"trace-reactive","mode":"synthetic","schema_version":1,"summary":"TRACE-REACTIVE OK: checks-passed","verdict":"OK"}\n'
+
+======================================================================
+FAIL: test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded (test_monitor_repair05.TopicPolicyRepair05Tests.test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded) (kind='decode-callback')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 148, in test_partial_cli_topic_policy_is_invalid_not_implicitly_wildcarded
+    self.assertEqual(status, 2, output)
+AssertionError: 0 != 2 : b'{"data":{"callback_sender_matches_rc":true,"decoded_destination_chain_id":1301,"decoded_gas_limit":100000,"decoded_rc":"0x00000000000000000000000000000000000000aa","decoded_recipient":"0x0000000000000000000000000000000000000001","destination_chain_id":1301,"destination_debt":0,"destination_debt_clear":true,"diagnostic_verdict":"OK_DECODE","expected_filter":{"origin_chain_id":1301,"origin_contract":"0x0000000000000000000000000000000000000001","topic0":"0x6666666666666666666666666666666666666666666666666666666666666666","topic1":"any","topic2":"any","topic3":"any"},"first_address_slot_valid":true,"function_signature":"keepEpoch(address,address,uint64,bytes32,bytes32)","gas_limit":100000,"gas_valid":true,"origin_event":{"chain_id":1301,"contract":"0x0000000000000000000000000000000000000001","topics":["0x6666666666666666666666666666666666666666666666666666666666666666"]},"payload":null,"rc":"0x00000000000000000000000000000000000000aa","reactive_transaction_hash":"0x2222222222222222222222222222222222222222222222222222222222222222","recipient":"0x0000000000000000000000000000000000000001","recipient_has_code":true},"evidence":[{"id":"evidence-0001","metadata_file":"evidence/0001-metadata.json","metadata_sha256":"2e0cfc7c562b5daa1da5fd74af577c629c1b0373966f69308743d11b8b114937","request_file":"evidence/0001-request.json","request_sha256":"a07041af6a528a5a4d4ac898c0c98f51e161839b08a65c6ec346b653f1c8d314","response_file":"evidence/0001-response.bin","response_sha256":"4133c26211cd1dfa8ccb2d8b2387c962affb69644af91391bade0e44d68e8b72","transport":"mcp-diagnostic"}],"findings":[],"kind":"decode-callback","mode":"synthetic","schema_version":1,"summary":"DECODE-CALLBACK OK: checks-passed","verdict":"OK"}\n'
+
+======================================================================
+FAIL: test_zero_request_key_actual_trace_cli_and_report_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_zero_request_key_actual_trace_cli_and_report_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 171, in test_zero_request_key_actual_trace_cli_and_report_policy
+    self.assertEqual(status, 3, result)
+AssertionError: 0 != 3 : {'data': {'callbacks': [{'destination_chain_id': 1301, 'proxy': '0x775c9b990ade401060b78d0e98684eef8d2466c1', 'recipient': '0x0000000000000000000000000000000000000001', 'request_key': '0x0000000000000000000000000000000000000000000000000000000000000000', 'sender': '0x00000000000000000000000000000000000000aa', 'status': 'success', 'transaction_hash': '0x3333333333333333333333333333333333333333333333333333333333333333'}], 'diagnostic_verdict': 'OK_TRACE', 'expected_filter': {'origin_chain_id': 1301, 'origin_contract': '0x0000000000000000000000000000000000000001', 'topic0': '0x6666666666666666666666666666666666666666666666666666666666666666', 'topic1': 'any', 'topic2': 'any', 'topic3': 'any'}, 'log_index': 0, 'origin_chain_id': 1301, 'origin_event': {'chain_id': 1301, 'contract': '0x0000000000000000000000000000000000000001', 'topics': ['0x6666666666666666666666666666666666666666666666666666666666666666']}, 'rc': '0x00000000000000000000000000000000000000aa', 'reactive_transaction_hashes': ['0x2222222222222222222222222222222222222222222222222222222222222222'], 'source_block_hash': '0x4444444444444444444444444444444444444444444444444444444444444444', 'source_block_number': 90, 'source_finalized': True, 'source_timestamp': 1000, 'transaction_hash': '0x1111111111111111111111111111111111111111111111111111111111111111'}, 'evidence': [{'id': 'evidence-0001', 'metadata_file': 'evidence/0001-metadata.json', 'metadata_sha256': '2e0cfc7c562b5daa1da5fd74af577c629c1b0373966f69308743d11b8b114937', 'request_file': 'evidence/0001-request.json', 'request_sha256': '6fcb82a1ac394d9c54f95925c0a4de339ffdfe16ba74d3a914148ceab357cc28', 'response_file': 'evidence/0001-response.bin', 'response_sha256': '95a8acf13b2486645f1ab117e63c5f81243f0426abbf4af282f6e525f8c8ca81', 'transport': 'mcp-diagnostic'}], 'findings': [], 'kind': 'trace-origin', 'mode': 'synthetic', 'schema_version': 1, 'summary': 'TRACE-ORIGIN OK: checks-passed', 'verdict': 'OK'}
+
+======================================================================
+FAIL: test_zero_request_keys_are_rejected_by_normalizer_schema_and_expected_policy (test_monitor_repair05.TopicPolicyRepair05Tests.test_zero_request_keys_are_rejected_by_normalizer_schema_and_expected_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair05.py", line 154, in test_zero_request_keys_are_rejected_by_normalizer_schema_and_expected_policy
+    with self.assertRaisesRegex(CanonicalError, "nonzero"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CanonicalError not raised
+
+----------------------------------------------------------------------
+Ran 9 tests in 31.265s
+
+FAILED (failures=15)

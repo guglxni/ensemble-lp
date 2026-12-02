@@ -1,0 +1,8 @@
+test_actual_cli_returns_two_without_traceback_for_bounded_bad_json (tools.reactive.tests.test_monitor_repair03.CanonicalBoundaryRepair03Tests.test_actual_cli_returns_two_without_traceback_for_bounded_bad_json) ... ok
+test_oversized_integer_and_deep_nesting_are_canonical_errors (tools.reactive.tests.test_monitor_repair03.CanonicalBoundaryRepair03Tests.test_oversized_integer_and_deep_nesting_are_canonical_errors) ... ok
+test_impossible_rpc_metadata_retries_are_rejected_by_aggregate (tools.reactive.tests.test_monitor_repair03.AggregateTransportRepair03Tests.test_impossible_rpc_metadata_retries_are_rejected_by_aggregate) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.793s
+
+OK

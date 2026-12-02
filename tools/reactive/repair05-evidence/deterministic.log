@@ -1,0 +1,42 @@
+{
+  "lanes": [
+    {
+      "name": "same-chain",
+      "chains": [
+        1301,
+        1301
+      ],
+      "runs": 2,
+      "mode": "synthetic",
+      "verdict": "OK",
+      "report_sha256": "deff57c6f7ad0221e9ca3b6b39a946328151ec7ae84f431aed39b7cf4c32aba3",
+      "summary_sha256": "83788f0114a718c32f4522404df6d9f788467240191c89967d06c237fd001544",
+      "report_paths": [
+        "same-chain-one/run-wshnydo5/result.json",
+        "same-chain-two/run-o_pw_sl_/result.json"
+      ],
+      "delay_blocks": 10,
+      "delay_seconds": null
+    },
+    {
+      "name": "lasna-ethereum",
+      "chains": [
+        5318007,
+        11155111
+      ],
+      "runs": 2,
+      "mode": "synthetic",
+      "verdict": "OK",
+      "report_sha256": "06652c2be7fc6dbb08425b678b96ec6cba0965c98b3ab58f343079e6ec8215f2",
+      "summary_sha256": "171d206c7aa027b1871c11c4ecbbad2a268f0da055116a614cf9365ed50aaa19",
+      "report_paths": [
+        "lasna-ethereum-one/run-81a5fii0/result.json",
+        "lasna-ethereum-two/run-uu32__fk/result.json"
+      ],
+      "delay_blocks": null,
+      "delay_seconds": 10
+    }
+  ],
+  "command_count": 32,
+  "result_sha256": "ee334e39511e0dd32460faeb2164ce6bc4c7c81c48eaac03b55270c10fde17ff"
+}

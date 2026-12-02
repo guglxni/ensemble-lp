@@ -1,0 +1,3 @@
+DESTINATION: OK
+mode: synthetic
+evidence records: 5

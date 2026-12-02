@@ -1,0 +1,81 @@
+======================================================================
+FAIL: test_trace_origin_missing_callback_is_warn_not_failure_proof (test_monitor.MonitorTests.test_trace_origin_missing_callback_is_warn_not_failure_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor.py", line 228, in test_trace_origin_missing_callback_is_warn_not_failure_proof
+    self.assertEqual(result["verdict"], "WARN")
+AssertionError: 'UNAVAILABLE' != 'WARN'
+- UNAVAILABLE
++ WARN
+
+
+======================================================================
+FAIL: test_trace_reactive_normalizes_origin_and_callback_delivery_identity (test_monitor.MonitorTests.test_trace_reactive_normalizes_origin_and_callback_delivery_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor.py", line 217, in test_trace_reactive_normalizes_origin_and_callback_delivery_identity
+    self.assertEqual(result["verdict"], "OK")
+AssertionError: 'UNAVAILABLE' != 'OK'
+- UNAVAILABLE
++ OK
+
+
+======================================================================
+FAIL: test_cross_chain_block_numbers_are_never_subtracted (test_monitor_repair.AggregateRepairTests.test_cross_chain_block_numbers_are_never_subtracted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair.py", line 132, in test_cross_chain_block_numbers_are_never_subtracted
+    self.assertEqual(report["verdict"], "UNAVAILABLE")
+AssertionError: 'FAIL' != 'UNAVAILABLE'
+- FAIL
++ UNAVAILABLE
+
+
+======================================================================
+FAIL: test_cross_chain_timestamp_delay_boundaries_never_use_block_subtraction (test_monitor_repair03.CrossChainRepair03Tests.test_cross_chain_timestamp_delay_boundaries_never_use_block_subtraction) (timestamp=1011)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor_repair03.py", line 284, in test_cross_chain_timestamp_delay_boundaries_never_use_block_subtraction
+    self.assertEqual(report["verdict"], verdict)
+AssertionError: 'FAIL' != 'WARN'
+- FAIL
++ WARN
+
+
+======================================================================
+FAIL: test_trace_origin_missing_callback_is_warn_not_failure_proof (tools.reactive.tests.test_monitor.MonitorTests.test_trace_origin_missing_callback_is_warn_not_failure_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor.py", line 228, in test_trace_origin_missing_callback_is_warn_not_failure_proof
+    self.assertEqual(result["verdict"], "WARN")
+AssertionError: 'UNAVAILABLE' != 'WARN'
+- UNAVAILABLE
++ WARN
+
+
+======================================================================
+FAIL: test_trace_reactive_normalizes_origin_and_callback_delivery_identity (tools.reactive.tests.test_monitor.MonitorTests.test_trace_reactive_normalizes_origin_and_callback_delivery_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_monitor.py", line 217, in test_trace_reactive_normalizes_origin_and_callback_delivery_identity
+    self.assertEqual(result["verdict"], "OK")
+AssertionError: 'UNAVAILABLE' != 'OK'
+- UNAVAILABLE
++ OK
+
+
+======================================================================
+FAIL: test_trace_reactive_unknown_react_result_is_warn (test_regressions.BoundaryRegressionTests.test_trace_reactive_unknown_react_result_is_warn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/reactive/tests/test_regressions.py", line 54, in test_trace_reactive_unknown_react_result_is_warn
+    self.assertEqual(result["verdict"], "WARN")
+AssertionError: 'UNAVAILABLE' != 'WARN'
+- UNAVAILABLE
++ WARN
+
+
+----------------------------------------------------------------------
+Ran 131 tests in 52.448s
+
+FAILED (failures=7)

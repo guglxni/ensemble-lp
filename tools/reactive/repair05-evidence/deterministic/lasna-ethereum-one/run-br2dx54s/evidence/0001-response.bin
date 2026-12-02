@@ -1,0 +1,1 @@
+{"data":{"chainId":5318007,"chains":[{"callbackProxy":"0xaa14d9cd0f788ca23d11805986c1d8bd035d23b4","chainId":11155111,"name":"Unichain Sepolia"}],"head":100,"systemContract":"0x8888888888888888888888888888888888888888"},"findings":[{"stage":"sequencer","verdict":"SEQUENCER_MOVING"}],"verdict":"OK_NETWORK"}

@@ -1,0 +1,19 @@
+REACTIVE MONITOR REPORT: OK
+mode: synthetic
+components:
+- network: OK sha256=859655972cba57672ff0b9cdf04c5205e94957e1c3b04b8cfcd61163952ffa96
+- subscriptions: OK sha256=e08cb3824b1139cc0cb03ded0605e5a358e2de57a1d7cfaa20e544fe8613dd5f
+- health: OK sha256=aabdd58096d60872c649dd8d7b0372a6c2eb72d4ba825f326f0bb9f4caaa15ef
+- trace-origin: OK sha256=936dd3202ae29528a3059c7e0468218258e5bfdfbb6ec836c0f9d6a603dd7e62
+- trace-reactive: OK sha256=26f0e1772247a1c228501a2f916c64fcc130f45a7f40476c062b79b6c9b09c16
+- decode-callback: OK sha256=4f1248bd1c4046c98cc5ddc32067dc0752be8283ac0330c45c1d482b2e4254ef
+- destination: OK sha256=6cbce59aec79ece64f3bf5eb4d7084a34f2b7b2bc7af9bdc2b5017600316df4b
+findings:
+research checks:
+- xchainwatcher-event-relation: OK - decoded origin/Reactive/destination records are related by explicit detection rules
+- conditional-callback-atomicity: OK - callback execution is separate and non-atomic; delay and duplicate delivery remain observable
+- xir-domain-delivery-identity: OK - chain, RC sender, proxy and delivery identities are bound across protocol boundaries
+- bridge-accounting-conservation: NOT_APPLICABLE - no bridge or token-flow accounting inputs exist in this read-only monitor
+- value-transfer-conservation: NOT_APPLICABLE - no value-transfer amounts are observed or invented
+MCP diagnostic evidence is not independent RPC proof; destination JSON-RPC supplies independent receipt/finality evidence.
+No live deployment is authenticated by synthetic, offline internal-consistency, or not-configured evidence.
