@@ -2,29 +2,390 @@
 
 # EnsembleLP
 
+**Hookathon project ID: `HK-UHI11-1317`** · UHI11 · Active Management and Curation
+
 [![CI](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml/badge.svg)](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Solidity 0.8.26](https://img.shields.io/badge/solidity-0.8.26-363636)
 ![Uniswap v4 hook](https://img.shields.io/badge/uniswap-v4%20hook-ff007a)
 ![Ethereum Sepolia](https://img.shields.io/badge/testnet-Ethereum%20Sepolia-627eea)
 
-EnsembleLP turns forecasts about where a Uniswap v4 pool's tick will spend time into an inspectable liquidity allocation. Curators commit to five probability bins before the observation window. The protocol aggregates valid reveals, fits at most five router-owned concentrated-liquidity positions, measures actual tick occupancy, and updates forecaster influence with a bounded scoring rule.
+EnsembleLP turns forecasts about where a Uniswap v4 pool's tick will spend time into an inspectable liquidity allocation. The mechanism is built from published research: proper scoring rules, forecast combination, Hedge-style exponential weights, Uniswap's concentrated-liquidity and hook designs, and the LP-economics literature that tells us what *not* to claim. Every borrowed idea is mapped to a formula, a contract and a test in [Research foundations](#research-foundations-the-papers-behind-ensemblelp). Curators commit to five probability bins before the observation window. The protocol aggregates valid reveals, fits at most five router-owned concentrated-liquidity positions, measures actual tick occupancy, and updates forecaster influence with a bounded scoring rule.
 
 Forecast calibration and LP economics stay separate. A better score is not a claim of profit, and a chart is not evidence of a position.
 
 > **Status:** the protocol is implemented and accepted through HOOK-5B, the core lifecycle demo is approved, and the **complete lifecycle has been executed on Ethereum Sepolia** against Uniswap's canonical v4 `PoolManager` (see [Live testnet deployment](#live-testnet-deployment)). The integrated Vault/direct-exit demo has local run, replay and mutation evidence with final review still in progress. This is **testnet software**: there is no mainnet deployment, no independent audit, and no economic-performance claim.
 
+## Project facts
+
+| | |
+|---|---|
+| **Hookathon project ID** | **`HK-UHI11-1317`** |
+| Event and theme | UHI11 · Active Management and Curation |
+| What it is | A Uniswap v4 hook project: precommitted five-bin occupancy forecasts, bounded scoring, deterministic five-range allocation, two-token Vault |
+| Research basis | 24 cited sources, led by proper scoring rules, forecast combination, Hedge and Uniswap v3/v4: [Research foundations](#research-foundations-the-papers-behind-ensemblelp) |
+| Networks | Full core lifecycle executed on Ethereum Sepolia, Base Sepolia and Unichain Sepolia ([live deployments](docs/TESTNET.md)) |
+| Hook surface | `afterSwap` only, no return delta, CREATE2-mined address |
+| License | MIT ([LICENSE](LICENSE)) |
+
 ## Contents
 
+- [Research foundations: the papers behind EnsembleLP](#research-foundations-the-papers-behind-ensemblelp)
+  - [The papers at a glance](#the-papers-at-a-glance)
+  - [Concept-to-code flow](#concept-to-code-flow)
+  - [A. Forecasting core](#a-forecasting-core) · [B. Uniswap designs](#b-uniswap-protocol-designs) · [C. LP economics](#c-lp-economics-what-bounds-our-claims) · [D. Accounting and vaults](#d-accounting-and-vault-standards) · [E. Not adopted](#e-read-and-deliberately-not-adopted)
 - [Decide, then learn](#decide-then-learn)
 - [Current status](#current-status)
-- [Live testnet deployment](#live-testnet-deployment)
 - [Architecture](#architecture)
+- [Live testnet deployment](#live-testnet-deployment)
 - [Evidence and replay](#evidence-and-replay)
-- [Research foundations](#research-foundations)
+- [Integration and sponsor research](#integration-and-sponsor-research)
 - [Run locally](#run-locally)
 - [Repository map](#repository-map)
 - [Contributing, security and license](#contributing-security-and-license)
+
+## Research foundations: the papers behind EnsembleLP
+
+> **Adapted, not reproduced.** EnsembleLP borrows mechanisms from the literature below and cites each result for what it actually establishes. No paper's theorem, empirical result or performance claim is transferred. **Calibration is not profit:** a better forecast score is never presented as LP income.
+
+The design follows a four-step discipline for every source: *what the paper establishes* → *the one concept we take* → *the exact formula or algorithm in the contracts* → *the tests that exercise it, with an explicit non-claim*. The full register, with exact authors and every retained source, is [docs/RESEARCH-FOUNDATIONS.md](docs/RESEARCH-FOUNDATIONS.md); every link below was fetched and checked, see [docs/RESEARCH-LINK-CHECK.md](docs/RESEARCH-LINK-CHECK.md).
+
+### The papers at a glance
+
+**A. Forecasting core (what the protocol computes on chain)**
+
+| Paper | Authors | Year | Link | Concept in EnsembleLP |
+|---|---|---:|---|---|
+| *Strictly Proper Scoring Rules, Prediction, and Estimation* | Tilmann Gneiting, Adrian E. Raftery | 2007 | [DOI](https://doi.org/10.1198/016214506000001437) | Relative **log score** over five occupancy bins |
+| *The Combination of Forecasts* | J. M. Bates, C. W. J. Granger | 1969 | [DOI](https://doi.org/10.1057/jors.1969.103) | **Linear opinion pool** of valid reveals |
+| *Combining Forecasts: A Review and Annotated Bibliography* | Robert T. Clemen | 1989 | [DOI](https://doi.org/10.1016/0169-2070%2889%2990012-5) | Keep the pool simple, fixed and interpretable |
+| *Decision-Focused Linear Pooling for Probabilistic Forecast Combination* | Akylas Stratigakos, Salvador Pineda, Juan Miguel Morales | 2025 | [DOI](https://doi.org/10.1016/j.ijforecast.2024.11.006) | Forecast quality and decision economics stay separate |
+| *A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting* | Yoav Freund, Robert E. Schapire | 1997 | [DOI](https://doi.org/10.1006/jcss.1997.1504) | **Hedge / exponential weights** for curator influence |
+| *The Weighted Majority Algorithm* | N. Littlestone, M. K. Warmuth | 1994 | [DOI](https://doi.org/10.1006/inco.1994.1009) | Classical multiplicative-weights context for Hedge |
+
+**B. Uniswap protocol designs (what the protocol runs on)**
+
+| Paper | Authors | Year | Link | Concept in EnsembleLP |
+|---|---|---:|---|---|
+| *Uniswap v3 Core* (whitepaper, not on arXiv) | Hayden Adams, Noah Zinsmeister, Moody Salem, River Keefer, Dan Robinson | 2021 | [PDF](https://app.uniswap.org/whitepaper-v3.pdf) | **Concentrated liquidity**: ticks, ranges, liquidity `L` |
+| *Uniswap v4 Core* (whitepaper, not on arXiv) | Hayden Adams, Moody Salem, Noah Zinsmeister, Sara Reynolds, Austin Adams, Will Pote, Mark Toda, Alice Henshaw, Emily Williams, Dan Robinson | 2024 | [PDF](https://app.uniswap.org/whitepaper-v4.pdf) | **Singleton, hooks, flash accounting** for the `afterSwap` occupancy hook and direct positions |
+
+**C. LP economics (what bounds our claims; none is computed on chain)**
+
+| Paper | Authors | Year | arXiv | Concept in EnsembleLP |
+|---|---|---:|---|---|
+| *Automated Market Making and Loss-Versus-Rebalancing* | Jason Milionis, Ciamac C. Moallemi, Tim Roughgarden, Anthony Lee Zhang | 2022 | [2208.06046](https://arxiv.org/abs/2208.06046) | **LVR**: separate market exposure, fees and adverse selection |
+| *Not All LPs Are Equal: The Active-Passive Gap in Automated Market Maker Liquidity Provision* | Agathe Sadeghi, Dingyue Liu, Ciamac Moallemi, Xin Wan, Brian Zhu | 2026 | [2609.37963](https://arxiv.org/abs/2609.37963) | **Markout** diagnostic and capital normalization |
+| *FLAIR: A Metric for Liquidity Provider Competitiveness in Automated Market Makers* | Jason Milionis, Xin Wan, Austin Adams | 2023 | [2306.09421](https://arxiv.org/abs/2306.09421) | Competing-liquidity context for fee comparisons |
+| *Strategic Liquidity Provision in Uniswap v3* | Zhou Fan, Francisco Marmolejo-Cossío, Daniel J. Moroz, Michael Neuder, Rithvik Rao, David C. Parkes | 2021 | [2106.12033](https://arxiv.org/abs/2106.12033) | Rebalancing cost and adverse selection bound the allocator |
+| *A game-theoretic analysis of the market microstructure in decentralized exchanges with concentrated liquidity* | Mikhail Belokon, Rostislav Berezovskiy | 2026 | [2610.28863](https://arxiv.org/abs/2610.28863) | Range width vs rebalancing cost: why the grid is fixed, not optimized |
+| *When do prophets profit in prediction markets?* | Anri Gu, Nicole Kagan, Alec Sun, Jibang Wu, Haifeng Xu | 2026 | [2607.06166](https://arxiv.org/abs/2607.06166) | Forecast accuracy is not profit |
+
+**D. Accounting and vault standards (what bounds the Vault)**
+
+| Source | Authors | Year | Link | Concept in EnsembleLP |
+|---|---|---:|---|---|
+| *GIPS Standards Handbook for Firms*, 3rd edition | GIPS Foundation | 2012 | [PDF](https://www.gipsstandards.org/wp-content/uploads/2021/03/gips-handbook-3rd-edition.pdf) | **Flow-aware returns** split at external cash flows |
+| *Guidelines on performance fees in UCITS and certain types of AIFs* (ESMA34-39-992) | European Securities and Markets Authority | 2020 | [PDF](https://www.esma.europa.eu/sites/default/files/library/esma34-39-992_guidelines_on_performance_fees_en.pdf) | **High-water mark** vocabulary; active fee `rho = 0` |
+| *ERC-4626: Tokenized Vaults* (pinned canonical text) | Ethereum ERC | n/a | [text at pin](https://github.com/ethereum/ERCs/blob/10eca3cea34986aeeac0af98ad061ab8928dc15d/ERCS/erc-4626.md) | Boundary only: two-token shares are **not** ERC-4626 |
+
+**E. Read, compared and deliberately not adopted** (details in [the last subsection](#e-read-and-deliberately-not-adopted)): Brier 1950, Raftery, Madigan and Hoeting 1997, Avellaneda and Stoikov 2008, Davis and Norman 1990, Markowitz 1952, Rockafellar and Uryasev 2000, and Choi, Sirbu and Zitkovic ([arXiv 1204.0305](https://arxiv.org/abs/1204.0305)).
+
+### Concept-to-code flow
+
+```mermaid
+flowchart LR
+    subgraph P[Papers]
+        P1[Gneiting and Raftery<br/>proper scoring]
+        P2[Bates and Granger<br/>Clemen, Stratigakos<br/>forecast combination]
+        P3[Freund and Schapire<br/>Littlestone and Warmuth<br/>Hedge]
+        P4[Uniswap v3 and v4<br/>whitepapers]
+        P5[LVR, markouts, FLAIR<br/>Fan, Belokon, Gu]
+        P6[GIPS, ESMA<br/>ERC-4626]
+    end
+    subgraph M[Math in MATH.md]
+        M1["S = sum y_k ln(q_k / q0_k)"]
+        M2["q_bar = sum (P_i / W) q_i"]
+        M3["B = (1-tau) P exp(-eta loss) + tau P"]
+        M4["y_k = elapsed_k / T<br/>L_i = LProbe x lambda x q_i"]
+        M5[Claim boundaries<br/>calibration is not profit]
+        M6["actualMint = floor(flow x supply / NAV)"]
+    end
+    subgraph C[Contracts and libraries]
+        C1[FixedPointScoring<br/>EnsembleScoring]
+        C2[ForecastValidation<br/>EpochController]
+        C3[EnsembleHook afterSwap<br/>AllocationMath, Router]
+        C4[ReturnAccounting<br/>Inventory, Vault]
+    end
+    subgraph E[Evidence]
+        E1[Forge unit and lifecycle tests<br/>Decimal fixture]
+        E2[Real v4 PoolManager<br/>local and Sepolia runs]
+        E3[Replay and mutation controls]
+        E4[Non-claims in SECURITY and docs]
+    end
+    P1 --> M1 --> C1 --> E1
+    P2 --> M2 --> C2 --> E1
+    P3 --> M3 --> C1
+    P4 --> M4 --> C3 --> E2
+    P5 --> M5 --> E4
+    P6 --> M6 --> C4 --> E3
+    C3 --> E3
+    C4 --> E1
+```
+
+The mapping table with every formula, file and test is also kept in [docs/RESEARCH-FOUNDATIONS.md](docs/RESEARCH-FOUNDATIONS.md#idea-to-implementation-to-evidence).
+
+### A. Forecasting core
+
+#### Gneiting and Raftery (2007): strictly proper scoring rules
+
+[*Strictly Proper Scoring Rules, Prediction, and Estimation*](https://doi.org/10.1198/016214506000001437), Journal of the American Statistical Association.
+
+- **Establishes:** a scoring rule is *proper* when a forecaster maximizes the expected score by issuing their true distribution, and *strictly proper* when that maximum is unique. The logarithmic score is a standard strictly proper rule ([MATH.md §4.2](MATH.md#42-logarithmic-occupancy-score) gives the KL argument).
+- **EnsembleLP takes:** the logarithmic score as the measure of curator calibration, with positive-probability inputs so the log stays finite. Occupancy time replaces a single realized category, which is an explicit adaptation.
+- **Formula:**
+
+  ```text
+  S_c   = Σ_k y_k · ln(q_c,k / q0,k)        y = occupancy, q0 = declared reference (uniform in the fixture)
+  q_c,k ≥ 1e-6 (Q_MIN_WAD),  Σ_k q_c,k = 1e18
+  ```
+
+- **Code:** [`FixedPointScoring.relativeLogScore` and `lnWad`](protocol/src/libraries/FixedPointScoring.sol) (range-reduced atanh series), [`EnsembleScoring.score`](protocol/src/EnsembleScoring.sol), input checks in [`ForecastValidation.validate`](protocol/src/libraries/ForecastValidation.sol). The synthetic API mirrors it in [`backend/ensemblelp/calibration.py`](backend/ensemblelp/calibration.py).
+- **Tests and evidence:** [`EnsembleScoring.t.sol`](protocol/test/unit/EnsembleScoring.t.sol) (uniform forecast scores exactly zero; canonical scores match the Decimal reference within 256 WAD units; one-hot clipping extremes), [`ScoringLifecycle.t.sol`](protocol/test/integration/ScoringLifecycle.t.sol), [`tools/tests/test_math_fixture.py`](tools/tests/test_math_fixture.py), [`research/integrator/math-fixture.json`](research/integrator/math-fixture.json).
+- **We do NOT claim:** that strict propriety makes the whole capital-allocation game truthful (curators can influence the pool, rebalance, or open new identities); that time-weighting is the paper's theorem; or that the on-chain `ln` is exact. It is a fixed-point approximation tested against the Decimal fixture.
+
+#### Bates and Granger (1969): combining forecasts
+
+[*The Combination of Forecasts*](https://doi.org/10.1057/jors.1969.103), Journal of the Operational Research Society.
+
+- **Establishes:** combining several individual forecasts can improve accuracy over relying on one.
+- **EnsembleLP takes:** an explicit weighted linear combination of the current valid reveals, with one stored influence weight per curator.
+- **Formula:**
+
+  ```text
+  W_S  = Σ P[i]                          i in valid set S
+  q̄_k  = Σ (P[i] / W_S) · q[i,k]         i in S
+  ```
+
+  Integer largest-remainder apportionment makes the aggregate sum to exactly one WAD, with ties broken by roster index.
+- **Code:** [`ForecastValidation.aggregate`](protocol/src/libraries/ForecastValidation.sol); it is called from the epoch flow in [`EnsembleEpochController.sol`](protocol/src/EnsembleEpochController.sol). The implemented roster is **two curators**; with one valid reveal that forecast is the aggregate.
+- **Tests and evidence:** [`ForecastValidation.t.sol`](protocol/test/unit/ForecastValidation.t.sol) (canonical fixtures, unequal weights, deterministic largest remainder), [`EpochLifecycle.t.sol`](protocol/test/unit/EpochLifecycle.t.sol), `test_regression_aggregation_is_weighted_not_a_sum` in [`test_math_fixture.py`](tools/tests/test_math_fixture.py). Canonical Alice/Bob pool: `[0.10, 0.15, 0.30, 0.225, 0.225]`.
+- **We do NOT claim:** that pooling improves accuracy here, or that this pool is optimal. The paper motivates combining; held-out evaluation is a planned falsification step ([MATH.md §9](MATH.md#9-falsification-plan)).
+
+#### Clemen (1989): a review of combination methods
+
+[*Combining Forecasts: A Review and Annotated Bibliography*](https://doi.org/10.1016/0169-2070%2889%2990012-5), International Journal of Forecasting.
+
+- **Establishes:** a broad survey; simple combination schemes often perform well relative to more complex ones, and combinations must be evaluated out of sample.
+- **EnsembleLP takes:** the design choice to keep aggregation a fixed, inspectable linear pool rather than an adaptive combiner, and the requirement for pre-registered comparison.
+- **Formula:** none beyond the linear pool above.
+- **Code and tests:** same as the pool; the comparator policy is in [MATH.md §4.6 and §9](MATH.md#46-discrete-rounding), and `test_brier_is_not_masquerading_as_the_selected_log_score` keeps alternatives from becoming hidden switches.
+- **We do NOT claim:** that simple combination wins in this market; the survey is context, not a result we reproduce.
+
+#### Stratigakos, Pineda and Morales (2025): decision-focused pooling
+
+[*Decision-Focused Linear Pooling for Probabilistic Forecast Combination*](https://doi.org/10.1016/j.ijforecast.2024.11.006), International Journal of Forecasting.
+
+- **Establishes:** linear pooling of probabilistic forecasts can be set up with the downstream decision, not only forecast score, in mind.
+- **EnsembleLP takes:** the reminder that forecast quality and decision economics are different objectives, so the Vault never uses a score to price shares or fees.
+- **Formula:** none adopted; no decision-focused optimizer is implemented.
+- **Code and tests:** separation is enforced by construction: [`EnsembleScoring`](protocol/src/EnsembleScoring.sol) never touches Vault state, and Vault accounting ([`ReturnAccounting.sol`](protocol/src/libraries/ReturnAccounting.sol)) never reads a score. See [MATH.md §9](MATH.md#9-falsification-plan).
+- **We do NOT claim:** any result from the paper's experiments.
+
+#### Freund and Schapire (1997): Hedge and exponential weights
+
+[*A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting*](https://doi.org/10.1006/jcss.1997.1504), Journal of Computer and System Sciences.
+
+- **Establishes:** the Hedge multiplicative-weights update for online allocation over experts, with losses in `[0, 1]` and a regret bound against a fixed best expert.
+- **EnsembleLP takes:** the multiplicative update `P · exp(-eta · loss)` on a *bounded* scalar loss, so one bad epoch cannot erase a curator.
+- **Formula:**
+
+  ```text
+  loss_c = clip(-S_c, -D, D)                              eta = 0.2,  tau = 0.01,  D = 2
+  B_c    = (1 - tau) · P_c · exp(-eta · loss_c) + tau · P_c
+  P'_c   = B_c · W_S / Σ_{j in S} B_j                     missing members keep their exact stored weight
+  ```
+
+  `exp` is a bounded Taylor series (exponent limited to ±0.4), and the cumulative-boundary rounding policy fails the epoch rather than let a positive roster weight round to zero.
+- **Code:** [`FixedPointScoring.updatedWeights`, `_unnormalizedWeight`, `expWad`](protocol/src/libraries/FixedPointScoring.sol); called by [`EnsembleScoring.score`](protocol/src/EnsembleScoring.sol) only when both reveals are valid.
+- **Tests and evidence:** [`EnsembleScoring.t.sol`](protocol/test/unit/EnsembleScoring.t.sol) (canonical weights within 512 WAD units of the Decimal reference, one-valid no change, rounding-vanish revert), [`ScoringLifecycle.t.sol`](protocol/test/integration/ScoringLifecycle.t.sol) (missing, consecutive missing and re-entry use exact stored weights), `test_regression_higher_score_gain_after_exponential_update` in [`test_math_fixture.py`](tools/tests/test_math_fixture.py), and the retained wrong-sign artifact [`math-fixture-negative-sign-error.md`](research/integrator/math-fixture-negative-sign-error.md).
+- **Worked fixture (synthetic, not market data):** with `y = [0.05, 0.15, 0.40, 0.25, 0.15]` and equal priors, Alice scores `0.13863` and Bob `0.00110`, so the weights move `0.5 / 0.5 → 0.50681 / 0.49319`. See [MATH.md §4.3](MATH.md#43-a-common-synthetic-example).
+- **We do NOT claim:** a **no-regret guarantee**. The paper's bound assumes fixed experts and losses in `[0, 1]`; EnsembleLP has clipping, a mixing term `tau`, dynamic AUM, missing reveals, a two-curator roster and fixed-point approximation. The update is a bounded influence rule, not a proved learner.
+
+#### Littlestone and Warmuth (1994): weighted majority
+
+[*The Weighted Majority Algorithm*](https://doi.org/10.1006/inco.1994.1009), Information and Computation.
+
+- **Establishes:** the classical multiplicative-weights scheme that penalizes experts by mistakes, the lineage Hedge generalizes.
+- **EnsembleLP takes:** context only. Influence is reduced multiplicatively for poor calibration, with no majority vote and no thresholding.
+- **Formula, code and tests:** the Hedge-style update above.
+- **We do NOT claim:** the mistake bound or any weighted-majority guarantee.
+
+### B. Uniswap protocol designs
+
+#### Uniswap v3 Core (2021): concentrated liquidity
+
+[*Uniswap v3 Core*](https://app.uniswap.org/whitepaper-v3.pdf), Adams, Zinsmeister, Salem, Keefer, Robinson. Whitepaper PDF, not on arXiv.
+
+- **Establishes:** liquidity `L` concentrated between ticks `[a, b)`, with token amounts determined by the price position relative to the range.
+- **EnsembleLP takes:** five fixed ranges on a pre-commit tick grid, and the rule that token amounts, not probabilities, decide feasibility.
+- **Formula:**
+
+  ```text
+  P_a ≤ P < P_b:   Δx = L(1/√P − 1/√P_b),   Δy = L(√P − √P_a)
+  L_i(λ) = floor(LProbe_i · λWad · qWad_i / 1e36)        maximal integer λ in a proven finite domain
+  ```
+
+- **Code:** [`AllocationMath.sol`](protocol/src/libraries/AllocationMath.sol) (amounts come from the **pinned `v4-core` routines**, not hand-copied formulas), [`OccupancyMath.binForTick`](protocol/src/libraries/OccupancyMath.sol), [`DirectPositionRegistry.fiveBinCuts`](protocol/src/libraries/DirectPositionRegistry.sol). Algorithm in [docs/ALLOCATION.md](docs/ALLOCATION.md).
+- **Tests and evidence:** [`AllocationMath.t.sol`](protocol/test/unit/AllocationMath.t.sol) (pinned orientation at exact boundaries, lambda formula vs a fraction oracle, maximality with exact inventory), [`OccupancyMath.t.sol`](protocol/test/unit/OccupancyMath.t.sol), [`FiveRangeAllocationLifecycle.t.sol`](protocol/test/integration/FiveRangeAllocationLifecycle.t.sol).
+- **We do NOT claim:** that "maximal" means economically optimal, or any fee, impermanent-loss or LP-return result. Maximal refers only to the integer `lambda` in that domain.
+
+#### Uniswap v4 Core (2024): singleton, hooks and flash accounting
+
+[*Uniswap v4 Core*](https://app.uniswap.org/whitepaper-v4.pdf), Adams, Salem, Zinsmeister, Reynolds, Adams, Pote, Toda, Henshaw, Williams, Robinson. Whitepaper PDF, not on arXiv. Companion docs: [Hooks](https://developers.uniswap.org/docs/protocols/v4/concepts/hooks), [Flash Accounting](https://developers.uniswap.org/docs/protocols/v4/concepts/flash-accounting).
+
+- **Establishes:** a singleton `PoolManager`, hook callbacks at pool lifecycle points, and flash accounting where `unlock` callbacks settle net deltas.
+- **EnsembleLP takes:** the hook as a minimal **occupancy meter** (`afterSwap` only, no return delta), and the router as a bounded `unlock` caller that opens, reduces, collects and exits direct core positions.
+- **Formula:**
+
+  ```text
+  T   = observationEndsAt − observationStartedAt > 0
+  y_k = elapsedSeconds_k / T,     Σ elapsedSeconds_k = T
+  ```
+
+  For each interval the hook credits elapsed seconds to the bin of the **previous** tick, then records the new tick; close flushes the last interval once to the exclusive end.
+- **Code:** [`EnsembleHook.afterSwap` and `_flushObservation`](protocol/src/EnsembleHook.sol), [`EnsembleRouter.sol`](protocol/src/EnsembleRouter.sol), [`DirectPositionRegistry.sol`](protocol/src/libraries/DirectPositionRegistry.sol), occupancy apportionment in [`FixedPointScoring.apportionOccupancy`](protocol/src/libraries/FixedPointScoring.sol).
+- **Tests and evidence:** [`OccupancyLifecycle.t.sol`](protocol/test/integration/OccupancyLifecycle.t.sol) (pre-swap interval attribution, same-timestamp swaps, no-swap close), [`DirectPositionLifecycle.t.sol`](protocol/test/integration/DirectPositionLifecycle.t.sol), `DirectExit*.t.sol`, [`Toolchain.t.sol`](protocol/test/Toolchain.t.sol), the approved core demo, and the [live three-chain lifecycle](docs/TESTNET.md).
+- **We do NOT claim:** that the whitepaper's architecture implies EnsembleLP is secure. The pinned source and project tests are the implementation evidence, and there is no independent audit.
+
+### C. LP economics: what bounds our claims
+
+These papers are why the README keeps **forecast calibration and LP economics separate**. None is computed on chain; they define the measurement questions and the claims we refuse to make.
+
+#### Milionis, Moallemi, Roughgarden and Zhang (2022): loss-versus-rebalancing
+
+[*Automated Market Making and Loss-Versus-Rebalancing*](https://arxiv.org/abs/2208.06046), arXiv 2208.06046.
+
+- **Establishes:** LP returns decompose into a beta-like market-exposure part and an alpha-like part, accrued fees minus losses to arbitrageurs (LVR).
+- **EnsembleLP takes:** the discipline of separating market exposure, fees and adverse selection when judging an LP, so a forecast score is never read as LP alpha.
+- **Formula:** none on chain. LVR is **not** used as a forecast score.
+- **Code and evidence:** [MATH.md §7 to §9](MATH.md#7-adverse-selection-markouts) and [docs/EVALUATION.md](docs/EVALUATION.md); the Vault keeps actual NAV and a passive benchmark apart in [`ReturnAccounting.sol`](protocol/src/libraries/ReturnAccounting.sol).
+- **We do NOT claim:** any LVR reduction or positive LP alpha.
+
+#### Sadeghi, Liu, Moallemi, Wan and Zhu (2026): markouts and the active-passive gap
+
+[*Not All LPs Are Equal: The Active-Passive Gap in Automated Market Maker Liquidity Provision*](https://arxiv.org/abs/2609.37963), arXiv 2609.37963.
+
+- **Establishes:** an active-passive comparison of LPs built on markouts: a positive markout means the pool received more value than it delivered at later reference prices, a negative one is a short-horizon adverse-selection loss.
+- **EnsembleLP takes:** the signed-delta markout as a *diagnostic*, and the rule that normalized per-liquidity measures are never mixed with per-share NAV or HODL value without restating capital.
+- **Formula (diagnostic, MATH.md §7):**
+
+  ```text
+  m(h) = Σ_i ( received_i · mark_i,h − paid_i · mark_i,h ),    received_i = max(−d_i, 0),  paid_i = max(d_i, 0)
+  ```
+
+- **Code and evidence:** specified and tested only as documented synthetic arithmetic in [MATH.md §6.3 and §7](MATH.md#63-passive-lp-reference-measures); no markout is computed on chain and no empirical result is reproduced.
+- **We do NOT claim:** that markouts are NAV or fee inputs, or that EnsembleLP is an "active LP" in the paper's sense.
+
+#### Milionis, Wan and Adams (2023): FLAIR
+
+[*FLAIR: A Metric for Liquidity Provider Competitiveness in Automated Market Makers*](https://arxiv.org/abs/2306.09421), arXiv 2306.09421.
+
+- **Establishes:** FLAIR (fee liquidity-adjusted instantaneous returns) supplements LVR by measuring competitiveness against other liquidity.
+- **EnsembleLP takes:** context that fee capture depends on competing liquidity, so a changed depth is not a causal counterfactual.
+- **Formula, code and tests:** none; no FLAIR value is computed. The replay caveat is in [MATH.md §5.2](MATH.md#52-rebalancing-cost-and-causal-scope).
+- **We do NOT claim:** any fee-capture or competitiveness result.
+
+#### Fan, Marmolejo-Cossio, Moroz, Neuder, Rao and Parkes (2021): strategic liquidity provision
+
+[*Strategic Liquidity Provision in Uniswap v3*](https://arxiv.org/abs/2106.12033), arXiv 2106.12033.
+
+- **Establishes:** optimal range choice trades fee income against adverse selection and the cost of liquidity reallocation.
+- **EnsembleLP takes:** the cost framing behind the optional move gate, `C(move) = settle + gas + swap + slippage + automation + adverse selection`, and the choice to **reject** an infeasible plan atomically instead of improvising.
+- **Formula:** the cost sum in [MATH.md §5.2](MATH.md#52-rebalancing-cost-and-causal-scope) is a specification, not an optimizer.
+- **Code and tests:** infeasible or unaffordable plans revert with no observation: [`AllocationMath.sol`](protocol/src/libraries/AllocationMath.sol) (`InfeasiblePlan`, `PlanNotMaximal`) and [`AllocationMath.t.sol`](protocol/test/unit/AllocationMath.t.sol).
+- **We do NOT claim:** the paper's optimization results transfer to this mechanism.
+
+#### Belokon and Berezovskiy (2026): microstructure with concentrated liquidity
+
+[*A game-theoretic analysis of the market microstructure in decentralized exchanges with concentrated liquidity*](https://arxiv.org/abs/2610.28863), arXiv 2610.28863 (the local packet also calls it "Market Microstructure in Concentrated-Liquidity DEXs").
+
+- **Establishes:** under exogenous order flow and a per-unit-capital rebalancing cost `g > 0`, range width and rebalancing frequency trade off.
+- **EnsembleLP takes:** a caution. The five-bin grid is **fixed before commit** and its width is a parameter, not a derived optimum, because results under exogenous flow and a per-capital rebalancing cost do not carry over to exact tick fees and gas.
+- **Formula, code and tests:** none from the paper; grid identity is enforced by [`OccupancyMath.t.sol`](protocol/test/unit/OccupancyMath.t.sol) and the grid hash bound into every commitment ([`ForecastValidation.t.sol`](protocol/test/unit/ForecastValidation.t.sol) `test_commitmentBindsGridHash`).
+- **We do NOT claim:** an optimal width or hedge frequency.
+
+#### Gu, Kagan, Sun, Wu and Xu (2026): when do prophets profit?
+
+[*When do prophets profit in prediction markets?*](https://arxiv.org/abs/2607.06166), arXiv 2607.06166.
+
+- **Establishes:** a forecast treated as ground truth (for example by a Kelly-style bettor) can lose when the forecast is off, so being a good predictor does not guarantee profit.
+- **EnsembleLP takes:** the core boundary of this project. A relative log score measures calibration only; the Vault never prices shares, fees or influence from profit, and `rho = 0`.
+- **Formula:** none.
+- **Code and evidence:** score and accounting live in separate contracts ([`EnsembleScoring`](protocol/src/EnsembleScoring.sol) vs [`ReturnAccounting`](protocol/src/libraries/ReturnAccounting.sol)); the boundary is repeated in [SECURITY.md](SECURITY.md) and [docs/EVIDENCE.md](docs/EVIDENCE.md).
+- **We do NOT claim:** any prediction-market strategy, or that curator accuracy produces LP profit.
+
+### D. Accounting and vault standards
+
+#### GIPS Handbook (3rd edition, 2012): flow-aware returns
+
+[*GIPS Standards Handbook for Firms*](https://www.gipsstandards.org/wp-content/uploads/2021/03/gips-handbook-3rd-edition.pdf), GIPS Foundation.
+
+- **Establishes:** firms must value portfolios on the date of external cash flows and use a time-weighted rate of return, or an appropriate approximation, that adjusts for them.
+- **EnsembleLP takes:** a TWR-inspired pattern. Actual vault shares and a synthetic passive-benchmark share supply each change **once** per deposit, from the common pre-flow NAV.
+- **Formula:**
+
+  ```text
+  actualMint    = floor(flowQuoteAtomic · actualSupplyPre    / actualNavPre)
+  syntheticMint = floor(flowQuoteAtomic · benchmarkSupplyPre / benchmarkNavPre)       one full-precision division each
+  ```
+
+- **Code:** [`ReturnAccounting.inceptionDeposit` and `laterDeposit`](protocol/src/libraries/ReturnAccounting.sol), [`Inventory.sol`](protocol/src/libraries/Inventory.sol), [`EnsembleVault.sol`](protocol/src/EnsembleVault.sol).
+- **Tests and evidence:** [`ReturnAccounting.t.sol`](protocol/test/unit/ReturnAccounting.t.sol) (non-divisible NAV, single floor), [`Inventory.t.sol`](protocol/test/unit/Inventory.t.sol), [`TwoAssetDeposit.t.sol`](protocol/test/integration/TwoAssetDeposit.t.sol), the integrated Vault demo evidence.
+- **We do NOT claim:** GIPS compliance or certification; the standard is a conceptual reference only.
+
+#### ESMA performance-fee guidelines (2020): high-water mark
+
+[*Guidelines on performance fees in UCITS and certain types of AIFs*](https://www.esma.europa.eu/sites/default/files/library/esma34-39-992_guidelines_on_performance_fees_en.pdf), ESMA34-39-992.
+
+- **Establishes:** the definition used here: the high-water mark (HWM) is the highest NAV per share or unit.
+- **EnsembleLP takes:** vocabulary and a fail-closed rule. The active fee parameter is `rho = 0`; the comparator and HWM are *unavailable*, never zero, if any mark is missing, stale or incompatible.
+- **Code and tests:** [`EnsembleVault.sol`](protocol/src/EnsembleVault.sol); `test_rhoIsZeroHwmUnavailableAndNoERC4626SingleAssetAPI` in [`TwoAssetDeposit.t.sol`](protocol/test/integration/TwoAssetDeposit.t.sol) and [`DirectExitComparator.t.sol`](protocol/test/integration/DirectExitComparator.t.sol).
+- **We do NOT claim:** regulatory compliance in any jurisdiction. There is no fee mint, crystallization or HWM advancement path.
+
+#### ERC-4626 (pinned text): the single-asset boundary
+
+[*ERC-4626: Tokenized Vaults*](https://github.com/ethereum/ERCs/blob/10eca3cea34986aeeac0af98ad061ab8928dc15d/ERCS/erc-4626.md), canonical text at the pinned commit.
+
+- **Establishes:** a vault standard for a **single underlying** ERC-20.
+- **EnsembleLP takes:** a boundary. The Vault uses an explicit two-token share and redemption model, so it deliberately exposes no single-asset ERC-4626 API.
+- **Code and tests:** [`EnsembleVault.sol`](protocol/src/EnsembleVault.sol), [`TwoAssetDeposit.t.sol`](protocol/test/integration/TwoAssetDeposit.t.sol), direct-exit suites.
+- **We do NOT claim:** ERC-4626 conformance or integrability with ERC-4626 tooling.
+
+### E. Read and deliberately not adopted
+
+Each of these was read and recorded so that the absence of the feature is a documented decision, not an omission. None is implemented.
+
+| Source | Authors | Year | Link | Why it is not in the runtime |
+|---|---|---:|---|---|
+| *Verification of Forecasts Expressed in Terms of Probability* | Glenn W. Brier | 1950 | [DOI](https://doi.org/10.1175/1520-0493%281950%29078%3C0001:VOFEIT%3E2.0.CO%3B2) | Quadratic score is a study comparator, not a hidden switch ([test](tools/tests/test_math_fixture.py)) |
+| *Bayesian Model Averaging for Linear Regression Models* | Adrian E. Raftery, David Madigan, Jennifer A. Hoeting | 1997 | [DOI](https://doi.org/10.1080/01621459.1997.10473615) | Model-uncertainty comparator; not the selected online rule |
+| *High-frequency trading in a limit order book* | Marco Avellaneda, Sasha Stoikov | 2008 | [DOI](https://doi.org/10.1080/14697680701381228) | Needs reservation-price and arrival models that the allocator does not have |
+| *Portfolio Selection with Transaction Costs* | M. H. A. Davis, A. R. Norman | 1990 | [DOI](https://doi.org/10.1287/moor.15.4.676) | No-trade-region theory; no continuous-control optimum is claimed |
+| *Portfolio Selection* | Harry Markowitz | 1952 | [DOI](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x) | No covariance or mean estimates; an optimizer would be decorative |
+| *Optimization of Conditional Value-at-Risk* | R. Tyrrell Rockafellar, Stanislav Uryasev | 2000 | [DOI](https://doi.org/10.21314/jor.2000.038) | Needs a defended scenario set; no CVaR safety claim |
+| *Shadow prices and well-posedness in the problem of optimal investment and consumption with transaction costs* | Jin Hyuk Choi, Mihai Sirbu, Gordan Zitkovic | 2012 | [arXiv 1204.0305](https://arxiv.org/abs/1204.0305) | Extra transaction-cost theory; not a basis for the allocation equation |
+
+### Reading the evidence honestly
+
+| Label | Meaning here |
+|---|---|
+| Adapted | A paper's idea shaped a rule; the rule and its rounding are EnsembleLP's own and need their own review |
+| Context | Informed measurement, limits or a rejected design; no code depends on it |
+| Executed | Named local tests, replays or Sepolia transactions exercise the implementation |
+| Not claimed | No novelty proof, no reproduced empirical result, no APY, no strategy-proofness, no no-regret guarantee, no audit |
+
+Sources that informed rejected or deferred designs (Chainlink feeds, Reactive Omni, the Uniswap LP API) are listed in [docs/RESEARCH-FOUNDATIONS.md](docs/RESEARCH-FOUNDATIONS.md#deferred-and-rejected-integrations).
 
 ## Decide, then learn
 
@@ -192,20 +553,7 @@ flowchart LR
 
 The integrated candidate record includes 37 stages, 75 transactions and receipts, 791 readbacks, 16 deployed runtimes, 36 negative results and the executed evidence-mutation cases summarized in the status table (the manifest linked below is the earlier 13,608-case candidate; the status table cites the later 14,708-case manifest). These are local implementation facts, not target-chain gas, production security, oracle authenticity or economic results. See the [candidate manifest](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-03.json) for exact hashes and scope.
 
-## Research foundations
-
-The mechanism adapts established work rather than claiming to reproduce its results:
-
-| Idea | EnsembleLP use | Primary mapping |
-|---|---|---|
-| Strictly proper scoring | Relative logarithmic score over five occupancy bins | `FixedPointScoring`, `EnsembleScoring`, Decimal fixtures |
-| Forecast combination | Linear pool over the current valid cohort | `ForecastValidation`, lifecycle and apportionment tests |
-| Hedge / exponential weights | Bounded score-derived influence with explicit mixing | `FixedPointScoring`, missingness and rounding controls |
-| Concentrated liquidity | Exact tick geometry, token amounts and direct core positions | Pinned `v4-core`, `AllocationMath`, Router integration tests |
-| Flow-aware accounting | Separate actual and passive supplies around external flows | `ReturnAccounting`, `Inventory`, Vault tests |
-| LP/LVR literature | Measurement questions and falsification boundaries, not yield evidence | Research register and separate economic ledger |
-
-[Research foundations](docs/RESEARCH-FOUNDATIONS.md) gives exact titles, authors, URLs and the `idea → formula/algorithm → contract/library → tests/evidence` mapping. It also lists sources that informed rejected or deferred designs.
+## Integration and sponsor research
 
 The [multi-chain and Reactive research](verification/HOOK-8-MULTICHAIN-REACTIVE-RESEARCH.md) verifies the official v4 deployment surface and Reactive's historical UHI8/UHI9 prize relationships. It recommends independent per-chain deployments, with Base Sepolia as the first additional Reactive-compatible testnet. No Reactive adapter, bridge, shared Vault, or fund-moving cross-chain coordination is implemented.
 

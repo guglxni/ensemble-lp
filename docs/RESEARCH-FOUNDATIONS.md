@@ -1,5 +1,7 @@
 # Research foundations
 
+> Reader-friendly version: the [README research section](../README.md#research-foundations-the-papers-behind-ensemblelp) summarizes each paper, its formula and its code and test map. Link and title verification for every URL is recorded in [RESEARCH-LINK-CHECK.md](RESEARCH-LINK-CHECK.md).
+
 This register covers the research and protocol sources used by `MATH.md`, `ARCHITECTURE.md`, `docs/ALLOCATION.md`, `research/PAPERS.md`, and `research/research-tradfi/RESEARCH.md`. It separates three things that are easy to conflate:
 
 - **Source idea:** what the cited work actually supplies.

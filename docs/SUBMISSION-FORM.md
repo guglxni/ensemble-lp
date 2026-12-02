@@ -6,7 +6,15 @@ state: draft local text only; not submitted, no verified character limit
 
 # Draft Project Idea fields
 
-> Local drafting aid only. This has not been pasted, posted or accepted. Actual form fields, remaining time, late registration/application route and character limits remain unverified. An idea form with no confirmed Project ID cannot be treated as a project update.
+> Local drafting aid only. This has not been pasted, posted or accepted. Actual form fields, remaining time, late registration/application route and character limits remain unverified. The project ID below was supplied by the project owner; it has not been checked against an organizer system from this repository.
+
+## Project ID
+
+```text
+HK-UHI11-1317
+```
+
+Event and theme: UHI11, Active Management and Curation.
 
 ## Project Name
 
@@ -53,7 +61,7 @@ The code fixture labels these as mathematical inputs/outputs, not observed addre
 
 1. Verify latest actual allowed text length and current form path/required fields.
 2. User reviews the real mechanism and honest builder status; no past tar event references mislabled current.
-3. Confirm whether Project ID exists and current update/registration rules; if neither, wait for legitimate organizer response.
+3. Confirm the supplied Project ID `HK-UHI11-1317` against the organizer's current update and registration rules before any submission action.
 4. 'Any test integration status copied later comes from exact onchain / test receipts and true current docs, never this draft's planned list.
 5. Take any actual submission action separately. No invisible high-watermark/performance fee or active autonomous brand assertion from local fixtures.
 
