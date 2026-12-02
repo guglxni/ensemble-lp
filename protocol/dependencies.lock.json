@@ -1,0 +1,57 @@
+{
+  "schema": "ensemblelp.protocol-dependencies.v1",
+  "project_root_git": false,
+  "toolchain": {
+    "forge": "1.5.0-stable",
+    "forge_commit": "1c57854462289b2e71ee7654cd6666217ed86ffd",
+    "solc": "0.8.26",
+    "evm_version": "cancun",
+    "via_ir": true,
+    "optimizer_runs": 200,
+    "ffi": false
+  },
+  "dependencies": [
+    {
+      "name": "v4-core",
+      "url": "https://github.com/Uniswap/v4-core",
+      "commit": "bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6",
+      "local_path": "lib/v4-core",
+      "verification": [
+        "GitHub repository identity and exact commit verified through gh api",
+        "detached local HEAD equals the exact commit",
+        "recursive submodules initialized",
+        "git status --short is empty"
+      ],
+      "license_boundary": "Mixed per-file notices. PoolManager.sol is BUSL-1.1; other files carry their own notices. This lock permits no production-use or redistribution claim; the current scope is a local non-production harness."
+    },
+    {
+      "name": "forge-std",
+      "url": "https://github.com/foundry-rs/forge-std",
+      "commit": "15b2df92a05d4d2f76a06653872fefb287e0e01c",
+      "local_path": "lib/forge-std",
+      "verification": [
+        "GitHub repository identity and exact commit verified through gh api",
+        "detached local HEAD equals the exact commit",
+        "git status --short is empty"
+      ],
+      "license_boundary": "MIT OR Apache-2.0 license texts retained in the dependency."
+    }
+  ],
+  "nested_v4_core_pins": [
+    {"path": "lib/forge-std", "commit": "1de6eecf821de7fe2c908cc48d3ab3dced20717f"},
+    {"path": "lib/openzeppelin-contracts", "commit": "dbb6104ce834628e473d2173bbc9d47f81a9eec3"},
+    {"path": "lib/openzeppelin-contracts/lib/erc4626-tests", "commit": "8b1d7c2ac248c33c3506b1bff8321758943c5e11"},
+    {"path": "lib/openzeppelin-contracts/lib/forge-std", "commit": "eb980e1d4f0e8173ec27da77297ae411840c8ccb"},
+    {"path": "lib/openzeppelin-contracts/lib/forge-std/lib/ds-test", "commit": "cd98eff28324bfac652e63a239a60632a761790b"},
+    {"path": "lib/solmate", "commit": "4b47a19038b798b4a33d9749d25e570443520647"},
+    {"path": "lib/solmate/lib/ds-test", "commit": "cd98eff28324bfac652e63a239a60632a761790b"}
+  ],
+  "excluded": [
+    "v4-periphery",
+    "Reactive",
+    "Chainlink",
+    "Uniswap APIs and SDKs",
+    "deployment credentials",
+    "wallet keys"
+  ]
+}
