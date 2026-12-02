@@ -1,0 +1,18 @@
+test_reactive_changes_are_separate_while_every_hook6_source_stays_bound (tools.vault_demo.test_local_vault_demo.SourceScopeRepair05Tests.test_reactive_changes_are_separate_while_every_hook6_source_stays_bound) ... ERROR
+
+======================================================================
+ERROR: test_reactive_changes_are_separate_while_every_hook6_source_stays_bound (tools.vault_demo.test_local_vault_demo.SourceScopeRepair05Tests.test_reactive_changes_are_separate_while_every_hook6_source_stays_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/vault_demo/test_local_vault_demo.py", line 431, in test_reactive_changes_are_separate_while_every_hook6_source_stays_bound
+    self.context.validate_sources()
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/vault_demo/local_vault_demo.py", line 2327, in validate_sources
+    self.require(files == expected_files, "exact current source hash set mismatch")
+  File "/Users/aaryanguglani/Projects/ensemble-lp/tools/vault_demo/local_vault_demo.py", line 2221, in require
+    raise VaultDemoError(message)
+ensemblelp_vault_demo.VaultDemoError: exact current source hash set mismatch
+
+----------------------------------------------------------------------
+Ran 1 test in 0.046s
+
+FAILED (errors=1)

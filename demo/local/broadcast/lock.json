@@ -1,0 +1,54 @@
+{
+  "transactions": [
+    {
+      "hash": "0x9675684fbde313d0a8219a746a7f86c1a122a947303ec35af8f0e12d149637cd",
+      "transactionType": "CALL",
+      "contractName": null,
+      "contractAddress": "0xb431817706030353b0d299da07499e7842ec4040",
+      "function": "lockCohort()",
+      "arguments": [],
+      "transaction": {
+        "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "to": "0xb431817706030353b0d299da07499e7842ec4040",
+        "gas": "0x6ebea",
+        "value": "0x0",
+        "input": "0x99481a07",
+        "nonce": "0x10",
+        "chainId": "0x7a69"
+      },
+      "additionalContracts": [],
+      "isFixedGasLimit": false
+    }
+  ],
+  "receipts": [
+    {
+      "status": "0x1",
+      "cumulativeGasUsed": "0x502d6",
+      "logs": [],
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "type": "0x2",
+      "transactionHash": "0x9675684fbde313d0a8219a746a7f86c1a122a947303ec35af8f0e12d149637cd",
+      "transactionIndex": "0x0",
+      "blockHash": "0xc84555f94b948e8c5a21ccab9c02de087502a51abc4c82a2b21db2aba3d4142f",
+      "blockNumber": "0x17",
+      "gasUsed": "0x502d6",
+      "effectiveGasPrice": "0x4322ffc",
+      "blobGasPrice": "0x1",
+      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xb431817706030353b0d299da07499e7842ec4040",
+      "contractAddress": null
+    }
+  ],
+  "libraries": [
+    "src/libraries/DirectExitEvidence.sol:DirectExitEvidenceLib:0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+    "src/libraries/DirectExitExecution.sol:DirectExitExecution:0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "src/libraries/DirectExitLegacy.sol:DirectExitLegacy:0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "src/libraries/ForecastValidation.sol:ForecastValidation:0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "src/types/AllocationExecutionTypes.sol:FiveRangeAllocationExecution:0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+  ],
+  "pending": [],
+  "returns": {},
+  "timestamp": 1796082698232,
+  "chain": 31337,
+  "commit": null
+}

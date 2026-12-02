@@ -1,0 +1,26 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated gas price: 0.056345171 gwei
+
+Estimated total gas used for script: 246611
+
+Estimated amount required: 0.000013895338965481 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/broadcast/LocalDemo.s.sol/31337/swapOne-latest.json
+
+Sensitive values saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/cache/LocalDemo.s.sol/31337/swapOne-latest.json
+

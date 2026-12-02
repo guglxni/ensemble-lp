@@ -1,0 +1,36 @@
+{
+  "comparisonCounts": {
+    "acceptance": 1,
+    "accounts": 1,
+    "blocks": 84,
+    "canonical": 1,
+    "deployments": 16,
+    "deviations": 0,
+    "libraries": 6,
+    "libraryEdges": 9,
+    "logs": 165,
+    "negativeResults": 36,
+    "operationGas": 26,
+    "poolId": 1,
+    "readbacks": 791,
+    "receipts": 75,
+    "runtimes": 16,
+    "stages": 37,
+    "transactions": 75
+  },
+  "externalRpcUsed": false,
+  "firstDifference": null,
+  "freshEvidenceSha256": "3e1966e00b2c84f0b1d1544ec28d32dc2db627088cacf317a3ea2457040a5ced",
+  "originalEvidenceSha256": "fe35cd14cf3fadce640e5004aa9a71529de1fbadbfb9603fd833a0aabd81de48",
+  "ownedChainStarted": true,
+  "ownedProcessCleanup": {
+    "listenerGone": true,
+    "logClosed": true,
+    "processGroupReaped": true,
+    "returnCode": 0
+  },
+  "rejectionPhase": null,
+  "schema": "ensemblelp.vault-demo.replay.v1",
+  "semanticComparison": true,
+  "status": "success"
+}

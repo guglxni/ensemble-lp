@@ -1,0 +1,29 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  LOCAL_LOCKED_EPOCH 1
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated gas price: 0.160909593 gwei
+
+Estimated total gas used for script: 453610
+
+Estimated amount required: 0.00007299020048073 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/broadcast/LocalDemo.s.sol/31337/lockCohort-latest.json
+
+Sensitive values saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/cache/LocalDemo.s.sol/31337/lockCohort-latest.json
+

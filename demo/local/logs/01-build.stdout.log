@@ -1,0 +1,57 @@
+Compiling 123 files with Solc 0.8.26
+Solc 0.8.26 finished in 235.16s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+   --> test/unit/AllocationMath.t.sol:101:5:
+    |
+101 |     function test_geometryUsesExactFiveRangesOrderedSaltsAndZeroLiquidity() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/unit/AllocationMath.t.sol:136:5:
+    |
+136 |     function test_amountAdapterUsesPinnedOrientationAtExactBoundaries() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/unit/AllocationMath.t.sol:168:5:
+    |
+168 |     function test_quoteAtomicMatchesFractionOracleWithOneFinalFloor() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/unit/AllocationMath.t.sol:190:5:
+    |
+190 |     function test_lambdaFormulaAndFiniteDomainMatchFractionOracle() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/unit/AllocationMath.t.sol:214:5:
+    |
+214 |     function test_probeIsGreatestIntegerWithPositiveValueAndOneSidedSupport() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/unit/AllocationMath.t.sol:258:5:
+    |
+258 |     function test_pinnedAmountsAndQuoteValueAreMonotoneAtSampledLiquidity() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/unit/AllocationMath.t.sol:465:5:
+    |
+465 |     function test_computePlanUsesNetReserveAdjustedQuoteBudgetAndResidual() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/unit/AllocationMath.t.sol:485:5:
+    |
+485 |     function test_computePlanSubtractsExactReservesFromTokenResiduals() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/unit/AllocationMath.t.sol:540:5:
+    |
+540 |     function test_computePlanSupportsMixed6And18TokenDecimals() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+

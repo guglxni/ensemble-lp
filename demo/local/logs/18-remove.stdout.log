@@ -1,0 +1,30 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  LOCAL_REMOVED0 9998999999999999999996
+  LOCAL_REMOVED1 6642702640892305802080
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated gas price: 0.022210515 gwei
+
+Estimated total gas used for script: 716206
+
+Estimated amount required: 0.00001590730410609 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/broadcast/LocalDemo.s.sol/31337/removeAllocation-latest.json
+
+Sensitive values saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/cache/LocalDemo.s.sol/31337/removeAllocation-latest.json
+

@@ -1,0 +1,28 @@
+No files changed, compilation skipped
+
+Ran 3 tests for test/integration/VaultDemoGas.t.sol:VaultDemoGasTest
+[PASS] test_k0CanonicalDepositAndExitGas() (gas: 2052640)
+Logs:
+  VAULT_DEMO_OP_GAS|label=k0_inception_deposit|before=1073716135|after=1073068205|gas=647930
+  VAULT_DEMO_OP_GAS|label=k0_later_non_divisible_deposit|before=1073059876|after=1072967160|gas=92716
+  VAULT_DEMO_OP_GAS|label=k0_exact_partial_exit|before=1072944169|after=1072604476|gas=339693
+  VAULT_DEMO_OP_GAS|label=k0_post_exact_partial_deposit|before=1072595383|after=1072542428|gas=52955
+  VAULT_DEMO_OP_GAS|label=k0_quarantine_exit|before=1072523149|after=1072258953|gas=264196
+  VAULT_DEMO_OP_GAS|label=k0_full_exit|before=1072235689|after=1071336298|gas=899391
+
+[PASS] test_k1ClaimsAndOwnerRemovalSyncGas() (gas: 5529023)
+Logs:
+  VAULT_DEMO_OP_GAS|label=k1_inception_deposit|before=1073716392|after=1073068487|gas=647905
+  VAULT_DEMO_OP_GAS|label=k1_partial_claims_obligations_exit|before=1069494747|after=1068957753|gas=536994
+  VAULT_DEMO_OP_GAS|label=k1_owner_removal_k0_sync_exit|before=1068226508|after=1067991513|gas=234995
+  VAULT_DEMO_OP_GAS|label=k1_owner_removal_k0_full_exit|before=1067962795|after=1067392880|gas=569915
+
+[PASS] test_k5PartialAndOwnerRemovalFullGas() (gas: 12737502)
+Logs:
+  VAULT_DEMO_OP_GAS|label=k5_inception_deposit|before=1073716169|after=1073068264|gas=647905
+  VAULT_DEMO_OP_GAS|label=k5_partial_exit|before=1062596498|after=1061737677|gas=858821
+  VAULT_DEMO_OP_GAS|label=k5_owner_removal_k0_full_exit|before=1060779975|after=1060209999|gas=569976
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 16.51ms (18.76ms CPU time)
+
+Ran 1 test suite in 16.77ms (16.51ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

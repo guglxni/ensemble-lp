@@ -1,0 +1,9 @@
+test_reactive_changes_are_separate_while_every_hook6_source_stays_bound (tools.vault_demo.test_local_vault_demo.SourceScopeRepair05Tests.test_reactive_changes_are_separate_while_every_hook6_source_stays_bound) ... ok
+test_source_set_root_and_controller_removal_are_rejected (tools.vault_demo.test_local_vault_demo.OfflineSchemaRepair02Tests.test_source_set_root_and_controller_removal_are_rejected) ... ok
+test_failed_group_reinspection_does_not_abort_other_authenticated_groups (tools.vault_demo.test_local_vault_demo.MutationProcessGroupRepair02Tests.test_failed_group_reinspection_does_not_abort_other_authenticated_groups) ... ok
+test_descendant_reinspection_failure_after_real_readiness_preserves_timeout_and_reaps_owned_groups (tools.vault_demo.test_local_vault_demo.RealReplayTimeoutRepair03Tests.test_descendant_reinspection_failure_after_real_readiness_preserves_timeout_and_reaps_owned_groups) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.833s
+
+OK

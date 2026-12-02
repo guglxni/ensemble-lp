@@ -1,0 +1,22 @@
+test_normal_exit_still_terminates_owned_process_group_and_closes_log (tools.demo.test_local_demo.AnvilCleanupRegressionTests.test_normal_exit_still_terminates_owned_process_group_and_closes_log) ... ok
+test_startup_timeout_terminates_owned_process_group_and_closes_log (tools.demo.test_local_demo.AnvilCleanupRegressionTests.test_startup_timeout_terminates_owned_process_group_and_closes_log) ... ok
+test_allocation_evidence_hash_equal_to_active_set_is_rejected (tools.demo.test_local_demo.EvidenceRegressionTests.test_allocation_evidence_hash_equal_to_active_set_is_rejected) ... ok
+test_altered_decoded_epoch_score_and_final_roster_weight_are_rejected (tools.demo.test_local_demo.EvidenceRegressionTests.test_altered_decoded_epoch_score_and_final_roster_weight_are_rejected) ... ok
+test_altered_genesis_and_block_hashes_are_rejected (tools.demo.test_local_demo.EvidenceRegressionTests.test_altered_genesis_and_block_hashes_are_rejected) ... ok
+test_altered_plan_and_post_apply_position_liquidity_are_rejected (tools.demo.test_local_demo.EvidenceRegressionTests.test_altered_plan_and_post_apply_position_liquidity_are_rejected) ... ok
+test_altered_raw_final_roster_readback_remains_fail_closed (tools.demo.test_local_demo.EvidenceRegressionTests.test_altered_raw_final_roster_readback_remains_fail_closed) ... ok
+test_benign_evidence_fresh_replay_passes (tools.demo.test_local_demo.EvidenceRegressionTests.test_benign_evidence_fresh_replay_passes) ... ok
+test_benign_evidence_passes_shared_recomputation (tools.demo.test_local_demo.EvidenceRegressionTests.test_benign_evidence_passes_shared_recomputation) ... ok
+test_direct_exit_library_evidence_cannot_be_removed (tools.demo.test_local_demo.EvidenceRegressionTests.test_direct_exit_library_evidence_cannot_be_removed) ... ok
+test_falsified_router_creation_metadata_is_rejected (tools.demo.test_local_demo.EvidenceRegressionTests.test_falsified_router_creation_metadata_is_rejected) ... ok
+test_missing_collected_removal_annotation_only_is_rejected (tools.demo.test_local_demo.EvidenceRegressionTests.test_missing_collected_removal_annotation_only_is_rejected) ... ok
+test_missing_raw_removal_log_and_annotation_remain_fail_closed_by_replay (tools.demo.test_local_demo.EvidenceRegressionTests.test_missing_raw_removal_log_and_annotation_remain_fail_closed_by_replay) ... ok
+test_swapped_direct_exit_library_deployment_metadata_is_rejected (tools.demo.test_local_demo.EvidenceRegressionTests.test_swapped_direct_exit_library_deployment_metadata_is_rejected) ... ok
+test_swapped_named_direct_exit_runtime_payloads_are_rejected (tools.demo.test_local_demo.EvidenceRegressionTests.test_swapped_named_direct_exit_runtime_payloads_are_rejected) ... ok
+test_wrong_actual_router_runtime_link_is_rejected (tools.demo.test_local_demo.EvidenceRegressionTests.test_wrong_actual_router_runtime_link_is_rejected) ... ok
+test_wrong_hook_permission_flags_remain_fail_closed (tools.demo.test_local_demo.EvidenceRegressionTests.test_wrong_hook_permission_flags_remain_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 45.960s
+
+OK

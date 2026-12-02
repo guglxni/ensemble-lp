@@ -1,0 +1,26 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated gas price: 0.033135429 gwei
+
+Estimated total gas used for script: 80784
+
+Estimated amount required: 0.000002676812496336 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/broadcast/LocalDemo.s.sol/31337/closeEpoch-latest.json
+
+Sensitive values saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/cache/LocalDemo.s.sol/31337/closeEpoch-latest.json
+

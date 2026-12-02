@@ -1,0 +1,37 @@
+Compiling 85 files with Solc 0.8.26
+Solc 0.8.26 finished in 17.27s
+Compiler run successful!
+Script ran successfully.
+
+== Logs ==
+  LOCAL_MANAGER 0x5FC8d32690cc91D4c39d9d3abcBD16989F875707
+  LOCAL_TOKEN_A 0x0165878A594ca255338adfa4d48449f69242Eb8F
+  LOCAL_TOKEN_B 0xa513E6E4b8f2a923D98304ec87F64353C4D5C853
+  LOCAL_TOKEN0 0x0165878A594ca255338adfa4d48449f69242Eb8F
+  LOCAL_TOKEN1 0xa513E6E4b8f2a923D98304ec87F64353C4D5C853
+  LOCAL_ROUTER 0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6
+  LOCAL_SCORING 0x8A791620dd6260079BF849Dc5567aDC3F2FdC318
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated gas price: 1.289914969 gwei
+
+Estimated total gas used for script: 14588901
+
+Estimated amount required: 0.018818441781159069 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/broadcast/LocalDemo.s.sol/31337/deployCore-latest.json
+
+Sensitive values saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/cache/LocalDemo.s.sol/31337/deployCore-latest.json
+

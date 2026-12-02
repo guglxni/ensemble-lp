@@ -1,0 +1,288 @@
+{
+  "allMatch": true,
+  "count": 47,
+  "files": [
+    {
+      "actual": "c14dc327ab647dffb308cd68506cbc648bd3fdfd1a493590444dbfa37a2b91e2",
+      "expected": "c14dc327ab647dffb308cd68506cbc648bd3fdfd1a493590444dbfa37a2b91e2",
+      "match": true,
+      "path": "MATH.md"
+    },
+    {
+      "actual": "4db7149cfb6d5b8b244069bf45c633b2c72cd3edc0fcc7de44d3c73f8ecf9580",
+      "expected": "4db7149cfb6d5b8b244069bf45c633b2c72cd3edc0fcc7de44d3c73f8ecf9580",
+      "match": true,
+      "path": "protocol/src/libraries/ReturnAccounting.sol"
+    },
+    {
+      "actual": "7b53c98406d7ef839ed012225229d538e6bb3feacfcbd083c7e210f603124614",
+      "expected": "7b53c98406d7ef839ed012225229d538e6bb3feacfcbd083c7e210f603124614",
+      "match": true,
+      "path": "verification/HOOK-5A-ACCEPTANCE.md"
+    },
+    {
+      "actual": "10919c138cacaee9b337ceccc8cc30a1c923b0efa9a1937536a9f89c15ab1525",
+      "expected": "10919c138cacaee9b337ceccc8cc30a1c923b0efa9a1937536a9f89c15ab1525",
+      "match": true,
+      "path": "verification/HOOK-5A-REVIEW-MANIFEST-02.json"
+    },
+    {
+      "actual": "90275b07ccd46bfd0ea6b80f1a4995d124f7db3daadf865ea2242d63e36d3ef4",
+      "expected": "90275b07ccd46bfd0ea6b80f1a4995d124f7db3daadf865ea2242d63e36d3ef4",
+      "match": true,
+      "path": "verification/HOOK-5B-DESIGN.md"
+    },
+    {
+      "actual": "8be8d6e14c0518031742289e180e72e9d538f1c5417b7132a7843e80238bd01c",
+      "expected": "8be8d6e14c0518031742289e180e72e9d538f1c5417b7132a7843e80238bd01c",
+      "match": true,
+      "path": "verification/HOOK-5B-DESIGN-REVIEW-04.md"
+    },
+    {
+      "actual": "f2d35e1c03e9a10e281464fee00faa291826dce6bbc7b0b953fe404a36c02585",
+      "expected": "f2d35e1c03e9a10e281464fee00faa291826dce6bbc7b0b953fe404a36c02585",
+      "match": true,
+      "path": "protocol/src/EnsembleVault.sol"
+    },
+    {
+      "actual": "e6d61cd26978810fd18e1b98c0b9e0cca5fa0391b75c4a200aeba700b4aee247",
+      "expected": "e6d61cd26978810fd18e1b98c0b9e0cca5fa0391b75c4a200aeba700b4aee247",
+      "match": true,
+      "path": "protocol/src/EnsembleRouter.sol"
+    },
+    {
+      "actual": "bd8ea1b4ba11721fd1aba797d1476a1857e698cc552023c47f950b824a803acc",
+      "expected": "bd8ea1b4ba11721fd1aba797d1476a1857e698cc552023c47f950b824a803acc",
+      "match": true,
+      "path": "protocol/src/EnsembleHook.sol"
+    },
+    {
+      "actual": "32354d8866ce83be361ee09e2cc257871402ac4ac3a78bd445770c9522c73e07",
+      "expected": "32354d8866ce83be361ee09e2cc257871402ac4ac3a78bd445770c9522c73e07",
+      "match": true,
+      "path": "protocol/src/libraries/Inventory.sol"
+    },
+    {
+      "actual": "4930cc6ca8b5ff3f96c0fe88da9f68921f0bdb4a731e6e74f3e37855f22c82ff",
+      "expected": "4930cc6ca8b5ff3f96c0fe88da9f68921f0bdb4a731e6e74f3e37855f22c82ff",
+      "match": true,
+      "path": "protocol/src/libraries/DirectExitExecution.sol"
+    },
+    {
+      "actual": "102dae1a780d32b39fec0eb22cb572f7467f7966281e0822e90e5f04e78623d9",
+      "expected": "102dae1a780d32b39fec0eb22cb572f7467f7966281e0822e90e5f04e78623d9",
+      "match": true,
+      "path": "protocol/src/libraries/DirectExitLegacy.sol"
+    },
+    {
+      "actual": "27c598b32f2ff36221494cd137526bb1168273c24f16877a8b72cc6c0523331b",
+      "expected": "27c598b32f2ff36221494cd137526bb1168273c24f16877a8b72cc6c0523331b",
+      "match": true,
+      "path": "protocol/src/libraries/DirectExitComparatorMath.sol"
+    },
+    {
+      "actual": "4cf8b1b201ac3d6d4901944dbac1f48b1786a3bbe2f4c74acc65aa5007bf48c3",
+      "expected": "4cf8b1b201ac3d6d4901944dbac1f48b1786a3bbe2f4c74acc65aa5007bf48c3",
+      "match": true,
+      "path": "protocol/src/types/VaultTypes.sol"
+    },
+    {
+      "actual": "55fa7c0a73c4b4cb9a7bca35338cbb80c5d9cafd90af05a4fb95f09b270d1dec",
+      "expected": "55fa7c0a73c4b4cb9a7bca35338cbb80c5d9cafd90af05a4fb95f09b270d1dec",
+      "match": true,
+      "path": "protocol/src/types/DirectExitTypes.sol"
+    },
+    {
+      "actual": "04293032c06d184df554413b315e3c135b375a2718b0ce4619af0a1793b7edff",
+      "expected": "04293032c06d184df554413b315e3c135b375a2718b0ce4619af0a1793b7edff",
+      "match": true,
+      "path": "protocol/test/fixtures/DirectExitAdversaries.sol"
+    },
+    {
+      "actual": "e5bf73cc4560b8046863f6f6e3e7698a74b7699ccc364fb65436b4e5025b854a",
+      "expected": "e5bf73cc4560b8046863f6f6e3e7698a74b7699ccc364fb65436b4e5025b854a",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitLifecycle.t.sol"
+    },
+    {
+      "actual": "91377231b937ab46864ea962419032969ae876596f3a07c06a24012f851e1e01",
+      "expected": "91377231b937ab46864ea962419032969ae876596f3a07c06a24012f851e1e01",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitFailureRecovery.t.sol"
+    },
+    {
+      "actual": "8172bb3c8b8f6ed6c9c575fb01c3dda04ce06284e24f1bd811b1a7f0e791ee89",
+      "expected": "8172bb3c8b8f6ed6c9c575fb01c3dda04ce06284e24f1bd811b1a7f0e791ee89",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitComparator.t.sol"
+    },
+    {
+      "actual": "3e994d52c03b7aef4aba3656d35f93822cac87b322d5658051d9442d85de4190",
+      "expected": "3e994d52c03b7aef4aba3656d35f93822cac87b322d5658051d9442d85de4190",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitAuthorization.t.sol"
+    },
+    {
+      "actual": "1311dfaea102366973c216854509dbf245a2ecb42d75779453227cb5d4c84926",
+      "expected": "1311dfaea102366973c216854509dbf245a2ecb42d75779453227cb5d4c84926",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitInventoryValidation.t.sol"
+    },
+    {
+      "actual": "7fd2fd41a1e873b81aaa8d989300a6fa672fd5226aa159dd2046d212e983c2f1",
+      "expected": "7fd2fd41a1e873b81aaa8d989300a6fa672fd5226aa159dd2046d212e983c2f1",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitMixedDecimal.t.sol"
+    },
+    {
+      "actual": "c1a10f9a079f30348bc950143ca9f37a996c0c819cb8f1252abbc787f93bdf03",
+      "expected": "c1a10f9a079f30348bc950143ca9f37a996c0c819cb8f1252abbc787f93bdf03",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitRecovery.t.sol"
+    },
+    {
+      "actual": "2c4fa4008c8ccc55cda5ab4107ba6e64fda8c8c8a2f50d422a7169f4b1329bd8",
+      "expected": "2c4fa4008c8ccc55cda5ab4107ba6e64fda8c8c8a2f50d422a7169f4b1329bd8",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitGas.t.sol"
+    },
+    {
+      "actual": "462c50101b02a3474165d9a08a4a11cdd5ed427d8c46d7f48bd693d5aa3c3ac7",
+      "expected": "462c50101b02a3474165d9a08a4a11cdd5ed427d8c46d7f48bd693d5aa3c3ac7",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitRouterBoundary.t.sol"
+    },
+    {
+      "actual": "e1f7e15ceb37dfba07b08607352cac008474b08aba6ee4d9ba2e3216adb53ea1",
+      "expected": "e1f7e15ceb37dfba07b08607352cac008474b08aba6ee4d9ba2e3216adb53ea1",
+      "match": true,
+      "path": "protocol/test/integration/TwoAssetDeposit.t.sol"
+    },
+    {
+      "actual": "96ee83ed6a7908c1b04b041e29fe53318d7111ad40a60b9d2eb9d5f5635d055b",
+      "expected": "96ee83ed6a7908c1b04b041e29fe53318d7111ad40a60b9d2eb9d5f5635d055b",
+      "match": true,
+      "path": "protocol/test/integration/V4HarnessBase.t.sol"
+    },
+    {
+      "actual": "0b88c9be9e60ee2bc17cf412d7b291d90e99fc826a034dfdedc2c0aa162c0e65",
+      "expected": "0b88c9be9e60ee2bc17cf412d7b291d90e99fc826a034dfdedc2c0aa162c0e65",
+      "match": true,
+      "path": "protocol/test/unit/Inventory.t.sol"
+    },
+    {
+      "actual": "0707d59161ea1a1a76293bfe92363620f9ba250096395456c98f34b48c2c07a5",
+      "expected": "0707d59161ea1a1a76293bfe92363620f9ba250096395456c98f34b48c2c07a5",
+      "match": true,
+      "path": "verification/HOOK-5B-IMPLEMENTATION.md"
+    },
+    {
+      "actual": "d705ec0286b5e3b8b9b851ba1cba0e1d7901113efebcf18df4a99322fe456d03",
+      "expected": "d705ec0286b5e3b8b9b851ba1cba0e1d7901113efebcf18df4a99322fe456d03",
+      "match": true,
+      "path": "tools/demo/local_demo.py"
+    },
+    {
+      "actual": "8adb37ebd881018ca5365716ed120442af97b7d0b14c096779f65baa5728b151",
+      "expected": "8adb37ebd881018ca5365716ed120442af97b7d0b14c096779f65baa5728b151",
+      "match": true,
+      "path": "tools/demo/test_local_demo.py"
+    },
+    {
+      "actual": "9ff8c85df75135501397ea59bdcb5203209b82d6269f885724838778550d385a",
+      "expected": "9ff8c85df75135501397ea59bdcb5203209b82d6269f885724838778550d385a",
+      "match": true,
+      "path": "tools/demo/README.md"
+    },
+    {
+      "actual": "0b548bb18e3d1bf2beefa75c4ace5319a5028b778b51b69677aef4c546baccbb",
+      "expected": "0b548bb18e3d1bf2beefa75c4ace5319a5028b778b51b69677aef4c546baccbb",
+      "match": true,
+      "path": "demo/local/evidence.json"
+    },
+    {
+      "actual": "2349d9b42018129f1e95082c4679fc3c382b564a67f2de5f948934f146cfecdf",
+      "expected": "2349d9b42018129f1e95082c4679fc3c382b564a67f2de5f948934f146cfecdf",
+      "match": true,
+      "path": "verification/HOOK-6-DEMO-REBIND-01.md"
+    },
+    {
+      "actual": "d3914ed4bf99c1583a54bf51eda661d317db59a89a31386c7ae7024c29f83237",
+      "expected": "d3914ed4bf99c1583a54bf51eda661d317db59a89a31386c7ae7024c29f83237",
+      "match": true,
+      "path": "protocol/src/libraries/DirectExitEvidence.sol"
+    },
+    {
+      "actual": "111eeed8ce3e6b3f11d009457a924461fa72655be6a72d84d9d3d8a4f82e61cc",
+      "expected": "111eeed8ce3e6b3f11d009457a924461fa72655be6a72d84d9d3d8a4f82e61cc",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitEvents.t.sol"
+    },
+    {
+      "actual": "3b30408d4eea3ea3bf4b7a08f2d9e0b2bff843b476f87e94af2287155aeb19b8",
+      "expected": "3b30408d4eea3ea3bf4b7a08f2d9e0b2bff843b476f87e94af2287155aeb19b8",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitRepairBase.t.sol"
+    },
+    {
+      "actual": "0ceb78a645080fb7889da385da5283f06031f515c7c6f7e923f213df577f52d8",
+      "expected": "0ceb78a645080fb7889da385da5283f06031f515c7c6f7e923f213df577f52d8",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitRepairMatrix.t.sol"
+    },
+    {
+      "actual": "ec1cf7fec6c8ca613cedfd8163e03c46980516044acb96d7f13e237ad1cd6b0f",
+      "expected": "ec1cf7fec6c8ca613cedfd8163e03c46980516044acb96d7f13e237ad1cd6b0f",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitResidualMatrix.t.sol"
+    },
+    {
+      "actual": "e27feea2c382ee8a67299f8c9f0693a9c65b6fdfac6c583acb87d8b7591958f3",
+      "expected": "e27feea2c382ee8a67299f8c9f0693a9c65b6fdfac6c583acb87d8b7591958f3",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitNumericBoundary.t.sol"
+    },
+    {
+      "actual": "32303bcd4e966e0f963f8e36285b1a25c4ecbef187218a9d4be4c85038bc0d06",
+      "expected": "32303bcd4e966e0f963f8e36285b1a25c4ecbef187218a9d4be4c85038bc0d06",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitFuzzMatrix.t.sol"
+    },
+    {
+      "actual": "58f10cb2ab7faed1111ed7a03c1e3555d8f09a04175d4dd4ada62e40f2af6b76",
+      "expected": "58f10cb2ab7faed1111ed7a03c1e3555d8f09a04175d4dd4ada62e40f2af6b76",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitGasMatrix.t.sol"
+    },
+    {
+      "actual": "d3161123313e48b602221b96bd7c9730e63f4f8df7a58caf39e935d10d34b527",
+      "expected": "d3161123313e48b602221b96bd7c9730e63f4f8df7a58caf39e935d10d34b527",
+      "match": true,
+      "path": "verification/HOOK-5B-REPAIR-01.md"
+    },
+    {
+      "actual": "dbbb3a39be77d334aed358a5b0236c2534339be96bc1dc2f44e0cd247f050228",
+      "expected": "dbbb3a39be77d334aed358a5b0236c2534339be96bc1dc2f44e0cd247f050228",
+      "match": true,
+      "path": "verification/HOOK-6-DEMO-REPAIR-02.md"
+    },
+    {
+      "actual": "18800ebd4afc304767c6ebe172d047e31c34f72ca980799c74051cdc7caeeca2",
+      "expected": "18800ebd4afc304767c6ebe172d047e31c34f72ca980799c74051cdc7caeeca2",
+      "match": true,
+      "path": "verification/HOOK-6-DEMO-REPAIR-03.md"
+    },
+    {
+      "actual": "087a61b3ce945d354e3f24a21fa07e0e99984e96afcabef2216227a355537d88",
+      "expected": "087a61b3ce945d354e3f24a21fa07e0e99984e96afcabef2216227a355537d88",
+      "match": true,
+      "path": "protocol/test/integration/DirectExitCrossFlow.t.sol"
+    },
+    {
+      "actual": "57edb15b2fcf8bcf0362fef9445a0d5863102a41b1268aa6c06bb17f0e0747e4",
+      "expected": "57edb15b2fcf8bcf0362fef9445a0d5863102a41b1268aa6c06bb17f0e0747e4",
+      "match": true,
+      "path": "verification/HOOK-5B-REPAIR-02.md"
+    }
+  ]
+}

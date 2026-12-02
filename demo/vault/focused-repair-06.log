@@ -1,0 +1,15 @@
+test_nested_tooling_additions_are_rejected (tools.vault_demo.test_local_vault_demo.SourceScopeRepair05Tests.test_nested_tooling_additions_are_rejected) ... ok
+test_reactive_changes_are_separate_while_every_hook6_source_stays_bound (tools.vault_demo.test_local_vault_demo.SourceScopeRepair05Tests.test_reactive_changes_are_separate_while_every_hook6_source_stays_bound) ... ok
+test_tooling_source_symlink_is_rejected_without_reading_its_target (tools.vault_demo.test_local_vault_demo.SourceScopeRepair05Tests.test_tooling_source_symlink_is_rejected_without_reading_its_target) ... ok
+test_captured_artifact_hash_mutation_is_still_rejected (tools.vault_demo.test_local_vault_demo.ArtifactRebuildTests.test_captured_artifact_hash_mutation_is_still_rejected) ... ok
+test_compiler_id_ast_and_source_map_only_rebuild_is_accepted (tools.vault_demo.test_local_vault_demo.ArtifactRebuildTests.test_compiler_id_ast_and_source_map_only_rebuild_is_accepted) ... ok
+test_rebuild_rejects_executable_link_immutable_abi_and_metadata_drift (tools.vault_demo.test_local_vault_demo.ArtifactRebuildTests.test_rebuild_rejects_executable_link_immutable_abi_and_metadata_drift) ... ok
+test_failed_group_reinspection_does_not_abort_other_authenticated_groups (tools.vault_demo.test_local_vault_demo.MutationProcessGroupRepair02Tests.test_failed_group_reinspection_does_not_abort_other_authenticated_groups) ... ok
+test_forced_post_start_timeout_reaps_child_and_grandchild (tools.vault_demo.test_local_vault_demo.MutationProcessGroupRepair02Tests.test_forced_post_start_timeout_reaps_child_and_grandchild) ... ok
+test_normal_child_and_grandchild_control_exits_without_survivors (tools.vault_demo.test_local_vault_demo.MutationProcessGroupRepair02Tests.test_normal_child_and_grandchild_control_exits_without_survivors) ... ok
+test_separate_session_descendant_pipe_inheritance_preserves_timeout_and_bystander (tools.vault_demo.test_local_vault_demo.MutationProcessGroupRepair02Tests.test_separate_session_descendant_pipe_inheritance_preserves_timeout_and_bystander) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.920s
+
+OK

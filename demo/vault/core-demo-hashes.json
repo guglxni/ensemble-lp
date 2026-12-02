@@ -1,0 +1,27 @@
+{
+  "allMatch": true,
+  "count": 4,
+  "files": {
+    "demo/local/evidence.json": {
+      "actualSha256": "0b548bb18e3d1bf2beefa75c4ace5319a5028b778b51b69677aef4c546baccbb",
+      "expectedSha256": "0b548bb18e3d1bf2beefa75c4ace5319a5028b778b51b69677aef4c546baccbb",
+      "match": true
+    },
+    "tools/demo/README.md": {
+      "actualSha256": "9ff8c85df75135501397ea59bdcb5203209b82d6269f885724838778550d385a",
+      "expectedSha256": "9ff8c85df75135501397ea59bdcb5203209b82d6269f885724838778550d385a",
+      "match": true
+    },
+    "tools/demo/local_demo.py": {
+      "actualSha256": "d705ec0286b5e3b8b9b851ba1cba0e1d7901113efebcf18df4a99322fe456d03",
+      "expectedSha256": "d705ec0286b5e3b8b9b851ba1cba0e1d7901113efebcf18df4a99322fe456d03",
+      "match": true
+    },
+    "tools/demo/test_local_demo.py": {
+      "actualSha256": "8adb37ebd881018ca5365716ed120442af97b7d0b14c096779f65baa5728b151",
+      "expectedSha256": "8adb37ebd881018ca5365716ed120442af97b7d0b14c096779f65baa5728b151",
+      "match": true
+    }
+  },
+  "manifest": "verification/HOOK-5B-REVIEW-MANIFEST-03.json"
+}

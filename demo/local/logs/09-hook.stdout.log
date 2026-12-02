@@ -1,0 +1,32 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  LOCAL_HOOK 0xb431817706030353b0d299da07499E7842Ec4040
+  LOCAL_SWAP_ROUTER 0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0
+  LOCAL_POOL_ID
+  0xb66b8a6309c916263eb6561b4abf8f6e2eb2a9100b24c44732d5dc6be9a78612
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated gas price: 0.743226503 gwei
+
+Estimated total gas used for script: 8424248
+
+Estimated amount required: 0.006261124381444744 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/broadcast/LocalDemo.s.sol/31337/deployHook-latest.json
+
+Sensitive values saved to: /Users/aaryanguglani/Projects/ensemble-lp/protocol/cache/LocalDemo.s.sol/31337/deployHook-latest.json
+

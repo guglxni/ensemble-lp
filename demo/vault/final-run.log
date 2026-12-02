@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "summary": {
+    "stages": 37,
+    "transactions": 75,
+    "receipts": 75,
+    "logs": 165,
+    "readbacks": 791,
+    "blocks": 84,
+    "deployments": 16,
+    "libraries": 6,
+    "runtimes": 16,
+    "negativeResults": 36,
+    "canonicalNegativeResults": 6,
+    "forgeNegativeResults": 30,
+    "operationGasLabels": 26
+  }
+}

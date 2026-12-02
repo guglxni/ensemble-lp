@@ -1,0 +1,36 @@
+{
+  "schema": "ensemblelp.vault-demo.replay.v1",
+  "status": "success",
+  "originalEvidenceSha256": "fe35cd14cf3fadce640e5004aa9a71529de1fbadbfb9603fd833a0aabd81de48",
+  "freshEvidenceSha256": "3e1966e00b2c84f0b1d1544ec28d32dc2db627088cacf317a3ea2457040a5ced",
+  "comparisonCounts": {
+    "transactions": 75,
+    "receipts": 75,
+    "logs": 165,
+    "readbacks": 791,
+    "runtimes": 16,
+    "blocks": 84,
+    "deployments": 16,
+    "libraries": 6,
+    "libraryEdges": 9,
+    "stages": 37,
+    "negativeResults": 36,
+    "operationGas": 26,
+    "poolId": 1,
+    "accounts": 1,
+    "canonical": 1,
+    "acceptance": 1,
+    "deviations": 0
+  },
+  "semanticComparison": true,
+  "rejectionPhase": null,
+  "externalRpcUsed": false,
+  "ownedChainStarted": true,
+  "ownedProcessCleanup": {
+    "returnCode": 0,
+    "processGroupReaped": true,
+    "listenerGone": true,
+    "logClosed": true
+  },
+  "firstDifference": null
+}

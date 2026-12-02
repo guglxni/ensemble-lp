@@ -1,0 +1,11 @@
+{
+  "exactIdentitySignals": [
+    [
+      41001,
+      15
+    ]
+  ],
+  "passed": true,
+  "reusedIdentitySignals": [],
+  "unauthenticatedFallbackUsed": false
+}

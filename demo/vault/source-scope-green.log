@@ -1,0 +1,6 @@
+test_reactive_changes_are_separate_while_every_hook6_source_stays_bound (tools.vault_demo.test_local_vault_demo.SourceScopeRepair05Tests.test_reactive_changes_are_separate_while_every_hook6_source_stays_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.958s
+
+OK

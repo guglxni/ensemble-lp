@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "offlineOnly": true,
+  "summary": {
+    "blocks": 84,
+    "canonicalNegativeResults": 6,
+    "deployments": 16,
+    "forgeNegativeResults": 30,
+    "libraries": 6,
+    "logs": 165,
+    "negativeResults": 36,
+    "operationGasLabels": 26,
+    "readbacks": 791,
+    "receipts": 75,
+    "runtimes": 16,
+    "stages": 37,
+    "transactions": 75
+  }
+}

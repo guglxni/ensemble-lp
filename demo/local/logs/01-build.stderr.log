@@ -1,0 +1,1025 @@
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/EnsembleEpochController.sol:127:30
+    |
+127 |           bytes32 configHash = keccak256(
+    |  ______________________________^
+128 | |             abi.encode(
+129 | |                 block.chainid,
+130 | |                 address(this),
+...   |
+139 | |         );
+    | |_________^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitRepairBase.t.sol:133:55
+    |
+133 |         swapper.swapExactInput(hook.poolKey(), true, -int256(amount));
+    |                                                       ^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitRepairBase.t.sol:134:56
+    |
+134 |         swapper.swapExactInput(hook.poolKey(), false, -int256(amount));
+    |                                                        ^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitRepairMatrix.t.sol:101:68
+    |
+101 |                 _requestWithPositions(burns[step], supplies[step], uint64(step), uint64(step), 1, rows);
+    |                                                                    ^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint64' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitRepairMatrix.t.sol:101:82
+    |
+101 |                 _requestWithPositions(burns[step], supplies[step], uint64(step), uint64(step), 1, rows);
+    |                                                                                  ^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint64' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitRepairMatrix.t.sol:102:52
+    |
+102 |             request = _withSupportVersion(request, uint64(step), claims, obligations);
+    |                                                    ^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint64' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitRepairMatrix.t.sol:129:17
+    |
+129 |             id: bytes32("repeat-final-claim"), source: address(source), tokenIndex: 0, expectedAmount: 17
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitRepairMatrix.t.sol:133:17
+    |
+133 |             id: bytes32("repeat-final-obligation"), recipient: BOB, tokenIndex: 1, amount: 4
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/libraries/DirectExitExecution.sol:347:31
+    |
+347 |           bytes32 supportHash = keccak256(
+    |  _______________________________^
+348 | |             abi.encode(
+349 | |                 DIRECT_EXIT_SUPPORT_DOMAIN,
+350 | |                 block.chainid,
+...   |
+358 | |         );
+    | |_________^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/libraries/DirectExitLegacy.sol:303:38
+    |
+303 |               bytes32 allocationHash = keccak256(
+    |  ______________________________________^
+304 | |                 abi.encode(
+305 | |                     DIRECT_POSITION_ALLOCATION_EVIDENCE_DOMAIN, block.chainid, address(this), hook, manager, operation
+306 | |                 )
+307 | |             );
+    | |_____________^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitFailureRecovery.t.sol:71:38
+   |
+71 |             ExitClaimDescriptor({id: bytes32("claim-1"), source: address(source), tokenIndex: 0, expectedAmount: 5e18});
+   |                                      ^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitFailureRecovery.t.sol:74:43
+   |
+74 |             ExitObligationDescriptor({id: bytes32("obligation-1"), recipient: BOB, tokenIndex: 1, amount: 3e18});
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitFailureRecovery.t.sol:88:43
+   |
+88 |         assertTrue(vault.consumedClaimIds(bytes32("claim-1")));
+   |                                           ^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitFailureRecovery.t.sol:89:48
+   |
+89 |         assertTrue(vault.consumedObligationIds(bytes32("obligation-1")));
+   |                                                ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:106:17
+    |
+106 |             id: bytes32("claim-matrix"), source: address(source), tokenIndex: 0, expectedAmount: 5e18
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:131:48
+    |
+131 |             assertFalse(vault.consumedClaimIds(bytes32("claim-matrix")));
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:138:47
+    |
+138 |             assertTrue(vault.consumedClaimIds(bytes32("claim-matrix")));
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:149:17
+    |
+149 |             id: bytes32("claim-donation"), source: address(source), tokenIndex: 0, expectedAmount: 5e18
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:175:17
+    |
+175 |             id: bytes32("claim-late-donation"), source: address(source), tokenIndex: 0, expectedAmount: 5e18
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:206:38
+    |
+206 |             ExitClaimDescriptor({id: bytes32("c0"), source: address(source), tokenIndex: 0, expectedAmount: 1e18});
+    |                                      ^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:208:38
+    |
+208 |             ExitClaimDescriptor({id: bytes32("c1"), source: address(source), tokenIndex: 0, expectedAmount: 1e18});
+    |                                      ^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:214:38
+    |
+214 |             ExitClaimDescriptor({id: bytes32("claim-0"), source: address(source), tokenIndex: 0, expectedAmount: 1e18});
+    |                                      ^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:216:38
+    |
+216 |             ExitClaimDescriptor({id: bytes32("claim-1"), source: address(source), tokenIndex: 1, expectedAmount: 1e18});
+    |                                      ^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:219:43
+    |
+219 |             ExitObligationDescriptor({id: bytes32("obligation-0"), recipient: BOB, tokenIndex: 0, amount: 1e18});
+    |                                           ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:221:43
+    |
+221 |             ExitObligationDescriptor({id: bytes32("obligation-1"), recipient: BOB, tokenIndex: 1, amount: 1e18});
+    |                                           ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:226:43
+    |
+226 |         assertTrue(vault.consumedClaimIds(bytes32("claim-0")));
+    |                                           ^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:227:43
+    |
+227 |         assertTrue(vault.consumedClaimIds(bytes32("claim-1")));
+    |                                           ^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:228:48
+    |
+228 |         assertTrue(vault.consumedObligationIds(bytes32("obligation-0")));
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:229:48
+    |
+229 |         assertTrue(vault.consumedObligationIds(bytes32("obligation-1")));
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:260:17
+    |
+260 |             id: bytes32("claim-reentry"), source: address(source), tokenIndex: 0, expectedAmount: 5e18
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitFailureRecovery.t.sol:271:43
+    |
+271 |         assertTrue(vault.consumedClaimIds(bytes32("claim-reentry")));
+    |                                           ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectExitNumericBoundary.t.sol:100:18
+    |
+100 |         assertEq(bytes4(aggregateResult), SafeCast.SafeCastOverflow.selector);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes4' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitResidualMatrix.t.sol:34:17
+   |
+34 |             id: bytes32("residual-claim0"), source: address(source0), tokenIndex: 0, expectedAmount: 5
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitResidualMatrix.t.sol:37:17
+   |
+37 |             id: bytes32("residual-claim1"), source: address(source1), tokenIndex: 1, expectedAmount: 7
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitResidualMatrix.t.sol:41:43
+   |
+41 |             ExitObligationDescriptor({id: bytes32("residual-obligation0"), recipient: BOB, tokenIndex: 0, amount: 3});
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/fixtures/DirectExitAdversaries.sol:22:32
+   |
+22 |     address internal immutable _router;
+   |                                ^^^^^^^ help: consider using: `_ROUTER`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/integration/DirectPositionLifecycle.t.sol:36:35
+   |
+36 |     IPoolManager public immutable manager;
+   |                                   ^^^^^^^ help: consider using: `MANAGER`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/integration/DirectPositionLifecycle.t.sol:37:30
+   |
+37 |     address public immutable router;
+   |                              ^^^^^^ help: consider using: `ROUTER`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+  --> src/libraries/DirectPositionRegistry.sol:97:31
+   |
+97 |         int32 referenceTick = (tick / spacing) * spacing;
+   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+  --> src/libraries/DirectPositionRegistry.sol:18:16
+   |
+18 |         return keccak256(abi.encode(CENTER_GRID_DOMAIN, chainId, poolId, openingTick, tickSpacing, halfWidth));
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+  --> src/libraries/DirectPositionRegistry.sol:26:16
+   |
+26 |         return keccak256(abi.encode(POSITION_DOMAIN, chainId, poolId, epoch, gridHash, router, index));
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> src/libraries/DirectPositionRegistry.sol:105:16
+    |
+105 |         return int24(referenceTick);
+    |                ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'int24' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/libraries/DirectPositionRegistry.sol:113:16
+    |
+113 |         return keccak256(abi.encode(chainId, poolId, router, positions));
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitFuzzMatrix.t.sol:74:17
+   |
+74 |             id: bytes32("fuzz-claim0"), source: address(source), tokenIndex: 0, expectedAmount: claim0
+   |                 ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitFuzzMatrix.t.sol:77:17
+   |
+77 |             id: bytes32("fuzz-claim1"), source: address(source), tokenIndex: 1, expectedAmount: claim1
+   |                 ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitFuzzMatrix.t.sol:81:17
+   |
+81 |             id: bytes32("fuzz-obligation0"), recipient: BOB, tokenIndex: 0, amount: obligation0
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitFuzzMatrix.t.sol:84:17
+   |
+84 |             id: bytes32("fuzz-obligation1"), recipient: BOB, tokenIndex: 1, amount: obligation1
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/integration/V4HarnessBase.t.sol:23:37
+   |
+23 |     IPoolManager internal immutable _manager;
+   |                                     ^^^^^^^^ help: consider using: `_MANAGER`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectPositionLifecycle.t.sol:472:42
+    |
+472 |         assertEq(int256(receipt.delta0), int256(principal0) + int256(receipt.fees0));
+    |                                          ^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitResidualMatrix.t.sol:43:43
+   |
+43 |             ExitObligationDescriptor({id: bytes32("residual-obligation1"), recipient: BOB, tokenIndex: 1, amount: 4});
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes32' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitResidualMatrix.t.sol:82:26
+   |
+82 |                 assertEq(bytes4(failureResult), DirectExitExecution.BalanceMismatch.selector);
+   |                          ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes4' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitResidualMatrix.t.sol:84:26
+   |
+84 |                 assertEq(bytes4(failureResult), DirectExitExecution.ClaimMismatch.selector);
+   |                          ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes4' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitResidualMatrix.t.sol:86:26
+   |
+86 |                 assertEq(bytes4(failureResult), EnsembleRouter.DirectExitResidualMismatch.selector);
+   |                          ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes4' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/DirectExitResidualMatrix.t.sol:88:26
+   |
+88 |                 assertEq(bytes4(failureResult), DirectExitExecution.FullExitResidual.selector);
+   |                          ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'bytes4' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/V4HarnessBase.t.sol:54:30
+   |
+54 |             uint256 amount = uint256(int256(-delta));
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'uint256' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/integration/V4HarnessBase.t.sol:59:52
+   |
+59 |             _manager.take(currency, address(this), uint256(int256(delta)));
+   |                                                    ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'uint256' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/integration/DirectPositionLifecycle.t.sol:473:42
+    |
+473 |         assertEq(int256(receipt.delta1), int256(principal1) + int256(receipt.fees1));
+    |                                          ^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src/EnsembleVault.sol:85:37
+   |
+85 |     EnsembleRouter public immutable router;
+   |                                     ^^^^^^ help: consider using: `ROUTER`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src/EnsembleVault.sol:86:35
+   |
+86 |     EnsembleHook public immutable hook;
+   |                                   ^^^^ help: consider using: `HOOK`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src/EnsembleVault.sol:87:30
+   |
+87 |     bytes32 public immutable poolId;
+   |                              ^^^^^^ help: consider using: `POOL_ID`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/EnsembleRouter.sol:173:31
+    |
+173 |           bytes32 supportHash = keccak256(
+    |  _______________________________^
+174 | |             abi.encode(
+175 | |                 DIRECT_EXIT_SUPPORT_DOMAIN,
+176 | |                 block.chainid,
+...   |
+184 | |         );
+    | |_________^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/EnsembleRouter.sol:196:26
+    |
+196 |         bytes32 digest = keccak256(abi.encode(block.chainid, address(this), hook, manager, operation));
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/EnsembleRouter.sol:207:26
+    |
+207 |         bytes32 digest = keccak256(abi.encode(block.chainid, address(this), hook, manager, operation));
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/EnsembleRouter.sol:264:26
+    |
+264 |         bytes32 digest = keccak256(abi.encode(block.chainid, address(this), hook, manager, operation));
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> script/LocalDemo.s.sol:38:37
+   |
+38 |     IPoolManager internal immutable _manager;
+   |                                     ^^^^^^^^ help: consider using: `_MANAGER`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/EnsembleRouter.sol:300:34
+    |
+300 |         bytes32 expectedDigest = keccak256(abi.encode(block.chainid, address(this), hook, manager, operation));
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/EnsembleRouter.sol:359:34
+    |
+359 |         bytes32 expectedDigest = keccak256(abi.encode(block.chainid, address(this), hook, manager, operation));
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/fixtures/DirectExitAdversaries.sol:23:32
+   |
+23 |     address internal immutable _obligationRecipient;
+   |                                ^^^^^^^^^^^^^^^^^^^^ help: consider using: `_OBLIGATION_RECIPIENT`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+  --> test/fixtures/DirectExitAdversaries.sol:93:26
+   |
+93 |     Vm internal constant _vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
+   |                          ^^^ help: consider using: `_VM`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/fixtures/DirectExitAdversaries.sol:95:34
+   |
+95 |     MockERC20 internal immutable _token0;
+   |                                  ^^^^^^^ help: consider using: `_TOKEN0`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/fixtures/DirectExitAdversaries.sol:96:34
+   |
+96 |     MockERC20 internal immutable _token1;
+   |                                  ^^^^^^^ help: consider using: `_TOKEN1`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src/EnsembleVault.sol:88:30
+   |
+88 |     address public immutable token0;
+   |                              ^^^^^^ help: consider using: `TOKEN0`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src/EnsembleVault.sol:89:30
+   |
+89 |     address public immutable token1;
+   |                              ^^^^^^ help: consider using: `TOKEN1`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src/EnsembleVault.sol:90:28
+   |
+90 |     uint8 public immutable token0Decimals;
+   |                            ^^^^^^^^^^^^^^ help: consider using: `TOKEN0_DECIMALS`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src/EnsembleVault.sol:91:28
+   |
+91 |     uint8 public immutable token1Decimals;
+   |                            ^^^^^^^^^^^^^^ help: consider using: `TOKEN1_DECIMALS`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src/EnsembleVault.sol:92:28
+   |
+92 |     uint8 public immutable quoteDecimals;
+   |                            ^^^^^^^^^^^^^ help: consider using: `QUOTE_DECIMALS`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> script/LocalDemo.s.sol:68:30
+   |
+68 |             uint256 amount = uint256(int256(-delta));
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'uint256' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> script/LocalDemo.s.sol:73:52
+   |
+73 |             _manager.take(currency, address(this), uint256(int256(delta)));
+   |                                                    ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'uint256' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/EnsembleRouter.sol:406:34
+    |
+406 |         bytes32 expectedDigest = keccak256(abi.encode(block.chainid, address(this), hook, manager, operation));
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/fixtures/DirectExitAdversaries.sol:97:32
+   |
+97 |     address internal immutable _router;
+   |                                ^^^^^^^ help: consider using: `_ROUTER`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unused-import]: unused imports should be removed
+  --> src/EnsembleVault.sol:25:5
+   |
+25 |     ComparatorEvaluationStatus,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/fixtures/DirectExitAdversaries.sol:9:9
+  |
+9 | import {VaultExitRequest} from "../../src/types/VaultTypes.sol";
+  |         ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+   --> src/EnsembleVault.sol:137:5
+    |
+137 | /     modifier nonReentrant() {
+138 | |         if (_locked != 1) revert ReentrantCall();
+139 | |         _locked = 2;
+140 | |         _;
+141 | |         _locked = 1;
+142 | |     }
+    | |_____^
+    |
+help: wrap modifier logic to reduce code size
+    |
+137 ~     modifier nonReentrant() {
+138 +         _nonReentrantBefore();
+139 +         _;
+140 +         _nonReentrantAfter();
+141 +     }
+142 + 
+143 +     function _nonReentrantBefore() internal {
+144 +         if (_locked != 1) revert ReentrantCall();
+145 +         _locked = 2;
+146 +     }
+147 + 
+148 +     function _nonReentrantAfter() internal {
+149 +         _locked = 1;
+150 +     }
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/EnsembleVault.sol:410:16
+    |
+410 |           return keccak256(
+    |  ________________^
+411 | |             abi.encode(
+412 | |                 DIRECT_EXIT_SUPPORT_DOMAIN,
+413 | |                 block.chainid,
+...   |
+421 | |         );
+    | |_________^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+   --> src/EnsembleVault.sol:460:16
+    |
+460 |           return keccak256(
+    |  ________________^
+461 | |             abi.encode(
+462 | |                 VAULT_INCEPTION_DOMAIN,
+463 | |                 block.chainid,
+...   |
+476 | |         );
+    | |_________^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
