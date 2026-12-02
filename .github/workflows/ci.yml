@@ -39,6 +39,9 @@ jobs:
       - name: Build (with contract sizes)
         working-directory: protocol
         run: forge build --sizes
+      - name: Format check
+        working-directory: protocol
+        run: forge fmt --check
       - name: Test
         working-directory: protocol
         run: forge test
