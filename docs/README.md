@@ -17,6 +17,7 @@ Start with the [root README](../README.md) for the project overview, then use th
 | [`RESEARCH-FOUNDATIONS.md`](RESEARCH-FOUNDATIONS.md) | Papers and sources mapped to formulas, contracts and tests; the [README research section](../README.md#research-foundations-the-papers-behind-ensemblelp) is the readable summary |
 | [`RESEARCH-LINK-CHECK.md`](RESEARCH-LINK-CHECK.md) | Generated record: every research URL, HTTP status and title match |
 | [`../SECURITY.md`](../SECURITY.md) | Threat model, trust boundaries and non-claims |
+| [`LICENSING.md`](LICENSING.md) | MIT repository license, and why `protocol/src` stays `UNLICENSED` |
 
 ## Run and verify
 
