@@ -87,6 +87,49 @@ class ReactiveSectionTests(unittest.TestCase):
         self.assertIn("rejects every real Cron100 tick", text)
         self.assertIn("`opCode = 2`", text)
 
+    def full_cycle(self):
+        data = summary(True)
+        close = data["keeper"]["destinationEvents"][0]
+        finalize = {**close, "action": "FINALIZE_MANUAL", "requestKey": "0x" + "d4" * 32, "rcRequest": {"transactionHash": TX, "cronTxHash": TX}}
+        data["keeper"]["destinationEvents"] = [{**close, "rcRequest": {"transactionHash": TX, "cronTxHash": TX}}, finalize]
+        data["keeper"]["rcRequests"] = [{"requestKey": KEY}, {"requestKey": finalize["requestKey"]}]
+        data["transactions"] = [tx for tx in data["transactions"] if not tx["stage"].startswith("fallback-")]
+        return data
+
+    def test_full_callback_cycle_without_fallback_is_reported_as_proven_with_both_chains_traced(self):
+        text = report.render_reactive(self.full_cycle(), None, None)
+        self.assertIn("Reactive callbacks closed AND finalized the epoch", text)
+        self.assertIn("with no manual call in the callback path", text)
+        self.assertIn("Cron tx", text)
+        self.assertIn(f"https://lasna.reactscan.net/tx/{TX}", text)
+
+    def test_full_cycle_with_a_manual_fallback_is_never_called_proven(self):
+        data = self.full_cycle()
+        data["transactions"].append({"stage": "fallback-finalize", "hash": TX, "chain": "lane"})
+        text = report.render_reactive(data, None, None)
+        self.assertNotIn("closed AND finalized the epoch", text)
+        self.assertIn("a labelled manual fallback finished it", text)
+
+    def test_reused_balance_funding_is_described_without_a_faucet_claim(self):
+        data = summary(False)
+        data["funding"] = {"reused": True, "lasnaBalanceWei": 3 * 10**18}
+        text = report.render_reactive(data, None, None, heading="## Run 02", rel="deployments/reactive/run-02")
+        self.assertIn("## Run 02", text)
+        self.assertIn("No faucet request in this run", text)
+        self.assertIn("deployments/reactive/run-02/summary.json", text)
+
+    def test_failed_finalize_deliveries_are_reported_and_the_result_is_not_called_proven(self):
+        data = summary(True)  # one applied REQUEST_CLOSE
+        data["transactions"].append({"stage": "fallback-finalize", "hash": TX, "chain": "lane"})
+        data["keeper"]["proxyCallbackFailures"] = [{
+            "requestKey": KEY, "transactionHash": TX, "txGasLimit": 600000, "gasUsed": 321222,
+            "rcRequest": {"transactionHash": TX}}]
+        text = report.render_reactive(data, None, None)
+        self.assertIn("Callbacks that reached the proxy but failed", text)
+        self.assertIn("321222", text)
+        self.assertIn("did **not** finalize the epoch", text)
+        self.assertNotIn("closed AND finalized the epoch", text)
+
 
 if __name__ == "__main__":
     unittest.main()

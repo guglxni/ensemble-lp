@@ -44,3 +44,7 @@ The epoch is driven to ACTIVE before the RC is deployed (the spec requires an op
 ## Outcome
 
 See `summary.json`, `verify.json`, `diagnosis/` and `../../verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md`: the pair deployed and armed, but the frozen `react()` filter rejects the real Cron100 log shape, so no callback was requested.
+
+## Run 02 (after the user-approved `react()` filter correction)
+
+New RC `0x9b5E9c365F74FeA300e759F617f8e9d785BdD591` (Lasna) and adapter `0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e` (Ethereum Sepolia) for epoch 3 of the same hook, funded from the remaining Lasna balance (no new faucet request: 1.0 lREACT RC reserve, 0.005 ETH adapter reserve), all retained under `run-02/`. The proxy and faucet runtime hashes were re-verified by the runner before any transaction. Real callbacks were delivered and `REQUEST_CLOSE` was applied by a callback; the `FINALIZE_MANUAL` callbacks failed for lack of gas under the frozen 600000 limit and the epoch was finalized by a labelled manual fallback. See `verification/HOOK-10-REACTIVE-TESTNET-FINDING-02.md`.

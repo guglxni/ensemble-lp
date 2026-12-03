@@ -90,6 +90,7 @@ OBSERVATION_SECONDS = 600
 TOPIC_APPLIED = "0x9850d88c84f7dc0f50190ca2f801d1f974fa75ef4d8a945d72de35e18c064603"
 TOPIC_IGNORED = "0x81b2f7c8cebdc5d079b4cc24bf549ae88e7723182f671ebb951f8b85a8046fea"
 TOPIC_CALLBACK_REQUESTED = "0xf74a39c3a03f8992b9db59cd39c52e9664d94a3bd1d267e849a5d7a2844ed26f"
+TOPIC_CALLBACK_FAILURE = "0xc8313f695443128e273f1edfcec40b94b7deea8dfbeafd0043290d6601d999db"  # CallbackFailure(address indexed,bytes)
 ACTIONS = {0: "NONE", 1: "REQUEST_CLOSE", 2: "FINALIZE_MANUAL"}
 OUTCOMES = {0: "DUPLICATE", 1: "NOT_DUE", 2: "PHASE_NOT_ACTIONABLE", 3: "ALREADY_SATISFIED"}
 
@@ -170,7 +171,7 @@ def decode_callback_requested(log: dict) -> dict | None:
         return None
     data = log.get("data", "0x").removeprefix("0x")
     words = [int(data[i:i + 64], 16) for i in range(0, len(data), 64)]
-    if len(words) != 8:
+    if len(words) != 9:
         return None
     return {
         "requestKey": topics[1],
@@ -183,8 +184,29 @@ def decode_callback_requested(log: dict) -> dict | None:
         "cronBlockHash": word(hex(words[4])),
         "cronTxHash": word(hex(words[5])),
         "cronLogIndex": words[6],
-        "gasLimit": None,
-        "remainingRequests": words[7],
+        "gasLimit": words[7],
+        "remainingRequests": words[8],
+        "transactionHash": log["transactionHash"],
+        "blockNumber": int(log["blockNumber"], 16) if isinstance(log["blockNumber"], str) else log["blockNumber"],
+    }
+
+
+def decode_callback_failure(log: dict) -> dict | None:
+    """Decode the callback proxy's ``CallbackFailure(address indexed recipient, bytes payload)`` log."""
+    topics = log.get("topics") or []
+    if len(topics) != 2 or topics[0].lower() != TOPIC_CALLBACK_FAILURE:
+        return None
+    data = bytes.fromhex(log.get("data", "0x").removeprefix("0x"))
+    if len(data) < 64 or int.from_bytes(data[:32], "big") != 32:
+        return None
+    length = int.from_bytes(data[32:64], "big")
+    payload = data[64:64 + length]
+    if len(payload) != length or length != 164 or payload[:4].hex() != KEEP_EPOCH_SELECTOR.removeprefix("0x"):
+        return None
+    return {
+        "recipient": "0x" + topics[1][-40:],
+        "requestKey": "0x" + payload[-32:].hex(),
+        "injectedReactive": "0x" + payload[16:36].hex(),
         "transactionHash": log["transactionHash"],
         "blockNumber": int(log["blockNumber"], 16) if isinstance(log["blockNumber"], str) else log["blockNumber"],
     }
@@ -622,7 +644,21 @@ class ReactiveRun(Lane):
             destination.append({**item, "status": receipt["status"], "gasUsed": int(receipt["gasUsed"], 16),
                                 "blockHash": receipt["blockHash"], "blockTimestamp": int(block["timestamp"], 16),
                                 "from": transaction["from"], "to": transaction["to"]})
+        proxy = self.reactive_lane["callbackProxy"]
+        adapter_topic = "0x" + adapter.removeprefix("0x").lower().rjust(64, "0")
+        failures = []
+        for log in self.rpc.call("eth_getLogs", [{"address": proxy, "fromBlock": hex(keeper["adapter"]["block"]), "toBlock": "latest",
+                                                  "topics": [TOPIC_CALLBACK_FAILURE, adapter_topic]}]):
+            decoded = decode_callback_failure(log)
+            if decoded:
+                receipt = self.rpc.receipt(log["transactionHash"])
+                transaction = self.rpc.call("eth_getTransactionByHash", [log["transactionHash"]])
+                decoded.update({"gasUsed": int(receipt["gasUsed"], 16), "txGasLimit": int(transaction["gas"], 16),
+                                "from": transaction["from"], "to": transaction["to"], "status": receipt["status"]})
+                failures.append(decoded)
         by_key = {item["requestKey"]: item for item in requests}
+        for failure in failures:
+            failure["rcRequest"] = by_key.get(failure["requestKey"])
         for item in destination:
             item["rcRequest"] = by_key.get(item["requestKey"])
         final = self.epoch_state()
@@ -634,6 +670,7 @@ class ReactiveRun(Lane):
                 keeper["finalReadback"]["adapterConsumed"][item["requestKey"]] = self.view(adapter, "consumed(bytes32)(bool)", item["requestKey"])
         keeper["rcRequests"] = requests
         keeper["destinationEvents"] = destination
+        keeper["proxyCallbackFailures"] = failures
         keeper["finalReadback"]["rcStatus"] = {
             label: self.view(rc, signature, url=self.lasna.url).split()[0]
             for label, signature in (("remainingRequests", "remainingRequests()(uint256)"), ("subscribed", "subscribed()(bool)"),
@@ -658,17 +695,24 @@ class ReactiveRun(Lane):
         Not part of the Reactive proof. Stages are prefixed ``fallback-`` everywhere they are recorded.
         """
         active = self.reactive()["active"]
+        phase = PHASES[self.epoch_state()["phase"]]
         if not self.done("fallback-close"):
-            self.wait_until(active["observationEndsAt"])
-            self.script_stage("fallback-close", "closeEpoch()")
-            self.mark("fallback-close")
+            if phase == "ACTIVE":
+                self.wait_until(active["observationEndsAt"])
+                self.script_stage("fallback-close", "closeEpoch()")
+                self.mark("fallback-close")
+            elif phase == "CLOSING":
+                # A real Reactive callback already performed requestClose(); do not repeat or mislabel it.
+                self.log("hook is already CLOSING (closed by a callback): no manual close")
+                self.reactive()["closeBy"] = "reactive-callback"
+                self.save()
         if not self.done("fallback-finalize"):
             self.wait_until(active["observationEndsAt"] + 31)
             self.script_stage("fallback-finalize", "finalizeEpoch()")
             self.mark("fallback-finalize")
         final = self.wait_state(5)
         self.reactive()["finalState"] = final
-        self.reactive()["fallback"] = {"reason": "no Reactive callback was requested (see diagnosis/)", "manual": True}
+        self.reactive()["fallback"] = {"reason": "the Reactive callback cycle did not complete (see the retained events and diagnosis)", "manual": True}
         self.save()
 
     def write_summary(self) -> dict:
@@ -813,6 +857,7 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--live", action="store_true", help="send real testnet transactions (resumable)")
     group.add_argument("--collect", action="store_true", help="gather callback evidence from both chains into state.json")
     group.add_argument("--fallback", action="store_true", help="LABELLED manual close/finalize after a documented callback failure")
+    group.add_argument("--pause", action="store_true", help="owner pause() of the RC only (stops Cron100 billing and further callbacks)")
     group.add_argument("--finish", action="store_true", help="pause the RC (stops Cron100 billing) and remove the epoch's positions")
     group.add_argument("--summary", action="store_true", help="write summary.json from the journal")
     group.add_argument("--verify", action="store_true", help="receipts + finalized-head check; writes verify.json")
@@ -852,6 +897,8 @@ def main(argv: list[str] | None = None) -> int:
                 runner.collect()
             elif args.summary:
                 runner.write_summary()
+            elif args.pause:
+                runner.pause_keeper()
             elif args.fallback:
                 runner.fallback_manual()
             elif args.finish:

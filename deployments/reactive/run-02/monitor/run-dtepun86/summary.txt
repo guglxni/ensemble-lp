@@ -1,0 +1,15 @@
+DECODE-CALLBACK: UNAVAILABLE
+mode: live
+- ORIGIN_EVENT_FILTER_UNAVAILABLE: authenticated origin chain, contract, and event topics are required by the reviewed policy
+- MCP_VERDICT_UNKNOWN: MCP diagnostic verdict is not the required OK_DECODE
+- FIRST_ADDRESS_SLOT_UNKNOWN: first callback address slot check is unavailable
+- CALLBACK_GAS_UNKNOWN: callback gas limit check is unavailable
+- RECIPIENT_CODE_UNKNOWN: recipient runtime code check is unavailable
+- CALLBACK_SENDER_CHECK_UNKNOWN: callback sender/RC identity check is unavailable
+- DESTINATION_DEBT_UNKNOWN: numeric destination debt is unavailable
+- DESTINATION_DEBT_CLEAR_UNKNOWN: destination debt-clear check is unavailable
+- DECODE_IDENTITY_UNAVAILABLE: decoded destination chain is unavailable
+- DECODE_IDENTITY_UNAVAILABLE: decoded recipient is unavailable
+- DECODE_IDENTITY_UNAVAILABLE: decoded RC is unavailable
+- DECODE_IDENTITY_UNAVAILABLE: decoded gas limit is unavailable
+evidence records: 1

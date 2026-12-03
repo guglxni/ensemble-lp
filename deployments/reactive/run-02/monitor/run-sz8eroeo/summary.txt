@@ -1,0 +1,4 @@
+DESTINATION: WARN
+mode: live
+- DESTINATION_NOT_FINAL: destination receipt is not at or below the finalized block
+evidence records: 5

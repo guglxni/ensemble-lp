@@ -7,7 +7,9 @@ from tools.testnet_live import lane, reactive_lane as rl
 
 HOOK = "0x" + "11" * 20
 RC = "0x" + "22" * 20
+ADAPTER = "0x" + "44" * 20
 KEY = "0x" + "ab" * 32
+TX_HASH = "0x" + "cc" * 32
 CONFIG = "0x" + "cd" * 32
 
 
@@ -126,7 +128,7 @@ class AdapterLogDecodingTests(unittest.TestCase):
 
 class CallbackRequestedDecodingTests(unittest.TestCase):
     def test_decodes_rc_event(self):
-        words = [2, int(CONFIG, 16), 11155111, 9800000, int("0x" + "ee" * 32, 16), int("0x" + "ff" * 32, 16), 7, 19]
+        words = [2, int(CONFIG, 16), 11155111, 9800000, int("0x" + "ee" * 32, 16), int("0x" + "ff" * 32, 16), 7, 600000, 19]
         log = {
             "topics": [rl.TOPIC_CALLBACK_REQUESTED, KEY, addr_topic(RC), addr_topic(HOOK)],
             "data": "0x" + "".join(pad(word) for word in words),
@@ -140,9 +142,14 @@ class CallbackRequestedDecodingTests(unittest.TestCase):
         self.assertEqual(decoded["remainingRequests"], 19)
         self.assertEqual(decoded["cronLogIndex"], 7)
         self.assertEqual(decoded["cronBlockHash"], "0x" + "ee" * 32)
+        self.assertEqual(decoded["cronTxHash"], "0x" + "ff" * 32)
+        self.assertEqual(decoded["gasLimit"], 600000)
 
     def test_rejects_wrong_shape(self):
         self.assertIsNone(rl.decode_callback_requested({"topics": [rl.TOPIC_APPLIED], "data": "0x"}))
+        short = {"topics": [rl.TOPIC_CALLBACK_REQUESTED, KEY, addr_topic(RC), addr_topic(HOOK)], "data": "0x" + "00" * 32 * 8,
+                 "transactionHash": TX_HASH, "blockNumber": "0x1"}
+        self.assertIsNone(rl.decode_callback_requested(short))
 
 
 class ClassWiringTests(unittest.TestCase):
@@ -222,6 +229,37 @@ class FundingConstantTests(unittest.TestCase):
 
     def test_faucet_is_skipped_only_when_balance_covers_reserve_plus_gas(self):
         self.assertGreater(rl.MIN_REUSE_LREACT_WEI, rl.RC_RESERVE_WEI)
+
+
+class CallbackFailureDecodingTests(unittest.TestCase):
+    def log(self, payload: bytes, topics=None) -> dict:
+        data = (32).to_bytes(32, "big") + len(payload).to_bytes(32, "big") + payload + b"\x00" * (-len(payload) % 32)
+        return {"topics": topics or [rl.TOPIC_CALLBACK_FAILURE, addr_topic(ADAPTER)], "data": "0x" + data.hex(),
+                "transactionHash": "0x" + "ee" * 32, "blockNumber": "0x10"}
+
+    def payload(self, key: bytes = b"\x42" * 32) -> bytes:
+        return (bytes.fromhex("eecbeb07") + b"\x00" * 12 + bytes.fromhex(RC.removeprefix("0x")) + b"\x00" * 12
+                + bytes.fromhex(HOOK.removeprefix("0x")) + (2).to_bytes(32, "big") + bytes.fromhex(CONFIG.removeprefix("0x")) + key)
+
+    def test_decodes_failure_and_extracts_request_key(self):
+        decoded = rl.decode_callback_failure(self.log(self.payload()))
+        self.assertEqual(decoded["recipient"], ADAPTER)
+        self.assertEqual(decoded["requestKey"], "0x" + "42" * 32)
+        self.assertEqual(decoded["injectedReactive"], RC)
+        self.assertEqual(decoded["blockNumber"], 16)
+
+    def test_rejects_wrong_selector_length_and_topic(self):
+        wrong_selector = b"\x00\x00\x00\x00" + self.payload()[4:]
+        self.assertIsNone(rl.decode_callback_failure(self.log(wrong_selector)))
+        self.assertIsNone(rl.decode_callback_failure(self.log(self.payload()[:-1])))
+        self.assertIsNone(rl.decode_callback_failure(self.log(self.payload(), topics=[rl.TOPIC_APPLIED, addr_topic(ADAPTER)])))
+        self.assertIsNone(rl.decode_callback_failure({**self.log(self.payload()), "data": "0x00"}))
+
+    def test_topic_matches_the_proxy_event_signature(self):
+        if not shutil.which("cast"):
+            self.skipTest("cast not installed")
+        out = subprocess.run(["cast", "sig-event", "CallbackFailure(address,bytes)"], capture_output=True, text=True, check=True).stdout.strip()
+        self.assertEqual(out, rl.TOPIC_CALLBACK_FAILURE)
 
 
 if __name__ == "__main__":

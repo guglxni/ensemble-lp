@@ -233,7 +233,7 @@ None of these labels implies current UHI11 sponsorship, a prize, production read
 
 ## 11. Current unknowns
 
-- A deployed RC with an active subscription and a funded budget now exists on Lasna testnet (section 12); no callback has been requested or delivered.
+- Deployed RCs exist on Lasna testnet (section 12); real callbacks were delivered and one applied `requestClose()`, but no callback has finalized an epoch.
 - The plan's origin address is a placeholder and all live addresses require fresh resolution.
 - Current Lasna/Unichain Sepolia lane health, finality behavior, fees, and RPC availability are not established by the old probe.
 - The exact current Omni library pin and callback ABI must be compiled and differentially tested before use.
@@ -257,13 +257,12 @@ The following groups preserve every current-ledger ID and identify the evidence 
 
 ## 12. Lasna testnet exercise status (2026-12-03, issue #6)
 
-Read-only MCP captures from this exercise are in `verification/reactive-mcp/lasna-testnet/` (`get_network_info`, `plan_rc`, `check_rc_source` with explicit kinds, `list_subscriptions`, `get_rc_health`, `trace_origin_event`, `validate_subscription`; no keys, no transactions). Result:
+Read-only MCP captures from this exercise are in `verification/reactive-mcp/lasna-testnet/` (run 01) and `lasna-testnet-02/` (run 02): `get_network_info`, `plan_rc`, `check_rc_source` with explicit kinds (RC, adapter, and the corrected RC), `list_subscriptions`, `get_rc_health`, `trace_origin_event`, `trace_reactive_tx`, `validate_subscription`; no keys, no transactions.
 
-- Static source checks: RC `OK_SOURCE`, adapter `OK_SOURCE`; `plan_rc` `OK_PLAN`.
-- The RC (Lasna) and adapter (Ethereum Sepolia) were deployed and armed; `list_subscriptions` `OK_SUBSCRIBED`, `get_rc_health` `HEALTHY`.
-- `trace_origin_event` returned `REACTED_NO_CALLBACK` for real Cron100 ticks: **the frozen `react()` filter does not match the live Cron100 log** (indexed block number in `topic1`, empty `data`, `opCode 2`). No callback was requested or delivered. See `verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md`.
-- Tool caveats seen live: `validate_subscription` returned `NO_RECENT_EVENTS` while ticks were occurring; the `tools.reactive` monitor's parsers did not accept the live MCP verdicts.
-- Still unknown/unproven: callback delivery through the proxy, replay protection under real delivery, delivery guarantees, validator decentralization, anything on mainnet.
+- **Run 01 (frozen filter):** static checks `OK_SOURCE`, `plan_rc` `OK_PLAN`, `list_subscriptions` `OK_SUBSCRIBED`, `get_rc_health` `HEALTHY`, but `trace_origin_event` returned `REACTED_NO_CALLBACK`: the frozen `react()` filter did not match the live Cron100 log (indexed block number in `topic1`, empty `data`, `opCode 2`). See `verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md`.
+- **Run 02 (corrected filter, user-approved):** the RC requested callbacks from real ticks (`trace_reactive_tx`: "react() succeeded and requested 1 callback(s)"); the adapter received five `NOT_DUE` no-ops and one applied `REQUEST_CLOSE`. `FINALIZE_MANUAL` deliveries failed at the proxy (`CallbackFailure`) for lack of gas under the frozen 600000 limit. See `verification/HOOK-10-REACTIVE-TESTNET-FINDING-02.md`.
+- **Tool caveats seen live:** after a successful delivery the MCP trace tools report `CALLBACK_NOT_POSTED` because Lasna does not post delivery results back (read delivery from the destination); `validate_subscription` returned `NO_RECENT_EVENTS` while ticks were occurring; the `tools.reactive` monitor now accepts the live `list_subscriptions`/`get_rc_health` shapes but its trace/decode components still need a source-evidence envelope the MCP does not provide.
+- **Still unknown/unproven:** callback-driven finalization, behavior with a corrected callback gas limit, replay protection under real repeated delivery beyond the observed NOT_DUE/failure cases, delivery guarantees, validator decentralization, anything on mainnet.
 
 ## Sources
 

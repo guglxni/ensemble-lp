@@ -1,0 +1,23 @@
+{
+  "adapter": "0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e",
+  "bisectedMinimumGasLimitWithin5000": 1750000,
+  "conclusion": "finalizeManual() through the adapter needs roughly 1.6M gas on Ethereum Sepolia; the frozen callback gas limit of 600000 leaves about 375k for the target after proxy overhead, so every finalize callback reverts out of gas inside the Hook and the adapter rolls back (no consumption, no state change).",
+  "hookPhaseAtSimulation": "4",
+  "liveObservations": {
+    "closeCallbackTxGasLimit": 600000,
+    "closeCallbackTxGasUsed": 282665,
+    "finalizeCallbackTxGasLimit": 600000,
+    "finalizeCallbacksFailedTxGasUsed": 321222,
+    "manualFinalizeManualGasUsedRun01": 1574480
+  },
+  "note": "eth_call simulations (nothing sent) of adapter.keepEpoch as the callback proxy, hook in CLOSING with the grace period elapsed (the finalizeManual path). Gas-limit values include the call's own 21000 intrinsic cost.",
+  "schema": "ensemblelp-finalize-gas-simulation/v1",
+  "succeeds_at_gas_limit": {
+    "375000": false,
+    "600000": false,
+    "1000000": false,
+    "1500000": false,
+    "2000000": true,
+    "3000000": true
+  }
+}

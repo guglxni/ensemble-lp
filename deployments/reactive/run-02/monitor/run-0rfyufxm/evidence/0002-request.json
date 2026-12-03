@@ -1,0 +1,1 @@
+{"body":{"id":1,"jsonrpc":"2.0","method":"eth_getTransactionReceipt","params":["0xb2fe57d851d231144c2de8a537615e3d5bee378641d83beaa3b2b872b615ea8f"]},"url":"https://ethereum-sepolia-rpc.publicnode.com"}
