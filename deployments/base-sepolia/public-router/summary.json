@@ -1,0 +1,23 @@
+{
+  "chainId": 84532,
+  "deployer": "0x503906a0743D146cb0202b7De09e1218bd05285d",
+  "explorer": "https://sepolia.basescan.org",
+  "lane": "base-sepolia",
+  "mode": "live",
+  "notes": "Unaudited demo helper. Hook-agnostic, stateless, ERC20-only exact-input router.",
+  "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+  "publicSwapRouter": "0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7",
+  "readback": {
+    "codeBytes": 3550,
+    "codeHash": "0xa04d23a44d48a436ff572bf5c8e9a93bd4bcc65e72d38e8698ab716076f855b0",
+    "manager": "0x05e73354cfdd6745c338b50bcfdfa3aa6fa03408",
+    "managerMatchesLane": true
+  },
+  "schema": "ensemblelp-public-router/v1",
+  "transactions": [
+    {
+      "hash": "0xd1946c56f0c0e0d9e00fab0892210357f10c5786e29f706458e02ff95b2a927c",
+      "stage": "deploy-public-router"
+    }
+  ]
+}
