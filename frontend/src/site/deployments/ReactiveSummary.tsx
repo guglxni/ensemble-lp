@@ -19,8 +19,8 @@ export function reactiveVerdict(evidence: ReactiveEvidence): Verdict {
   };
 }
 
-export function ReactiveAbsent({ compact = false, level = 3 }: { compact?: boolean; level?: 3 | 4 }) {
-  const H = level === 3 ? 'h3' : 'h4';
+export function ReactiveAbsent({ compact = false, level = 3 }: { compact?: boolean; level?: 2 | 3 | 4 }) {
+  const H = level === 2 ? 'h2' : level === 3 ? 'h3' : 'h4';
   return <div className={`reactive-card is-absent${compact ? ' is-compact' : ''}`}>
     <div className="reactive-head"><H>Reactive Lasna keeper</H><Chip tone="neutral">Not in this build</Chip></div>
     <p>No <code>deployments/reactive/summary.json</code> is retained on this branch, so nothing is claimed here. The keeper exercise is tracked in <ExternalLink href={REACTIVE_PR_URL}>pull request #8</ExternalLink>; this panel renders from its evidence automatically once that file lands.</p>

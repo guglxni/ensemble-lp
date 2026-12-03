@@ -94,18 +94,18 @@ export function HowItWorks() {
     <SectionHead id="how" eyebrow={`Lifecycle · ${LIFECYCLE.length} steps per epoch`} title="Decide first, then let the pool answer." lead="An epoch is a precommitted experiment: forecasts are sealed before the outcome exists, the outcome is measured in tick time by the hook, and only then is influence updated." />
     <div className="stepper">
       <div className="stepper-tabs" role="tablist" aria-label="Lifecycle steps" aria-orientation="vertical">
-        {LIFECYCLE.map((entry, index) => <button key={entry.id} ref={(node) => { tabs.current[index] = node; }} role="tab" id={`step-tab-${entry.id}`} aria-selected={index === active} aria-controls="step-panel" aria-labelledby={`step-name-${entry.id}`} aria-describedby={`step-sum-${entry.id}`} tabIndex={index === active ? 0 : -1} onClick={() => setActive(index)} onKeyDown={onKey} className="step-tab">
+        {LIFECYCLE.map((entry, index) => <button key={entry.id} ref={(node) => { tabs.current[index] = node; }} role="tab" id={`step-tab-${entry.id}`} aria-selected={index === active} aria-controls="step-panel" aria-describedby={`step-sum-${entry.id}`} tabIndex={index === active ? 0 : -1} onClick={() => setActive(index)} onKeyDown={onKey} className="step-tab">
           <span className="step-n" aria-hidden="true">{index + 1}</span>
           <span className="step-name" id={`step-name-${entry.id}`}>{entry.name}</span>
-          <span className="step-sum" id={`step-sum-${entry.id}`}>{entry.summary}</span>
+          <span className="step-sum" id={`step-sum-${entry.id}`} aria-hidden="true">{entry.summary}</span>
         </button>)}
       </div>
       <div className="stepper-panel" role="tabpanel" id="step-panel" aria-labelledby={`step-tab-${stage.id}`} key={stage.id}>
         <div className="panel-text">
           <h3>{active + 1}. {stage.name}</h3>
           <p>{stage.detail}</p>
-          {stage.call ? <pre className="formula call" aria-label="Solidity entry point">{stage.call}</pre> : null}
-          <pre className="formula" aria-label="Formula from README">{stage.formula.join('\n')}</pre>
+          {stage.call ? <pre className="formula call" aria-label="Solidity entry point" tabIndex={0}>{stage.call}</pre> : null}
+          <pre className="formula" aria-label="Formula from README" tabIndex={0}>{stage.formula.join('\n')}</pre>
           <p className="evidence-line">
             <Chip tone={lanesWithEvidence.length === DEPLOYMENTS.lanes.length ? 'signal' : 'notice'}>On {lanesWithEvidence.length}/{DEPLOYMENTS.lanes.length} testnets</Chip>
             <span>{stage.evidenceNote} · {perLane} tx per lane · <a href={href.deployments()}>see receipts</a></span>

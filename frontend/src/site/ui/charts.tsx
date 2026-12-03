@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { LaneDeployment } from '../../data/types';
 import { occupancy } from '../../data/deployments';
 import { formatPercent } from '../../lib/decimal';
@@ -63,11 +63,26 @@ function toShares(values: readonly string[]): number[] {
   return values.map((value) => Number(value));
 }
 
+/** True when the observed element is narrower than `threshold` px; stays false where ResizeObserver is unavailable. */
+function useNarrow<T extends HTMLElement>(threshold: number) {
+  const ref = useRef<T | null>(null);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(([entry]) => setNarrow((entry?.contentRect.width ?? threshold) < threshold));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [threshold]);
+  return [ref, narrow] as const;
+}
+
 /**
  * The hero instrument: the two curator forecasts revealed on chain against the tick time the hook actually measured.
  * Everything drawn comes from deployments.json (reveal broadcasts and finalEpochState.elapsedSeconds).
  */
 export function OccupancyInstrument({ lanes }: { lanes: LaneDeployment[] }) {
+  const [frame, narrow] = useNarrow<HTMLDivElement>(520);
   const [selected, setSelected] = useState(lanes.find((lane) => lane.lane === 'base-sepolia')?.lane ?? lanes[0]?.lane ?? '');
   const titleId = useId();
   const descId = useId();
@@ -76,16 +91,18 @@ export function OccupancyInstrument({ lanes }: { lanes: LaneDeployment[] }) {
   const measured = occupancy(lane);
   const alice = lane.reveals.find((reveal) => reveal.curator === 'alice');
   const bob = lane.reveals.find((reveal) => reveal.curator === 'bob');
-  const width = 640;
-  const height = 320;
-  const base = 262;
+  const width = narrow ? 380 : 640;
+  const height = narrow ? 300 : 320;
+  const base = narrow ? 238 : 262;
   const top = 26;
   const span = base - top;
-  const column = (width - 56) / 5;
-  const left = 48;
+  const left = narrow ? 44 : 48;
+  const column = (width - left - 8) / 5;
+  const half = narrow ? 13 : 20;
+  const offset = narrow ? 22 : 34;
   const centreIndex = measured.reduce((best, entry, index, all) => (entry.seconds > (all[best]?.seconds ?? -1) ? index : best), 0);
   const peak = measured[centreIndex];
-  return <div className="instrument">
+  return <div className={`instrument${narrow ? ' is-narrow' : ''}`} ref={frame}>
     <div className="instrument-bar">
       <p className="instrument-title" id={titleId}>Epoch {lane.epoch.epoch} · {lane.name}</p>
       {lanes.length > 1 ? <div className="segmented" role="group" aria-label="Testnet lane">
@@ -98,7 +115,7 @@ export function OccupancyInstrument({ lanes }: { lanes: LaneDeployment[] }) {
       </desc>
       {[0, 0.25, 0.5, 0.75, 1].map((tick) => <g key={tick}>
         <line x1={left} x2={width - 8} y1={base - tick * span} y2={base - tick * span} className={tick === 0 ? 'axis-line' : 'grid-line'} />
-        <text x={left - 10} y={base - tick * span + 4} textAnchor="end" className="axis-label">{tick === 0 ? '0' : `${tick * 100}%`}</text>
+        <text x={left - 6} y={base - tick * span + 4} textAnchor="end" className="axis-label">{tick === 0 ? '0' : `${tick * 100}%`}</text>
       </g>)}
       {measured.map((entry, index) => {
         const x = left + index * column;
@@ -107,12 +124,12 @@ export function OccupancyInstrument({ lanes }: { lanes: LaneDeployment[] }) {
         const a = Number(alice?.q[index] ?? 0);
         const b = Number(bob?.q[index] ?? 0);
         return <g key={BIN_LABELS[index]}>
-          <rect x={cx - 20} y={base - h} width="40" height={h} rx="10" className="bar-measured" />
-          {h === 0 ? <rect x={cx - 20} y={base - 3} width="40" height="3" rx="1.5" className="bar-measured-empty" /> : null}
-          <line x1={cx - 34} x2={cx - 34} y1={base} y2={base - a * span} className="stem stem-alice" />
-          <path d={`M ${cx - 34} ${base - a * span - 7} l 7 7 -7 7 -7 -7 z`} className="marker marker-diamond tone-alice" />
-          <line x1={cx + 34} x2={cx + 34} y1={base} y2={base - b * span} className="stem stem-bob" />
-          <circle cx={cx + 34} cy={base - b * span} r="6" className="marker marker-circle tone-bob" />
+          <rect x={cx - half} y={base - h} width={half * 2} height={h} rx={narrow ? 7 : 10} className="bar-measured" />
+          {h === 0 ? <rect x={cx - half} y={base - 3} width={half * 2} height="3" rx="1.5" className="bar-measured-empty" /> : null}
+          <line x1={cx - offset} x2={cx - offset} y1={base} y2={base - a * span} className="stem stem-alice" />
+          <path d={`M ${cx - offset} ${base - a * span - 7} l 7 7 -7 7 -7 -7 z`} className="marker marker-diamond tone-alice" />
+          <line x1={cx + offset} x2={cx + offset} y1={base} y2={base - b * span} className="stem stem-bob" />
+          <circle cx={cx + offset} cy={base - b * span} r="6" className="marker marker-circle tone-bob" />
           <text x={cx} y={base + 24} textAnchor="middle" className="bin-label">{BIN_LABELS[index]}</text>
           <text x={cx} y={base + 40} textAnchor="middle" className="bin-seconds">{entry.seconds} s</text>
         </g>;

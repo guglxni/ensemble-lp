@@ -17,7 +17,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         ? <div><strong>SYNTHETIC DEMO (hosted)</strong><p>Arithmetic and interface behavior are real in this hosted demo; there is no wallet, chain connection, or economic outcome, and nothing you enter is stored.</p></div>
         : <div><strong>SYNTHETIC / LOCAL ONLY</strong><p>Arithmetic and interface behavior are real in this local slice; chain execution and economic outcomes are not connected.</p></div>}
     </div>
-    <nav className="step-rail" aria-label="Workflow">
+    <nav className="step-rail" aria-label="Workflow" tabIndex={0}>
       {steps.map((step, index) => <div className={index < 2 ? 'step step-available' : 'step step-unavailable'} key={step}>
         <span className="step-number">0{index + 1}</span><span>{step}</span>{index > 1 ? <span className="step-state">UNAVAILABLE</span> : null}
       </div>)}

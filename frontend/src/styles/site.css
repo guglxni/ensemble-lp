@@ -391,7 +391,7 @@ a:hover { color: var(--signal); }
 .verdict-signal { border: 1px solid #5f7a37; background: rgba(200, 243, 106, .06); }
 .verdict strong { color: var(--text); }
 .finding { padding: 16px; border: 1px solid #7a5f32; border-radius: 10px; background: rgba(242, 189, 107, .05); }
-.finding h4, .reactive-card section h4 { margin: 0 0 8px; font: 600 16px var(--font-display); }
+.finding h3, .reactive-card section h3 { margin: 0 0 8px; font: 600 16px var(--font-display); }
 .finding p { color: var(--muted); font-size: 14px; }
 tr.is-fallback th, tr.is-fallback td { background: rgba(242, 189, 107, .05); }
 
@@ -480,3 +480,16 @@ tr.is-fallback th, tr.is-fallback td { background: rgba(242, 189, 107, .05); }
 .brand > span { color: var(--text); }
 .source-open { margin-top: 0; font-size: 13px; }
 .observation-note .status-badge { flex: 0 0 auto; }
+
+/* Scroll containers own their visually hidden text, so off-screen labels cannot widen the page. */
+.table-wrap, .table-scroll, .flows, .view-tabs ul, .step-rail { position: relative; }
+.lane-detail { grid-template-columns: minmax(0, 1fr); }
+.lane-detail > *, .detail-grid > *, .stepper-panel > *, .story > *, .evidence-grid > *, .live-grid > * { min-width: 0; }
+.instrument.is-narrow .bin-label { font-size: 13px; }
+.instrument.is-narrow .bin-seconds, .instrument.is-narrow .axis-label { font-size: 12px; }
+.instrument.is-narrow .peak-label { font-size: 14px; }
+.table-wrap th[scope='row'] code { white-space: nowrap; }
+@media (max-width: 640px) {
+  .formula { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+  .stepper-tabs { grid-template-columns: minmax(0, 1fr); }
+}

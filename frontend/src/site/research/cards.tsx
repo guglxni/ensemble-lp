@@ -31,7 +31,7 @@ export function SourceCard({ source, expanded = false }: { source: ResearchSourc
       <dl className="source-detail">
         {detail.fields.map((field) => <div key={field.label} className={field.label === 'We do NOT claim' ? 'is-nonclaim' : undefined}>
           <dt>{field.label}</dt>
-          <dd>{field.text ? <InlineMarkdown source={field.text} /> : null}{field.formula ? <pre className="formula">{field.formula}</pre> : null}</dd>
+          <dd>{field.text ? <InlineMarkdown source={field.text} /> : null}{field.formula ? <pre className="formula" tabIndex={0} aria-label={`${field.label} for ${source.title}`}>{field.formula}</pre> : null}</dd>
         </div>)}
       </dl>
     </details> : null}
@@ -39,7 +39,7 @@ export function SourceCard({ source, expanded = false }: { source: ResearchSourc
 }
 
 export function ConceptFlows({ data = RESEARCH }: { data?: ResearchData }) {
-  return <div className="flows" role="table" aria-label="Concept-to-code flow from README">
+  return <div className="flows" role="table" aria-label="Concept-to-code flow from README" tabIndex={0}>
     <div className="flow-row flow-head" role="row">{data.flows.columns.map((column) => <span key={column.id} role="columnheader">{column.title}</span>)}</div>
     {data.flows.chains.map((chain) => <div className="flow-row" role="row" key={chain.map((node) => node.id).join('-')}>
       {data.flows.columns.map((column) => {

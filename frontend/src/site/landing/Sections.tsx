@@ -86,7 +86,7 @@ export function EvidenceSection() {
         </table>
       </div>
     </div>
-    <pre className="formula commands" aria-label="Verification commands">{`python3 tools/vault_demo/local_vault_demo.py verify --evidence demo/vault/evidence.json
+    <pre className="formula commands" aria-label="Verification commands" tabIndex={0}>{`python3 tools/vault_demo/local_vault_demo.py verify --evidence demo/vault/evidence.json
 python3 tools/vault_demo/local_vault_demo.py verify --evidence demo/vault-replay/evidence.json
 python3 -m tools.testnet_live.lane --lane ethereum-sepolia --verify`}</pre>
     <p className="section-foot">Read more: <ExternalLink href={DOCS.evidence}>docs/EVIDENCE.md</ExternalLink> · <ExternalLink href={DOCS.reproduce}>docs/REPRODUCE.md</ExternalLink> · <ExternalLink href={DOCS.security}>SECURITY.md</ExternalLink></p>

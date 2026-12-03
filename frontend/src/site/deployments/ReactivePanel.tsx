@@ -18,9 +18,9 @@ function armedState(evidence: ReactiveEvidence): Verdict {
 
 export function ReactivePanel({ data }: { data: DeploymentsData }) {
   const evidence = data.reactive;
-  if (!evidence) return <ReactiveAbsent />;
+  if (!evidence) return <ReactiveAbsent level={2} />;
   if (!evidence.recognised) {
-    return <div className="reactive-card is-absent"><div className="reactive-head"><h3>Reactive Lasna keeper</h3><Chip tone="notice">Unrecognised evidence</Chip></div>
+    return <div className="reactive-card is-absent"><div className="reactive-head"><h2 className="h-block">Reactive Lasna keeper</h2><Chip tone="notice">Unrecognised evidence</Chip></div>
       <p>Evidence with schema <code>{evidence.schema}</code> is present but this build does not interpret it. Files: {evidence.sources.map((source) => <code key={source.path}>{source.path} </code>)}</p></div>;
   }
   const verdict = reactiveVerdict(evidence);
@@ -28,7 +28,7 @@ export function ReactivePanel({ data }: { data: DeploymentsData }) {
   const { lane: laneExplorer, lasna } = evidence.explorers;
   return <article className="reactive-card" aria-labelledby="reactive-title">
     <div className="reactive-head">
-      <h3 id="reactive-title">Reactive Lasna keeper · epoch {evidence.epoch.epoch} on {evidence.lane}</h3>
+      <h2 id="reactive-title" className="h-block">Reactive Lasna keeper · epoch {evidence.epoch.epoch} on {evidence.lane}</h2>
       <div className="chip-row">
         <Chip tone={evidence.rc && evidence.adapter ? 'signal' : 'notice'}>{evidence.rc && evidence.adapter ? 'Deployed' : 'Not fully deployed'}</Chip>
         <Chip tone={armed.tone}>{armed.title}</Chip>
@@ -47,14 +47,14 @@ export function ReactivePanel({ data }: { data: DeploymentsData }) {
       {evidence.verify ? <div><dt>Receipts</dt><dd>{evidence.verify.finalizedCount}/{evidence.verify.total} at or below the finalized head · final phase {evidence.epoch.finalPhase ?? evidence.verify.phase}</dd></div> : null}
     </dl>
     {evidence.finding ? <section className="finding" aria-labelledby="reactive-finding">
-      <h4 id="reactive-finding">Finding: {evidence.finding.summary}</h4>
+      <h3 id="reactive-finding">Finding: {evidence.finding.summary}</h3>
       {evidence.finding.ticks.map((tick) => <p key={tick.cronTransaction}>
         Cron tick in block {formatInteger(tick.cronBlock)} (<ExplorerLink explorer={lasna} kind="tx" value={tick.cronTransaction} label="Cron transaction" />) reached <code>react()</code> in <ExplorerLink explorer={lasna} kind="tx" value={tick.reactiveTransaction} label="Reactive transaction" /> with <code>opCode = {tick.opCode}</code>, <code>topic1 = {tick.topic1}</code>, <code>dataLength = {tick.dataLength}</code>; the deployed filter requires <code>opCode == {evidence.finding?.expected.opCode}</code>, <code>topic1 == {evidence.finding?.expected.topic1}</code>, <code>data.length == {evidence.finding?.expected.dataLength}</code>. {tick.outcome}.
       </p>)}
       {evidence.finding.document ? <p><ExternalLink href={repoFile(evidence.finding.document)}>Read the retained finding</ExternalLink></p> : null}
     </section> : null}
     {evidence.monitor ? <section aria-labelledby="reactive-monitor">
-      <h4 id="reactive-monitor">Read-only monitor runs</h4>
+      <h3 id="reactive-monitor">Read-only monitor runs</h3>
       <ul className="chip-row">{evidence.monitor.runs.map((run) => <li key={run.kind}><Chip tone={run.verdict === 'OK' ? 'signal' : 'notice'}>{run.kind}: {run.verdict}</Chip></li>)}</ul>
       {evidence.monitor.note ? <p className="fine">{evidence.monitor.note}</p> : null}
     </section> : null}

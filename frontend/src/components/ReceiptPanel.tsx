@@ -41,6 +41,6 @@ export function ReceiptPanel({ response }: { response: ForecastPreviewResponse }
       </div>
       <p className={`receipt-feedback ${feedback?.tone === 'fail' ? 'is-fail' : ''}`} aria-live="polite">{feedback?.message ?? ''}</p>
     </div>
-    <pre>{JSON.stringify(response, null, 2)}</pre>
+    <pre tabIndex={0} aria-label="Exact synthetic response JSON">{JSON.stringify(response, null, 2)}</pre>
   </details>;
 }
