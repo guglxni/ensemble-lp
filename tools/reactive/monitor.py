@@ -21,6 +21,12 @@ from .transport import TransportError
 LASNA_CHAIN_ID = 5318007
 UNICHAIN_SEPOLIA_CHAIN_ID = 1301
 SYSTEM_CONTRACT = "0x8888888888888888888888888888888888888888"
+LASNA_CRON_EMITTER = "0x" + "0" * 34 + "ffffff"
+# Live Reactive MCP verdict names observed on Lasna (2026-12-03); mapped to the monitor's reviewed names only for the
+# one tool that returns them. The raw verdict stays in the retained response bytes.
+LIVE_VERDICT_ALIASES = {"list_subscriptions": {"OK_SUBSCRIBED": "OK_SUBSCRIPTIONS"}, "get_rc_health": {"HEALTHY": "OK_HEALTH"}}
+_LABELLED_TOPIC = re.compile(r"^(0x[0-9a-fA-F]{64}|any) \(.{1,120}\)$")
+_CHAIN_LABEL = re.compile(r"\((\d{1,16})\)$")
 UNICHAIN_SEPOLIA_PROXY = "0x775c9B990ADe401060B78D0e98684eEf8d2466C1"
 ZERO_HASH = "0x" + "00" * 32
 MAX_SAFE_CHAIN_ID = 2**53 - 1
@@ -87,6 +93,11 @@ def _diagnostic_verdict(response: dict[str, Any]) -> str:
     if not isinstance(value, str) or not value or len(value) > 100:
         raise CanonicalError("MCP diagnostic verdict must be bounded nonempty text")
     return value
+
+
+def _aliased_verdict(response: dict[str, Any], tool: str) -> str:
+    verdict = _diagnostic_verdict(response)
+    return LIVE_VERDICT_ALIASES.get(tool, {}).get(verdict, verdict)
 
 
 def _diagnostic_finding(diagnostic: str, expected: str, failure_code: str) -> dict[str, str] | None:
@@ -190,9 +201,12 @@ def event_policy_finding(
     highest_exact = max((index for index in range(1, 4) if wanted[index] != "any"), default=0)
     if len(topics) < highest_exact + 1:
         mismatch = True
-    if wanted[1:] == ["any", "any", "any"] and len(topics) != 1:
-        # Cron100 has no indexed arguments; unused nonzero topics are not accepted.
-        mismatch = True
+    if wanted[1:] == ["any", "any", "any"]:
+        # Synthetic/other lanes with all-wildcard indexed policy carry no indexed argument. The real Lasna cron emitter
+        # indexes the block number (topic0 + one indexed topic; observed on chain 2026-12-03), so require exactly two.
+        required = 2 if expected["origin_contract"].lower() == LASNA_CRON_EMITTER.lower() else 1
+        if len(topics) != required:
+            mismatch = True
     for index in range(1, min(len(topics), 4)):
         if wanted[index] != "any" and topics[index] != wanted[index]:
             mismatch = True
@@ -227,13 +241,24 @@ def _normalize_subscription(value: Any) -> dict[str, Any]:
     if not isinstance(value, dict) or not isinstance(value.get("active"), bool):
         raise CanonicalError("subscription must contain boolean active state")
     chain = value.get("chainId", value.get("chain_id"))
+    if chain is None and isinstance(value.get("chain"), str):
+        # Live MCP shape: "Reactive Lasna (5318007)".
+        labelled = _CHAIN_LABEL.search(value["chain"])
+        chain = None if labelled is None else labelled.group(1)
     contract = value.get("contract", value.get("originContract", value.get("origin_contract")))
     return {
         "origin_chain_id": parse_chain_int(chain, "subscription chainId", maximum=MAX_SAFE_CHAIN_ID),
         "origin_contract": validate_address(contract, "subscription contract"),
-        "topics": [_topic(value.get(f"topic{index}")) for index in range(4)],
+        "topics": [_topic(_strip_topic_label(value.get(f"topic{index}"))) for index in range(4)],
         "active": value["active"],
     }
+
+
+def _strip_topic_label(value: Any) -> Any:
+    """Live MCP renders topic0 as ``0x<hash> (Cron100(uint256))``; accept only that exact decoration."""
+    if isinstance(value, str) and _LABELLED_TOPIC.match(value):
+        return value.split(" ", 1)[0]
+    return value
 
 
 def normalize_source_evidence(value: Any) -> dict[str, Any] | None:
@@ -510,15 +535,16 @@ class Monitor:
             data = _data(response)
             raw_subscriptions = data.get("subscriptions", data.get("filters"))
             subscriptions = [_normalize_subscription(item) for item in require_list(raw_subscriptions, "subscriptions")]
+            deployer_reported = "deployerSubscriptions" in data or "deployer_subscriptions" in data
             raw_deployer = data.get("deployerSubscriptions", data.get("deployer_subscriptions", []))
             deployer_subscriptions = [_normalize_subscription(item) for item in require_list(raw_deployer, "deployer subscriptions")]
-            diagnostic_verdict = _diagnostic_verdict(response)
+            diagnostic_verdict = _aliased_verdict(response, "list_subscriptions")
         except CanonicalError:
             return _unavailable("subscriptions", self.mode, "MALFORMED_MCP_RESPONSE", evidence, {"rc": rc, "deployer": deployer})
         normalized = {
             "rc": rc,
             "deployer": deployer,
-            "deployer_check": "checked" if deployer else "not-configured",
+            "deployer_check": ("checked" if deployer_reported else "not-reported-by-mcp") if deployer else "not-configured",
             "diagnostic_verdict": diagnostic_verdict,
             "expected_filter": normalized_expected,
             "subscriptions": subscriptions,
@@ -531,6 +557,8 @@ class Monitor:
         active = [item for item in subscriptions if item["active"]]
         if not active:
             findings.append(finding("NO_ACTIVE_SUBSCRIPTION", "FAIL", "RC has no active subscription"))
+        if deployer and not deployer_reported:
+            findings.append(finding("DEPLOYER_CHECK_NOT_REPORTED", "WARN", "MCP did not return deployer-EOA subscriptions; the EOA check was not performed"))
         if any(item["active"] for item in deployer_subscriptions):
             findings.append(finding("DEPLOYER_EOA_SUBSCRIPTION", "FAIL", "deployer EOA owns an active subscription instead of the RC"))
         elif deployer_subscriptions:
@@ -567,17 +595,25 @@ class Monitor:
             return _unavailable("health", self.mode, exc.code, exc.evidence, {"rc": rc})
         try:
             data = _data(response)
-            debt = _optional_chain_int(data, "debt")
-            reserves = _optional_chain_int(data, "reserves")
-            balance = _optional_chain_int(data, "balance")
+            account = data.get("account") if isinstance(data.get("account"), dict) else {}
+            subscriptions = data.get("subscriptions") if isinstance(data.get("subscriptions"), dict) else {}
+            revert_rate = data.get("revertRate") if isinstance(data.get("revertRate"), dict) else {}
+            # Live MCP shape nests account{debt,reserves,balance}, subscriptions{total,active} and revertRate{reverts};
+            # the flat names remain accepted.
+            debt = _optional_chain_int(data, "debt") if "debt" in data else _optional_chain_int(account, "debt")
+            reserves = _optional_chain_int(data, "reserves") if "reserves" in data else _optional_chain_int(account, "reserves")
+            balance = _optional_chain_int(data, "balance") if "balance" in data else _optional_chain_int(account, "balance")
             active = _optional_chain_int(data, "activeSubscriptionCount")
             if active is None and isinstance(data.get("activeSubscriptions"), int) and not isinstance(data.get("activeSubscriptions"), bool):
                 active = parse_chain_int(data["activeSubscriptions"], "activeSubscriptions")
+            if active is None:
+                active = _optional_chain_int(subscriptions, "active")
             payment_failures = require_list(data.get("paymentFailures", []), "payment failures", maximum=1000)
             react_reverts = require_list(data.get("reactReverts", []), "react reverts", maximum=1000)
+            live_reverts = _optional_chain_int(revert_rate, "reverts")
             supplied_pay = _optional_bool(data, "canPay")
             supplied_react = _optional_bool(data, "canReact")
-            diagnostic_verdict = _diagnostic_verdict(response)
+            diagnostic_verdict = _aliased_verdict(response, "get_rc_health")
         except CanonicalError:
             return _unavailable("health", self.mode, "MALFORMED_MCP_RESPONSE", evidence, {"rc": rc})
         can_pay = supplied_pay
@@ -602,7 +638,7 @@ class Monitor:
             "can_pay": can_pay,
             "can_react": can_react,
             "payment_failure_count": len(payment_failures),
-            "react_revert_count": len(react_reverts),
+            "react_revert_count": len(react_reverts) if live_reverts is None else live_reverts,
         }
         findings: list[dict[str, str]] = []
         diagnostic = _diagnostic_finding(diagnostic_verdict, "OK_HEALTH", "HEALTH_DIAGNOSTIC_FAILED")
@@ -630,7 +666,7 @@ class Monitor:
             findings.append(finding("HEALTH_INCONSISTENT", "FAIL", "MCP canPay contradicts positive debt"))
         if payment_failures:
             findings.append(finding("PAYMENT_FAILURE_HISTORY", "WARN", "payment failures were observed in the health lookback"))
-        if react_reverts:
+        if react_reverts or live_reverts:
             findings.append(finding("REACT_REVERT_HISTORY", "WARN", "react reverts were observed in the health lookback"))
         return _result("health", self.mode, normalized, evidence, findings)
 

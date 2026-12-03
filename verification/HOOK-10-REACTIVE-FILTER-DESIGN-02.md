@@ -1,7 +1,7 @@
 ---
 document: hook-10-reactive-filter-design-02
 date: 2026-12-03
-status: APPROVED BY USER (see HOOK-10-REACTIVE-USER-DECISION-2026-12-03.md); INDEPENDENT REVIEW SEE verification/HOOK-10-REACTIVE-FILTER-REVIEW-*.md
+status: APPROVED BY USER (see HOOK-10-REACTIVE-USER-DECISION-2026-12-03.md); INDEPENDENT REVIEWS: verification/HOOK-10-REACTIVE-FILTER-SPEC-REVIEW-01.md and verification/HOOK-10-REACTIVE-FILTER-QUALITY-REVIEW-01.md
 supersedes: docs/agents/REACTIVE-IMPLEMENTATION-02.md section 3.9 cron-log checks (only those)
 ---
 
@@ -36,7 +36,7 @@ Unchanged: the caller check (`onlySystem`), the early returns for unset callback
 | `topic2`, `topic3` | `== 0` | `== 0` |
 | `data` | `length == 32` and decodes to `blockNumber` | `length == 0` |
 
-Strictness is kept: every field of the real shape is pinned, and the superseded shape is now explicitly rejected (a record with `opCode 1`, `topic1 0` and 32-byte data returns without a callback). The block number the RC binds into `requestKey` is `logRecord.blockNumber`, which the new filter requires to equal the emitter's indexed value, so the identity of the tick is authenticated by two independent fields rather than by unauthenticated payload.
+Strictness is kept: every field of the real shape is pinned, and the superseded shape is now explicitly rejected (a record with `opCode 1`, `topic1 0` and 32-byte data returns without a callback). The block number the RC binds into `requestKey` is `logRecord.blockNumber`, which the new filter requires to equal the emitter's indexed value, so the tick's identity is cross-checked between two fields of the record. Both fields come from the system contract, so this is a consistency check, not independent authentication; authenticity rests on `onlySystem`, the emitter address and `topic0`.
 
 The filter still returns instead of reverting on a mismatch (a reverted `react()` is charged, spec 3.9).
 
@@ -61,3 +61,9 @@ Adapter authorization and replay protection, selector `0xeecbeb07`, `600000` gas
 - The deployed first RC/adapter pair cannot be repaired (immutable sender, one-time `setCallback`); it stays paused as retained failure evidence. A new RC, a new adapter and a new epoch are deployed.
 - `docs/agents/REACTIVE-IMPLEMENTATION-02.md` sections 3.5, 3.9, 5.1 and 6 are amended in place to the new filter; the original text is preserved by git history and this record.
 - Gas of the exact-tick path changes only by the removal of the data decode; it is re-measured by the existing gas test.
+
+## Residual risks and historical artifacts
+
+- A strict filter fails silently (and the tick is still billed) if Lasna ever changes the event shape again. The real-callback testnet run is the canary; the exact captured record is a regression test.
+- Artifacts that describe the superseded shape are kept unchanged as historical records: `docs/agents/REACTIVE-IMPLEMENTATION.md` (v1, superseded by 02), the retained MCP plan/template captures under `verification/reactive-mcp/keeper/`, and the dated reviews `HOOK-10-REACTIVE-QUALITY-REVIEW-ASTRA.md` and `HOOK-10-REACTIVE-SPEC-REVIEW.md`. None is a live specification.
+- Mutation coverage: the cron-filter vectors are asserted per vector (labelled) in `test_malformedOrMismatchedCronLogsReturnWithoutCallback`; the spec's mutation table (section 7) gains the row "weaken any cron-filter check (opCode, topic1, data length)" whose test is that vector test.

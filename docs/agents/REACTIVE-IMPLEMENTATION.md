@@ -6,6 +6,9 @@ model: Kimi K3.1 Pro only
 implementation: NOT_STARTED
 ---
 
+> **SUPERSEDED NOTE (2026-12-03):** the Cron100 log-shape text in this v1 contract (`opCode == 1`, non-indexed `data`) is wrong for the real Lasna network. The binding text is `REACTIVE-IMPLEMENTATION-02.md` as amended by `verification/HOOK-10-REACTIVE-FILTER-DESIGN-02.md`.
+
+
 # Reactive implementation instructions
 
 ## 1. Purpose and hard boundary

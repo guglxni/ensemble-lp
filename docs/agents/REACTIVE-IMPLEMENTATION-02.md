@@ -583,6 +583,7 @@ WriterA must disclose each temporary mutation, prove the named test fails, resto
 | Mutation | Test that must fail |
 |---|---|
 | Remove `onlySystem` | Non-system fabricated cron log requests a callback. |
+| Weaken any cron-filter check (opCode 2, `topic1 == blockNumber`, `topic2/3 == 0`, empty data) *(added 2026-12-03)* | The labelled vector in `test_malformedOrMismatchedCronLogsReturnWithoutCallback` and the superseded-shape test fail. |
 | Remove `onlyServiceProvider` | Direct EOA forges the injected RC. |
 | Remove `onlyCallbackSender` | Correct proxy with wrong RC reaches the Hook. |
 | Remove PoolId check | Same Hook interface with wrong PoolId is accepted. |

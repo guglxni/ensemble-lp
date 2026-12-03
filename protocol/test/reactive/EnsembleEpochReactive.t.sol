@@ -356,53 +356,53 @@ contract EnsembleEpochReactiveTest is Test {
         OmniLogRecord memory tick = _tick();
 
         tick.chainId = 1;
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "wrong chain");
         tick = _tick();
         tick.contractAddress = address(0xbad);
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "wrong emitter");
         tick = _tick();
         tick.topic0 = 1;
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "wrong topic0");
         // wrong opCode: fewer, the superseded 1, and more topics than the real two
         tick = _tick();
         tick.opCode = 0;
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "opCode 0");
         tick = _tick();
         tick.opCode = 1;
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "opCode 1 (superseded)");
         tick = _tick();
         tick.opCode = 3;
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "opCode 3");
         // missing / mismatched indexed block number
         tick = _tick();
         tick.topic1 = 0;
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "topic1 zero");
         tick = _tick();
         tick.topic1 = 12344;
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "topic1 below blockNumber");
         tick = _tick();
         tick.topic1 = 12346;
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "topic1 above blockNumber");
         tick = _tick();
         tick.blockNumber = 12346;
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "blockNumber differs from topic1");
         // extra topics
         tick = _tick();
         tick.topic2 = 1;
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "topic2 nonzero");
         tick = _tick();
         tick.topic3 = 1;
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "topic3 nonzero");
         // non-empty data, including the superseded 32-byte block-number payload
         tick = _tick();
         tick.data = abi.encode(uint256(12345));
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "32-byte data (superseded)");
         tick = _tick();
         tick.data = new bytes(1);
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "1-byte data");
         tick = _tick();
         tick.data = new bytes(31);
-        _assertIgnoredTick(keeper, tick);
+        _assertIgnoredTick(keeper, tick, "31-byte data");
 
         assertEq(system.requestCount(), 0);
         assertEq(keeper.remainingRequests(), keeper.MAX_REQUESTS());
@@ -529,8 +529,14 @@ contract EnsembleEpochReactiveTest is Test {
     }
 
     function _assertIgnoredTick(EnsembleEpochReactive keeper, OmniLogRecord memory tick) internal {
+        _assertIgnoredTick(keeper, tick, "ignored");
+    }
+
+    function _assertIgnoredTick(EnsembleEpochReactive keeper, OmniLogRecord memory tick, string memory label) internal {
         vm.prank(SYSTEM);
         keeper.react(tick);
+        assertEq(system.requestCount(), 0, label);
+        assertEq(keeper.remainingRequests(), keeper.MAX_REQUESTS(), label);
     }
 
     function _keyForLane(ReactiveLaneConfig memory lane, address recipient) internal returns (bytes32) {
