@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 
 from tools.testnet_live import lane
 
@@ -32,6 +33,12 @@ class LaneConfigTests(unittest.TestCase):
     def test_pool_manager_addresses_are_distinct_per_chain(self):
         managers = [config["poolManager"].lower() for config in lane.LANES.values()]
         self.assertEqual(len(set(managers)), len(managers))
+
+    def test_live_lane_does_not_call_the_vault_script(self):
+        source = Path(lane.__file__).read_text()
+        self.assertNotIn("TestnetVault", source)
+        self.assertNotIn("exitPartial", source)
+        self.assertNotIn("exitFull", source)
 
 
 if __name__ == "__main__":

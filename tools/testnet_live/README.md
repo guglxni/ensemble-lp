@@ -50,3 +50,10 @@ below the freshly queried `finalized` head with an unchanged block hash. It writ
 ```bash
 python3 -m unittest tools.testnet_live.test_lane -v
 ```
+
+## Vault deposit and exit
+
+This runner does not deploy `EnsembleVault`. Cash-only deposit, partial exit, and full exit are staged in
+[`protocol/script/TestnetVault.s.sol`](../../protocol/script/TestnetVault.s.sol). The lane source does not call that
+script. A broadcast of it was deliberately not run: the deployer key is in use on other chains. Public-testnet
+receipts for that path are still required before the vault testnet issue can close.

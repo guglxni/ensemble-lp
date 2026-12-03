@@ -246,6 +246,8 @@ python3 -m tools.testnet_live.report                                  # regenera
 
 See [`tools/testnet_live/README.md`](../tools/testnet_live/README.md) for the safety model.
 
+Vault deposit, partial exit, and full exit are staged separately in [`protocol/script/TestnetVault.s.sol`](../protocol/script/TestnetVault.s.sol). The lane runner does not call that script. Broadcast of the script was deliberately not run, because the deployer key is in use on other chains. The public-testnet vault issue stays open until those receipts are verified at or below a finalized head.
+
 ## Lessons recorded during the run
 
 - **Fork rehearsal is necessary but not sufficient.** Ethereum Sepolia prices contract creation far above the local EVM's schedule: a 4 KB token deployment needs about 4.7M gas on the live node versus about 0.7M in Forge's local simulation. The runner therefore lets the node estimate gas per transaction.
