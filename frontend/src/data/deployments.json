@@ -570,6 +570,7 @@
           "finalized": true
         }
       ],
+      "publicDemo": null,
       "sources": [
         {
           "path": "deployments/ethereum-sepolia/live/summary.json",
@@ -1111,6 +1112,7 @@
           "finalized": true
         }
       ],
+      "publicDemo": null,
       "sources": [
         {
           "path": "deployments/base-sepolia/live/summary.json",
@@ -1652,6 +1654,7 @@
           "finalized": true
         }
       ],
+      "publicDemo": null,
       "sources": [
         {
           "path": "deployments/unichain-sepolia/live/summary.json",

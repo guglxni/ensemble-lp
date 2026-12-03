@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export type View = 'home' | 'studio' | 'deployments' | 'research';
+export type View = 'home' | 'live' | 'studio' | 'deployments' | 'research';
 
 export interface Route {
   view: View;
@@ -13,6 +13,7 @@ export const LANDING_SECTIONS = ['how', 'studio-story', 'testnets', 'live', 'evi
 export function parseRoute(hash: string): Route {
   const path = hash.replace(/^#\/?/, '').split('?')[0] ?? '';
   const [head = '', tail = null] = path.split('/').filter(Boolean) as [string?, string?];
+  if (head === 'live') return { view: 'live', param: tail === 'ethereum-sepolia' || tail === 'base-sepolia' || tail === 'unichain-sepolia' ? tail : null };
   if (head === 'studio') return { view: 'studio', param: null };
   if (head === 'deployments') return { view: 'deployments', param: tail ?? null };
   if (head === 'research') return { view: 'research', param: tail ?? null };
@@ -23,6 +24,7 @@ export function parseRoute(hash: string): Route {
 export const href = {
   home: () => '#/',
   section: (id: (typeof LANDING_SECTIONS)[number]) => `#/${id}`,
+  live: (lane?: string) => (lane ? `#/live/${lane}` : '#/live'),
   studio: () => '#/studio',
   deployments: (lane?: string) => (lane ? `#/deployments/${lane}` : '#/deployments'),
   research: (group?: string) => (group ? `#/research/${group}` : '#/research'),

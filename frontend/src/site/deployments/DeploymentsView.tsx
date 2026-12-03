@@ -29,7 +29,7 @@ export function DeploymentsView({ param, data = DEPLOYMENTS }: { param: string |
     <header className="view-head">
       <p className="eyebrow">Testnet evidence · bundled at build time from <code>deployments/</code></p>
       <h1 tabIndex={-1} data-route-heading>On-chain deployments</h1>
-      <p className="lead">The full core lifecycle, executed against each chain's canonical Uniswap v4 PoolManager: two curators commit and reveal, five direct positions are applied, two real swaps move the pool while the hook meters tick time, then the epoch is scored, finalized and unwound.</p>
+      <p className="lead">Finalized v1 evidence, not the live epoch. Each lane ran the full core lifecycle against that chain's canonical Uniswap v4 PoolManager with a fixed two-curator roster. Those hooks are closed. The open roster, on all three testnets, is the live epoch.</p>
       <div className="chip-row">
         <Chip tone={totals.verifiedLanes === totals.lanes ? 'signal' : 'notice'}>{totals.verifiedLanes}/{totals.lanes} lanes verified</Chip>
         <Chip tone="signal">{totals.finalized}/{totals.transactions} receipts finalized</Chip>

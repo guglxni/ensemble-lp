@@ -13,6 +13,9 @@ describe('hash routes', () => {
     expect(parseRoute('')).toEqual({ view: 'home', param: null });
     expect(parseRoute('#/')).toEqual({ view: 'home', param: null });
     expect(parseRoute('#/how')).toEqual({ view: 'home', param: 'how' });
+    expect(parseRoute('#/live')).toEqual({ view: 'live', param: null });
+    expect(parseRoute('#/live/ethereum-sepolia')).toEqual({ view: 'live', param: 'ethereum-sepolia' });
+    expect(parseRoute('#/live/nope')).toEqual({ view: 'live', param: null });
     expect(parseRoute('#/studio')).toEqual({ view: 'studio', param: null });
     expect(parseRoute('#/deployments')).toEqual({ view: 'deployments', param: null });
     expect(parseRoute('#/deployments/base-sepolia')).toEqual({ view: 'deployments', param: 'base-sepolia' });

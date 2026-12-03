@@ -1,0 +1,164 @@
+import type { Abi } from 'viem';
+import { describe, expect, it } from 'vitest';
+import {
+  BASE_PUBLIC_ROUTER_CANDIDATE,
+  OPEN_LANES,
+  V1_FINALIZED_HOOKS,
+  isFinalizedV1Hook,
+  openLaneByChain,
+  routerWasPublished,
+  writesDisabledReason,
+} from '../live/addresses';
+import { buildCommit, buildReveal, buildSwap } from '../live/calls';
+import { decodeFeed } from '../live/events';
+import { normalizeRoster, phaseOf } from '../live/epochParse';
+import { balanceBin, parseBins } from '../live/forecastForm';
+import { keeperForChain, keeperSummary } from '../live/keepers';
+import { primaryAction } from '../live/primaryAction';
+import { FORECAST_DOMAIN, forecastCommitment } from '../live/protocol';
+import { saltFromHex } from '../live/salt';
+import { swapAvailability } from '../live/snapshot';
+import { chainNow, epochWindows, formatDuration, remainingSeconds, windowProgress } from '../live/windows';
+import { keccak256, toBytes, type Address, type Hex } from 'viem';
+
+const ZERO = `0x${'0'.repeat(64)}` as Hex;
+const HOOK = '0x0000000000000000000000000000000000000001' as Address;
+const base = () => ({
+  connected: true,
+  walletChainId: 84532,
+  laneChainId: 84532,
+  laneName: 'Base Sepolia',
+  hook: HOOK,
+  phase: 'COMMIT' as const,
+  loaded: true,
+  now: 100,
+  commitDeadline: 200,
+  revealDeadline: 300,
+  observationEndsAt: 400,
+  hasBeginReveal: true,
+  hasLockCohort: true,
+  hasRequestClose: true,
+  accountCommitted: false,
+  accountRevealed: false,
+  binsValid: true,
+  canBindCommitment: true,
+  hasStoredReveal: true,
+});
+
+describe('epoch windows', () => {
+  const clock = { openedAt: 1_000, commitDeadline: 2_000, revealDeadline: 3_000, observationStartedAt: 3_100, observationEndsAt: 4_000, fixedCloseCap: 5_000 };
+
+  it('names the four windows in order and measures the chain clock', () => {
+    expect(epochWindows(clock).map((span) => span.key)).toEqual(['commit', 'reveal', 'observe', 'close']);
+    expect(remainingSeconds(2_000, 1_500)).toBe(500);
+    expect(remainingSeconds(2_000, 2_000)).toBe(0);
+    expect(formatDuration(90)).toBe('1m 30s');
+    expect(formatDuration(3_661)).toBe('1h 1m');
+    expect(formatDuration(90_000)).toBe('1d 1h');
+    expect(chainNow(1_000, 5_000, 8_000)).toBe(1_003);
+    expect(chainNow(1_000, 8_000, 5_000)).toBe(1_000);
+    const commit = epochWindows(clock)[0]!;
+    expect(windowProgress(commit, 1_500)).toBeCloseTo(0.5);
+  });
+});
+
+describe('forecast validation', () => {
+  it('accepts five bins that sum to 1 and rejects a short bin', () => {
+    expect(parseBins(['0.2', '0.2', '0.2', '0.2', '0.2']).error).toBeNull();
+    expect(parseBins(['0.5', '0.5', '0', '0', '0']).error).toMatch(/0\.000001/);
+    expect(balanceBin(['0.2', '0.2', '0', '0.2', '0.2'], 2)).toEqual(['0.2', '0.2', '0.2', '0.2', '0.2']);
+  });
+
+  it('binds the commitment to the chain, hook, and salt', () => {
+    const shared = { chainId: 84532, hook: HOOK, poolId: ZERO, epoch: 1, openingReferenceTick: 0, gridHash: ZERO, rosterHash: ZERO, curator: HOOK, qWad: [200000000000000000n, 200000000000000000n, 200000000000000000n, 200000000000000000n, 200000000000000000n] as const };
+    const salt = saltFromHex(`0x${'ab'.repeat(32)}`);
+    expect(forecastCommitment({ ...shared, salt })).not.toBe(forecastCommitment({ ...shared, salt: saltFromHex(`0x${'cd'.repeat(32)}`) }));
+    expect(FORECAST_DOMAIN).toBe(keccak256(toBytes('ENSEMBLELP_OCCUPANCY_V1')));
+  });
+});
+
+describe('address config', () => {
+  it('offers the same three live lanes and leaves missing deployments empty', () => {
+    expect(OPEN_LANES.map((lane) => lane.chainId)).toEqual([11155111, 84532, 1301]);
+    for (const lane of OPEN_LANES) {
+      expect(lane.hook).toBeNull();
+      expect(lane.publicRouter).toBeNull();
+      expect(writesDisabledReason(lane.hook)).toMatch(/Not deployed yet/);
+      expect(routerWasPublished(lane)).toBe(false);
+    }
+    expect(openLaneByChain(11155111)?.name).toBe('Ethereum Sepolia');
+  });
+
+  it('refuses commit and reveal on every finalized v1 hook', () => {
+    expect(V1_FINALIZED_HOOKS.map((lane) => lane.hook.toLowerCase())).toEqual([
+      '0xd519e52279248fa5d1e64b9201535c295fbb8040',
+      '0x26e1868d9a037c642dc85e9f96874bb9858d4040',
+      '0xecac20969abf12542b1b5f28af4931f3be464040',
+    ]);
+    for (const lane of V1_FINALIZED_HOOKS) {
+      expect(isFinalizedV1Hook(lane.hook)).toBe(true);
+      expect(buildCommit([], lane.hook, ZERO)).toMatchObject({ error: expect.stringMatching(/finalized v1/) });
+      expect(buildReveal([], lane.hook, [1n, 1n, 1n, 1n, 1n], ZERO)).toMatchObject({ error: expect.stringMatching(/finalized v1/) });
+    }
+    expect(OPEN_LANES.some((lane) => lane.publicRouter?.toLowerCase() === BASE_PUBLIC_ROUTER_CANDIDATE.toLowerCase())).toBe(false);
+  });
+
+  it('shows a keeper only where a reactive summary recorded one', () => {
+    const ethereum = keeperForChain(11155111);
+    expect(ethereum?.adapter).toBe('0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e');
+    expect(ethereum?.rc).toBe('0x9b5E9c365F74FeA300e759F617f8e9d785BdD591');
+    expect(ethereum?.paused).toBe(true);
+    expect(isFinalizedV1Hook(ethereum?.hook)).toBe(true);
+    expect(keeperForChain(84532)).toBeUndefined();
+    expect(keeperForChain(1301)).toBeUndefined();
+    expect(keeperSummary(ethereum, OPEN_LANES[0]!)).toMatch(/finalized v1 hook/);
+    expect(keeperSummary(undefined, OPEN_LANES[1]!)).toMatch(/No keeper record/);
+  });
+});
+
+describe('the next action', () => {
+  it('walks connect, switch, commit, and the closed v1 case', () => {
+    expect(primaryAction({ ...base(), connected: false }).label).toBe('Connect wallet');
+    expect(primaryAction({ ...base(), walletChainId: 1 }).label).toBe('Switch to Base Sepolia');
+    expect(primaryAction({ ...base(), walletChainId: 11155111, laneChainId: 11155111, laneName: 'Ethereum Sepolia' }).id).toBe('commit');
+    expect(primaryAction(base()).id).toBe('commit');
+    expect(primaryAction({ ...base(), hook: null }).reason).toMatch(/Not deployed yet/);
+    expect(primaryAction({ ...base(), hook: V1_FINALIZED_HOOKS[1]!.hook }).reason).toMatch(/finalized v1/);
+    expect(primaryAction({ ...base(), phase: 'REVEAL', accountCommitted: true, hasStoredReveal: false }).reason).toMatch(/salt/);
+  });
+});
+
+describe('call binding', () => {
+  it('swaps only when every argument name is one the page can fill', () => {
+    const abi = [{
+      type: 'function', name: 'swapExactInput', stateMutability: 'nonpayable', inputs: [
+        { name: 'key', type: 'tuple', components: [] },
+        { name: 'zeroForOne', type: 'bool' },
+        { name: 'amountIn', type: 'uint256' },
+        { name: 'amountOutMinimum', type: 'uint256' },
+        { name: 'recipient', type: 'address' },
+      ], outputs: [],
+    }, {
+      type: 'function', name: 'swap', stateMutability: 'nonpayable', inputs: [
+        { name: 'key', type: 'tuple', components: [] },
+        { name: 'zeroForOne', type: 'bool' },
+        { name: 'amountSpecified', type: 'int256' },
+      ], outputs: [],
+    }] as const satisfies Abi;
+    const call = buildSwap({
+      router: HOOK, abi, zeroForOne: true, amountIn: 1n, recipient: HOOK,
+      poolKey: { currency0: HOOK, currency1: HOOK, fee: 0, tickSpacing: 60, hooks: HOOK },
+    });
+    expect(call).toMatchObject({ functionName: 'swapExactInput' });
+    expect(buildSwap({ router: HOOK, abi: [], zeroForOne: true, amountIn: 1n, recipient: HOOK, poolKey: { currency0: HOOK, currency1: HOOK, fee: 0, tickSpacing: 60, hooks: HOOK } })).toMatchObject({ error: expect.stringMatching(/no swap/) });
+  });
+
+  it('parses a roster tuple and an address list', () => {
+    expect(phaseOf(1)).toBe('COMMIT');
+    expect(phaseOf(9)).toBeNull();
+    const alice = '0x0000000000000000000000000000000000000002';
+    expect(normalizeRoster([alice, '0x0000000000000000000000000000000000000000']).addresses).toEqual([alice]);
+    expect(decodeFeed([], { hook: HOOK, router: HOOK, poolId: ZERO })).toEqual([]);
+    expect(swapAvailability(undefined, 0).ok).toBe(false);
+  });
+});

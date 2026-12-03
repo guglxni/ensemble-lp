@@ -12,5 +12,6 @@ export function wadToDecimal(value: string): string;
 export function castInt(value: unknown, field: string): number;
 export function castIntArray(value: unknown, field: string): number[];
 export function solidityEnum(name: string, file?: string): string[];
+export function readPublicDemo(root: string, lane: string, chainId: number, sources: Array<{ path: string; sha256: string }>): unknown;
 export function buildDeployments(root?: string): DeploymentsData;
 export function serialise(data: unknown): string;

@@ -1,0 +1,65 @@
+/* Live epoch. The phase telescope and the five-bin desk are the page; the rest stays quiet. */
+
+.view-live > .live-wrap { padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2)); padding-bottom: 72px; }
+.live-kicker { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: baseline; margin: 0 0 8px; }
+.live-limits { margin: 0; color: var(--muted); font: 500 13px/1.4 var(--font-mono); letter-spacing: .04em; }
+.chain-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 18px; }
+.chain-switch button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--text); font: 600 14px/1 var(--font-body); cursor: pointer; }
+.chain-switch button[aria-pressed='true'] { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); }
+.chain-switch button:disabled { cursor: progress; opacity: .7; }
+
+.live-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0 0 22px; padding: 0; list-style: none; border: 1px solid var(--line); background: var(--ink-1); }
+.live-steps li { padding: 14px 16px; border-right: 1px solid var(--line); }
+.live-steps li:last-child { border-right: 0; }
+.live-steps span { display: block; margin-bottom: 4px; color: var(--label); font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+
+.telescope { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--ink-1); margin-bottom: 22px; }
+.telescope-cell { position: relative; min-height: 132px; padding: 16px 16px 22px; border-right: 1px solid var(--line); }
+.telescope-cell:last-child { border-right: 0; }
+.telescope-cell.is-now { background: var(--ink-2); }
+.telescope-cell strong { display: block; margin-top: 8px; font: 600 clamp(26px, 3vw, 40px)/1 var(--font-display); letter-spacing: -.04em; }
+.telescope-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); }
+.telescope-fill i { display: block; height: 100%; background: var(--signal); }
+
+.live-stage { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .75fr); gap: 22px; align-items: start; }
+.desk, .side-card { background: var(--ink-1); border: 1px solid var(--line); padding: 18px; }
+.desk + .desk, .side-card + .side-card { margin-top: 14px; }
+.desk h2, .side-card h2 { margin: 0 0 8px; font: 600 22px/1.15 var(--font-display); letter-spacing: -.03em; }
+.bin-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.bin { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.bin-track { display: flex; align-items: flex-end; height: 112px; background: var(--ink-0); border: 1px solid var(--line); }
+.bin-fill { width: 100%; min-height: 4px; }
+.bin:nth-child(1) .bin-fill, .bin:nth-child(5) .bin-fill { background: var(--alice); }
+.bin:nth-child(2) .bin-fill, .bin:nth-child(4) .bin-fill { background: var(--bob); }
+.bin:nth-child(3) .bin-fill { background: var(--signal); }
+.bin label { color: var(--label); font: 500 11px/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.bin input { width: 100%; min-height: 44px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--ink-0); color: var(--text); font: 500 14px/1 var(--font-mono); }
+.bin-sum { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0; font: 500 14px/1.4 var(--font-mono); }
+.bin-sum.is-bad { color: var(--danger); }
+.desk-actions, .swap-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.live-spinner { width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; display: inline-block; margin-right: 8px; animation: live-spin .7s linear infinite; }
+@keyframes live-spin { to { transform: rotate(360deg); } }
+.tx-error { margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--danger); color: var(--danger); font-size: 14px; }
+.not-deployed { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--notice); background: var(--ink-1); }
+.cohort-list { list-style: none; margin: 0; padding: 0; }
+.cohort-list li { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.address-chip { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.blockie { width: 18px; height: 18px; flex: 0 0 auto; }
+.header-end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.header-wallet { display: inline-flex; align-items: center; gap: 8px; }
+.header-wallet .button-link { min-height: 36px; padding: 0 12px; font-size: 13px; }
+
+@media (max-width: 900px) {
+  .live-steps, .telescope, .live-stage { grid-template-columns: minmax(0, 1fr); }
+  .live-steps li, .telescope-cell { border-right: 0; border-bottom: 1px solid var(--line); }
+  .header-end { margin-left: auto; }
+  .site-nav { order: 3; }
+}
+@media (max-width: 640px) {
+  .bin-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .bin input { padding: 0 4px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-spinner { animation: none; }
+  .telescope-fill i { transition: none; }
+}

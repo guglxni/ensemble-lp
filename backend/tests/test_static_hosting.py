@@ -32,7 +32,10 @@ def test_hosted_sets_security_headers_and_no_cors(tmp_path):
     response = client.get("/", headers={"Origin": "https://evil.example"})
     assert response.headers["x-content-type-options"] == "nosniff"
     assert response.headers["x-frame-options"] == "DENY"
-    assert "frame-ancestors 'none'" in response.headers["content-security-policy"]
+    policy = response.headers["content-security-policy"]
+    assert "frame-ancestors 'none'" in policy
+    for origin in ("https://sepolia.base.org", "https://sepolia.unichain.org", "https://ethereum-sepolia-rpc.publicnode.com"):
+        assert origin in policy
     assert "access-control-allow-origin" not in response.headers
 
 

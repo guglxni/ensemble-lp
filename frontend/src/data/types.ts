@@ -55,7 +55,23 @@ export interface LaneDeployment {
   verify: { phase: string; allFinalized: boolean; finalizedHead: number; finalizedCount: number; successCount: number; total: number };
   totals: { transactions: number; gasUsed: number; firstBlock: number; lastBlock: number };
   transactions: LaneTransaction[];
+  publicDemo: PublicDemo | null;
   sources: SourceFile[];
+}
+
+export interface PublicDemo {
+  publicSwapRouter: string;
+  hook: string;
+  router: string;
+  poolId: string;
+  token0: string;
+  token1: string;
+  epoch: number;
+  openedAt: number;
+  observationEndsAt: number;
+  fixedCloseCap: number;
+  faucet: { mint: string; maxPerCallWei: string | null };
+  notes: string | null;
 }
 
 export interface ReactiveTransaction {

@@ -41,8 +41,9 @@ describe('site shell and landing', () => {
     expect(within(chips).getByText('MIT')).toBeInTheDocument();
     expect(within(chips).getByText(/Uniswap v4 hook/)).toBeInTheDocument();
     const hero = screen.getByRole('region', { name: /Forecast the time/ });
-    expect(within(hero).getByRole('link', { name: 'Try the studio' })).toHaveAttribute('href', '#/studio');
-    expect(within(hero).getByRole('link', { name: 'View on-chain deployments' })).toHaveAttribute('href', '#/deployments');
+    expect(within(hero).getByRole('link', { name: 'Open the live epoch' })).toHaveAttribute('href', '#/live');
+    expect(within(hero).getByRole('link', { name: 'Try the synthetic studio' })).toHaveAttribute('href', '#/studio');
+    expect(within(hero).getByRole('link', { name: 'View finalized v1 evidence' })).toHaveAttribute('href', '#/deployments');
     expect(within(hero).getByRole('link', { name: 'Read the research' })).toHaveAttribute('href', '#/research');
     const github = within(hero).getByRole('link', { name: /GitHub repository/ });
     expect(github).toHaveAttribute('href', 'https://github.com/guglxni/ensemble-lp');

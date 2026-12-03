@@ -87,8 +87,9 @@ export function LaneDetail({ lane, phases }: { lane: LaneDeployment; phases: Dep
         <p className="eyebrow">Chain {lane.chainId} · independent deployment · mode {lane.mode}</p>
         <h2 id={`lane-${lane.lane}`} tabIndex={-1}>{lane.name}</h2>
       </div>
-      <div className="chip-row"><PhaseBadge phase={epoch.phase} /><FinalityBadge lane={lane} /><Chip tone="neutral">{epoch.swapCount} observed swaps</Chip></div>
+      <div className="chip-row"><PhaseBadge phase={epoch.phase} /><FinalityBadge lane={lane} /><Chip tone="neutral">{epoch.swapCount} observed swaps</Chip><Chip tone="notice">Finalized v1 evidence</Chip></div>
     </header>
+    <p className="fine">This hook is a finalized v1 deployment with a fixed roster. The live epoch does not send commit or reveal here.</p>
 
     <div className="detail-grid">
       <section className="panel-lite" aria-labelledby={`identity-${lane.lane}`}>

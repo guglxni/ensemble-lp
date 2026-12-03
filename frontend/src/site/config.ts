@@ -55,4 +55,6 @@ export const DOCS = {
   license: repoFile('LICENSE'),
   deployments: repoFile('deployments'),
   frontendDesign: repoFile('docs/FRONTEND-REDESIGN.md'),
+  judgeGuide: repoFile('docs/JUDGE_GUIDE.md'),
+  liveSystem: repoFile('docs/LIVE_SYSTEM.md'),
 } as const;

@@ -6,6 +6,7 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import { Site } from './site/Site';
 import './styles/app.css';
 import './styles/site.css';
+import './styles/live.css';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing root element');

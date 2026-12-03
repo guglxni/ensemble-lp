@@ -158,6 +158,40 @@ function contracts(summary) {
   return rows;
 }
 
+const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
+const BYTES32 = /^0x[0-9a-fA-F]{64}$/;
+const PUBLIC_DEMO_SCHEMA = 'ensemblelp-public-demo/v1';
+
+/** deployments/<lane>/public-demo.json (written by the live-epoch operator); null when absent, an error when malformed. */
+export function readPublicDemo(root, lane, chainId, sources) {
+  const path = join(root, lane, 'public-demo.json');
+  if (!existsSync(path)) return null;
+  const demo = readJson(path, sources, root);
+  const fail = (why) => { throw new Error(`${lane}/public-demo.json: ${why}`); };
+  if (demo.schema !== PUBLIC_DEMO_SCHEMA) fail(`schema must be ${PUBLIC_DEMO_SCHEMA}`);
+  if (demo.chainId !== chainId) fail(`chainId ${demo.chainId} does not match the lane (${chainId})`);
+  for (const key of ['publicSwapRouter', 'hook', 'router', 'token0', 'token1']) if (!ADDRESS.test(String(demo[key]))) fail(`${key} must be an address`);
+  if (!BYTES32.test(String(demo.poolId))) fail('poolId must be bytes32');
+  for (const key of ['epoch', 'openedAt', 'observationEndsAt', 'fixedCloseCap']) if (!Number.isSafeInteger(demo[key]) || demo[key] < 0) fail(`${key} must be a non-negative integer`);
+  const faucet = demo.faucet ?? {};
+  if (faucet.mint !== undefined && typeof faucet.mint !== 'string') fail('faucet.mint must be a signature string');
+  if (faucet.maxPerCallWei !== undefined && !/^\d+$/.test(String(faucet.maxPerCallWei))) fail('faucet.maxPerCallWei must be a decimal integer string');
+  return {
+    publicSwapRouter: demo.publicSwapRouter,
+    hook: demo.hook,
+    router: demo.router,
+    poolId: demo.poolId,
+    token0: demo.token0,
+    token1: demo.token1,
+    epoch: demo.epoch,
+    openedAt: demo.openedAt,
+    observationEndsAt: demo.observationEndsAt,
+    fixedCloseCap: demo.fixedCloseCap,
+    faucet: { mint: faucet.mint ?? 'mint(address,uint256)', maxPerCallWei: faucet.maxPerCallWei ?? null },
+    notes: typeof demo.notes === 'string' ? demo.notes : null,
+  };
+}
+
 export function normaliseLane(root, { lane, name, short }) {
   const base = join(root, lane, 'live');
   const sources = [];
@@ -244,6 +278,7 @@ export function normaliseLane(root, { lane, name, short }) {
       lastBlock: Math.max(...blocks),
     },
     transactions,
+    publicDemo: readPublicDemo(root, lane, summary.chainId, sources),
     sources,
   };
 }

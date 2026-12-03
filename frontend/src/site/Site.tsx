@@ -1,7 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { WagmiProvider } from 'wagmi';
+import { wagmiConfig } from '../live/wagmi';
 import { DOCS, EVENT, PROJECT_ID, REPO_URL, TRACK } from './config';
 import { href, useHashRoute, type Route, type View } from './router';
 import { Landing } from './landing/Landing';
+import { HeaderWallet, LiveView } from './live/LiveView';
 import { BinMark, ExternalLink } from './ui/primitives';
 import { revealAndFocus, scrollToTop } from './ui/scroll';
 
@@ -10,6 +14,7 @@ const Deployments = lazy(() => import('./deployments/DeploymentsView'));
 const Research = lazy(() => import('./research/ResearchView'));
 
 const NAV: Array<{ label: string; to: string; view: View; section?: string }> = [
+  { label: 'Live epoch', to: href.live(), view: 'live' },
   { label: 'How it works', to: href.section('how'), view: 'home', section: 'how' },
   { label: 'Studio', to: href.studio(), view: 'studio' },
   { label: 'Deployments', to: href.deployments(), view: 'deployments' },
@@ -19,6 +24,7 @@ const NAV: Array<{ label: string; to: string; view: View; section?: string }> = 
 
 const TITLES: Record<View, string> = {
   home: 'EnsembleLP · Forecast the time. Inspect the liquidity.',
+  live: 'Live epoch · EnsembleLP',
   studio: 'Forecast studio · EnsembleLP',
   deployments: 'On-chain deployments · EnsembleLP',
   research: 'Research foundations · EnsembleLP',
@@ -30,7 +36,10 @@ function SiteHeader({ route }: { route: Route }) {
   return <header className="site-header">
     <div className="site-header-inner">
       <a className="brand" href={href.home()} aria-label="EnsembleLP home"><BinMark size={26} /><span>ensemble<b>LP</b></span></a>
-      <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((value) => !value)}>Menu</button>
+      <div className="header-end">
+        <HeaderWallet />
+        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((value) => !value)}>Menu</button>
+      </div>
       <nav id="site-nav" className={`site-nav${open ? ' is-open' : ''}`} aria-label="Primary">
         <ul>
           {NAV.map((item) => {
@@ -53,6 +62,7 @@ function SiteFooter() {
         <p className="mono-value">{PROJECT_ID} · {EVENT} · {TRACK}</p>
       </div>
       <nav aria-label="Site"><h2>Site</h2><ul>
+        <li><a href={href.live()}>Live epoch</a></li>
         <li><a href={href.section('how')}>How it works</a></li>
         <li><a href={href.studio()}>Forecast studio</a></li>
         <li><a href={href.deployments()}>On-chain deployments</a></li>
@@ -60,6 +70,8 @@ function SiteFooter() {
         <li><a href={href.section('boundaries')}>Boundaries</a></li>
       </ul></nav>
       <nav aria-label="Documentation"><h2>Docs</h2><ul>
+        <li><ExternalLink href={DOCS.judgeGuide}>Judge guide</ExternalLink></li>
+        <li><ExternalLink href={DOCS.liveSystem}>Live system</ExternalLink></li>
         <li><ExternalLink href={DOCS.readme}>README</ExternalLink></li>
         <li><ExternalLink href={DOCS.math}>MATH.md</ExternalLink></li>
         <li><ExternalLink href={DOCS.testnet}>Testnet record</ExternalLink></li>
@@ -98,6 +110,11 @@ function RouteFocus({ route, initial }: { route: Route; initial: { current: stri
 }
 
 export function Site() {
+  const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } }));
+  return <WagmiProvider config={wagmiConfig}><QueryClientProvider client={queryClient}><SiteFrame /></QueryClientProvider></WagmiProvider>;
+}
+
+function SiteFrame() {
   const route = useHashRoute();
   const initial = useRef<string | null>(null);
   useEffect(() => { document.title = TITLES[route.view]; }, [route.view]);
@@ -106,6 +123,7 @@ export function Site() {
     <SiteHeader route={route} />
     <main id="main" tabIndex={-1}>
       {route.view === 'home' ? <><Landing /><RouteFocus route={route} initial={initial} /></> : <Suspense fallback={<ViewFallback />}>
+        {route.view === 'live' ? <LiveView initialSlug={route.param} /> : null}
         {route.view === 'studio' ? <div className="view view-studio"><Studio /></div> : null}
         {route.view === 'deployments' ? <Deployments param={route.param} /> : null}
         {route.view === 'research' ? <Research param={route.param} /> : null}
