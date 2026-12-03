@@ -1,0 +1,122 @@
+{
+  "schema": "ensemblelp-judge-demo/v1",
+  "lanes": {
+    "base-sepolia": {
+      "chainId": 84532,
+      "rpc": "https://sepolia.base.org",
+      "explorer": "https://sepolia.basescan.org",
+      "explorers": {
+        "hook": "https://sepolia.basescan.org/address/0xb4904CF42970487C3fD53f7faA7546E6f2ecc040",
+        "router": "https://sepolia.basescan.org/address/0x00C95D4164b9Df4e16eB6CA83247b8dDA5490c0f",
+        "publicSwapRouter": "https://sepolia.basescan.org/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7",
+        "poolManager": "https://sepolia.basescan.org/address/0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+        "callbackProxy": "https://sepolia.basescan.org/address/0x476F44b11F5C942c58f4c8E3d0300E5710743585"
+      },
+      "hook": "0xb4904CF42970487C3fD53f7faA7546E6f2ecc040",
+      "router": "0x00C95D4164b9Df4e16eB6CA83247b8dDA5490c0f",
+      "publicSwapRouter": "0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7",
+      "scoring": "0xF050738E360751820BBdbd3653738793BFEe02ed",
+      "token0": "0x93b20A2ede62562e37197B7BAf492dA2AA5CAc0d",
+      "token1": "0xFB08F7f8Fb3105f15349bab2E3b67035424E4e49",
+      "poolId": "0x25bd53b5116d92124328908bf47c898c76aa9187581f2696faa1ef2821f40843",
+      "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+      "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "judgeEpoch": {
+        "epoch": 2,
+        "phase": "COMMIT",
+        "openedAt": 1796334812,
+        "commitDeadline": 1797004814,
+        "revealDeadline": 1797019214,
+        "activationDeadline": 1797026400,
+        "fixedCloseCap": 1797055200,
+        "observationDuration": 36000,
+        "callbackGracePeriod": 120,
+        "configHash": "0x0ac57f4b31df2196f4f5d25da160fe55712852dc45d784f4df82a564d0cbadfe",
+        "rosterHash": "0xfe89137b92c4e61896b23594591714aeb2e1c2522bc4b5d2fc504cafeea4bf1f",
+        "openedAtUtc": "2026-12-03 21:53:32 UTC",
+        "commitDeadlineUtc": "2026-12-11 16:00:14 UTC",
+        "revealDeadlineUtc": "2026-12-11 20:00:14 UTC",
+        "activationDeadlineUtc": "2026-12-11 22:00:00 UTC",
+        "fixedCloseCapUtc": "2026-12-12 06:00:00 UTC"
+      }
+    },
+    "unichain-sepolia": {
+      "chainId": 1301,
+      "rpc": "https://sepolia.unichain.org",
+      "explorer": "https://sepolia.uniscan.xyz",
+      "explorers": {
+        "hook": "https://sepolia.uniscan.xyz/address/0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040",
+        "router": "https://sepolia.uniscan.xyz/address/0x00C95D4164b9Df4e16eB6CA83247b8dDA5490c0f",
+        "publicSwapRouter": "https://sepolia.uniscan.xyz/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7",
+        "poolManager": "https://sepolia.uniscan.xyz/address/0x00B036B58a818B1BC34d502D3fE730Db729e62AC",
+        "callbackProxy": "https://sepolia.uniscan.xyz/address/0x775c9B990ADe401060B78D0e98684eEf8d2466C1"
+      },
+      "hook": "0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040",
+      "router": "0x00C95D4164b9Df4e16eB6CA83247b8dDA5490c0f",
+      "publicSwapRouter": "0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7",
+      "scoring": "0xF050738E360751820BBdbd3653738793BFEe02ed",
+      "token0": "0x93b20A2ede62562e37197B7BAf492dA2AA5CAc0d",
+      "token1": "0xFB08F7f8Fb3105f15349bab2E3b67035424E4e49",
+      "poolId": "0x1b0c71027e46625f012c9f8b75f3454728d6ce88cfacab64d034af225ad778fb",
+      "poolManager": "0x00B036B58a818B1BC34d502D3fE730Db729e62AC",
+      "callbackProxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+      "judgeEpoch": {
+        "epoch": 2,
+        "phase": "COMMIT",
+        "openedAt": 1796335851,
+        "commitDeadline": 1797004817,
+        "revealDeadline": 1797019217,
+        "activationDeadline": 1797026400,
+        "fixedCloseCap": 1797055200,
+        "observationDuration": 36000,
+        "callbackGracePeriod": 120,
+        "configHash": "0x5e6070581bf1015e32687a73b6c8cac765698a7585aef180c959db77d0d1a7c9",
+        "rosterHash": "0xc615a3645bf1153d4368056d4116249edbd4c2d40f3e4d8a16372ad708110525",
+        "openedAtUtc": "2026-12-03 22:10:51 UTC",
+        "commitDeadlineUtc": "2026-12-11 16:00:17 UTC",
+        "revealDeadlineUtc": "2026-12-11 20:00:17 UTC",
+        "activationDeadlineUtc": "2026-12-11 22:00:00 UTC",
+        "fixedCloseCapUtc": "2026-12-12 06:00:00 UTC"
+      }
+    },
+    "ethereum-sepolia": {
+      "chainId": 11155111,
+      "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+      "explorer": "https://sepolia.etherscan.io",
+      "explorers": {
+        "hook": "https://sepolia.etherscan.io/address/0x4619f77908B6377a993F5E90B5dEf07F9Af48040",
+        "router": "https://sepolia.etherscan.io/address/0x11ae3A96c3a43Ba5754cD43DE16735450596eF21",
+        "publicSwapRouter": "https://sepolia.etherscan.io/address/0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233",
+        "poolManager": "https://sepolia.etherscan.io/address/0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+        "callbackProxy": "https://sepolia.etherscan.io/address/0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4"
+      },
+      "hook": "0x4619f77908B6377a993F5E90B5dEf07F9Af48040",
+      "router": "0x11ae3A96c3a43Ba5754cD43DE16735450596eF21",
+      "publicSwapRouter": "0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233",
+      "scoring": "0x04a13C27CFB0B848A04630E2361d9588ea0d22D2",
+      "token0": "0x04080CEd4ab2870EC4D08BF7cCd0aA33BAeCfd12",
+      "token1": "0xfA6de96B94c4232f1c22dc99B753B1DC2f9415A4",
+      "poolId": "0xd9316b3b7001261752f85765d8e26b57978b4fb475740cee0ad4e3437f5b0919",
+      "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+      "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+      "judgeEpoch": {
+        "epoch": 2,
+        "phase": "COMMIT",
+        "openedAt": 1796336904,
+        "commitDeadline": 1797004824,
+        "revealDeadline": 1797019224,
+        "activationDeadline": 1797026400,
+        "fixedCloseCap": 1797055200,
+        "observationDuration": 36000,
+        "callbackGracePeriod": 120,
+        "configHash": "0xdbf51a5986f3b45dcf452bd6e4d58a3112c6fd7b7ce823c5573fd69739cc9c06",
+        "rosterHash": "0xf58562c3dab0cc93f87a410f49259c825d49b85de862a7ffcb61eba111990ddd",
+        "openedAtUtc": "2026-12-03 22:28:24 UTC",
+        "commitDeadlineUtc": "2026-12-11 16:00:24 UTC",
+        "revealDeadlineUtc": "2026-12-11 20:00:24 UTC",
+        "activationDeadlineUtc": "2026-12-11 22:00:00 UTC",
+        "fixedCloseCapUtc": "2026-12-12 06:00:00 UTC"
+      }
+    }
+  }
+}

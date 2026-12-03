@@ -1,0 +1,2838 @@
+{
+  "schema": "ensemblelp-open-roster/v1",
+  "lane": "base-sepolia",
+  "chainId": 84532,
+  "rpc": "https://sepolia.base.org",
+  "explorer": "https://sepolia.basescan.org",
+  "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+  "create2Factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+  "deployer": "0x503906a0743D146cb0202b7De09e1218bd05285d",
+  "hook": "0xb4904CF42970487C3fD53f7faA7546E6f2ecc040",
+  "router": "0x00C95D4164b9Df4e16eB6CA83247b8dDA5490c0f",
+  "publicSwapRouter": "0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7",
+  "scoring": "0xF050738E360751820BBdbd3653738793BFEe02ed",
+  "token0": "0x93b20A2ede62562e37197B7BAf492dA2AA5CAc0d",
+  "token1": "0xFB08F7f8Fb3105f15349bab2E3b67035424E4e49",
+  "poolId": "0x25bd53b5116d92124328908bf47c898c76aa9187581f2696faa1ef2821f40843",
+  "fee": 3000,
+  "tickSpacing": 60,
+  "hookPermissions": "AFTER_SWAP",
+  "hookMining": {
+    "attempts": 8025,
+    "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "predicted": "0xb4904cf42970487c3fd53f7faa7546e6f2ecc040",
+    "salt": "0x0000000000000000000000000000000000000000000000000000000000001f58"
+  },
+  "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+  "callbackProxyCodeSha256": "f5938b3271bd8a450c33e7f0a0930da35e0cb7a1b00183ebd81bf4a0438a13b3",
+  "explorers": {
+    "hook": "https://sepolia.basescan.org/address/0xb4904CF42970487C3fD53f7faA7546E6f2ecc040",
+    "router": "https://sepolia.basescan.org/address/0x00C95D4164b9Df4e16eB6CA83247b8dDA5490c0f",
+    "publicSwapRouter": "https://sepolia.basescan.org/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7",
+    "poolManager": "https://sepolia.basescan.org/address/0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+    "callbackProxy": "https://sepolia.basescan.org/address/0x476F44b11F5C942c58f4c8E3d0300E5710743585"
+  },
+  "rehearsal": {
+    "activationDeadline": 1796334738,
+    "commitDeadline": 1796334318,
+    "configHash": "0xe7705937c4c0e2238c4a3c1a82e8ae8195fb7c60f342e122c4599163c4994f71",
+    "epoch": 1,
+    "fixedCloseCap": 1796334978,
+    "openedAt": 1796334018,
+    "revealDeadline": 1796334558,
+    "rosterHash": "0xb46be2d31ef64a8977f5f088b659f4c4e2369832dfa02bb526f4f2386a4ba471"
+  },
+  "judgeEpoch": {
+    "epoch": 2,
+    "phase": "COMMIT",
+    "openedAt": 1796334812,
+    "commitDeadline": 1797004814,
+    "revealDeadline": 1797019214,
+    "activationDeadline": 1797026400,
+    "fixedCloseCap": 1797055200,
+    "observationDuration": 36000,
+    "callbackGracePeriod": 120,
+    "configHash": "0x0ac57f4b31df2196f4f5d25da160fe55712852dc45d784f4df82a564d0cbadfe",
+    "rosterHash": "0xfe89137b92c4e61896b23594591714aeb2e1c2522bc4b5d2fc504cafeea4bf1f",
+    "openedAtUtc": "2026-12-03 21:53:32 UTC",
+    "commitDeadlineUtc": "2026-12-11 16:00:14 UTC",
+    "revealDeadlineUtc": "2026-12-11 20:00:14 UTC",
+    "activationDeadlineUtc": "2026-12-11 22:00:00 UTC",
+    "fixedCloseCapUtc": "2026-12-12 06:00:00 UTC"
+  },
+  "transactions": [
+    {
+      "hash": "0x8ca5a32cc6ef6ebe57199f32ff4829a8e0533dbbf2b4ae2d370987832c2daf3f",
+      "stage": "token-a"
+    },
+    {
+      "hash": "0xaa4bcab9110bfceb8172e5912a67be70e6793b5dd36a1805c792415e38151ff2",
+      "stage": "token-a"
+    },
+    {
+      "hash": "0x7d5bd9441d191f37f7f171d6769a7ebf2f221b65768b9e39305e0bf891b4396f",
+      "stage": "token-b"
+    },
+    {
+      "hash": "0x5347bc457411b9ea6bbe47f5d248c46e377584926f34e03b03e6c0646aeb2bc6",
+      "stage": "scoring"
+    },
+    {
+      "hash": "0x4e0dffe8df52c51d145055a4541ee7c7495a17ac87c99725a12158e8f3d549fd",
+      "stage": "activator"
+    },
+    {
+      "hash": "0x9340832e26a89746976ce00ebd16d10a887138c218e7b8034122e6a8403219ef",
+      "stage": "hook"
+    },
+    {
+      "hash": "0x34c3247984d7e25815dec2c9af04b9253d79538cff288a9ac536730c19e4c697",
+      "stage": "set-hook"
+    },
+    {
+      "hash": "0x4b6f05b9e774ebb5482baee878d473b759f064b0adaa1735503023f086d97130",
+      "stage": "initialize-pool"
+    },
+    {
+      "hash": "0x9d28a4441a7b5f237c060640164be361820e7ff0cdae959fe3c8d0c4e28675a8",
+      "stage": "open-rehearsal"
+    },
+    {
+      "hash": "0xe4ce3f9d25bbcf33974ec0e68aee3838566c2af8f4aa54109be8b6e47842de2f",
+      "stage": "commit-deployer"
+    },
+    {
+      "hash": "0x140aac7876be4ac37b73699499e3e11c8c83047445dac427c40da15127b7d463",
+      "stage": "commit-alice"
+    },
+    {
+      "hash": "0x9286823bee77eaf62a2fb830ada3b288f5fa4f3d489e696e353343e506fd2e37",
+      "stage": "commit-bob"
+    },
+    {
+      "hash": "0xeec64752a59b1da975eb8ed6da49aa3897497674efffe47d0d0dd67e28b9b177",
+      "stage": "begin-reveal"
+    },
+    {
+      "hash": "0x2d5e3eda6261f5057a2c5c74651cece453b8432db97f06c17ac200a977d3d6ad",
+      "stage": "reveal-deployer"
+    },
+    {
+      "hash": "0xcd08c66a229730a6d455c7cd68f32ed6e703225c9b8cbc7dcd1c392214736eb5",
+      "stage": "reveal-alice"
+    },
+    {
+      "hash": "0x3c0d00e441c7c5a6c4b416fa1ad94d64319360701ab56bb25f85c6253594e569",
+      "stage": "reveal-bob"
+    },
+    {
+      "hash": "0xe8112ea8c7a1d59233f8bc434e09d26f3b0dadea435850e5832357e7d7dfcbd5",
+      "stage": "lock"
+    },
+    {
+      "hash": "0x73277167cc7f0c04e2f74fbd69b42654366682643b90329da4655e616a987f25",
+      "stage": "expire"
+    },
+    {
+      "hash": "0x3e715e752291d5bbd197005c3f2ec969c32a09eb516ca0d52965d3e7d203f18b",
+      "stage": "reset"
+    },
+    {
+      "hash": "0xca7ba3edee6efea23d4edc2e182c2872de11c495079ceac80de0a147078d125f",
+      "stage": "open-judge"
+    }
+  ],
+  "abi": {
+    "EnsembleOpenHook": [
+      {
+        "type": "constructor",
+        "inputs": [
+          {
+            "name": "manager_",
+            "type": "address",
+            "internalType": "contract IPoolManager"
+          },
+          {
+            "name": "router_",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "scoring_",
+            "type": "address",
+            "internalType": "contract EnsembleOpenScoring"
+          },
+          {
+            "name": "currency0_",
+            "type": "address",
+            "internalType": "Currency"
+          },
+          {
+            "name": "currency1_",
+            "type": "address",
+            "internalType": "Currency"
+          },
+          {
+            "name": "fee_",
+            "type": "uint24",
+            "internalType": "uint24"
+          },
+          {
+            "name": "tickSpacing_",
+            "type": "int24",
+            "internalType": "int24"
+          },
+          {
+            "name": "owner_",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "fallback",
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "MAX_CALLBACK_GRACE_SECONDS",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "MAX_COMMIT_DURATION_SECONDS",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "MAX_OBSERVATION_DURATION_SECONDS",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "MAX_REVEAL_DURATION_SECONDS",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "abortEpoch",
+        "inputs": [],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "afterSwap",
+        "inputs": [
+          {
+            "name": "sender",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "key",
+            "type": "tuple",
+            "internalType": "struct PoolKey",
+            "components": [
+              {
+                "name": "currency0",
+                "type": "address",
+                "internalType": "Currency"
+              },
+              {
+                "name": "currency1",
+                "type": "address",
+                "internalType": "Currency"
+              },
+              {
+                "name": "fee",
+                "type": "uint24",
+                "internalType": "uint24"
+              },
+              {
+                "name": "tickSpacing",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "hooks",
+                "type": "address",
+                "internalType": "contract IHooks"
+              }
+            ]
+          },
+          {
+            "name": "",
+            "type": "tuple",
+            "internalType": "struct SwapParams",
+            "components": [
+              {
+                "name": "zeroForOne",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "amountSpecified",
+                "type": "int256",
+                "internalType": "int256"
+              },
+              {
+                "name": "sqrtPriceLimitX96",
+                "type": "uint160",
+                "internalType": "uint160"
+              }
+            ]
+          },
+          {
+            "name": "",
+            "type": "int256",
+            "internalType": "BalanceDelta"
+          },
+          {
+            "name": "",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "bytes4",
+            "internalType": "bytes4"
+          },
+          {
+            "name": "",
+            "type": "int128",
+            "internalType": "int128"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "beginReveal",
+        "inputs": [],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "cohortCap",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "stateMutability": "pure"
+      },
+      {
+        "type": "function",
+        "name": "commit",
+        "inputs": [
+          {
+            "name": "commitment",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "currentPhase",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint8",
+            "internalType": "enum Phase"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "expireAllocation",
+        "inputs": [],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "finalizeManual",
+        "inputs": [],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "forecastCommitment",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "openingReferenceTick",
+            "type": "int24",
+            "internalType": "int24"
+          },
+          {
+            "name": "gridHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "rosterHash_",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "forecaster",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "qWad",
+            "type": "uint256[5]",
+            "internalType": "uint256[5]"
+          },
+          {
+            "name": "salt",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getConfig",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "tuple",
+            "internalType": "struct EpochConfig",
+            "components": [
+              {
+                "name": "commitDuration",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "revealDuration",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "observationDuration",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "activationDeadline",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "fixedCloseCap",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "callbackGracePeriod",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "tickSpacing",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "centralHalfWidth",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "passiveAnchorWad",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "tickSecondsPackingSafety",
+                "type": "uint16",
+                "internalType": "uint16"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getConfigHash",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getEpochPriors",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256[]",
+            "internalType": "uint256[]"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getEpochScore",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "record",
+            "type": "tuple",
+            "internalType": "struct OpenEpochScore",
+            "components": [
+              {
+                "name": "available",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "yWad",
+                "type": "uint256[5]",
+                "internalType": "uint256[5]"
+              },
+              {
+                "name": "rosterHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "scoreSetHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "validCount",
+                "type": "uint8",
+                "internalType": "uint8"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getForecast",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "forecaster",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "tuple",
+            "internalType": "struct Forecast",
+            "components": [
+              {
+                "name": "commitment",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "qWad",
+                "type": "uint256[5]",
+                "internalType": "uint256[5]"
+              },
+              {
+                "name": "revealed",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "valid",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "scored",
+                "type": "bool",
+                "internalType": "bool"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getForecasterScore",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "forecaster",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "record",
+            "type": "tuple",
+            "internalType": "struct ForecasterScore",
+            "components": [
+              {
+                "name": "available",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "score",
+                "type": "int256",
+                "internalType": "int256"
+              },
+              {
+                "name": "oldWeight",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "newWeight",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getHistoricalState",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "tuple",
+            "internalType": "struct EpochState",
+            "components": [
+              {
+                "name": "phase",
+                "type": "uint8",
+                "internalType": "enum Phase"
+              },
+              {
+                "name": "epoch",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "generation",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "openingReferenceTick",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "openedAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "commitDeadline",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "revealDeadline",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "activationDeadline",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "fixedCloseCap",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "observationInitialized",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "observationStartedAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "startingTick",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "activePositionSetHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "observationEndsAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "gridHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "rosterHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "allocationHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "configHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "policyDigest",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "lastObservedAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "lastTick",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "observationSwapCount",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "elapsedSeconds",
+                "type": "uint64[5]",
+                "internalType": "uint64[5]"
+              },
+              {
+                "name": "validCohortLocked",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "finalizeReason",
+                "type": "uint8",
+                "internalType": "enum FinalizeReason"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getHookPermissions",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "permissions",
+            "type": "tuple",
+            "internalType": "struct Hooks.Permissions",
+            "components": [
+              {
+                "name": "beforeInitialize",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "afterInitialize",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "beforeAddLiquidity",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "afterAddLiquidity",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "beforeRemoveLiquidity",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "afterRemoveLiquidity",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "beforeSwap",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "afterSwap",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "beforeDonate",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "afterDonate",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "beforeSwapReturnDelta",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "afterSwapReturnDelta",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "afterAddLiquidityReturnDelta",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "afterRemoveLiquidityReturnDelta",
+                "type": "bool",
+                "internalType": "bool"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "pure"
+      },
+      {
+        "type": "function",
+        "name": "getObservation",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "startedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "endsAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "startingTick",
+            "type": "int24",
+            "internalType": "int24"
+          },
+          {
+            "name": "lastObservedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "lastTick",
+            "type": "int24",
+            "internalType": "int24"
+          },
+          {
+            "name": "activePositionSetHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getParticipants",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address[]",
+            "internalType": "address[]"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getPolicy",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "tuple",
+            "internalType": "struct OpenPolicy",
+            "components": [
+              {
+                "name": "aggregateQWad",
+                "type": "uint256[5]",
+                "internalType": "uint256[5]"
+              },
+              {
+                "name": "gridHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "rosterHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "predictorScoreSetHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "allocationHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "validCount",
+                "type": "uint8",
+                "internalType": "uint8"
+              },
+              {
+                "name": "reason",
+                "type": "uint8",
+                "internalType": "enum OpenAggregateReason"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getPolicyDigest",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getState",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "tuple",
+            "internalType": "struct EpochState",
+            "components": [
+              {
+                "name": "phase",
+                "type": "uint8",
+                "internalType": "enum Phase"
+              },
+              {
+                "name": "epoch",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "generation",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "openingReferenceTick",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "openedAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "commitDeadline",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "revealDeadline",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "activationDeadline",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "fixedCloseCap",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "observationInitialized",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "observationStartedAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "startingTick",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "activePositionSetHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "observationEndsAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "gridHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "rosterHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "allocationHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "configHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "policyDigest",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "lastObservedAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "lastTick",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "observationSwapCount",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "elapsedSeconds",
+                "type": "uint64[5]",
+                "internalType": "uint64[5]"
+              },
+              {
+                "name": "validCohortLocked",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "finalizeReason",
+                "type": "uint8",
+                "internalType": "enum FinalizeReason"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getValidForecasters",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address[]",
+            "internalType": "address[]"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "influenceOf",
+        "inputs": [
+          {
+            "name": "forecaster",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "initializePool",
+        "inputs": [
+          {
+            "name": "sqrtPriceX96",
+            "type": "uint160",
+            "internalType": "uint160"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "int24",
+            "internalType": "int24"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "lockCohort",
+        "inputs": [],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "manager",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "contract IPoolManager"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "markAllocationApplied",
+        "inputs": [
+          {
+            "name": "poolId_",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "gridHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "rosterHash_",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "policyDigest_",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "activePositionSetHash_",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "allocationHash_",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "startingTick_",
+            "type": "int24",
+            "internalType": "int24"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "markAllocationFailed",
+        "inputs": [],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "observationInitialized",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "openEpoch",
+        "inputs": [
+          {
+            "name": "config",
+            "type": "tuple",
+            "internalType": "struct EpochConfig",
+            "components": [
+              {
+                "name": "commitDuration",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "revealDuration",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "observationDuration",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "activationDeadline",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "fixedCloseCap",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "callbackGracePeriod",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "tickSpacing",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "centralHalfWidth",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "passiveAnchorWad",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "tickSecondsPackingSafety",
+                "type": "uint16",
+                "internalType": "uint16"
+              }
+            ]
+          },
+          {
+            "name": "",
+            "type": "int24",
+            "internalType": "int24"
+          },
+          {
+            "name": "gridHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "owner",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "poolId",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "poolKey",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "tuple",
+            "internalType": "struct PoolKey",
+            "components": [
+              {
+                "name": "currency0",
+                "type": "address",
+                "internalType": "Currency"
+              },
+              {
+                "name": "currency1",
+                "type": "address",
+                "internalType": "Currency"
+              },
+              {
+                "name": "fee",
+                "type": "uint24",
+                "internalType": "uint24"
+              },
+              {
+                "name": "tickSpacing",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "hooks",
+                "type": "address",
+                "internalType": "contract IHooks"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "requestClose",
+        "inputs": [],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "resetEpoch",
+        "inputs": [],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "reveal",
+        "inputs": [
+          {
+            "name": "qWad",
+            "type": "uint256[5]",
+            "internalType": "uint256[5]"
+          },
+          {
+            "name": "salt",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "rosterHashFor",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "router",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "scoring",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "contract EnsembleOpenScoring"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "event",
+        "name": "ALLOCATION_APPLIED",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "gridHash",
+            "type": "bytes32",
+            "indexed": false,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "policyDigest",
+            "type": "bytes32",
+            "indexed": false,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "activePositionSetHash",
+            "type": "bytes32",
+            "indexed": false,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "startingTick",
+            "type": "int24",
+            "indexed": false,
+            "internalType": "int24"
+          },
+          {
+            "name": "observationStartedAt",
+            "type": "uint64",
+            "indexed": false,
+            "internalType": "uint64"
+          },
+          {
+            "name": "observationEndsAt",
+            "type": "uint64",
+            "indexed": false,
+            "internalType": "uint64"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "CohortLocked",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "validCount",
+            "type": "uint256",
+            "indexed": false,
+            "internalType": "uint256"
+          },
+          {
+            "name": "reason",
+            "type": "uint8",
+            "indexed": false,
+            "internalType": "enum OpenAggregateReason"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "EpochAborted",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "fromPhase",
+            "type": "uint8",
+            "indexed": false,
+            "internalType": "enum Phase"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "EpochOpened",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "gridHash",
+            "type": "bytes32",
+            "indexed": false,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "rosterHash",
+            "type": "bytes32",
+            "indexed": false,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "commitDeadline",
+            "type": "uint64",
+            "indexed": false,
+            "internalType": "uint64"
+          },
+          {
+            "name": "revealDeadline",
+            "type": "uint64",
+            "indexed": false,
+            "internalType": "uint64"
+          },
+          {
+            "name": "activationDeadline",
+            "type": "uint64",
+            "indexed": false,
+            "internalType": "uint64"
+          },
+          {
+            "name": "fixedCloseCap",
+            "type": "uint64",
+            "indexed": false,
+            "internalType": "uint64"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "EpochScored",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "rosterHash",
+            "type": "bytes32",
+            "indexed": false,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "scoreSetHash",
+            "type": "bytes32",
+            "indexed": false,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "yWad",
+            "type": "uint256[5]",
+            "indexed": false,
+            "internalType": "uint256[5]"
+          },
+          {
+            "name": "validCount",
+            "type": "uint8",
+            "indexed": false,
+            "internalType": "uint8"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "ForecastCommitted",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "forecaster",
+            "type": "address",
+            "indexed": true,
+            "internalType": "address"
+          },
+          {
+            "name": "commitment",
+            "type": "bytes32",
+            "indexed": false,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "index",
+            "type": "uint256",
+            "indexed": false,
+            "internalType": "uint256"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "ForecastRevealed",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "forecaster",
+            "type": "address",
+            "indexed": true,
+            "internalType": "address"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "ForecasterScored",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "forecaster",
+            "type": "address",
+            "indexed": true,
+            "internalType": "address"
+          },
+          {
+            "name": "score",
+            "type": "int256",
+            "indexed": false,
+            "internalType": "int256"
+          },
+          {
+            "name": "oldWeight",
+            "type": "uint256",
+            "indexed": false,
+            "internalType": "uint256"
+          },
+          {
+            "name": "newWeight",
+            "type": "uint256",
+            "indexed": false,
+            "internalType": "uint256"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "ObservationFlushed",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "from",
+            "type": "uint64",
+            "indexed": false,
+            "internalType": "uint64"
+          },
+          {
+            "name": "to",
+            "type": "uint64",
+            "indexed": false,
+            "internalType": "uint64"
+          },
+          {
+            "name": "priorTick",
+            "type": "int24",
+            "indexed": false,
+            "internalType": "int24"
+          },
+          {
+            "name": "bin",
+            "type": "uint8",
+            "indexed": false,
+            "internalType": "uint8"
+          },
+          {
+            "name": "elapsed",
+            "type": "uint64",
+            "indexed": false,
+            "internalType": "uint64"
+          },
+          {
+            "name": "binTotalElapsed",
+            "type": "uint64",
+            "indexed": false,
+            "internalType": "uint64"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "SwapObserved",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "previousTick",
+            "type": "int24",
+            "indexed": false,
+            "internalType": "int24"
+          },
+          {
+            "name": "currentTick",
+            "type": "int24",
+            "indexed": false,
+            "internalType": "int24"
+          },
+          {
+            "name": "sender",
+            "type": "address",
+            "indexed": false,
+            "internalType": "address"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "error",
+        "name": "AbortNotAllowed",
+        "inputs": [
+          {
+            "name": "actual",
+            "type": "uint8",
+            "internalType": "enum Phase"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "AllocationStillActive",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ApplicationWindowClosed",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ApplicationWindowOpen",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "CloseWindowOpen",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "CohortAlreadyLocked",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "CohortFull",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "CohortNotLocked",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "CommitWindowClosed",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "CommitWindowOpen",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "CommitmentExists",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "EmptyAllocationHash",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "EmptyPositionSet",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "EpochMismatch",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ForecastDomainMismatch",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "GracePeriodActive",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "GridMismatch",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "HookNotImplemented",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidCenterGeometry",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidCommitment",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidCurrencies",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidFee",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidObservationWindow",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidScoreResult",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidTickSpacing",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidTimeConfig",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "MissingCommitment",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "NoValidForecast",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ObservationIncomplete",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ObservationTimestampRegression",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ObservationUnavailable",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "PolicyMismatch",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "PoolConfigMismatch",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "PoolMismatch",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "PoolNotInitialized",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "RevealExists",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "RevealWindowClosed",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "RevealWindowOpen",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "RosterMismatch",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ScoreUnavailable",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "TickMismatch",
+        "inputs": [
+          {
+            "name": "expected",
+            "type": "int24",
+            "internalType": "int24"
+          },
+          {
+            "name": "actual",
+            "type": "int24",
+            "internalType": "int24"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "TimestampOverflow",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "UnauthorizedManager",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "UnauthorizedOwner",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "UnauthorizedRouter",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "WrongPhase",
+        "inputs": [
+          {
+            "name": "expected",
+            "type": "uint8",
+            "internalType": "enum Phase"
+          },
+          {
+            "name": "actual",
+            "type": "uint8",
+            "internalType": "enum Phase"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "ZeroGrid",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ZeroManager",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ZeroOwner",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ZeroPoolId",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ZeroRouter",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ZeroScoring",
+        "inputs": []
+      }
+    ],
+    "EnsembleOpenActivator": [
+      {
+        "type": "constructor",
+        "inputs": [
+          {
+            "name": "manager_",
+            "type": "address",
+            "internalType": "contract IPoolManager"
+          },
+          {
+            "name": "owner_",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "activate",
+        "inputs": [
+          {
+            "name": "probes",
+            "type": "uint128[5]",
+            "internalType": "uint128[5]"
+          },
+          {
+            "name": "lambdaWad",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "maxToken0",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "maxToken1",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "allocationActive",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "active",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "hook",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "manager",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "contract IPoolManager"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "owner",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "preview",
+        "inputs": [
+          {
+            "name": "probes",
+            "type": "uint128[5]",
+            "internalType": "uint128[5]"
+          },
+          {
+            "name": "lambdaWad",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "rows",
+            "type": "tuple[5]",
+            "internalType": "struct PlannedPosition[5]",
+            "components": [
+              {
+                "name": "salt",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "lower",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "upper",
+                "type": "int24",
+                "internalType": "int24"
+              },
+              {
+                "name": "liquidity",
+                "type": "uint128",
+                "internalType": "uint128"
+              }
+            ]
+          },
+          {
+            "name": "amount0",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "amount1",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "sqrtPriceX96",
+            "type": "uint160",
+            "internalType": "uint160"
+          },
+          {
+            "name": "tick",
+            "type": "int24",
+            "internalType": "int24"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "remove",
+        "inputs": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "minToken0",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "minToken1",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "setHook",
+        "inputs": [
+          {
+            "name": "hook_",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "unlockCallback",
+        "inputs": [
+          {
+            "name": "data",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "event",
+        "name": "AllocationActivated",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "positionSetHash",
+            "type": "bytes32",
+            "indexed": false,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "amount0",
+            "type": "uint256",
+            "indexed": false,
+            "internalType": "uint256"
+          },
+          {
+            "name": "amount1",
+            "type": "uint256",
+            "indexed": false,
+            "internalType": "uint256"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "AllocationRemoved",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "indexed": true,
+            "internalType": "bytes32"
+          },
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "amount0",
+            "type": "uint256",
+            "indexed": false,
+            "internalType": "uint256"
+          },
+          {
+            "name": "amount1",
+            "type": "uint256",
+            "indexed": false,
+            "internalType": "uint256"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "error",
+        "name": "AllocationInactive",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "AllocationOverflow",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "FeeOnTransferToken",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "HookAlreadySet",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "HookMismatch",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "HookNotConfigured",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidCallbackContext",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidCenterGeometry",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidLambdaDomain",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "MinOutNotMet",
+        "inputs": [
+          {
+            "name": "received",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "minimum",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "NoPolicy",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "NotPoolManager",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "QuoteExceedsMax",
+        "inputs": [
+          {
+            "name": "needed",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "maximum",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "Reentrancy",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "SettleMismatch",
+        "inputs": [
+          {
+            "name": "expected",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "settled",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "TransferFailed",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "UnauthorizedOwner",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "UnexpectedDebt",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "WrongPhase",
+        "inputs": [
+          {
+            "name": "actual",
+            "type": "uint8",
+            "internalType": "enum Phase"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "ZeroHook",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ZeroLiquidity",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ZeroManager",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ZeroOwner",
+        "inputs": []
+      }
+    ],
+    "EnsembleOpenScoring": [
+      {
+        "type": "function",
+        "name": "pool",
+        "inputs": [
+          {
+            "name": "qWad",
+            "type": "uint256[5][]",
+            "internalType": "uint256[5][]"
+          },
+          {
+            "name": "storedInfluence",
+            "type": "uint256[]",
+            "internalType": "uint256[]"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "aggregate",
+            "type": "uint256[5]",
+            "internalType": "uint256[5]"
+          },
+          {
+            "name": "normalizedPriors",
+            "type": "uint256[]",
+            "internalType": "uint256[]"
+          }
+        ],
+        "stateMutability": "pure"
+      },
+      {
+        "type": "function",
+        "name": "score",
+        "inputs": [
+          {
+            "name": "qWad",
+            "type": "uint256[5][]",
+            "internalType": "uint256[5][]"
+          },
+          {
+            "name": "priors",
+            "type": "uint256[]",
+            "internalType": "uint256[]"
+          },
+          {
+            "name": "elapsed",
+            "type": "uint64[5]",
+            "internalType": "uint64[5]"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "yWad",
+            "type": "uint256[5]",
+            "internalType": "uint256[5]"
+          },
+          {
+            "name": "scores",
+            "type": "int256[]",
+            "internalType": "int256[]"
+          },
+          {
+            "name": "newWeights",
+            "type": "uint256[]",
+            "internalType": "uint256[]"
+          }
+        ],
+        "stateMutability": "pure"
+      },
+      {
+        "type": "error",
+        "name": "CohortSize",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "CohortSize",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "EmptyObservation",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidExponent",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidLogRatio",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "NormalizationFailed",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "RoundedWeightVanished",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "WeightsNotNormalized",
+        "inputs": [
+          {
+            "name": "actualSum",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "ZeroWeight",
+        "inputs": []
+      }
+    ]
+  },
+  "limits": {
+    "cohortCap": 32,
+    "commitBond": false,
+    "maxCommitDuration": 2592000,
+    "maxRevealDuration": 2592000,
+    "maxObservationDuration": 2592000,
+    "maxCallbackGrace": 604800,
+    "audited": false
+  }
+}

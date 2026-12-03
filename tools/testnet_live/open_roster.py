@@ -438,8 +438,10 @@ class OpenRosterRun:
             ("activationDeadline", config["activationDeadline"]),
             ("fixedCloseCap", config["fixedCloseCap"]),
         ):
-            if int(epoch[field]) != planned:
-                raise LaneError(f"{field} {epoch[field]} != planned {planned}")
+            actual = int(epoch[field])
+            # The mined block can be a few seconds after the script read block.timestamp.
+            if abs(actual - planned) > 180:
+                raise LaneError(f"{field} {actual} is more than 180s from planned {planned}")
         self.log(f"judge epoch {epoch['epoch']} commit until {utc(int(epoch['commitDeadline']))}")
 
     def _fund_curators(self) -> None:
@@ -487,7 +489,7 @@ class OpenRosterRun:
     def read_epoch(self) -> dict:
         output = run([shutil.which("cast") or "cast", "call", self.state["env"]["LIVE_HOOK"], STATE_SIG,
                       "--rpc-url", self.url]).stdout
-        values = split_tuple(output)
+        values = [item.split()[0] for item in split_tuple(output)]
         if len(values) != len(STATE_FIELDS):
             raise LaneError(f"state field count {len(values)} != {len(STATE_FIELDS)}")
         return dict(zip(STATE_FIELDS, values))
@@ -496,7 +498,7 @@ class OpenRosterRun:
         env = self.state["env"]
         epoch = self.read_epoch()
         config_hash = run([shutil.which("cast") or "cast", "call", env["LIVE_HOOK"],
-                           f"getConfigHash(uint64)(bytes32)", epoch["epoch"], "--rpc-url", self.url]).stdout.strip()
+                           "getConfigHash(uint64)(bytes32)", epoch["epoch"], "--rpc-url", self.url]).stdout.strip().split()[0]
         explorer = self.lane["explorer"]
         hook = env["LIVE_HOOK"]
         router = env["LIVE_ACTIVATOR"]
@@ -532,9 +534,17 @@ class OpenRosterRun:
             },
             "rehearsal": self.state.get("rehearsal", {}),
             "judgeEpoch": {
-                **self.state.get("judge", {}),
+                "epoch": int(epoch["epoch"]),
                 "phase": PHASES[int(epoch["phase"])],
+                "openedAt": int(epoch["openedAt"]),
+                "commitDeadline": int(epoch["commitDeadline"]),
+                "revealDeadline": int(epoch["revealDeadline"]),
+                "activationDeadline": int(epoch["activationDeadline"]),
+                "fixedCloseCap": int(epoch["fixedCloseCap"]),
+                "observationDuration": JUDGE_OBSERVATION,
+                "callbackGracePeriod": JUDGE_GRACE,
                 "configHash": config_hash,
+                "rosterHash": epoch["rosterHash"],
                 "openedAtUtc": utc(int(epoch["openedAt"])),
                 "commitDeadlineUtc": utc(int(epoch["commitDeadline"])),
                 "revealDeadlineUtc": utc(int(epoch["revealDeadline"])),
@@ -574,6 +584,12 @@ def _window_from_output(output: str) -> dict:
 
 def deploy_lane(name: str, wallets: Wallets) -> dict:
     run_ = OpenRosterRun(name, wallets)
+    if "open-judge" in run_.state.get("done", []):
+        run_.preflight()
+        epoch = run_.read_epoch()
+        if int(epoch["phase"]) != 1 or int(epoch["epoch"]) != 2:
+            raise LaneError(f"judge epoch is phase {epoch['phase']} epoch {epoch['epoch']}, expected COMMIT epoch 2")
+        return run_.write_deployment()
     run_.preflight()
     run_.ensure_public_router()
     run_.deploy_core()
@@ -583,7 +599,7 @@ def deploy_lane(name: str, wallets: Wallets) -> dict:
     return run_.write_deployment()
 
 
-def write_ready(documents: dict[str, dict]) -> None:
+def ready_lanes(documents: dict[str, dict]) -> dict:
     lanes = {}
     for name, document in documents.items():
         judge = document["judgeEpoch"]
@@ -599,6 +615,10 @@ def write_ready(documents: dict[str, dict]) -> None:
             "activationDeadlineUtc": judge["activationDeadlineUtc"],
             "fixedCloseCapUtc": judge["fixedCloseCapUtc"],
         }
+    return lanes
+
+
+def write_demo_config(documents: dict[str, dict]) -> None:
     demo = {"schema": DEMO_SCHEMA, "lanes": {name: {
         "chainId": documents[name]["chainId"],
         "rpc": documents[name]["rpc"],
@@ -616,7 +636,12 @@ def write_ready(documents: dict[str, dict]) -> None:
         "judgeEpoch": documents[name]["judgeEpoch"],
     } for name in ORDER}}
     (ROOT / "deployments" / "judge-demo.json").write_text(json.dumps(demo, indent=2) + "\n")
-    READY.write_text(json.dumps({"schema": "ensemblelp-demo-deployments-ready/v1", "lanes": lanes}, indent=2) + "\n")
+
+
+def write_ready_marker(documents: dict[str, dict]) -> None:
+    READY.write_text(json.dumps(
+        {"schema": "ensemblelp-demo-deployments-ready/v1", "lanes": ready_lanes(documents)}, indent=2
+    ) + "\n")
 
 
 def main() -> int:
@@ -635,8 +660,8 @@ def main() -> int:
                 failures[name] = str(error)
                 print(f"STOP {name}: {error}")
         if len(documents) == len(ORDER) and not failures:
-            write_ready(documents)
-            print("DEMO-DEPLOYMENTS-READY")
+            write_demo_config(documents)
+            print("deployment json written; marker withheld until the judge-epoch record exists")
             return 0
         print(json.dumps({"completed": list(documents), "failed": failures}, indent=2))
         return 1

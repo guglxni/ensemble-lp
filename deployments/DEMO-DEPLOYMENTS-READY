@@ -1,0 +1,41 @@
+{
+  "schema": "ensemblelp-demo-deployments-ready/v1",
+  "lanes": {
+    "base-sepolia": {
+      "chainId": 84532,
+      "hook": "0xb4904CF42970487C3fD53f7faA7546E6f2ecc040",
+      "router": "0x00C95D4164b9Df4e16eB6CA83247b8dDA5490c0f",
+      "publicSwapRouter": "0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7",
+      "poolId": "0x25bd53b5116d92124328908bf47c898c76aa9187581f2696faa1ef2821f40843",
+      "epoch": 2,
+      "commitDeadlineUtc": "2026-12-11 16:00:14 UTC",
+      "revealDeadlineUtc": "2026-12-11 20:00:14 UTC",
+      "activationDeadlineUtc": "2026-12-11 22:00:00 UTC",
+      "fixedCloseCapUtc": "2026-12-12 06:00:00 UTC"
+    },
+    "unichain-sepolia": {
+      "chainId": 1301,
+      "hook": "0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040",
+      "router": "0x00C95D4164b9Df4e16eB6CA83247b8dDA5490c0f",
+      "publicSwapRouter": "0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7",
+      "poolId": "0x1b0c71027e46625f012c9f8b75f3454728d6ce88cfacab64d034af225ad778fb",
+      "epoch": 2,
+      "commitDeadlineUtc": "2026-12-11 16:00:17 UTC",
+      "revealDeadlineUtc": "2026-12-11 20:00:17 UTC",
+      "activationDeadlineUtc": "2026-12-11 22:00:00 UTC",
+      "fixedCloseCapUtc": "2026-12-12 06:00:00 UTC"
+    },
+    "ethereum-sepolia": {
+      "chainId": 11155111,
+      "hook": "0x4619f77908B6377a993F5E90B5dEf07F9Af48040",
+      "router": "0x11ae3A96c3a43Ba5754cD43DE16735450596eF21",
+      "publicSwapRouter": "0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233",
+      "poolId": "0xd9316b3b7001261752f85765d8e26b57978b4fb475740cee0ad4e3437f5b0919",
+      "epoch": 2,
+      "commitDeadlineUtc": "2026-12-11 16:00:24 UTC",
+      "revealDeadlineUtc": "2026-12-11 20:00:24 UTC",
+      "activationDeadlineUtc": "2026-12-11 22:00:00 UTC",
+      "fixedCloseCapUtc": "2026-12-12 06:00:00 UTC"
+    }
+  }
+}

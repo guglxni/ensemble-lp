@@ -1,5 +1,7 @@
 # Open roster (judge demo)
 
+Live addresses, explorers, and the Demo Day windows are in [JUDGE-EPOCH.md](JUDGE-EPOCH.md) and `deployments/judge-demo.json`.
+
 Testnet demo of the EnsembleLP epoch, with one product change: any wallet may submit one forecast during the commit window. v1 sources under `protocol/src/*.sol` are not modified. New code is `protocol/src/open/`. The public swap router is `protocol/src/periphery/EnsemblePublicSwapRouter.sol`.
 
 This build is unaudited. Tokens are permissionless mintable mocks. Nothing here is production liquidity.
