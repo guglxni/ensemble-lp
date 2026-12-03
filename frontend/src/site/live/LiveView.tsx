@@ -289,7 +289,7 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
           </section>
           <section className="desk" aria-labelledby="swap-desk">
             <h2 id="swap-desk">Swap the pool</h2>
-            <p className="fine">{swapState.ok ? 'No minimum output is set. This is a testnet pool.' : swapState.reason} {accrual ? `About ${accrual.seconds}s of unflushed time sits in bin ${accrual.bin + 1}.` : ''}</p>
+            <p className="fine">Swaps count only after activate moves the epoch to ACTIVE. {swapState.ok ? 'No minimum output is set. This is a testnet pool.' : swapState.reason} {accrual ? `About ${accrual.seconds}s of unflushed time sits in bin ${accrual.bin + 1}.` : ''}</p>
             <div className="swap-row">
               <button type="button" className="button-link" aria-pressed={direction} onClick={() => setDirection(true)}>{epoch?.symbols.token0 ?? 'token0'} to {epoch?.symbols.token1 ?? 'token1'}</button>
               <button type="button" className="button-link" aria-pressed={!direction} onClick={() => setDirection(false)}>{epoch?.symbols.token1 ?? 'token1'} to {epoch?.symbols.token0 ?? 'token0'}</button>

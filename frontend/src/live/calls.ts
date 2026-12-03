@@ -15,6 +15,8 @@ export interface SwapRequest {
   zeroForOne: boolean;
   amountIn: bigint;
   recipient: Address;
+  /** Unix seconds. Used only when the published swap function has a deadline argument. */
+  deadline?: bigint;
 }
 
 const MIN_SQRT_RATIO = 4295128739n;
@@ -73,6 +75,7 @@ function namedSwap(fn: AbiFunction, request: SwapRequest): readonly unknown[] | 
     sqrtPriceLimitX96: request.zeroForOne ? MIN_SQRT_RATIO + 1n : MAX_SQRT_RATIO - 1n,
     recipient: request.recipient,
     to: request.recipient,
+    deadline: request.deadline ?? (BigInt(Math.floor(Date.now() / 1000)) + 1200n),
   };
   if (!fn.inputs.some((input) => input.name === 'amountIn' || input.name === 'amount')) return null;
   if (fn.inputs.some((input) => input.name === 'amountSpecified')) return null;

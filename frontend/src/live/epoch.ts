@@ -3,7 +3,7 @@ import { mockErc20Abi, poolManagerAbi } from '../abis/generated';
 import type { OpenLane } from './addresses';
 import { openHookAbi } from './addresses';
 import { findFunction } from './calls';
-import { addressFromCohortEntry, bigintList, bytes32, field, normalizeRoster, numberField, phaseOf } from './epochParse';
+import { addressFromCohortEntry, addressList, bigintList, bytes32, field, normalizeRoster, numberField, phaseOf } from './epochParse';
 import { decodeSlot0, decodeUint128, fiveBinCuts, poolLiquiditySlot, poolStateSlot, type PhaseName } from './protocol';
 
 const ZERO_HASH = `0x${'0'.repeat(64)}` as Hex;
@@ -117,7 +117,12 @@ function memberFrom(address: Address, weight: bigint | null, forecast: unknown, 
   };
 }
 
-async function cohortAddresses(client: PublicClient, abi: Abi, hook: Address, blockNumber: bigint): Promise<{ addresses: Address[]; weights: bigint[]; hash: Hex; truncated: boolean }> {
+async function cohortAddresses(client: PublicClient, abi: Abi, hook: Address, blockNumber: bigint, epoch: number): Promise<{ addresses: Address[]; weights: bigint[]; hash: Hex; truncated: boolean }> {
+  if (findFunction(abi, 'getParticipants')) {
+    const result = await client.readContract({ address: hook, abi, functionName: 'getParticipants', args: [BigInt(epoch)], blockNumber });
+    const all = addressList(result);
+    return { addresses: all.slice(0, COHORT_CAP), weights: [], hash: ZERO_HASH, truncated: all.length > COHORT_CAP };
+  }
   if (findFunction(abi, 'getRoster')) {
     const result = await client.readContract({ address: hook, abi, functionName: 'getRoster', blockNumber });
     const roster = normalizeRoster(result);
@@ -170,18 +175,19 @@ export async function fetchOpenEpoch(client: PublicClient, lane: OpenLane, accou
   } catch {
     cuts = null;
   }
-  const roster = await cohortAddresses(client, abi, lane.hook, blockNumber);
+  const epoch = numberField(field(state, 'epoch'));
+  const roster = await cohortAddresses(client, abi, lane.hook, blockNumber, epoch);
   const token0 = lane.token0 ?? poolKey?.currency0 ?? null;
   const token1 = lane.token1 ?? poolKey?.currency1 ?? null;
   const people = [...roster.addresses];
   if (account && !people.some((item) => item.toLowerCase() === account.toLowerCase())) people.push(account);
-  const epoch = numberField(field(state, 'epoch'));
   const detailCalls: { address: Address; abi: Abi; functionName: string; args?: readonly unknown[] }[] = [];
   if (findFunction(abi, 'getForecast')) {
     for (const person of people) detailCalls.push({ address: lane.hook, abi, functionName: 'getForecast', args: [BigInt(epoch), person] });
   }
-  if (findFunction(abi, 'getCuratorScore')) {
-    for (const person of people) detailCalls.push({ address: lane.hook, abi, functionName: 'getCuratorScore', args: [BigInt(epoch), person] });
+  const scoreFn = findFunction(abi, 'getForecasterScore') ? 'getForecasterScore' : findFunction(abi, 'getCuratorScore') ? 'getCuratorScore' : null;
+  if (scoreFn) {
+    for (const person of people) detailCalls.push({ address: lane.hook, abi, functionName: scoreFn, args: [BigInt(epoch), person] });
   }
   if (findFunction(abi, 'getEpochScore')) detailCalls.push({ address: lane.hook, abi, functionName: 'getEpochScore', args: [BigInt(epoch)] });
   const manager = lane.poolManager;
@@ -212,9 +218,9 @@ export async function fetchOpenEpoch(client: PublicClient, lane: OpenLane, accou
     address,
     roster.weights[index] ?? null,
     take(hook, 'getForecast', [BigInt(epoch), address]),
-    take(hook, 'getCuratorScore', [BigInt(epoch), address]),
+    scoreFn ? take(hook, scoreFn, [BigInt(epoch), address]) : undefined,
   ));
-  const self = account ? memberFrom(account, cohort.find((row) => row.address.toLowerCase() === account.toLowerCase())?.weight ?? null, take(hook, 'getForecast', [BigInt(epoch), account]), take(hook, 'getCuratorScore', [BigInt(epoch), account])) : null;
+  const self = account ? memberFrom(account, cohort.find((row) => row.address.toLowerCase() === account.toLowerCase())?.weight ?? null, take(hook, 'getForecast', [BigInt(epoch), account]), scoreFn ? take(hook, scoreFn, [BigInt(epoch), account]) : undefined) : null;
   const scoreRecord = take(hook, 'getEpochScore', [BigInt(epoch)]);
   const yWad = bigintList(field(scoreRecord, 'yWad') ?? (Array.isArray(scoreRecord) ? scoreRecord[1] : undefined));
   const slot = manager ? take(manager, 'extsload', [poolStateSlot(poolId)]) : undefined;

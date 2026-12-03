@@ -16,7 +16,15 @@ Every live address the page will call is in `frontend/src/live/addresses.ts`, fi
 - `deployments/<lane>/public-router/summary.json`
 - `deployments/DEMO-DEPLOYMENTS-READY` when that file or directory exists
 
-A field that is not in those files stays null. The UI then says the lane is not deployed yet and does not invent a hook, router, pool, or token. The Base router `0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7` is used only when one of those files contains it.
+The bound judge epoch is epoch 2, phase Commit. Swaps count only after activate moves that epoch to ACTIVE.
+
+| Chain | Hook | Public swap router | Pool id | Commit | Reveal |
+|---|---|---|---|---|---|
+| Ethereum Sepolia | `0x4619f77908B6377a993F5E90B5dEf07F9Af48040` | `0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233` | `0xd9316b3b7001261752f85765d8e26b57978b4fb475740cee0ad4e3437f5b0919` | 2026-12-11 16:00:24 UTC | 2026-12-11 20:00:24 UTC |
+| Base Sepolia | `0xb4904CF42970487C3fD53f7faA7546E6f2ecc040` | `0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7` | `0x25bd53b5116d92124328908bf47c898c76aa9187581f2696faa1ef2821f40843` | 2026-12-11 16:00:14 UTC | 2026-12-11 20:00:14 UTC |
+| Unichain Sepolia | `0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040` | `0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7` | `0x1b0c71027e46625f012c9f8b75f3454728d6ce88cfacab64d034af225ad778fb` | 2026-12-11 16:00:17 UTC | 2026-12-11 20:00:17 UTC |
+
+Those values match `deployments/judge-demo.json` and `deployments/DEMO-DEPLOYMENTS-READY`. The public router `0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7` is bound on Base because `deployments/base-sepolia/public-router/summary.json` names it, and on Unichain because that lane's open-roster deployment json names the same CREATE2 address. A field that is not in those files stays null. No address was invented.
 
 The three finalized v1 hooks are listed in the same module so the page can refuse them. They are not live targets:
 
@@ -32,7 +40,7 @@ The three finalized v1 hooks are listed in the same module so the page can refus
 
 `frontend/scripts/sync-keepers.mjs` reads `deployments/reactive/**/summary.json` from the protocol worktree. A record is kept only when the summary has a keeper adapter address, a reactive contract address, a hook, and a chain id taken from a destination-chain field or from the summary's lane explorer.
 
-The current record is Ethereum Sepolia only, from `run-02/summary.json`: adapter `0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e`, reactive contract `0x9b5E9c365F74FeA300e759F617f8e9d785BdD591`, hook `0xD519E52279248fa5D1e64B9201535C295fBB8040`, epoch 3, and a `pause-rc` transaction. The page says that keeper watches the finalized v1 hook and that the recorded run paused it. Base Sepolia and Unichain Sepolia have no keeper record.
+The only record on disk is still Ethereum Sepolia `run-02/summary.json`: adapter `0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e`, reactive contract `0x9b5E9c365F74FeA300e759F617f8e9d785BdD591`, hook `0xD519E52279248fa5D1e64B9201535C295fBB8040`, epoch 3, and a `pause-rc` transaction. That keeper watches the finalized v1 hook, not the open-roster hook. No reactive summary names the open-roster hooks, so no keeper address is shown for them. Base Sepolia and Unichain Sepolia have no keeper record.
 
 ## Wallet and chain reads
 

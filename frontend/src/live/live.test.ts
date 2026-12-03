@@ -78,14 +78,29 @@ describe('forecast validation', () => {
 });
 
 describe('address config', () => {
-  it('offers the same three live lanes and leaves missing deployments empty', () => {
+  it('binds the judge-demo addresses and leaves a missing hook unlabeled as live', () => {
     expect(OPEN_LANES.map((lane) => lane.chainId)).toEqual([11155111, 84532, 1301]);
+    const bySlug = Object.fromEntries(OPEN_LANES.map((lane) => [lane.slug, lane]));
+    expect(bySlug['ethereum-sepolia']?.hook).toBe('0x4619f77908B6377a993F5E90B5dEf07F9Af48040');
+    expect(bySlug['ethereum-sepolia']?.publicRouter).toBe('0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233');
+    expect(bySlug['ethereum-sepolia']?.poolId).toBe('0xd9316b3b7001261752f85765d8e26b57978b4fb475740cee0ad4e3437f5b0919');
+    expect(bySlug['ethereum-sepolia']?.epoch).toBe(2);
+    expect(bySlug['ethereum-sepolia']?.commitDeadline).toBe(1797004824);
+    expect(bySlug['ethereum-sepolia']?.revealDeadline).toBe(1797019224);
+    expect(bySlug['base-sepolia']?.hook).toBe('0xb4904CF42970487C3fD53f7faA7546E6f2ecc040');
+    expect(bySlug['base-sepolia']?.publicRouter).toBe('0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7');
+    expect(bySlug['base-sepolia']?.poolId).toBe('0x25bd53b5116d92124328908bf47c898c76aa9187581f2696faa1ef2821f40843');
+    expect(bySlug['base-sepolia']?.commitDeadline).toBe(1797004814);
+    expect(bySlug['unichain-sepolia']?.hook).toBe('0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040');
+    expect(bySlug['unichain-sepolia']?.publicRouter).toBe('0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7');
+    expect(bySlug['unichain-sepolia']?.poolId).toBe('0x1b0c71027e46625f012c9f8b75f3454728d6ce88cfacab64d034af225ad778fb');
+    expect(bySlug['unichain-sepolia']?.revealDeadline).toBe(1797019217);
     for (const lane of OPEN_LANES) {
-      expect(lane.hook).toBeNull();
-      expect(lane.publicRouter).toBeNull();
-      expect(writesDisabledReason(lane.hook)).toMatch(/Not deployed yet/);
-      expect(routerWasPublished(lane)).toBe(false);
+      expect(isFinalizedV1Hook(lane.hook)).toBe(false);
+      expect(writesDisabledReason(lane.hook)).toBeNull();
+      expect(routerWasPublished(lane)).toBe(true);
     }
+    expect(writesDisabledReason(null)).toMatch(/Not deployed yet/);
     expect(openLaneByChain(11155111)?.name).toBe('Ethereum Sepolia');
   });
 
@@ -100,7 +115,9 @@ describe('address config', () => {
       expect(buildCommit([], lane.hook, ZERO)).toMatchObject({ error: expect.stringMatching(/finalized v1/) });
       expect(buildReveal([], lane.hook, [1n, 1n, 1n, 1n, 1n], ZERO)).toMatchObject({ error: expect.stringMatching(/finalized v1/) });
     }
-    expect(OPEN_LANES.some((lane) => lane.publicRouter?.toLowerCase() === BASE_PUBLIC_ROUTER_CANDIDATE.toLowerCase())).toBe(false);
+    const publishedRouter = OPEN_LANES.filter((lane) => lane.publicRouter?.toLowerCase() === BASE_PUBLIC_ROUTER_CANDIDATE.toLowerCase());
+    expect(publishedRouter.map((lane) => lane.slug).sort()).toEqual(['base-sepolia', 'unichain-sepolia']);
+    expect(publishedRouter.every(routerWasPublished)).toBe(true);
   });
 
   it('shows a keeper only where a reactive summary recorded one', () => {
@@ -137,6 +154,7 @@ describe('call binding', () => {
         { name: 'amountIn', type: 'uint256' },
         { name: 'amountOutMinimum', type: 'uint256' },
         { name: 'recipient', type: 'address' },
+        { name: 'deadline', type: 'uint256' },
       ], outputs: [],
     }, {
       type: 'function', name: 'swap', stateMutability: 'nonpayable', inputs: [

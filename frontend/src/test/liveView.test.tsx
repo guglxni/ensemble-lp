@@ -32,7 +32,8 @@ describe('live epoch page', () => {
     expect(ethereum).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(unichain);
     expect(unichain).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getAllByText(/Not deployed yet/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040/i)).toBeInTheDocument();
+    expect(screen.getByText(/Swaps count only after activate moves the epoch to ACTIVE/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Connect wallet' })).toBeInTheDocument();
     expect(screen.getAllByText(/0xD519E52279248fa5D1e64B9201535C295fBB8040/i).length).toBeGreaterThan(0);
   });

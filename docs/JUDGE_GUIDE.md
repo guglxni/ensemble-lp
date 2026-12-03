@@ -18,7 +18,15 @@ Open the live epoch. Use Connect wallet. The page talks to an injected wallet (M
 
 The chain switcher lists Ethereum Sepolia, Base Sepolia, and Unichain Sepolia. Each one offers the same commit, reveal, and swap controls. If the wallet is on another network, the next button is Switch to that chain.
 
-A lane whose open-roster deployment file is not in this build is labeled **Not deployed yet**. Commit, reveal, and swap stay off on that lane. No address is filled in to make the button look live.
+Epoch 2 is open and the phase is Commit. These are the live hooks, not the finalized v1 hooks:
+
+| Chain | Hook | Public swap router | Pool id | Commit deadline | Reveal deadline |
+|---|---|---|---|---|---|
+| Ethereum Sepolia | `0x4619f77908B6377a993F5E90B5dEf07F9Af48040` | `0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233` | `0xd9316b3b7001261752f85765d8e26b57978b4fb475740cee0ad4e3437f5b0919` | 2026-12-11 16:00:24 UTC | 2026-12-11 20:00:24 UTC |
+| Base Sepolia | `0xb4904CF42970487C3fD53f7faA7546E6f2ecc040` | `0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7` | `0x25bd53b5116d92124328908bf47c898c76aa9187581f2696faa1ef2821f40843` | 2026-12-11 16:00:14 UTC | 2026-12-11 20:00:14 UTC |
+| Unichain Sepolia | `0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040` | `0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7` | `0x1b0c71027e46625f012c9f8b75f3454728d6ce88cfacab64d034af225ad778fb` | 2026-12-11 16:00:17 UTC | 2026-12-11 20:00:17 UTC |
+
+Base and Unichain share the public router address because that CREATE2 address was deployed on both chains. Activation is 2026-12-11 22:00:00 UTC and the fixed close cap is 2026-12-12 06:00:00 UTC on every lane.
 
 ## 3. Get testnet ETH
 
@@ -46,7 +54,7 @@ If the commit window has ended and the contract still exposes the phase change, 
 
 ## 6. Swap
 
-During the observation window, choose a direction and an amount, then Swap. If the token is not approved for the public router, the same button says Approve until that transaction is in a block, then Swap. The button stays disabled until the receipt succeeds.
+Swaps count only after activate moves the epoch to ACTIVE. While the phase is still Commit, the swap control stays off. After activation, choose a direction and an amount, then Swap. If the token is not approved for the public router, the same button says Approve until that transaction is in a block, then Swap. The button stays disabled until the receipt succeeds.
 
 There is no minimum output. A swap on a thin testnet pool can move the price a long way. The page refuses the swap when the pool has no liquidity, because that trade would run to the price limit.
 
@@ -74,6 +82,6 @@ The deployments view is that finalized evidence. The synthetic studio does arith
 
 - Testnet only. No audit. No mainnet. No promised return.
 - Cohort cap 32. No commit bond.
-- One forecast per address per epoch, once the open-roster contracts are deployed.
-- Addresses appear only after `docs/OPEN-ROSTER-SPEC.md`, `protocol/abi/open`, `deployments/<lane>/open-roster/deployment.json`, `deployments/<lane>/public-router/summary.json`, or `deployments/DEMO-DEPLOYMENTS-READY` exist in the open-roster worktree and the frontend sync is run. Until then the lane stays empty.
+- One forecast per address per epoch.
+- The addresses above are copied from `deployments/judge-demo.json`, `deployments/DEMO-DEPLOYMENTS-READY`, and each lane's `open-roster/deployment.json`. A missing field stays empty. No address was invented.
 - The salt never leaves this browser except when you copy it.

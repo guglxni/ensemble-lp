@@ -141,8 +141,16 @@ export function collect(root = openRoot()) {
     const routerPath = join(root, 'deployments', lane.slug, 'public-router', 'summary.json');
     const deployment = readJson(deploymentPath);
     const routerSummary = readJson(routerPath);
-    const routerFromSummary = routerSummary ? addressFor(routerSummary, ['publicSwapRouter', 'publicRouter', 'swapRouter', 'router']) : null;
+    const routerFromSummary = routerSummary ? addressFor(routerSummary, ['publicSwapRouter', 'publicRouter', 'swapRouter']) : null;
     const routerFromDeployment = deployment ? addressFor(deployment, ['publicSwapRouter', 'publicRouter', 'swapRouter']) : null;
+    const judge = deployment && deployment.judgeEpoch && typeof deployment.judgeEpoch === 'object' ? deployment.judgeEpoch : null;
+    const judgeNumber = (key) => {
+      if (!judge || !(key in judge)) return null;
+      const value = judge[key];
+      if (typeof value === 'number' && Number.isFinite(value)) return value;
+      if (typeof value === 'string' && /^\d+$/.test(value)) return Number(value);
+      return null;
+    };
     deployments[lane.slug] = {
       chainId: lane.chainId,
       hook: deployment ? addressFor(deployment, ['hook', 'openHook', 'openRosterHook', 'ensembleHook']) : null,
@@ -151,10 +159,10 @@ export function collect(root = openRoot()) {
       poolId: deployment ? bytes32For(deployment, ['poolId']) : null,
       token0: deployment ? addressFor(deployment, ['token0', 'currency0']) : null,
       token1: deployment ? addressFor(deployment, ['token1', 'currency1']) : null,
-      epoch: deployment ? numberFor(deployment, ['epoch']) : null,
-      commitDeadline: deployment ? numberFor(deployment, ['commitDeadline']) : null,
-      revealDeadline: deployment ? numberFor(deployment, ['revealDeadline']) : null,
-      observationEndsAt: deployment ? numberFor(deployment, ['observationEndsAt']) : null,
+      epoch: judgeNumber('epoch'),
+      commitDeadline: judgeNumber('commitDeadline'),
+      revealDeadline: judgeNumber('revealDeadline'),
+      observationEndsAt: judgeNumber('observationEndsAt'),
       deploymentSource: deployment ? relative(root, deploymentPath) : null,
       routerSource: routerFromSummary ? relative(root, routerPath) : routerFromDeployment ? relative(root, deploymentPath) : null,
     };
@@ -186,8 +194,9 @@ export function collect(root = openRoot()) {
   }
   const specFound = existsSync(spec);
   const anyDeployment = Object.values(deployments).some((lane) => lane.deploymentSource || lane.routerSource);
+  const named = Object.values(deployments).filter((lane) => lane.hook).length;
   const note = specFound
-    ? 'Bound to docs/OPEN-ROSTER-SPEC.md and protocol/abi/open in the open-roster worktree. Address fields stay empty until a deployment json names them.'
+    ? `Bound to docs/OPEN-ROSTER-SPEC.md and protocol/abi/open. ${named} lane${named === 1 ? '' : 's'} have a hook address copied from deployment json. Empty fields were not invented.`
     : 'docs/OPEN-ROSTER-SPEC.md was not on disk. Address fields are empty. No address was invented.';
   return {
     meta: { present: specFound || hookAbi.length > 0 || routerAbi.length > 0 || anyDeployment, specFound, hookAbiFound: hookAbi.length > 0, routerAbiFound: routerAbi.length > 0, note },
