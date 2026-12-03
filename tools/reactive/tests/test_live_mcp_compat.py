@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 from tools.reactive.monitor import LASNA_CRON_EMITTER, Monitor, event_policy_finding
+from tools.reactive.report import _validate_data
 from tools.reactive.tests.test_monitor import FakeMCP, FakeRPC
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -133,6 +134,48 @@ class CronEventPolicyTests(unittest.TestCase):
 
     def test_cron_emitter_constant_is_the_documented_address(self):
         self.assertEqual(LASNA_CRON_EMITTER.lower(), CRON.lower())
+
+
+class LiveShapeHardeningTests(unittest.TestCase):
+    """Quality-review 01 follow-ups: strict label shapes, flat/nested agreement, truncation, report schema."""
+
+    def test_label_must_match_exactly_including_trailing_text_and_newlines(self):
+        for topic0 in (CRON100 + " (Cron100(uint256))\n", CRON100 + " (Cron100(uint256)) trailing", CRON100 + " ()"):
+            response = capture("list_subscriptions")
+            response["data"]["subscriptions"][0]["topic0"] = topic0
+            self.assertEqual(monitor(response).subscriptions(RC, expected=EXPECTED)["verdict"], "UNAVAILABLE", repr(topic0))
+
+    def test_chain_label_must_be_a_name_followed_by_one_numeric_id(self):
+        for label in ("Reactive Lasna (5318007)\n", "(5318007)", "Reactive Lasna (5318007) x", "Reactive\nLasna (5318007)"):
+            response = capture("list_subscriptions")
+            response["data"]["subscriptions"][0]["chain"] = label
+            self.assertEqual(monitor(response).subscriptions(RC, expected=EXPECTED)["verdict"], "UNAVAILABLE", repr(label))
+
+    def test_conflicting_flat_and_nested_health_fields_are_malformed_not_silently_preferred(self):
+        response = capture("get_rc_health")
+        response["data"]["debt"] = "0"
+        response["data"]["account"]["debt"] = "7"
+        self.assertEqual(monitor(response).health(RC)["verdict"], "UNAVAILABLE")
+        response = capture("get_rc_health")
+        response["data"]["activeSubscriptionCount"] = 2
+        self.assertEqual(monitor(response).health(RC)["verdict"], "UNAVAILABLE")
+        response = capture("get_rc_health")
+        response["data"]["reserves"] = response["data"]["account"]["reserves"]  # agreeing duplicates are fine
+        self.assertEqual(monitor(response).health(RC)["verdict"], "OK")
+
+    def test_truncated_subscription_list_is_unavailable_not_a_clean_absence(self):
+        response = capture("list_subscriptions")
+        response["data"]["subscriptionsTruncated"] = True
+        result = monitor(response).subscriptions(RC, expected=EXPECTED)
+        self.assertIn("SUBSCRIPTIONS_TRUNCATED", {f["code"] for f in result["findings"]})
+        self.assertEqual(result["verdict"], "UNAVAILABLE")
+
+    def test_report_schema_accepts_the_not_reported_deployer_state_and_nothing_else_new(self):
+        result = monitor(capture("list_subscriptions")).subscriptions(RC, deployer=DEPLOYER, expected=EXPECTED)
+        _validate_data("subscriptions", result["data"])
+        data = dict(result["data"], deployer_check="made-up")
+        with self.assertRaises(Exception):
+            _validate_data("subscriptions", data)
 
 
 if __name__ == "__main__":

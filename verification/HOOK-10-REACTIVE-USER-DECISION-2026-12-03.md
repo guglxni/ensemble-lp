@@ -17,6 +17,8 @@ The earlier rule "do not edit the frozen Reactive contracts or the binding spec"
 
 Everything else stays frozen and unchanged: adapter authorization (`onlyServiceProvider`, `onlyCallbackSender`), replay protection by `requestKey` consumption, the callback signature `keepEpoch(address,address,uint64,bytes32,bytes32)` / selector `0xeecbeb07`, the `600000` gas limit, the request-key derivation, owner/pause/resume behavior, and the adapter's limitation to `requestClose()` and `finalizeManual()`.
 
+The same instruction also asked to update the `tools/reactive` monitor parsers if cheap so subscriptions/health/trace no longer return UNAVAILABLE on live MCP verdicts, and the real two-topic Cron100 event shape is part of the same defect, so the monitor's cron event policy and live-shape normalizers are in scope (monitor acceptance rules were not weakened; see the quality review response).
+
 The authorization also covers testnet transactions for the corrected RC and adapter and a new epoch (testnet only; no mainnet; no merge of PR #8 without a separate user decision).
 
 The design is in `verification/HOOK-10-REACTIVE-FILTER-DESIGN-02.md`; the originating finding is `verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md`.

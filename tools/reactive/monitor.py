@@ -25,8 +25,8 @@ LASNA_CRON_EMITTER = "0x" + "0" * 34 + "ffffff"
 # Live Reactive MCP verdict names observed on Lasna (2026-12-03); mapped to the monitor's reviewed names only for the
 # one tool that returns them. The raw verdict stays in the retained response bytes.
 LIVE_VERDICT_ALIASES = {"list_subscriptions": {"OK_SUBSCRIBED": "OK_SUBSCRIPTIONS"}, "get_rc_health": {"HEALTHY": "OK_HEALTH"}}
-_LABELLED_TOPIC = re.compile(r"^(0x[0-9a-fA-F]{64}|any) \(.{1,120}\)$")
-_CHAIN_LABEL = re.compile(r"\((\d{1,16})\)$")
+_LABELLED_TOPIC = re.compile(r"(0x[0-9a-fA-F]{64}|any) \([A-Za-z0-9_(), .\[\]-]{1,120}\)")
+_CHAIN_LABEL = re.compile(r"[A-Za-z0-9 ._-]{1,64} \((\d{1,16})\)")
 UNICHAIN_SEPOLIA_PROXY = "0x775c9B990ADe401060B78D0e98684eEf8d2466C1"
 ZERO_HASH = "0x" + "00" * 32
 MAX_SAFE_CHAIN_ID = 2**53 - 1
@@ -93,6 +93,15 @@ def _diagnostic_verdict(response: dict[str, Any]) -> str:
     if not isinstance(value, str) or not value or len(value) > 100:
         raise CanonicalError("MCP diagnostic verdict must be bounded nonempty text")
     return value
+
+
+def _flat_or_nested_int(flat: dict[str, Any], nested: dict[str, Any], key: str) -> int | None:
+    """Flat key and the live nested key must agree when both are present; conflicts are malformed evidence."""
+    outer = _optional_chain_int(flat, key)
+    inner = _optional_chain_int(nested, key)
+    if outer is not None and inner is not None and outer != inner:
+        raise CanonicalError(f"flat and nested {key} disagree")
+    return outer if outer is not None else inner
 
 
 def _aliased_verdict(response: dict[str, Any], tool: str) -> str:
@@ -243,7 +252,7 @@ def _normalize_subscription(value: Any) -> dict[str, Any]:
     chain = value.get("chainId", value.get("chain_id"))
     if chain is None and isinstance(value.get("chain"), str):
         # Live MCP shape: "Reactive Lasna (5318007)".
-        labelled = _CHAIN_LABEL.search(value["chain"])
+        labelled = _CHAIN_LABEL.fullmatch(value["chain"])
         chain = None if labelled is None else labelled.group(1)
     contract = value.get("contract", value.get("originContract", value.get("origin_contract")))
     return {
@@ -256,7 +265,7 @@ def _normalize_subscription(value: Any) -> dict[str, Any]:
 
 def _strip_topic_label(value: Any) -> Any:
     """Live MCP renders topic0 as ``0x<hash> (Cron100(uint256))``; accept only that exact decoration."""
-    if isinstance(value, str) and _LABELLED_TOPIC.match(value):
+    if isinstance(value, str) and _LABELLED_TOPIC.fullmatch(value):
         return value.split(" ", 1)[0]
     return value
 
@@ -554,6 +563,8 @@ class Monitor:
         diagnostic = _diagnostic_finding(diagnostic_verdict, "OK_SUBSCRIPTIONS", "SUBSCRIPTIONS_DIAGNOSTIC_FAILED")
         if diagnostic is not None:
             findings.append(diagnostic)
+        if data.get("subscriptionsTruncated") is True:
+            findings.append(finding("SUBSCRIPTIONS_TRUNCATED", "UNAVAILABLE", "MCP truncated the subscription list; absence of a filter is not established"))
         active = [item for item in subscriptions if item["active"]]
         if not active:
             findings.append(finding("NO_ACTIVE_SUBSCRIPTION", "FAIL", "RC has no active subscription"))
@@ -600,14 +611,17 @@ class Monitor:
             revert_rate = data.get("revertRate") if isinstance(data.get("revertRate"), dict) else {}
             # Live MCP shape nests account{debt,reserves,balance}, subscriptions{total,active} and revertRate{reverts};
             # the flat names remain accepted.
-            debt = _optional_chain_int(data, "debt") if "debt" in data else _optional_chain_int(account, "debt")
-            reserves = _optional_chain_int(data, "reserves") if "reserves" in data else _optional_chain_int(account, "reserves")
-            balance = _optional_chain_int(data, "balance") if "balance" in data else _optional_chain_int(account, "balance")
+            debt = _flat_or_nested_int(data, account, "debt")
+            reserves = _flat_or_nested_int(data, account, "reserves")
+            balance = _flat_or_nested_int(data, account, "balance")
             active = _optional_chain_int(data, "activeSubscriptionCount")
             if active is None and isinstance(data.get("activeSubscriptions"), int) and not isinstance(data.get("activeSubscriptions"), bool):
                 active = parse_chain_int(data["activeSubscriptions"], "activeSubscriptions")
+            nested_active = _optional_chain_int(subscriptions, "active")
+            if active is not None and nested_active is not None and active != nested_active:
+                raise CanonicalError("flat and nested active subscription counts disagree")
             if active is None:
-                active = _optional_chain_int(subscriptions, "active")
+                active = nested_active
             payment_failures = require_list(data.get("paymentFailures", []), "payment failures", maximum=1000)
             react_reverts = require_list(data.get("reactReverts", []), "react reverts", maximum=1000)
             live_reverts = _optional_chain_int(revert_rate, "reverts")

@@ -33,7 +33,8 @@ contract ReactiveKeeperFuzzTest is Test {
         uint256 topic1,
         uint256 topic2,
         uint256 topic3,
-        uint8 dataLength
+        uint8 dataLength,
+        bool forceRealShape
     ) public {
         vm.chainId(LASNA_CHAIN_ID);
         MockOmniSystem implementation = new MockOmniSystem();
@@ -53,9 +54,22 @@ contract ReactiveKeeperFuzzTest is Test {
         tick.opCode = opCode;
         dataLength = uint8(bound(dataLength, 0, 64));
         tick.data = dataLength == 32 ? abi.encode(dataWord) : new bytes(dataLength);
+        if (forceRealShape) {
+            // Start from the real shape so the valid branch is actually reached, then let the random topic2, topic3,
+            // opCode and data inputs corrupt it in some runs (valid is recomputed from the final record).
+            tick.chainId = LASNA_CHAIN_ID;
+            tick.contractAddress = CRON_EMITTER;
+            tick.topic0 = CRON100_TOPIC_0;
+            tick.topic1 = blockNumber;
+            tick.topic2 = topic2 % 2 == 0 ? 0 : topic2;
+            tick.topic3 = topic3 % 2 == 0 ? 0 : topic3;
+            tick.opCode = opCode % 3 == 0 ? opCode : 2;
+            tick.data = dataLength % 2 == 0 ? bytes("") : tick.data;
+        }
         // Real Lasna Cron100 shape: opCode 2, indexed block number in topic1, no extra topics, empty data.
-        bool valid = chainId == LASNA_CHAIN_ID && emitter == CRON_EMITTER && topic0 == CRON100_TOPIC_0 && opCode == 2
-            && topic1 == blockNumber && topic2 == 0 && topic3 == 0 && dataLength == 0;
+        bool valid = tick.chainId == LASNA_CHAIN_ID && tick.contractAddress == CRON_EMITTER
+            && tick.topic0 == CRON100_TOPIC_0 && tick.opCode == 2 && tick.topic1 == tick.blockNumber && tick.topic2 == 0
+            && tick.topic3 == 0 && tick.data.length == 0;
 
         vm.prank(SYSTEM);
         keeper.react(tick);

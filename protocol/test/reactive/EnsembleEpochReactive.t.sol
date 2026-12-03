@@ -320,6 +320,7 @@ contract EnsembleEpochReactiveTest is Test {
         assertEq(requested.chainId, lane.destinationChainId);
         assertEq(requested.recipient, recipient);
         assertEq(requested.gasLimit, CALLBACK_GAS_LIMIT);
+        assertEq(uint256(requested.gasLimit), 600000); // frozen literal, not the constant compared to itself
         assertEq(
             requested.payload,
             abi.encodeWithSelector(
@@ -327,6 +328,20 @@ contract EnsembleEpochReactiveTest is Test {
             )
         );
         assertEq(_lastRequestKey(), expectedKey);
+    }
+
+    function test_budgetIsDecrementedBeforeTheSystemCallSoReentryCannotExceedIt() public {
+        ReactiveLaneConfig memory lane = _lane();
+        lane.maxRequests = 1;
+        EnsembleEpochReactive keeper = new EnsembleEpochReactive(lane);
+        keeper.setCallback(address(0x3001));
+        system.setReenter(address(keeper), abi.encodeCall(keeper.react, (_tick())));
+
+        vm.prank(SYSTEM);
+        keeper.react(_tick());
+
+        assertEq(system.requestCount(), 1);
+        assertEq(keeper.remainingRequests(), 0);
     }
 
     function test_replayOfCapturedRecordYieldsIdenticalRequestKey() public {

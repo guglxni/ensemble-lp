@@ -1,6 +1,7 @@
 import shutil
 import subprocess
 import unittest
+from unittest import mock
 
 from tools.testnet_live import lane, reactive_lane as rl
 
@@ -150,6 +151,77 @@ class ClassWiringTests(unittest.TestCase):
         self.assertEqual(rl.ReactiveRun.script_file, "ReactiveTestnet.s.sol")
         self.assertEqual(lane.Lane.script_target, "script/TestnetDemo.s.sol:TestnetDemo")
         self.assertEqual(lane.Lane.script_file, "TestnetDemo.s.sol")
+
+
+class GuardedSigningTests(unittest.TestCase):
+    """A signing failure after broadcast must never be retried (a retry would use the next nonce and send twice)."""
+
+    def runner(self, nonces):
+        instance = object.__new__(rl.ReactiveRun)
+        instance.name = "ethereum-sepolia"
+        instance.live = True
+        iterator = iter(nonces)
+        instance.pending_nonce = lambda rpc: next(iterator)  # type: ignore[method-assign]
+        instance.log = lambda message: None  # type: ignore[method-assign]
+        return instance
+
+    def test_transient_error_with_unmoved_nonce_is_retried(self):
+        calls = []
+
+        def attempt():
+            calls.append(1)
+            if len(calls) == 1:
+                raise lane.LaneError("HTTP 429 too many requests")
+            return "ok"
+
+        with mock.patch.object(rl.time, "sleep"):
+            self.assertEqual(self.runner([5, 5, 5, 5]).guarded_signing(None, attempt, "t"), "ok")
+        self.assertEqual(len(calls), 2)
+
+    def test_moved_nonce_means_possible_broadcast_and_blocks_any_retry(self):
+        calls = []
+
+        def attempt():
+            calls.append(1)
+            raise lane.LaneError("429 while waiting for the receipt")
+
+        with mock.patch.object(rl.time, "sleep"), self.assertRaises(lane.LaneError) as caught:
+            self.runner([5, 6]).guarded_signing(None, attempt, "faucet")
+        self.assertEqual(len(calls), 1)
+        self.assertIn("NOT retrying", str(caught.exception))
+
+    def test_deterministic_failures_are_not_retried(self):
+        calls = []
+
+        def attempt():
+            calls.append(1)
+            raise lane.LaneError("execution reverted: NotOwner")
+
+        with mock.patch.object(rl.time, "sleep"), self.assertRaises(lane.LaneError):
+            self.runner([5, 5]).guarded_signing(None, attempt, "t")
+        self.assertEqual(len(calls), 1)
+
+    def test_retries_are_bounded(self):
+        calls = []
+
+        def attempt():
+            calls.append(1)
+            raise lane.LaneError("block not found")
+
+        with mock.patch.object(rl.time, "sleep"), self.assertRaises(lane.LaneError):
+            self.runner([5] * 20).guarded_signing(None, attempt, "t", attempts=3)
+        self.assertEqual(len(calls), 3)
+
+
+class FundingConstantTests(unittest.TestCase):
+    def test_reserves_are_small_and_within_their_caps(self):
+        self.assertTrue(0 < rl.RC_RESERVE_WEI <= rl.RC_RESERVE_CAP_WEI)
+        self.assertTrue(0 < rl.ADAPTER_RESERVE_WEI <= rl.ADAPTER_RESERVE_CAP_WEI)
+        self.assertLess(rl.RC_RESERVE_CAP_WEI, 5 * 10**18)
+        self.assertEqual(rl.LEGACY_PARAMETERS, {"rcReserveWei": 2 * 10**18, "adapterReserveWei": 5 * 10**15})
+
+    def test_faucet_is_skipped_only_when_balance_covers_reserve_plus_gas(self):
+        self.assertGreater(rl.MIN_REUSE_LREACT_WEI, rl.RC_RESERVE_WEI)
 
 
 if __name__ == "__main__":

@@ -29,6 +29,7 @@ import hashlib
 import json
 import re
 import shutil
+import signal
 import sys
 import time
 from pathlib import Path
@@ -78,8 +79,12 @@ FAUCET_RATE = 100  # lREACT per ETH (official page)
 FAUCET_DOC_MAX_WEI = 5 * 10**18  # official per-transaction maximum
 FUND_WEI = 5 * 10**16  # 0.05 ETH -> 5 lREACT
 FUND_CAP_WEI = 10**17  # this tool refuses anything above 0.1 ETH
-RC_RESERVE_WEI = 2 * 10**18  # lREACT deposited as system reserves for the RC
+RC_RESERVE_WEI = 10**18  # lREACT deposited as system reserves for the RC (run 01 used 2 lREACT; ticks cost ~0.0117 each)
 ADAPTER_RESERVE_WEI = 5 * 10**15  # ETH deposited at the callback proxy for the adapter
+RC_RESERVE_CAP_WEI = 3 * 10**18
+ADAPTER_RESERVE_CAP_WEI = 2 * 10**16
+MIN_REUSE_LREACT_WEI = 3 * 10**17 + RC_RESERVE_WEI  # skip the faucet when the deployer already holds this much on Lasna
+LEGACY_PARAMETERS = {"rcReserveWei": 2 * 10**18, "adapterReserveWei": 5 * 10**15}
 OBSERVATION_SECONDS = 600
 
 TOPIC_APPLIED = "0x9850d88c84f7dc0f50190ca2f801d1f974fa75ef4d8a945d72de35e18c064603"
@@ -223,24 +228,48 @@ class ReactiveRun(Lane):
         self.save()
 
     def cast(self, args: list[str], *, url: str, signer: bool = False, attempts: int = 4) -> str:
+        """Run ``cast``. Reads retry; signing calls NEVER retry here (see ``guarded_signing``)."""
         cmd = [shutil.which("cast") or "cast", *args, "--rpc-url", url]
         if signer:
             cmd += self.wallets.deployer_args()
+            attempts = 1
         for attempt in range(1, attempts + 1):
             process = run(cmd, check=False)
             if process.returncode == 0:
                 return process.stdout.strip()
             text = process.stdout + process.stderr
-            # A pre-broadcast nonce/read race on a load-balanced RPC; nothing was sent.
-            if signer and ("nonce too low" in text or "block not found" in text or "429" in text) and attempt < attempts:
-                self.log(f"transient RPC error before broadcast; retry {attempt}/{attempts - 1}")
-                time.sleep(8)
-                continue
-            if not signer and attempt < attempts:
+            if attempt < attempts:
                 time.sleep(4)
                 continue
             raise LaneError(f"cast {' '.join(args[:2])} failed ({process.returncode}): {text[-1500:]}")
         raise LaneError("unreachable")
+
+    def pending_nonce(self, rpc: Rpc) -> int:
+        return int(rpc.call("eth_getTransactionCount", [self.wallets.address("deployer"), "pending"]), 16)
+
+    def guarded_signing(self, rpc: Rpc, attempt_fn, label: str, attempts: int = 4):
+        """Retry a signing command only when it provably sent nothing.
+
+        A failure that happens after broadcast (for example a 429 while waiting for the receipt) must not be retried: a
+        second attempt would use the next nonce and send the value-moving call twice. After every failure we wait for the
+        load-balanced RPC to settle and retry only if the deployer's pending nonce did not move.
+        """
+        transient = ("nonce too low", "block not found", "429", "timed out", "connection")
+        for attempt in range(1, attempts + 1):
+            before = self.pending_nonce(rpc)
+            try:
+                return attempt_fn()
+            except LaneError as error:
+                text = str(error)
+                time.sleep(15)
+                moved = self.pending_nonce(rpc) != before
+                if moved:
+                    raise LaneError(f"{label}: the transaction may have been broadcast (nonce moved); NOT retrying. "
+                                    f"Inspect the account before re-running. Original error: {text[-800:]}") from error
+                if any(token in text.lower() for token in transient) and attempt < attempts:
+                    self.log(f"{label}: transient RPC error with no broadcast; retry {attempt}/{attempts - 1}")
+                    continue
+                raise
 
     def view(self, address: str, signature: str, *args: str, url: str | None = None) -> str:
         return self.cast(["call", address, signature, *args], url=url or self.url)
@@ -262,7 +291,7 @@ class ReactiveRun(Lane):
         self.expect_chain(rpc, chain)
         self.settle_nonce(rpc, self.wallets.address("deployer"))
         command = ["send", to, signature, *args, "--json", "--value", str(value_wei)]
-        receipt = json.loads(self.cast(command, url=url, signer=True))
+        receipt = json.loads(self.guarded_signing(rpc, lambda: self.cast(command, url=url, signer=True), stage))
         if receipt.get("status") not in ("0x1", 1, "1"):
             raise LaneError(f"{stage} reverted: {receipt.get('transactionHash')}")
         self.record_tx(stage, receipt["transactionHash"], chain, gasUsed=int(receipt["gasUsed"], 16) if isinstance(receipt["gasUsed"], str) else receipt["gasUsed"])
@@ -275,18 +304,14 @@ class ReactiveRun(Lane):
         self.settle_nonce(rpc, self.wallets.address("deployer"))
         cmd = [shutil.which("forge") or "forge", "create", contract, "--broadcast", "--rpc-url", url, "--offline", "--json",
                "--value", str(value_wei), *self.wallets.deployer_args(), "--constructor-args", constructor_arg]
-        process = None
-        for attempt in range(1, 5):
+
+        def attempt() -> dict:
             process = run(cmd, check=False)
-            text = process.stdout + process.stderr
-            if process.returncode == 0:
-                break
-            if ("nonce too low" in text or "block not found" in text or "429" in text) and attempt < 4:
-                self.log(f"transient RPC error before broadcast; retry {attempt}/3")
-                time.sleep(8)
-                continue
-            raise LaneError(f"forge create {contract} failed: {text[-2000:]}")
-        result = json.loads(process.stdout)
+            if process.returncode != 0:
+                raise LaneError(f"forge create {contract} failed: {(process.stdout + process.stderr)[-2000:]}")
+            return json.loads(process.stdout)
+
+        result = self.guarded_signing(rpc, attempt, stage)
         receipt = rpc.receipt(result["transactionHash"])
         deadline = time.time() + 120
         while receipt is None and time.time() < deadline:
@@ -297,6 +322,11 @@ class ReactiveRun(Lane):
         self.record_tx(stage, result["transactionHash"], chain, gasUsed=int(receipt["gasUsed"], 16), contractAddress=result["deployedTo"])
         self.log(f"{stage}: {result['deployedTo']} ({result['transactionHash']})")
         return {**result, "receipt": receipt}
+
+    def script_stage(self, stage: str, signature: str, extra_env: dict | None = None, *, broadcast: bool = True):
+        if broadcast:
+            self.expect_chain(self.rpc, "lane")
+        return super().script_stage(stage, signature, extra_env, broadcast=broadcast)
 
     def expect_chain(self, rpc: Rpc, chain: str) -> None:
         expected = LASNA["chainId"] if chain == "lasna" else self.lane["chainId"]
@@ -330,13 +360,28 @@ class ReactiveRun(Lane):
     def fund_lasna(self) -> None:
         if self.done("fund-lasna"):
             return
-        amount = check_funding_amount(FUND_WEI)
         deployer = self.wallets.address("deployer")
         faucet = self.reactive_lane["faucet"]
-        before_l1 = self.rpc.balance(deployer)
         before_lasna = self.lasna.balance(deployer)
-        receipt = self.send("fund-lasna", faucet, "request(address)", deployer, value_wei=amount)
-        expected = before_lasna + lreact_for_wei(amount)
+        funding = self.reactive().setdefault("funding", {})
+        if not funding.get("transaction") and before_lasna >= MIN_REUSE_LREACT_WEI:
+            funding.update({"reused": True, "lasnaBalanceWei": before_lasna,
+                            "note": "existing Lasna balance covers this run; no faucet request was sent"})
+            self.log(f"Lasna balance {before_lasna / 1e18:.4f} lREACT is enough; not calling the faucet")
+            self.save()
+            self.mark("fund-lasna")
+            return
+        amount = check_funding_amount(FUND_WEI)
+        if not funding.get("transaction"):
+            before_l1 = self.rpc.balance(deployer)
+            receipt = self.send("fund-lasna", faucet, "request(address)", deployer, value_wei=amount)
+            # Journal the broadcast immediately: a resume must wait for the credit, never request twice.
+            funding.update({"faucet": faucet, "transaction": receipt["transactionHash"], "valueWei": amount,
+                            "expectedLreactWei": lreact_for_wei(amount), "lasnaBalanceBeforeWei": before_lasna,
+                            "l1BalanceBeforeWei": before_l1})
+            self.save()
+        amount = funding["valueWei"]
+        expected = funding["lasnaBalanceBeforeWei"] + lreact_for_wei(amount)
         deadline = time.time() + 1500
         while True:
             now = self.lasna.balance(deployer)
@@ -346,14 +391,11 @@ class ReactiveRun(Lane):
                 raise LaneError(f"lREACT did not arrive within 25 minutes (have {now}, expected {expected}); stop and report")
             time.sleep(10)
         after_l1 = self.rpc.balance(deployer)
-        self.reactive()["funding"] = {
-            "faucet": faucet, "transaction": receipt["transactionHash"], "valueWei": amount,
-            "expectedLreactWei": lreact_for_wei(amount), "lasnaBalanceBeforeWei": before_lasna, "lasnaBalanceAfterWei": now,
-            "lasnaDeltaWei": now - before_lasna, "l1BalanceBeforeWei": before_l1, "l1BalanceAfterWei": after_l1,
-            "l1SpentWeiIncludingGas": spend(before_l1, after_l1),
-        }
-        if now - before_lasna != lreact_for_wei(amount):
-            raise LaneError(f"unexpected lREACT delta {now - before_lasna} for {amount} wei; stop and report")
+        funding.update({"lasnaBalanceAfterWei": now, "lasnaDeltaWei": now - funding["lasnaBalanceBeforeWei"],
+                        "l1BalanceAfterWei": after_l1, "l1SpentWeiIncludingGas": spend(funding["l1BalanceBeforeWei"], after_l1)})
+        self.save()
+        if funding["lasnaDeltaWei"] != lreact_for_wei(amount):
+            raise LaneError(f"unexpected lREACT delta {funding['lasnaDeltaWei']} for {amount} wei; stop and report")
         self.mark("fund-lasna")
 
     def open_epoch_two(self) -> dict:
@@ -439,6 +481,14 @@ class ReactiveRun(Lane):
             self.save()
             self.mark("deploy-rc")
         rc = keeper["rc"]["address"]
+        # Reserves first: the constructor subscribed at once and Cron100 ticks are billed whether or not react() acts.
+        if not self.done("fund-rc-reserves"):
+            if not 0 < RC_RESERVE_WEI <= RC_RESERVE_CAP_WEI:
+                raise LaneError("RC reserve amount outside the reviewed cap")
+            receipt = self.send("fund-rc-reserves", LASNA["system"], "depositTo(address)", rc, value_wei=RC_RESERVE_WEI, chain="lasna")
+            keeper["rcReserveTransaction"] = receipt["transactionHash"]
+            self.save()
+            self.mark("fund-rc-reserves")
         if not self.done("deploy-adapter"):
             result = self.create("deploy-adapter", "src/reactive/EnsembleReactiveAdapter.sol:EnsembleReactiveAdapter",
                                  adapter_constructor_arg(destination_chain_id=self.lane["chainId"], callback_proxy=info["callbackProxy"],
@@ -454,18 +504,41 @@ class ReactiveRun(Lane):
             keeper["setCallback"] = {"transaction": receipt["transactionHash"], "block": int(receipt["blockNumber"], 16)}
             self.save()
             self.mark("set-callback")
-        if not self.done("fund-rc-reserves"):
-            receipt = self.send("fund-rc-reserves", LASNA["system"], "depositTo(address)", rc, value_wei=RC_RESERVE_WEI, chain="lasna")
-            keeper["rcReserveTransaction"] = receipt["transactionHash"]
-            self.save()
-            self.mark("fund-rc-reserves")
+        self.assert_cross_binding(rc, adapter, epoch)
         if not self.done("fund-adapter-reserves"):
+            if not 0 < ADAPTER_RESERVE_WEI <= ADAPTER_RESERVE_CAP_WEI:
+                raise LaneError("adapter reserve amount outside the reviewed cap")
             receipt = self.send("fund-adapter-reserves", info["callbackProxy"], "depositTo(address)", adapter, value_wei=ADAPTER_RESERVE_WEI)
             keeper["adapterReserveTransaction"] = receipt["transactionHash"]
             self.save()
             self.mark("fund-adapter-reserves")
         keeper["readback"] = self.readback(rc, adapter)
         self.save()
+
+    def assert_cross_binding(self, rc: str, adapter: str, epoch: dict) -> None:
+        """Stop before funding the adapter unless the on-chain immutables match the validated lane exactly."""
+        hook, proxy = self.state["env"]["LIVE_HOOK"], self.reactive_lane["callbackProxy"]
+        lasna = self.lasna.url
+        low = lambda value: value.lower()  # noqa: E731
+        checks = {
+            "rc.callback": (low(self.view(rc, "callback()(address)", url=lasna).split()[0]), low(adapter)),
+            "rc.subscribed": (self.view(rc, "subscribed()(bool)", url=lasna).split()[0], "true"),
+            "rc.HOOK": (low(self.view(rc, "HOOK()(address)", url=lasna).split()[0]), low(hook)),
+            "rc.POOL_ID": (self.view(rc, "POOL_ID()(bytes32)", url=lasna).split()[0], self.state["pool_id"]),
+            "rc.EPOCH": (self.view(rc, "EPOCH()(uint64)", url=lasna).split()[0], str(epoch["epoch"])),
+            "rc.EXPECTED_CONFIG_HASH": (self.view(rc, "EXPECTED_CONFIG_HASH()(bytes32)", url=lasna).split()[0], epoch["configHash"]),
+            "rc.DESTINATION_CHAIN_ID": (self.view(rc, "DESTINATION_CHAIN_ID()(uint256)", url=lasna).split()[0], str(self.lane["chainId"])),
+            "adapter._CALLBACK_SENDER": (low(self.view(adapter, "_CALLBACK_SENDER()(address)").split()[0]), low(rc)),
+            "adapter._SERVICE_PROVIDER": (low(self.view(adapter, "_SERVICE_PROVIDER()(address)").split()[0]), low(proxy)),
+            "adapter.HOOK": (low(self.view(adapter, "HOOK()(address)").split()[0]), low(hook)),
+            "adapter.POOL_ID": (self.view(adapter, "POOL_ID()(bytes32)").split()[0], self.state["pool_id"]),
+            "adapter.EPOCH": (self.view(adapter, "EPOCH()(uint64)").split()[0], str(epoch["epoch"])),
+            "adapter.EXPECTED_CONFIG_HASH": (self.view(adapter, "EXPECTED_CONFIG_HASH()(bytes32)").split()[0], epoch["configHash"]),
+        }
+        bad = {name: pair for name, pair in checks.items() if pair[0] != pair[1]}
+        if bad:
+            raise LaneError(f"cross-binding mismatch, not funding the adapter: {bad}")
+        self.log("cross-binding verified on chain (RC <-> adapter <-> proxy <-> hook/pool/epoch/config)")
 
     def readback(self, rc: str, adapter: str) -> dict:
         lasna = self.lasna.url
@@ -619,7 +692,7 @@ class ReactiveRun(Lane):
             "poolId": self.state["pool_id"],
             "parameters": {"callbackGasLimit": CALLBACK_GAS_LIMIT, "maxRequests": MAX_REQUESTS, "observationSeconds": OBSERVATION_SECONDS,
                            "callbackSelector": KEEP_EPOCH_SELECTOR, "callbackSignature": KEEP_EPOCH_SIGNATURE,
-                           "rcReserveWei": RC_RESERVE_WEI, "adapterReserveWei": ADAPTER_RESERVE_WEI},
+                           **(reactive.get("parameters") or LEGACY_PARAMETERS)},
             "funding": reactive.get("funding"),
             "epoch": reactive["epoch"],
             "priorEpoch": reactive.get("priorEpoch"),
@@ -672,6 +745,8 @@ class ReactiveRun(Lane):
     # -- run --------------------------------------------------------------------------------------------------------
     def run_live(self) -> None:
         self.load_lane_environment()
+        self.reactive().setdefault("parameters", {"rcReserveWei": RC_RESERVE_WEI, "adapterReserveWei": ADAPTER_RESERVE_WEI})
+        self.save()
         self.keeper_preflight()
         self.fund_lasna()
         state = self.open_epoch_two()
@@ -742,12 +817,20 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--summary", action="store_true", help="write summary.json from the journal")
     group.add_argument("--verify", action="store_true", help="receipts + finalized-head check; writes verify.json")
     parser.add_argument("--lane", default=SOURCE_LANE, choices=sorted(REACTIVE_LANES))
+    parser.add_argument("--run", help="retention sub-directory under deployments/reactive/ (for example run-02); default is the first run's root")
     parser.add_argument("--rpc-url", help="override the lane's public RPC URL")
     args = parser.parse_args(argv)
 
     lane = LANES[args.lane]
     wallets = Wallets()
     fork = None
+    runner = None
+
+    def _terminate(signum, frame):  # noqa: ANN001 - signal handler signature
+        raise SystemExit(128 + signum)  # lets the finally block delete the 0600 password files
+
+    signal.signal(signal.SIGTERM, _terminate)
+    signal.signal(signal.SIGINT, _terminate)
     try:
         wallets.unlock()
         if args.fork:
@@ -759,7 +842,10 @@ def main(argv: list[str] | None = None) -> int:
             runner = ReactiveRun(args.lane, live=False, url=fork.url, lasna_url=None, wallets=wallets, output=output)
             runner.run_fork()
         else:
-            runner = ReactiveRun(args.lane, live=True, url=args.rpc_url or lane["rpc"], lasna_url=LASNA["rpc"], wallets=wallets, output=OUTPUT)
+            output = OUTPUT / args.run if args.run else OUTPUT
+            if args.run and not re.fullmatch(r"[A-Za-z0-9._-]{1,32}", args.run):
+                raise LaneError("--run must be a short plain directory name")
+            runner = ReactiveRun(args.lane, live=True, url=args.rpc_url or lane["rpc"], lasna_url=LASNA["rpc"], wallets=wallets, output=output)
             if args.live:
                 runner.run_live()
             elif args.collect:
@@ -780,6 +866,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     except LaneError as error:
         print(f"ERROR: {error}", file=sys.stderr)
+        keeper = (runner.state.get("reactive", {}).get("keeper", {}) if runner is not None else {})
+        if keeper.get("rc") and not runner.done("pause-rc"):
+            print(f"WARNING: RC {keeper['rc']['address']} is deployed and may still be subscribed (Cron100 billing continues). "
+                  "Run `python3 -m tools.testnet_live.reactive_lane --finish` (with the same --run) to pause it.", file=sys.stderr)
         return 2
     finally:
         if fork:
