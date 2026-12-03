@@ -73,7 +73,7 @@ class FrozenConstantTests(unittest.TestCase):
         self.assertEqual(lane.LANES["ethereum-sepolia"]["chainId"], 11155111)
         self.assertIn("https://dev.reactive.network/reactive-mainnet", info["docs"])
 
-    def test_every_compatible_destination_has_its_own_proxy_and_one_rc_cannot_cover_two(self):
+    def test_each_destination_proxy_is_the_published_testnet_address(self):
         expected = {
             "ethereum-sepolia": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
             "base-sepolia": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
@@ -86,7 +86,7 @@ class FrozenConstantTests(unittest.TestCase):
             self.assertEqual(info["callbackProxyRuntimeSha256"], rl.PROXY_RUNTIME_SHA256)
             self.assertEqual(lane.LANES[name]["chainId"] in (11155111, 84532, 1301), True)
         self.assertNotIn("faucet", rl.REACTIVE_LANES["unichain-sepolia"])
-        # ReactiveLaneConfig is one destination. A second chain is a second constructor argument, not a second subscription.
+        # This constructor takes one destination. The network allows several callbacks; this source requests one.
         eth = rl.rc_constructor_arg(destination_chain_id=11155111, hook=HOOK, pool_id=KEY, epoch=2, config_hash=CONFIG)
         base = rl.rc_constructor_arg(destination_chain_id=84532, hook=HOOK, pool_id=KEY, epoch=2, config_hash=CONFIG)
         self.assertNotEqual(eth, base)

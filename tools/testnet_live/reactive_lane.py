@@ -62,8 +62,9 @@ LASNA = {
 }
 # https://dev.reactive.network/origins-and-destinations (callback proxies) and
 # https://dev.reactive.network/reactive-mainnet ("Get Testnet REACT": faucet contracts).
-# One RC subscribes once, to Cron100, and stores one destination. A second chain is a second RC.
-# The three proxies share one 218-byte runtime (sha256 below), re-read 2026-12-03. Unichain has no faucet.
+# The published docs allow one reactive contract to callback to several destinations. This contract does not:
+# its constructor stores one destination and requests one callback, so each destination is its own RC.
+# The three proxies share one 218-byte runtime (sha256 below). Unichain Sepolia has no faucet.
 PROXY_RUNTIME_SHA256 = "f5938b3271bd8a450c33e7f0a0930da35e0cb7a1b00183ebd81bf4a0438a13b3"
 REACTIVE_LANES = {
     "ethereum-sepolia": {
