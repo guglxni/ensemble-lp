@@ -1,3 +1,13 @@
+# Retired frozen-manifest runner
+
+This package is the old 39-stage frozen-manifest Sepolia runner. The live testnet path is [`tools/testnet_live`](../testnet_live/README.md), which drives [`protocol/script/TestnetDemo.s.sol`](../../protocol/script/TestnetDemo.s.sol).
+
+CI runs `python3 -m unittest tools.testnet_live.test_lane`. It does not collect `tools/testnet`. Do not add this package to CI. The retained `demo/vault/artifacts/DirectExitComparatorMath.json` no longer matches the hash this freeze binds, and [design review 05](../../verification/HOOK-7-ETHEREUM-SEPOLIA-RUNNER-DESIGN-REVIEW-05.md) is FAIL on a schema-version contradiction. The unit tests were left in place as historical source. `protocol/test/testnet/EthereumSepoliaDeployment.t.sol` already disables the one Forge entry that called the frozen deployer, because that deployer hits an unknown cheatcode under Foundry 1.5.0.
+
+The modules, design notes, and `deployments/` evidence stay. The commands further down are the historical interface. They are not the procedure for a new testnet run, and this retirement does not authorize a broadcast.
+
+[Issue #5](https://github.com/guglxni/ensemble-lp/issues/5) asks to remove this package or to regenerate the freeze and obtain a fresh PASS review. This note does neither, so the issue stays open.
+
 # Ethereum Sepolia Python runner
 
 This package implements the Design 06 Python runner boundary for the EnsembleLP
