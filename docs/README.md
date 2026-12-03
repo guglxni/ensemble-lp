@@ -25,6 +25,7 @@ Start with the [root README](../README.md) for the project overview, then use th
 |---|---|
 | [`TESTNET.md`](TESTNET.md) | **Live Ethereum Sepolia deployment**: addresses, transactions, how to reproduce and verify |
 | [`REPRODUCE.md`](REPRODUCE.md) | Exact commands, toolchain pins and artifact rules for the local evidence |
+| [`VAULT-MUTATION-EVIDENCE.md`](VAULT-MUTATION-EVIDENCE.md) | Which mutation-report hash matches the retained file |
 | [`EVIDENCE.md`](EVIDENCE.md) | Evidence vocabulary: planned, locally executed, fork verified, testnet verified, independently reviewed |
 | [`../TESTING.md`](../TESTING.md) | Test strategy, adversarial matrix and mutation controls |
 | [`DEMO.md`](DEMO.md) | Demo storyboard and acceptance plan |
