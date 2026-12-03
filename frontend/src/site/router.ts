@@ -1,0 +1,39 @@
+import { useEffect, useState } from 'react';
+
+export type View = 'home' | 'studio' | 'deployments' | 'research';
+
+export interface Route {
+  view: View;
+  /** Landing section id for `#/how` style links, or the lane for `#/deployments/<lane>`. */
+  param: string | null;
+}
+
+export const LANDING_SECTIONS = ['how', 'studio-story', 'testnets', 'live', 'evidence', 'research-teaser', 'architecture', 'boundaries'] as const;
+
+export function parseRoute(hash: string): Route {
+  const path = hash.replace(/^#\/?/, '').split('?')[0] ?? '';
+  const [head = '', tail = null] = path.split('/').filter(Boolean) as [string?, string?];
+  if (head === 'studio') return { view: 'studio', param: null };
+  if (head === 'deployments') return { view: 'deployments', param: tail ?? null };
+  if (head === 'research') return { view: 'research', param: tail ?? null };
+  if ((LANDING_SECTIONS as readonly string[]).includes(head)) return { view: 'home', param: head };
+  return { view: 'home', param: null };
+}
+
+export const href = {
+  home: () => '#/',
+  section: (id: (typeof LANDING_SECTIONS)[number]) => `#/${id}`,
+  studio: () => '#/studio',
+  deployments: (lane?: string) => (lane ? `#/deployments/${lane}` : '#/deployments'),
+  research: (group?: string) => (group ? `#/research/${group}` : '#/research'),
+};
+
+export function useHashRoute(): Route {
+  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
+  useEffect(() => {
+    const update = () => setRoute(parseRoute(window.location.hash));
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
+  }, []);
+  return route;
+}

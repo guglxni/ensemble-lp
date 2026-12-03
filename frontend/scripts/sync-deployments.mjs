@@ -79,6 +79,31 @@ export function wadToDecimal(value) {
   return fraction ? `${whole}.${fraction}` : `${whole}`;
 }
 
+// Enum names are read from the protocol source so a raw value is never interpreted by hand.
+export function solidityEnum(name, file = join(REPO_ROOT, 'protocol', 'src', 'types', 'EnsembleTypes.sol')) {
+  const source = readFileSync(file, 'utf8');
+  const body = new RegExp(`enum ${name} \\{([^}]*)\\}`).exec(source)?.[1];
+  if (!body) throw new Error(`enum ${name} not found in ${file}`);
+  return body.split(',').map((entry) => entry.trim()).filter(Boolean);
+}
+
+// finalEpochState mixes JSON numbers with `cast` output strings such as "-120", "2" or "1796240232 [1.796e9]".
+export function castInt(value, field) {
+  if (typeof value === 'number' && Number.isSafeInteger(value)) return value;
+  const match = typeof value === 'string' ? /^(-?\d+)(?: \[[^\]]*\])?$/.exec(value.trim()) : null;
+  if (!match) throw new Error(`${field}: expected an integer, got ${JSON.stringify(value)}`);
+  const parsed = Number(match[1]);
+  if (!Number.isSafeInteger(parsed)) throw new Error(`${field}: integer out of range`);
+  return parsed;
+}
+
+export function castIntArray(value, field) {
+  if (Array.isArray(value)) return value.map((entry, index) => castInt(entry, `${field}[${index}]`));
+  const match = typeof value === 'string' ? /^\[(.*)\]$/.exec(value.trim()) : null;
+  if (!match) throw new Error(`${field}: expected an integer array, got ${JSON.stringify(value)}`);
+  return match[1].split(',').map((entry, index) => castInt(entry.trim(), `${field}[${index}]`));
+}
+
 function sha256(text) {
   return createHash('sha256').update(text).digest('hex');
 }
@@ -156,7 +181,13 @@ export function normaliseLane(root, { lane, name, short }) {
   });
   const state = summary.finalEpochState;
   const blocks = transactions.map((tx) => tx.block);
-  const observationSeconds = state.observationEndsAt - state.observationStartedAt;
+  const observationStartedAt = castInt(state.observationStartedAt, 'observationStartedAt');
+  const observationEndsAt = castInt(state.observationEndsAt, 'observationEndsAt');
+  const elapsedSeconds = castIntArray(state.elapsedSeconds, 'elapsedSeconds');
+  const finalizeReason = castInt(state.finalizeReason, 'finalizeReason');
+  if (elapsedSeconds.reduce((sum, seconds) => sum + seconds, 0) !== observationEndsAt - observationStartedAt) {
+    throw new Error(`${lane}: elapsedSeconds do not sum to the observation window`);
+  }
   return {
     lane,
     name,
@@ -177,19 +208,20 @@ export function normaliseLane(root, { lane, name, short }) {
     contracts: contracts(summary),
     roles: Object.entries(summary.roles).map(([role, address]) => ({ role, address })),
     epoch: {
-      epoch: state.epoch,
-      phase: PHASE_NAMES[state.phase] ?? `UNKNOWN_${state.phase}`,
-      openedAt: state.openedAt,
-      commitDeadline: state.commitDeadline,
-      revealDeadline: state.revealDeadline,
-      observationStartedAt: state.observationStartedAt,
-      observationEndsAt: state.observationEndsAt,
-      observationSeconds,
-      elapsedSeconds: state.elapsedSeconds,
-      swapCount: state.observationSwapCount,
-      startingTick: state.startingTick,
-      lastTick: state.lastTick,
-      finalizeReason: state.finalizeReason,
+      epoch: castInt(state.epoch, 'epoch'),
+      phase: PHASE_NAMES[castInt(state.phase, 'phase')] ?? `UNKNOWN_${state.phase}`,
+      openedAt: castInt(state.openedAt, 'openedAt'),
+      commitDeadline: castInt(state.commitDeadline, 'commitDeadline'),
+      revealDeadline: castInt(state.revealDeadline, 'revealDeadline'),
+      observationStartedAt,
+      observationEndsAt,
+      observationSeconds: observationEndsAt - observationStartedAt,
+      elapsedSeconds,
+      swapCount: castInt(state.observationSwapCount, 'observationSwapCount'),
+      startingTick: castInt(state.startingTick, 'startingTick'),
+      lastTick: castInt(state.lastTick, 'lastTick'),
+      finalizeReason,
+      finalizeReasonName: solidityEnum('FinalizeReason')[finalizeReason] ?? null,
       configHash: state.configHash,
       gridHash: state.gridHash,
       rosterHash: state.rosterHash,
@@ -299,7 +331,7 @@ export function normaliseReactive(root) {
       configHash: summary.epoch?.configHash ?? null,
       observationStartedAt: summary.active?.observationStartedAt ?? null,
       observationEndsAt: summary.active?.observationEndsAt ?? null,
-      finalPhase: PHASE_NAMES[keeper.finalReadback?.state?.phase] ?? null,
+      finalPhase: keeper.finalReadback?.state?.phase === undefined ? null : PHASE_NAMES[castInt(keeper.finalReadback.state.phase, 'reactive phase')] ?? null,
     },
     rc: keeper.rc ? { address: keeper.rc.address, transaction: keeper.rc.transaction, block: keeper.rc.block } : null,
     adapter: keeper.adapter ? { address: keeper.adapter.address, transaction: keeper.adapter.transaction, block: keeper.adapter.block } : null,

@@ -44,6 +44,7 @@ export interface LaneDeployment {
     startingTick: number;
     lastTick: number;
     finalizeReason: number;
+    finalizeReasonName: string | null;
     configHash: string;
     gridHash: string;
     rosterHash: string;
