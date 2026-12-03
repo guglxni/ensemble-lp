@@ -4,6 +4,8 @@ Start with the [root README](../README.md) for the project overview, then use th
 
 **Hookathon project ID: `HK-UHI11-1317`** · UHI11 · Active Management and Curation
 
+The 2026-12-04 picture for a judge (three-chain wallet demo, finalized v1 hooks, Reactive keeper limits, and the still-synthetic hosted site) is the [root README status](../README.md#status-on-2026-12-04).
+
 ## Understand the protocol
 
 | Document | Read it for |
@@ -22,7 +24,7 @@ Start with the [root README](../README.md) for the project overview, then use th
 
 | Document | Read it for |
 |---|---|
-| [`TESTNET.md`](TESTNET.md) | **Live Ethereum Sepolia deployment**: addresses, transactions, how to reproduce and verify |
+| [`TESTNET.md`](TESTNET.md) | Historical v1 deployments on Ethereum, Base and Unichain Sepolia. Read the [root status](../README.md#status-on-2026-12-04) before treating a lane as an open commit surface |
 | [`REPRODUCE.md`](REPRODUCE.md) | Exact commands, toolchain pins and artifact rules for the local evidence |
 | [`EVIDENCE.md`](EVIDENCE.md) | Evidence vocabulary: planned, locally executed, fork verified, testnet verified, independently reviewed |
 | [`../TESTING.md`](../TESTING.md) | Test strategy, adversarial matrix and mutation controls |

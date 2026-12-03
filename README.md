@@ -4,19 +4,93 @@
 
 **Hookathon project ID: `HK-UHI11-1317`** · UHI11 · Active Management and Curation
 
-**Live demo:** [https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io) (synthetic forecast studio only: no wallet, no chain; scales to zero, so the first load after idle can take up to a minute). See [Azure hosting](docs/DEPLOY-AZURE.md).
+**Hosted site:** [https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io) is still the synthetic forecast studio from merged [pull request #18](https://github.com/guglxni/ensemble-lp/pull/18). It has no wallet and no chain. It scales to zero, so the first load after idle can take up to a minute. It is not the three-chain judge UI. See [Status on 2026-12-04](#status-on-2026-12-04) and [Azure hosting](docs/DEPLOY-AZURE.md).
 
 [![CI](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml/badge.svg)](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Solidity 0.8.26](https://img.shields.io/badge/solidity-0.8.26-363636)
 ![Uniswap v4 hook](https://img.shields.io/badge/uniswap-v4%20hook-ff007a)
 ![Ethereum Sepolia](https://img.shields.io/badge/testnet-Ethereum%20Sepolia-627eea)
+![Base Sepolia](https://img.shields.io/badge/testnet-Base%20Sepolia-0052ff)
+![Unichain Sepolia](https://img.shields.io/badge/testnet-Unichain%20Sepolia-fc0fa4)
 
 EnsembleLP turns forecasts about where a Uniswap v4 pool's tick will spend time into an inspectable liquidity allocation. The mechanism is built from published research: proper scoring rules, forecast combination, Hedge-style exponential weights, Uniswap's concentrated-liquidity and hook designs, and the LP-economics literature that tells us what *not* to claim. Every borrowed idea is mapped to a formula, a contract and a test in [Research foundations](#research-foundations-the-papers-behind-ensemblelp). Curators commit to five probability bins before the observation window. The protocol aggregates valid reveals, fits at most five router-owned concentrated-liquidity positions, measures actual tick occupancy, and updates forecaster influence with a bounded scoring rule.
 
 Forecast calibration and LP economics stay separate. A better score is not a claim of profit, and a chart is not evidence of a position.
 
-> **Status:** the protocol is implemented and accepted through HOOK-5B, the core lifecycle demo is approved, and the **complete lifecycle has been executed on Ethereum Sepolia** against Uniswap's canonical v4 `PoolManager` (see [Live testnet deployment](#live-testnet-deployment)). The integrated Vault/direct-exit demo has local run, replay and mutation evidence with final review still in progress. This is **testnet software**: there is no mainnet deployment, no independent audit, and no economic-performance claim.
+## Status on 2026-12-04
+
+**Hookathon project ID: `HK-UHI11-1317`.** This is testnet software. There is no mainnet deployment, no independent audit, and no economic-performance or return claim. Reactive callback finalize is not proven.
+
+The judge path being built is wallet-connected on all three lanes EnsembleLP already deploys, in the STRATUM live-demo pattern: the same actions, real addresses, and explorer links on each chain. The actions are connect, commit, reveal, and swap.
+
+| Lane | Chain ID | Judge actions |
+|---|---|---|
+| Ethereum Sepolia | `11155111` | connect, commit, reveal, swap |
+| Base Sepolia | `84532` | connect, commit, reveal, swap |
+| Unichain Sepolia | `1301` | connect, commit, reveal, swap |
+
+That UI is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20). Its live hook and router fields stay empty until open-roster deployment files exist. The hosted Azure app does not serve that UI. Redeploy happens only after #20 is merged, with `RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh`.
+
+### Historical v1 hooks
+
+The v1 hooks are finalized historical evidence with a fixed two-curator roster. Visitors cannot commit on them. Receipts for the recorded lifecycle are in [Live testnet deployment](#live-testnet-deployment).
+
+| Lane | Chain ID | `EnsembleHook` |
+|---|---|---|
+| Ethereum Sepolia | `11155111` | [`0xD519E52279248fa5D1e64B9201535C295fBB8040`](https://sepolia.etherscan.io/address/0xD519E52279248fa5D1e64B9201535C295fBB8040) |
+| Base Sepolia | `84532` | [`0x26E1868D9A037C642DC85e9f96874Bb9858d4040`](https://sepolia.basescan.org/address/0x26E1868D9A037C642DC85e9f96874Bb9858d4040) |
+| Unichain Sepolia | `1301` | [`0xecAC20969ABf12542B1B5F28aF4931f3bE464040`](https://sepolia.uniscan.xyz/address/0xecAC20969ABf12542B1B5F28aF4931f3bE464040) |
+
+Deployer [`0x503906a0743D146cb0202b7De09e1218bd05285d`](https://sepolia.etherscan.io/address/0x503906a0743D146cb0202b7De09e1218bd05285d). Curators [`0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC`](https://sepolia.etherscan.io/address/0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC) and [`0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F`](https://sepolia.etherscan.io/address/0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F). These are public testnet addresses.
+
+### Open roster
+
+Open-roster hooks (any wallet, cohort cap 32, no bond) are in progress on `feat/open-roster`. On 2026-12-04 the open-roster worktree had neither `deployments/DEMO-DEPLOYMENTS-READY` nor `deployments/*/open-roster/deployment.json`, so this page lists no open-roster address and no commit window.
+
+### Public swap router
+
+| Lane | State |
+|---|---|
+| Base Sepolia | Deployed at [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.basescan.org/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7), transaction [`0xd1946c56f0c0e0d9e00fab0892210357f10c5786e29f706458e02ff95b2a927c`](https://sepolia.basescan.org/tx/0xd1946c56f0c0e0d9e00fab0892210357f10c5786e29f706458e02ff95b2a927c) |
+| Ethereum Sepolia | No deployment summary on disk |
+| Unichain Sepolia | No deployment summary on disk |
+
+### Reactive Lasna keeper
+
+[Pull request #8](https://github.com/guglxni/ensemble-lp/pull/8) is open. Run 02 proved a callback `REQUEST_CLOSE` and did not prove callback finalize: the callback gas limit was 600,000, and the epoch was closed out with a manual fallback. That pull request raises the source gas limit to 2,550,000 and corrects the Cron100 filter so it matches the live log (block number in `topic1`, empty data). The tree on `main` still has the 600,000 limit and the earlier filter. This documentation change does not merge the keeper fix.
+
+Published Reactive docs at [dev.reactive.network](https://dev.reactive.network) say one Lasna reactive contract can callback to several destinations. No Reactive MCP is connected; that sentence is from the published docs. Verified Omni callback proxies:
+
+| Chain | Callback proxy |
+|---|---|
+| Ethereum Sepolia | [`0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4`](https://sepolia.etherscan.io/address/0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4) |
+| Base Sepolia | [`0x476F44b11F5C942c58f4c8E3d0300E5710743585`](https://sepolia.basescan.org/address/0x476F44b11F5C942c58f4c8E3d0300E5710743585) |
+| Unichain Sepolia | [`0x775c9B990ADe401060B78D0e98684eEf8d2466C1`](https://sepolia.uniscan.xyz/address/0x775c9B990ADe401060B78D0e98684eEf8d2466C1) |
+
+The keeper is waiting to subscribe to the open-roster hooks on all three chains. Callback finalize is not proven. A destination receipt with status success is not proof of a successful callback.
+
+### Open pull requests
+
+Checked with `gh pr list` on 2026-12-04. Still open, and not a release log:
+
+- [#8](https://github.com/guglxni/ensemble-lp/pull/8) Reactive Lasna keeper, described above.
+- [#10](https://github.com/guglxni/ensemble-lp/pull/10) pydantic lock bump, 2.14.1 to 2.14.4 in `backend/requirements.txt` and `backend/requirements.lock.txt`.
+- [#11](https://github.com/guglxni/ensemble-lp/pull/11) through [#17](https://github.com/guglxni/ensemble-lp/pull/17) are green Dependabot bumps and are not merged: httpx, pytest, uvicorn, fastapi, `actions/setup-node`, `actions/checkout`, and `actions/setup-python`.
+- [#19](https://github.com/guglxni/ensemble-lp/pull/19) hygiene notes. Issues [#1](https://github.com/guglxni/ensemble-lp/issues/1), [#2](https://github.com/guglxni/ensemble-lp/issues/2), [#3](https://github.com/guglxni/ensemble-lp/issues/3), [#4](https://github.com/guglxni/ensemble-lp/issues/4), and [#5](https://github.com/guglxni/ensemble-lp/issues/5) remain open. v1 contract sources stay `UNLICENSED` because review hashes bind them. This repository does not change those SPDX headers. The repository license is MIT.
+- [#20](https://github.com/guglxni/ensemble-lp/pull/20) connect, commit, reveal, and swap UI for all three testnets. Live hook and router fields are empty until the open-roster deployment files exist.
+
+[#18](https://github.com/guglxni/ensemble-lp/pull/18) is merged. That is the synthetic studio the hosted site still runs.
+
+### Limits
+
+- Testnet only.
+- No audit.
+- The open roster is not live until `deployments/DEMO-DEPLOYMENTS-READY` or `deployments/*/open-roster/deployment.json` exists.
+- Callback finalize is not proven.
+- The Azure site is still the synthetic studio.
+
+The local acceptance record is unchanged and is not an audit: the protocol is accepted through HOOK-5B, the core lifecycle demo is approved, and the integrated Vault/direct-exit review is still in progress. See [Current status](#current-status).
 
 ## Project facts
 
@@ -26,12 +100,13 @@ Forecast calibration and LP economics stay separate. A better score is not a cla
 | Event and theme | UHI11 · Active Management and Curation |
 | What it is | A Uniswap v4 hook project: precommitted five-bin occupancy forecasts, bounded scoring, deterministic five-range allocation, two-token Vault |
 | Research basis | 24 cited sources, led by proper scoring rules, forecast combination, Hedge and Uniswap v3/v4: [Research foundations](#research-foundations-the-papers-behind-ensemblelp) |
-| Networks | Full core lifecycle executed on Ethereum Sepolia, Base Sepolia and Unichain Sepolia ([live deployments](docs/TESTNET.md)) |
+| Networks | Historical v1 lifecycle on Ethereum Sepolia (`11155111`), Base Sepolia (`84532`) and Unichain Sepolia (`1301`). Those hooks are finalized. The open judge roster is not deployed yet ([status](#status-on-2026-12-04), [live deployments](docs/TESTNET.md)) |
 | Hook surface | `afterSwap` only, no return delta, CREATE2-mined address |
 | License | MIT ([LICENSE](LICENSE)) |
 
 ## Contents
 
+- [Status on 2026-12-04](#status-on-2026-12-04)
 - [Research foundations: the papers behind EnsembleLP](#research-foundations-the-papers-behind-ensemblelp)
   - [The papers at a glance](#the-papers-at-a-glance)
   - [Concept-to-code flow](#concept-to-code-flow)
@@ -396,9 +471,11 @@ Sources that informed rejected or deferred designs (Chainlink feeds, Reactive Om
 3. **Learn.** During the active window, the minimal `afterSwap` hook assigns elapsed time to the previously occupied bin. At close, valid forecasts receive a relative logarithmic score and a bounded weight update.
 4. **Inspect.** The Vault tracks two-token inventory and shares separately from benchmark values. Local runners retain receipts, readbacks, runtime code and artifacts for offline checks and a fresh owned-chain replay.
 
-The browser in `frontend/` is a **synthetic/local forecast studio**. It demonstrates editing and aggregation through a real local HTTP path. It is not connected to the protocol runner, a wallet, a chain or an economic data feed.
+The frontend on `main`, and the hosted Azure app, are the **synthetic/local forecast studio**. That studio demonstrates editing and aggregation through a real local HTTP path. It is not connected to the protocol runner, a wallet, a chain or an economic data feed. The connect, commit, reveal, and swap UI for all three testnets is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20). That pull request is not merged, its live hook and router fields are empty, and the hosted site does not serve it. See [Status on 2026-12-04](#status-on-2026-12-04).
 
 ## Current status
+
+The judge-facing picture is [Status on 2026-12-04](#status-on-2026-12-04). The table below is the retained local acceptance record. It is not a mainnet launch, an audit, an open commit surface, or a proven Reactive finalize.
 
 | Area | Current state | Evidence |
 |---|---|---|
@@ -406,9 +483,10 @@ The browser in `frontend/` is a **synthetic/local forecast studio**. It demonstr
 | Core lifecycle demo | Approved for the owned local-Anvil core path, including fresh replay and independent artifact recomputation | [Final authentication review](verification/HOOK-6-DEMO-REVIEW-04.md) |
 | Integrated Vault demo | Real K0/K1/K5 run and fresh replay, plus 14,708 executed evidence mutations across 190 categories; **final integrated-demo review is in progress** | [Candidate manifest](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) · [repair receipt](verification/HOOK-6-VAULT-DEMO-TOOLING-REPAIR-04.md) |
 | Recorded test suites | 288 Forge tests, 77 helper tests, 17 core-demo regressions and 86 Vault-demo Python tests | [Suite inventory](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) |
-| Web interface | Synthetic arithmetic and interface behavior only; execution and economics remain explicitly unavailable | [UI boundary](frontend/src/components/AppShell.tsx) |
-| Public testnets | **Full core lifecycle executed on chain on Ethereum Sepolia, Base Sepolia and Unichain Sepolia** (30 transactions each, all succeeded; the finalized-head tally is regenerated on the live page) | [Live deployments](docs/TESTNET.md) · [run summaries](deployments) |
-| Root license | MIT | [LICENSE](LICENSE) · dependency notices in [protocol/NOTICE.md](protocol/NOTICE.md) |
+| Web interface | `main` and the hosted Azure app are the synthetic studio. The three-chain wallet UI is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20) and is not what the hosted site serves | [UI boundary](frontend/src/components/AppShell.tsx) · [status](#status-on-2026-12-04) |
+| Public testnets | Historical v1 lifecycle on Ethereum Sepolia, Base Sepolia and Unichain Sepolia (30 transactions each, all succeeded). Those hooks are finalized; visitors cannot commit. The open roster is not deployed | [Live deployments](docs/TESTNET.md) · [run summaries](deployments) · [status](#status-on-2026-12-04) |
+| Reactive keeper | [Pull request #8](https://github.com/guglxni/ensemble-lp/pull/8): run 02 proved `REQUEST_CLOSE` and did not prove callback finalize | [Status](#status-on-2026-12-04) |
+| Root license | MIT. v1 Solidity sources stay `UNLICENSED` because review hashes bind them ([#19](https://github.com/guglxni/ensemble-lp/pull/19); SPDX headers unchanged) | [LICENSE](LICENSE) · [protocol/NOTICE.md](protocol/NOTICE.md) |
 
 Test counts come from the retained execution records; run the commands under [Tests](#tests) for current numbers. The integrated candidate manifest is not a final acceptance receipt; independent specification and quality/security review remain in progress.
 
@@ -506,7 +584,11 @@ For exit, the Vault and Router snapshot ordered positions, free cash, supported 
 
 ## Live testnet deployment
 
-The full core lifecycle runs end to end on **three public testnets** against each chain's canonical Uniswap v4 `PoolManager`. Two curators commit and reveal five-bin forecasts, the planner applies five direct v4-core positions, two real swaps move the pool while the hook records tick occupancy, and the epoch is scored, finalized and unwound. Every lane is an independent deployment; nothing is shared across chains.
+These addresses are the **finalized v1 hooks**. Each has a fixed two-curator roster. Visitors cannot commit on them. They are historical evidence, not the open judge roster. The open-roster deploy is in progress and has no deployment file yet ([status](#status-on-2026-12-04)).
+
+The recorded core lifecycle ran end to end on **three public testnets** against each chain's canonical Uniswap v4 `PoolManager`. Two curators committed and revealed five-bin forecasts, the planner applied five direct v4-core positions, two real swaps moved the pool while the hook recorded tick occupancy, and the epoch was scored, finalized and unwound. Every lane is an independent deployment; nothing is shared across chains.
+
+Deployer [`0x503906a0743D146cb0202b7De09e1218bd05285d`](https://sepolia.etherscan.io/address/0x503906a0743D146cb0202b7De09e1218bd05285d). Curators [`0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC`](https://sepolia.etherscan.io/address/0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC) and [`0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F`](https://sepolia.etherscan.io/address/0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F).
 
 | Lane | Chain ID | `EnsembleHook` | Transactions | Succeeded |
 |---|---|---|---:|---:|
@@ -525,7 +607,9 @@ Ethereum Sepolia detail:
 
 Pool ID `0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6`. Addresses, pool IDs, every transaction, block and gas figure for all three lanes are on the generated [live deployment page](docs/TESTNET.md).
 
-Honest boundaries: tokens are disposable mintable mocks, price marks are owner-supplied demo inputs, and the swap helper is a minimal unlock-callback router. The Vault/direct-exit path is covered by the local evidence, not by this testnet run. A fork rehearsal is part of the process but is not sufficient on its own: Sepolia prices contract creation several times higher than Forge's local EVM, which the runner handles by using node-side gas estimation (details on the live page).
+Honest boundaries: tokens are disposable mintable mocks, price marks are owner-supplied demo inputs, and the swap helper in these historical lanes is a minimal unlock-callback router. That helper is separate from the public swap router. The only public swap router with a deployment summary on disk is the Base Sepolia router in [Status on 2026-12-04](#status-on-2026-12-04). The Vault/direct-exit path is covered by the local evidence, not by this testnet run. A fork rehearsal is part of the process but is not sufficient on its own: Sepolia prices contract creation several times higher than Forge's local EVM, which the runner handles by using node-side gas estimation (details on the live page).
+
+The commands below reproduce or inspect the recorded historical lanes. They are not an open commit path, and running them broadcasts real testnet transactions. Visitors cannot commit on the finalized v1 hooks.
 
 ```bash
 python3 -m tools.testnet_live.lane --lane ethereum-sepolia --fork     # rehearse on an owned Anvil fork
@@ -557,9 +641,9 @@ The integrated candidate record includes 37 stages, 75 transactions and receipts
 
 ## Integration and sponsor research
 
-The [multi-chain and Reactive research](verification/HOOK-8-MULTICHAIN-REACTIVE-RESEARCH.md) verifies the official v4 deployment surface and Reactive's historical UHI8/UHI9 prize relationships. It recommends independent per-chain deployments, with Base Sepolia as the first additional Reactive-compatible testnet. No Reactive adapter, bridge, shared Vault, or fund-moving cross-chain coordination is implemented.
+The [multi-chain and Reactive research](verification/HOOK-8-MULTICHAIN-REACTIVE-RESEARCH.md) verifies the official v4 deployment surface and Reactive's historical UHI8/UHI9 prize relationships. It recommends independent per-chain deployments, with Base Sepolia as the first additional Reactive-compatible testnet. Keeper and adapter sources are in `protocol/src/reactive/`. The Lasna testnet run, the corrected Cron100 filter, and the raised callback gas limit are on [pull request #8](https://github.com/guglxni/ensemble-lp/pull/8) and are not merged here. There is no bridge, shared Vault, or fund-moving cross-chain coordination. Callback finalize is not proven. See [Status on 2026-12-04](#status-on-2026-12-04).
 
-The [current UHI11 sponsor and track review](verification/HOOK-9-CURRENT-UHI11-SPONSOR-RESEARCH.md) verifies the **Active Management and Curation / Curated Liquidity** theme and separates current facts from historical sponsor results. It finds no evidence-based reason to put a partner integration on the critical path. The resulting [multiagent instruction pack](docs/agents/ENSEMBLELP-SPONSOR-INTEGRATIONS.md) and [Reactive MCP runbook](docs/agents/REACTIVE-MCP.md) define the optional monitoring path and the stricter gates for any future callback keeper. Reactive MCP is configured for read-only research and code assistance; it holds no keys and sends no transactions.
+The [current UHI11 sponsor and track review](verification/HOOK-9-CURRENT-UHI11-SPONSOR-RESEARCH.md) verifies the **Active Management and Curation / Curated Liquidity** theme and separates current facts from historical sponsor results. It finds no evidence-based reason to put a partner integration on the critical path. The resulting [multiagent instruction pack](docs/agents/ENSEMBLELP-SPONSOR-INTEGRATIONS.md) and [Reactive MCP runbook](docs/agents/REACTIVE-MCP.md) describe an optional read-only monitoring path and the gates for a callback keeper. No Reactive MCP is connected for the 2026-12-04 keeper status. That status uses the published docs at [dev.reactive.network](https://dev.reactive.network). The runbook holds no keys and sends no transactions.
 
 ## Run locally
 
@@ -709,7 +793,7 @@ All demo runners use owned loopback Anvil processes and unlocked local test acco
 | `demo/vault/` | Integrated candidate evidence, logs, artifacts and mutation report |
 | `demo/vault-replay/` | Separate fresh-chain integrated evidence and replay report |
 | `backend/` | Deterministic synthetic FastAPI forecast/calibration service |
-| `frontend/` | React/TypeScript synthetic forecast studio |
+| `frontend/` | React/TypeScript synthetic forecast studio on `main`. The three-chain wallet UI is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20) and is not the hosted site |
 | `assets/brand/` | Original five-bin logo and wide banner, SVG and PNG |
 | `assets/diagrams/` | Architecture, lifecycle, allocation, Vault/exit and replay figures |
 | `docs/` | Contract, allocation, integration, research and reproduction documents; start at [docs/README.md](docs/README.md) |
@@ -722,4 +806,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing behavior. Protocol chang
 
 Do not commit credentials, `.env` files, keystores, signing material, raw secret-scan reports or unrelated nested dependency checkouts. Never place private keys or passphrases in source, issues, logs or chat. Commits use the contributor's existing signing configuration; do not bypass a locked key.
 
-Licensed under the [MIT License](LICENSE). Dependencies retain their own notices; see [`protocol/NOTICE.md`](protocol/NOTICE.md) and [`protocol/dependencies.lock.json`](protocol/dependencies.lock.json). Solidity sources under `protocol/` still carry the `SPDX-License-Identifier: UNLICENSED` headers from the reviewed baseline; they are left unchanged on purpose because the review manifests bind exact source hashes. The repository license applies, and the headers will be aligned in a reviewed follow-up.
+Licensed under the [MIT License](LICENSE). Dependencies retain their own notices; see [`protocol/NOTICE.md`](protocol/NOTICE.md) and [`protocol/dependencies.lock.json`](protocol/dependencies.lock.json). Solidity sources under `protocol/` still carry the `SPDX-License-Identifier: UNLICENSED` headers from the reviewed baseline. They stay unchanged because the review manifests bind exact source hashes. [Pull request #19](https://github.com/guglxni/ensemble-lp/pull/19) records that boundary. Issue [#2](https://github.com/guglxni/ensemble-lp/issues/2) remains open. This change does not edit SPDX headers.
