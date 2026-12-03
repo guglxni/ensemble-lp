@@ -195,7 +195,7 @@ struct OmniLogRecord {
 }
 ```
 
-The RC's `react(OmniLogRecord calldata)` uses the same field order and ABI as the pinned `IReactive.LogRecord`.[8] The local struct name does not affect the external tuple encoding. `opCode` is the original topic count; Cron100 must use `opCode == 1`, with one non-indexed `uint256` block number in `data`.
+The RC's `react(OmniLogRecord calldata)` uses the same field order and ABI as the pinned `IReactive.LogRecord`.[8] The local struct name does not affect the external tuple encoding. `opCode` is the original topic count. **Amended 2026-12-03 (HOOK-10-REACTIVE-FILTER-DESIGN-02):** the live Lasna Cron100 log has two topics, so Cron100 uses `opCode == 2`, with the block number as the **indexed** `topic1` and an empty `data` payload; the earlier `opCode == 1` / non-indexed-`data` text was contradicted by on-chain evidence.
 
 Both RC and adapter expose `receive() external payable`, `pay(uint256 amount) external` guarded by `onlyServiceProvider`, and `coverDebt() external`. Internal payment logic must send only to the immutable service provider, never to an arbitrary recipient. Canonical payment/auth errors are preserved:
 
@@ -291,9 +291,12 @@ The function must return without a callback when the recipient is unset, paused/
 - `chainId == LASNA_CHAIN_ID`;
 - `contractAddress == CRON_EMITTER`;
 - `topic0 == CRON100_TOPIC_0`;
-- `opCode == 1`;
-- `abi.decode(data, (uint256)) == blockNumber`;
-- `topic1`, `topic2`, and `topic3` are zero in the delivered log.
+- `opCode == 2` (amended 2026-12-03; was `1`);
+- `topic1 == blockNumber`, the indexed Cron block number (amended; was a `data` decode);
+- `topic2` and `topic3` are zero in the delivered log;
+- `data.length == 0` (amended; was a 32-byte payload).
+
+The amendment is limited to this filter and is recorded in `verification/HOOK-10-REACTIVE-FILTER-DESIGN-02.md` under the user decision in `verification/HOOK-10-REACTIVE-USER-DECISION-2026-12-03.md`; the earlier shape is now an explicit negative case.
 
 Do not revert as a log filter; Reactive documents warn that reverted reactions are still charged.[1] The `onlySystem` caller check itself must revert for unauthorized callers.
 
@@ -509,7 +512,7 @@ For each row: write the named failing test, observe RED for the intended reason,
 2. Constructor performs exact RC-owned Cron100 subscription with three Omni wildcards.
 3. Non-system `react` caller reverts `NotAuthorized`.
 4. Unset callback, paused state, and exhausted budget return without callback.
-5. Wrong chain/emitter/topic/opCode/data/topics return without callback.
+5. Wrong chain/emitter/topic/opCode/data/topics return without callback, including the superseded `opCode 1` / non-indexed-data shape; the exact record captured from Lasna block 9804500 requests a callback.
 6. Exact tick emits one callback request with canonical selector, zero injected-address placeholder, fixed destination/recipient/gas, and exact arguments.
 7. Request key changes for each of block hash, transaction hash, log index, destination, callback, Hook, PoolId, epoch, and config; exact duplicate input keeps the same key.
 8. Request budget decrements once; system-request revert rolls back decrement/event.
@@ -558,7 +561,7 @@ Use the existing pinned-v4 test harness and actual `EnsembleHook`; do not rely o
 |---|---|---|
 | Authentication | wrong EOA; wrong proxy; correct proxy/wrong RC; wrong RC/wrong proxy; legacy RVM-style caller | Always reject before Hook read/write. |
 | Domain | wrong destination, Hook, PoolId, epoch, config, generation/state mismatch, cross-lane replay | Exact error; no consumption or transition. |
-| Cron decoding | wrong emitter/topic/opCode; malformed data; wrong block number; nonzero unused topics | Return without callback; no budget decrement. |
+| Cron decoding | wrong emitter/topic/opCode (0, 1, 3); non-empty data; `topic1` missing or not equal to `blockNumber`; nonzero `topic2`/`topic3`; the superseded shape | Return without callback; no budget decrement. |
 | Request identity | same tx/different log; same log index/different tx; same block number/different hash; same epoch/different lane | Keys differ; exact duplicate alone collides. |
 | Time | one second before end; at end; before grace; at grace; timestamp/addition overflow | No early write; checked boundary behavior. |
 | Phase | IDLE, COMMIT, REVEAL, ACTIVE, CLOSING, FINALIZED; unexpected mock phase | Only the two specified transitions occur. |

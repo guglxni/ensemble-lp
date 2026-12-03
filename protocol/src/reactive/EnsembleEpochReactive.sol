@@ -144,11 +144,13 @@ contract EnsembleEpochReactive {
     function react(OmniLogRecord calldata logRecord) external onlySystem {
         address recipient = callback;
         if (recipient == address(0) || !subscribed || remainingRequests == 0) return;
+        // Real Lasna Cron100 log (HOOK-10-REACTIVE-FILTER-DESIGN-02): two topics, the second being the indexed block
+        // number, and an empty data payload, so `opCode` (the topic count) is 2.
         if (
             logRecord.chainId != LASNA_CHAIN_ID || logRecord.contractAddress != CRON_EMITTER
-                || logRecord.topic0 != CRON100_TOPIC_0 || logRecord.opCode != 1 || logRecord.topic1 != 0
-                || logRecord.topic2 != 0 || logRecord.topic3 != 0 || logRecord.data.length != 32
-                || abi.decode(logRecord.data, (uint256)) != logRecord.blockNumber
+                || logRecord.topic0 != CRON100_TOPIC_0 || logRecord.opCode != 2
+                || logRecord.topic1 != logRecord.blockNumber || logRecord.topic2 != 0 || logRecord.topic3 != 0
+                || logRecord.data.length != 0
         ) return;
 
         bytes32 requestKey = keccak256(

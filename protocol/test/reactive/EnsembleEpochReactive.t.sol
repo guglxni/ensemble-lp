@@ -289,6 +289,67 @@ contract EnsembleEpochReactiveTest is Test {
         assertEq(keeper.remainingRequests(), 0);
     }
 
+    function test_capturedRealLasnaCron100RecordRequestsCallback() public {
+        ReactiveLaneConfig memory lane = _lane();
+        EnsembleEpochReactive keeper = new EnsembleEpochReactive(lane);
+        address recipient = address(0x3001);
+        keeper.setCallback(recipient);
+        (address rcArgument, OmniLogRecord memory captured) =
+            abi.decode(_capturedLasnaArguments(), (address, OmniLogRecord));
+
+        // The capture is the real network's record, not a fixture shaped by the spec.
+        assertEq(rcArgument, 0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF);
+        assertEq(captured.chainId, LASNA_CHAIN_ID);
+        assertEq(captured.contractAddress, CRON_EMITTER);
+        assertEq(captured.topic0, CRON100_TOPIC_0);
+        assertEq(captured.topic1, 9804500);
+        assertEq(captured.topic2, 0);
+        assertEq(captured.topic3, 0);
+        assertEq(captured.blockNumber, 9804500);
+        assertEq(captured.opCode, 2);
+        assertEq(captured.data.length, 0);
+        assertEq(captured.logIndex, 2);
+
+        bytes32 expectedKey = _requestKey(keeper, captured, lane, recipient);
+        vm.prank(SYSTEM);
+        keeper.react(captured);
+
+        assertEq(system.requestCount(), 1);
+        assertEq(keeper.remainingRequests(), lane.maxRequests - 1);
+        ISystemContractMinimal.CallbackConfiguration_V_1_0 memory requested = system.lastCallback();
+        assertEq(requested.chainId, lane.destinationChainId);
+        assertEq(requested.recipient, recipient);
+        assertEq(requested.gasLimit, CALLBACK_GAS_LIMIT);
+        assertEq(
+            requested.payload,
+            abi.encodeWithSelector(
+                KEEP_EPOCH_SELECTOR, address(0), lane.hook, lane.epoch, lane.expectedConfigHash, expectedKey
+            )
+        );
+        assertEq(_lastRequestKey(), expectedKey);
+    }
+
+    function test_replayOfCapturedRecordYieldsIdenticalRequestKey() public {
+        ReactiveLaneConfig memory lane = _lane();
+        EnsembleEpochReactive keeper = new EnsembleEpochReactive(lane);
+        keeper.setCallback(address(0x3001));
+        (, OmniLogRecord memory captured) = abi.decode(_capturedLasnaArguments(), (address, OmniLogRecord));
+        vm.prank(SYSTEM);
+        keeper.react(captured);
+        bytes32 first = _lastRequestKey();
+        vm.prank(SYSTEM);
+        keeper.react(captured);
+        assertEq(_lastRequestKey(), first);
+    }
+
+    function test_supersededShapeNoLongerRequestsCallback() public {
+        EnsembleEpochReactive keeper = new EnsembleEpochReactive(_lane());
+        keeper.setCallback(address(0x3001));
+        _assertIgnoredTick(keeper, _supersededTick());
+        assertEq(system.requestCount(), 0);
+        assertEq(keeper.remainingRequests(), keeper.MAX_REQUESTS());
+    }
+
     function test_malformedOrMismatchedCronLogsReturnWithoutCallback() public {
         EnsembleEpochReactive keeper = new EnsembleEpochReactive(_lane());
         keeper.setCallback(address(0x3001));
@@ -302,27 +363,62 @@ contract EnsembleEpochReactiveTest is Test {
         tick = _tick();
         tick.topic0 = 1;
         _assertIgnoredTick(keeper, tick);
+        // wrong opCode: fewer, the superseded 1, and more topics than the real two
         tick = _tick();
-        tick.opCode = 2;
+        tick.opCode = 0;
         _assertIgnoredTick(keeper, tick);
         tick = _tick();
-        tick.data = abi.encode(uint256(12346));
+        tick.opCode = 1;
         _assertIgnoredTick(keeper, tick);
         tick = _tick();
-        tick.data = new bytes(31);
+        tick.opCode = 3;
+        _assertIgnoredTick(keeper, tick);
+        // missing / mismatched indexed block number
+        tick = _tick();
+        tick.topic1 = 0;
         _assertIgnoredTick(keeper, tick);
         tick = _tick();
-        tick.topic1 = 1;
+        tick.topic1 = 12344;
         _assertIgnoredTick(keeper, tick);
+        tick = _tick();
+        tick.topic1 = 12346;
+        _assertIgnoredTick(keeper, tick);
+        tick = _tick();
+        tick.blockNumber = 12346;
+        _assertIgnoredTick(keeper, tick);
+        // extra topics
         tick = _tick();
         tick.topic2 = 1;
         _assertIgnoredTick(keeper, tick);
         tick = _tick();
         tick.topic3 = 1;
         _assertIgnoredTick(keeper, tick);
+        // non-empty data, including the superseded 32-byte block-number payload
+        tick = _tick();
+        tick.data = abi.encode(uint256(12345));
+        _assertIgnoredTick(keeper, tick);
+        tick = _tick();
+        tick.data = new bytes(1);
+        _assertIgnoredTick(keeper, tick);
+        tick = _tick();
+        tick.data = new bytes(31);
+        _assertIgnoredTick(keeper, tick);
 
         assertEq(system.requestCount(), 0);
         assertEq(keeper.remainingRequests(), keeper.MAX_REQUESTS());
+    }
+
+    function test_unsetCallbackAndNonSystemCallerOnRealShape() public {
+        EnsembleEpochReactive keeper = new EnsembleEpochReactive(_lane());
+        // callback unset: returns without a request
+        vm.prank(SYSTEM);
+        keeper.react(_tick());
+        assertEq(system.requestCount(), 0);
+
+        keeper.setCallback(address(0x3001));
+        vm.expectRevert(abi.encodeWithSelector(EnsembleEpochReactive.NotAuthorized.selector, address(this), SYSTEM));
+        keeper.react(_tick());
+        assertEq(system.requestCount(), 0);
     }
 
     function test_requestKeyBindsCronIdentityAndExactDuplicate() public {
@@ -481,16 +577,47 @@ contract EnsembleEpochReactiveTest is Test {
         );
     }
 
+    /// @dev Real Lasna Cron100 shape: two topics (topic0 plus the indexed block number), empty data, opCode 2.
     function _tick() internal pure returns (OmniLogRecord memory tick) {
         tick.chainId = LASNA_CHAIN_ID;
         tick.contractAddress = CRON_EMITTER;
         tick.topic0 = CRON100_TOPIC_0;
-        tick.data = abi.encode(uint256(12345));
+        tick.topic1 = 12345;
+        tick.data = "";
         tick.blockNumber = 12345;
-        tick.opCode = 1;
+        tick.opCode = 2;
         tick.blockHash = uint256(0xabc);
         tick.txHash = uint256(0xdef);
         tick.logIndex = 7;
+    }
+
+    /// @dev The superseded shape the original spec assumed (one topic, 32-byte non-indexed payload). Never emitted.
+    function _supersededTick() internal pure returns (OmniLogRecord memory tick) {
+        tick = _tick();
+        tick.topic1 = 0;
+        tick.data = abi.encode(uint256(12345));
+        tick.opCode = 1;
+    }
+
+    /// @dev Exact arguments (after the 4-byte selector) of `trigger(address,LogRecord)` sent by the Lasna system
+    ///      contract in Reactive tx 0x7e8b1471878c3df0b417a9f8849656d71b41d2a08da67b5d3b27385c140cb05c (block 9804501),
+    ///      delivering the Cron100 log of tx 0xf2cf8f1ade436e3d4d5a9e29d6ef81553106d95adc22d7c51636f5fae4c8d713.
+    function _capturedLasnaArguments() internal pure returns (bytes memory) {
+        return hex"0000000000000000000000001a7cd2b94ae13d4646528e08332c561b54fbd0df"
+            hex"0000000000000000000000000000000000000000000000000000000000000040"
+            hex"0000000000000000000000000000000000000000000000000000000000512577"
+            hex"0000000000000000000000000000000000000000000000000000000000ffffff"
+            hex"b49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70"
+            hex"0000000000000000000000000000000000000000000000000000000000959ad4"
+            hex"0000000000000000000000000000000000000000000000000000000000000000"
+            hex"0000000000000000000000000000000000000000000000000000000000000000"
+            hex"0000000000000000000000000000000000000000000000000000000000000180"
+            hex"0000000000000000000000000000000000000000000000000000000000959ad4"
+            hex"0000000000000000000000000000000000000000000000000000000000000002"
+            hex"1ae92644d4e4223ccd0a7f32eb29db098016de7333082dc3f1598da976d43d00"
+            hex"f2cf8f1ade436e3d4d5a9e29d6ef81553106d95adc22d7c51636f5fae4c8d713"
+            hex"0000000000000000000000000000000000000000000000000000000000000002"
+            hex"0000000000000000000000000000000000000000000000000000000000000000";
     }
 
     function _lane() internal pure returns (ReactiveLaneConfig memory) {

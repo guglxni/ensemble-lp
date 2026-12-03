@@ -53,13 +53,44 @@ contract ReactiveKeeperFuzzTest is Test {
         tick.opCode = opCode;
         dataLength = uint8(bound(dataLength, 0, 64));
         tick.data = dataLength == 32 ? abi.encode(dataWord) : new bytes(dataLength);
-        bool valid = chainId == LASNA_CHAIN_ID && emitter == CRON_EMITTER && topic0 == CRON100_TOPIC_0 && opCode == 1
-            && topic1 == 0 && topic2 == 0 && topic3 == 0 && dataLength == 32 && dataWord == blockNumber;
+        // Real Lasna Cron100 shape: opCode 2, indexed block number in topic1, no extra topics, empty data.
+        bool valid = chainId == LASNA_CHAIN_ID && emitter == CRON_EMITTER && topic0 == CRON100_TOPIC_0 && opCode == 2
+            && topic1 == blockNumber && topic2 == 0 && topic3 == 0 && dataLength == 0;
 
         vm.prank(SYSTEM);
         keeper.react(tick);
         assertEq(system.requestCount(), valid ? 1 : 0);
         assertEq(keeper.remainingRequests(), valid ? 3 : 4);
+    }
+
+    function testFuzz_realCron100ShapeAlwaysRequestsOneCallback(
+        uint256 blockNumber,
+        uint256 blockHash,
+        uint256 txHash,
+        uint256 logIndex
+    ) public {
+        vm.chainId(LASNA_CHAIN_ID);
+        MockOmniSystem implementation = new MockOmniSystem();
+        vm.etch(SYSTEM, address(implementation).code);
+        MockOmniSystem system = MockOmniSystem(payable(SYSTEM));
+        EnsembleEpochReactive keeper = new EnsembleEpochReactive(_reactiveLane());
+        keeper.setCallback(address(0x3001));
+
+        OmniLogRecord memory tick;
+        tick.chainId = LASNA_CHAIN_ID;
+        tick.contractAddress = CRON_EMITTER;
+        tick.topic0 = CRON100_TOPIC_0;
+        tick.topic1 = blockNumber;
+        tick.blockNumber = blockNumber;
+        tick.opCode = 2;
+        tick.blockHash = blockHash;
+        tick.txHash = txHash;
+        tick.logIndex = logIndex;
+
+        vm.prank(SYSTEM);
+        keeper.react(tick);
+        assertEq(system.requestCount(), 1);
+        assertEq(keeper.remainingRequests(), 3);
     }
 
     function testFuzz_adapterPhaseAndTimeSafety(uint8 rawPhase, uint64 timestamp, bytes32 key) public {
