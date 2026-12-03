@@ -1,0 +1,42 @@
+{
+  "tool": "estimate_cost",
+  "network": "lasna",
+  "verdict": "ESTIMATE",
+  "confidence": "likely",
+  "summary": "About 0.019 REACT per reaction; 802 reaction(s)/day ≈ 15.242332 REACT/day plus 1 callback stream(s) in destination native tokens.",
+  "findings": [],
+  "fix": [],
+  "limits": [
+    "USD values are shown only when prices are passed; the platform publishes no USD price."
+  ],
+  "data": {
+    "reactive": {
+      "formula": "(extraGas + reactGas) * baseFee * coeffPer1000 / 1000",
+      "extraGas": "100000",
+      "coeffPer1000": "1000",
+      "baseFeeWei": "100000000000",
+      "reactGas": "90000",
+      "feeParamsLive": true,
+      "perReaction": "0.019 REACT",
+      "blockTimeSeconds": 1.077,
+      "cron": {
+        "tier": "Cron100",
+        "ticksPerDay": 802
+      },
+      "reactionsPerDay": 802,
+      "perDay": "15.242332 REACT"
+    },
+    "callbacks": [
+      {
+        "chain": "Ethereum Sepolia (11155111)",
+        "proxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+        "gasPriceGwei": 1.24e-7,
+        "proxyExtraGas": "150000",
+        "perCallback": "0.00000000036146 native",
+        "perDay": "0.0000000036146 native",
+        "upperBound": true
+      }
+    ],
+    "rpcRequests": 11
+  }
+}

@@ -73,18 +73,25 @@ REACTIVE_LANES = {
 }
 KEEP_EPOCH_SIGNATURE = "keepEpoch(address,address,uint64,bytes32,bytes32)"
 KEEP_EPOCH_SELECTOR = "0xeecbeb07"
-CALLBACK_GAS_LIMIT = 600000
+CALLBACK_GAS_LIMIT = 2_500_000  # raised from 600000 by the 2026-12-03 owner decision (HOOK-10-REACTIVE-GAS-DESIGN-03)
+# Node-side Ethereum Sepolia measurements behind the limit (Forge under-measures this path about 4x):
+LIVE_FINALIZE_FRAME_GAS = 1_750_000  # smallest bisected gas limit at which keepEpoch finalized a CLOSING epoch (run 02, epoch 3)
+PROXY_RESERVED_GAS = 200_000  # _extraGas + _maxChargeGas withheld by the callback proxy (Reactive MCP decode)
+PROXY_INTRINSIC_GAS = 25_224
+GAS_MARGIN_PERCENT = 25
+CALLBACK_GAS_MINIMUM = 100_000  # Reactive documented minimum
+DESTINATION_TX_GAS_CAP = 16_777_216  # EIP-7825 per-transaction cap
 MAX_REQUESTS = 20
 FAUCET_RATE = 100  # lREACT per ETH (official page)
 FAUCET_DOC_MAX_WEI = 5 * 10**18  # official per-transaction maximum
 FUND_WEI = 5 * 10**16  # 0.05 ETH -> 5 lREACT
 FUND_CAP_WEI = 10**17  # this tool refuses anything above 0.1 ETH
-RC_RESERVE_WEI = 10**18  # lREACT deposited as system reserves for the RC (run 01 used 2 lREACT; ticks cost ~0.0117 each)
-ADAPTER_RESERVE_WEI = 5 * 10**15  # ETH deposited at the callback proxy for the adapter
+RC_RESERVE_WEI = 5 * 10**17  # lREACT deposited as system reserves for the RC (run 01: 2.0, run 02: 1.0; a tick costs ~0.012)
+ADAPTER_RESERVE_WEI = 2 * 10**15  # ETH deposited at the callback proxy for the adapter (run 01/02: 0.005; ~2M-gas callbacks cost ~1e-6)
 RC_RESERVE_CAP_WEI = 3 * 10**18
 ADAPTER_RESERVE_CAP_WEI = 2 * 10**16
 MIN_REUSE_LREACT_WEI = 3 * 10**17 + RC_RESERVE_WEI  # skip the faucet when the deployer already holds this much on Lasna
-LEGACY_PARAMETERS = {"rcReserveWei": 2 * 10**18, "adapterReserveWei": 5 * 10**15}
+LEGACY_PARAMETERS = {"rcReserveWei": 2 * 10**18, "adapterReserveWei": 5 * 10**15, "callbackGasLimit": 600000}
 OBSERVATION_SECONDS = 600
 
 TOPIC_APPLIED = "0x9850d88c84f7dc0f50190ca2f801d1f974fa75ef4d8a945d72de35e18c064603"
@@ -109,6 +116,21 @@ def check_funding_amount(wei: int) -> int:
     if wei > FAUCET_DOC_MAX_WEI:
         raise LaneError("amount exceeds the faucet's documented 5 ETH per-transaction maximum")
     return wei
+
+
+def required_callback_gas() -> int:
+    """Measured live worst case (adapter frame + proxy reserve + intrinsic) plus the safety margin, rounded up."""
+    measured = LIVE_FINALIZE_FRAME_GAS + PROXY_RESERVED_GAS + PROXY_INTRINSIC_GAS
+    return -(-measured * (100 + GAS_MARGIN_PERCENT) // 100)
+
+
+def check_callback_gas(limit: int) -> int:
+    """Refuse to deploy an RC whose callback gas limit cannot cover the measured finalize path."""
+    if not isinstance(limit, int) or isinstance(limit, bool) or limit < CALLBACK_GAS_MINIMUM or limit > DESTINATION_TX_GAS_CAP:
+        raise LaneError("callback gas limit outside Reactive's minimum and the destination per-transaction cap")
+    if limit < required_callback_gas():
+        raise LaneError(f"callback gas limit {limit} is below the measured requirement {required_callback_gas()}; stop")
+    return limit
 
 
 def sha256_hex(data: bytes) -> str:
@@ -359,6 +381,7 @@ class ReactiveRun(Lane):
     # -- stages -----------------------------------------------------------------------------------------------------
     def keeper_preflight(self) -> None:
         self.preflight()
+        check_callback_gas(CALLBACK_GAS_LIMIT)
         info = self.reactive_lane
         for label, address, expected in (("faucet", info["faucet"], info["faucetRuntimeSha256"]),
                                          ("callback proxy", info["callbackProxy"], info["callbackProxyRuntimeSha256"])):
@@ -734,9 +757,9 @@ class ReactiveRun(Lane):
             "roles": {role: self.wallets.address(role) for role in Wallets.ROLES},
             "hook": self.state["env"]["LIVE_HOOK"],
             "poolId": self.state["pool_id"],
-            "parameters": {"callbackGasLimit": CALLBACK_GAS_LIMIT, "maxRequests": MAX_REQUESTS, "observationSeconds": OBSERVATION_SECONDS,
+            "parameters": {"maxRequests": MAX_REQUESTS, "observationSeconds": OBSERVATION_SECONDS,
                            "callbackSelector": KEEP_EPOCH_SELECTOR, "callbackSignature": KEEP_EPOCH_SIGNATURE,
-                           **(reactive.get("parameters") or LEGACY_PARAMETERS)},
+                           **{**LEGACY_PARAMETERS, **(reactive.get("parameters") or {})}},
             "funding": reactive.get("funding"),
             "epoch": reactive["epoch"],
             "priorEpoch": reactive.get("priorEpoch"),
@@ -789,7 +812,8 @@ class ReactiveRun(Lane):
     # -- run --------------------------------------------------------------------------------------------------------
     def run_live(self) -> None:
         self.load_lane_environment()
-        self.reactive().setdefault("parameters", {"rcReserveWei": RC_RESERVE_WEI, "adapterReserveWei": ADAPTER_RESERVE_WEI})
+        self.reactive().setdefault("parameters", {"rcReserveWei": RC_RESERVE_WEI, "adapterReserveWei": ADAPTER_RESERVE_WEI,
+                                                  "callbackGasLimit": CALLBACK_GAS_LIMIT})
         self.save()
         self.keeper_preflight()
         self.fund_lasna()

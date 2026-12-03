@@ -35,7 +35,7 @@ def summary(with_callbacks: bool) -> dict:
                             "callbackProxy": "0x" + "33" * 20, "faucet": "0x" + "44" * 20},
         "hook": "0x" + "55" * 20, "poolId": KEY, "epoch": {"epoch": 2, "configHash": CFG},
         "parameters": {"callbackSignature": "keepEpoch(address,address,uint64,bytes32,bytes32)", "callbackSelector": "0xeecbeb07",
-                       "callbackGasLimit": 600000, "maxRequests": 20, "rcReserveWei": 2 * 10**18, "adapterReserveWei": 5 * 10**15},
+                       "callbackGasLimit": 2_500_000, "maxRequests": 20, "rcReserveWei": 2 * 10**18, "adapterReserveWei": 5 * 10**15},
         "funding": {"faucet": "0x" + "44" * 20, "transaction": TX, "valueWei": 5 * 10**16,
                     "lasnaBalanceBeforeWei": 0, "lasnaBalanceAfterWei": 5 * 10**18},
         "keeper": keeper,

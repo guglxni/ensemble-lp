@@ -58,7 +58,7 @@ class FrozenConstantTests(unittest.TestCase):
     def test_callback_constants_match_frozen_spec(self):
         self.assertEqual(rl.KEEP_EPOCH_SIGNATURE, "keepEpoch(address,address,uint64,bytes32,bytes32)")
         self.assertEqual(rl.KEEP_EPOCH_SELECTOR, "0xeecbeb07")
-        self.assertEqual(rl.CALLBACK_GAS_LIMIT, 600000)
+        self.assertEqual(rl.CALLBACK_GAS_LIMIT, 2_500_000)  # raised from 600000 by the 2026-12-03 gas decision
         self.assertEqual(rl.LASNA["chainId"], 5318007)
         self.assertEqual(rl.LASNA["system"], "0x8888888888888888888888888888888888888888")
         self.assertEqual(rl.LASNA["cron100Topic0"], "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70")
@@ -225,7 +225,7 @@ class FundingConstantTests(unittest.TestCase):
         self.assertTrue(0 < rl.RC_RESERVE_WEI <= rl.RC_RESERVE_CAP_WEI)
         self.assertTrue(0 < rl.ADAPTER_RESERVE_WEI <= rl.ADAPTER_RESERVE_CAP_WEI)
         self.assertLess(rl.RC_RESERVE_CAP_WEI, 5 * 10**18)
-        self.assertEqual(rl.LEGACY_PARAMETERS, {"rcReserveWei": 2 * 10**18, "adapterReserveWei": 5 * 10**15})
+        self.assertEqual(rl.LEGACY_PARAMETERS, {"rcReserveWei": 2 * 10**18, "adapterReserveWei": 5 * 10**15, "callbackGasLimit": 600000})
 
     def test_faucet_is_skipped_only_when_balance_covers_reserve_plus_gas(self):
         self.assertGreater(rl.MIN_REUSE_LREACT_WEI, rl.RC_RESERVE_WEI)
@@ -260,6 +260,28 @@ class CallbackFailureDecodingTests(unittest.TestCase):
             self.skipTest("cast not installed")
         out = subprocess.run(["cast", "sig-event", "CallbackFailure(address,bytes)"], capture_output=True, text=True, check=True).stdout.strip()
         self.assertEqual(out, rl.TOPIC_CALLBACK_FAILURE)
+
+
+class CallbackGasGateTests(unittest.TestCase):
+    def test_requirement_is_the_measured_worst_case_plus_margin(self):
+        measured = rl.LIVE_FINALIZE_FRAME_GAS + rl.PROXY_RESERVED_GAS + rl.PROXY_INTRINSIC_GAS
+        self.assertEqual(rl.required_callback_gas(), -(-measured * (100 + rl.GAS_MARGIN_PERCENT) // 100))
+        self.assertGreaterEqual(rl.GAS_MARGIN_PERCENT, 25)
+
+    def test_configured_limit_passes_and_the_old_limit_is_rejected(self):
+        rl.check_callback_gas(rl.CALLBACK_GAS_LIMIT)
+        self.assertGreaterEqual(rl.CALLBACK_GAS_LIMIT, rl.required_callback_gas())
+        self.assertLess(rl.CALLBACK_GAS_LIMIT, 2_600_000)  # the smallest round value with the margin, not open-ended
+        with self.assertRaises(lane.LaneError):
+            rl.check_callback_gas(600000)
+
+    def test_bounds_are_enforced(self):
+        for bad in (0, 99_999, rl.required_callback_gas() - 1, 16_777_217, 10**9):
+            with self.assertRaises(lane.LaneError):
+                rl.check_callback_gas(bad)
+
+    def test_summary_parameters_keep_the_gas_limit_of_each_run(self):
+        self.assertEqual(rl.LEGACY_PARAMETERS["callbackGasLimit"], 600000)
 
 
 if __name__ == "__main__":

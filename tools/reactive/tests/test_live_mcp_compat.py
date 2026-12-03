@@ -178,5 +178,40 @@ class LiveShapeHardeningTests(unittest.TestCase):
             _validate_data("subscriptions", data)
 
 
+class CallbackGasDecodingTests(unittest.TestCase):
+    """The monitor must accept the raised 2,500,000 callback gas limit and still reject a mismatch."""
+
+    ADAPTER = "0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e"
+    REACTIVE_TX = "0x99c5436271225aec7e0abc986791a769e40c9c08d4bb0c7d26f311f0770b868b"
+    SIGNATURE = "keepEpoch(address,address,uint64,bytes32,bytes32)"
+
+    def response(self, gas_limit):
+        return {"verdict": "OK_DECODE", "data": {
+            "originChainId": 5318007, "originContract": CRON, "topics": [CRON100, BLOCK_TOPIC],
+            "firstAddressSlotValid": True, "gasValid": True, "recipientHasCode": True, "callbackSenderMatchesRc": True,
+            "destinationDebt": 0, "destinationDebtClear": True, "destinationChainId": 11155111,
+            "recipient": self.ADAPTER, "rc": RC, "gasLimit": gas_limit}}
+
+    def decode(self, response, gas_limit):
+        return monitor(response).decode_callback(
+            reactive_tx_hash=self.REACTIVE_TX, destination_chain_id=11155111, recipient=self.ADAPTER,
+            gas_limit=gas_limit, rc=RC, function_signature=self.SIGNATURE, expected=EXPECTED)
+
+    def test_raised_gas_limit_decodes_cleanly(self):
+        result = self.decode(self.response(2_500_000), 2_500_000)
+        self.assertEqual(result["verdict"], "OK", result["findings"])
+        self.assertEqual(result["data"]["decoded_gas_limit"], 2_500_000)
+
+    def test_old_limit_against_the_new_expectation_is_a_mismatch(self):
+        result = self.decode(self.response(600_000), 2_500_000)
+        self.assertEqual(result["verdict"], "FAIL")
+        self.assertIn("DECODE_GAS_LIMIT_MISMATCH", {f["code"] for f in result["findings"]})
+
+    def test_gas_invalid_flag_still_fails_at_the_new_limit(self):
+        response = self.response(2_500_000)
+        response["data"]["gasValid"] = False
+        self.assertIn("CALLBACK_GAS_INVALID", {f["code"] for f in self.decode(response, 2_500_000)["findings"]})
+
+
 if __name__ == "__main__":
     unittest.main()

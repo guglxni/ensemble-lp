@@ -71,8 +71,12 @@ jobs:
           python-version: "3.12"
       - name: Helper tests
         run: python3 -m unittest discover -s tools/tests -v
-      - name: Testnet lane runner tests
-        run: python3 -m unittest tools.testnet_live.test_lane -v
+      - name: Testnet lane, Reactive runner and report tests
+        # Stdlib only; no network, keystores or Foundry needed (tests that call `cast` skip themselves when it is absent).
+        run: python3 -m unittest discover -s tools/testnet_live -t . -p 'test_*.py' -v
+      - name: Reactive monitor tests
+        # Synthetic transports and retained raw captures only; the CLI tests write run directories under $HOME.
+        run: python3 -m unittest discover -s tools/reactive/tests -v
       - name: Documentation link and fixture audit (informational)
         # Raw third-party research captures contain site-root-relative links that are classified incrementally in
         # research/artifact-origins.json. Findings are reported but do not gate merges until that backlog is cleared.

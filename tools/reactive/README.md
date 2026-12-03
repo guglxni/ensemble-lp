@@ -30,7 +30,7 @@ python3 -m tools.reactive --run-root /path/to/private-runs decode-callback \
   --reactive-tx 0x2222222222222222222222222222222222222222222222222222222222222222 \
   --destination-chain-id 1301 \
   --recipient 0x0000000000000000000000000000000000000001 \
-  --gas-limit 600000 \
+  --gas-limit 2500000 \
   --rc 0x00000000000000000000000000000000000000aa \
   --function-signature 'keepEpoch(address,address,uint64,bytes32,bytes32)'
 
