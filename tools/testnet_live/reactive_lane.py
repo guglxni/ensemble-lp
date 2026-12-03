@@ -73,11 +73,12 @@ REACTIVE_LANES = {
 }
 KEEP_EPOCH_SIGNATURE = "keepEpoch(address,address,uint64,bytes32,bytes32)"
 KEEP_EPOCH_SELECTOR = "0xeecbeb07"
-CALLBACK_GAS_LIMIT = 2_500_000  # raised from 600000 by the 2026-12-03 owner decision (HOOK-10-REACTIVE-GAS-DESIGN-03)
-# Node-side Ethereum Sepolia measurements behind the limit (Forge under-measures this path about 4x):
-LIVE_FINALIZE_FRAME_GAS = 1_750_000  # smallest bisected gas limit at which keepEpoch finalized a CLOSING epoch (run 02, epoch 3)
-PROXY_RESERVED_GAS = 200_000  # _extraGas + _maxChargeGas withheld by the callback proxy (Reactive MCP decode)
-PROXY_INTRINSIC_GAS = 25_224
+CALLBACK_GAS_LIMIT = 2_550_000  # raised from 600000 by the 2026-12-03 owner decision (HOOK-10-REACTIVE-GAS-DESIGN-03)
+# Node-side Ethereum Sepolia measurement behind the limit (Forge under-measures this path about 4x): with epoch 3's Hook state
+# reconstructed from storage on the live node, the proxy's deliverCallback applied FINALIZE_MANUAL from this limit up and
+# failed (CallbackFailure) just below it; bisected to within 2,000 (fails at 2,003,125).
+LIVE_PROXY_PATH_MIN_GAS = 2_004_687
+LIVE_ADAPTER_FRAME_GAS = 1_736_968  # gas the adapter frame used for the same finalize (adapter-level simulation)
 GAS_MARGIN_PERCENT = 25
 CALLBACK_GAS_MINIMUM = 100_000  # Reactive documented minimum
 DESTINATION_TX_GAS_CAP = 16_777_216  # EIP-7825 per-transaction cap
@@ -119,9 +120,8 @@ def check_funding_amount(wei: int) -> int:
 
 
 def required_callback_gas() -> int:
-    """Measured live worst case (adapter frame + proxy reserve + intrinsic) plus the safety margin, rounded up."""
-    measured = LIVE_FINALIZE_FRAME_GAS + PROXY_RESERVED_GAS + PROXY_INTRINSIC_GAS
-    return -(-measured * (100 + GAS_MARGIN_PERCENT) // 100)
+    """Smallest live callback limit that finalized through the proxy, plus the safety margin, rounded up."""
+    return -(-LIVE_PROXY_PATH_MIN_GAS * (100 + GAS_MARGIN_PERCENT) // 100)
 
 
 def check_callback_gas(limit: int) -> int:
@@ -139,7 +139,57 @@ def merged_parameters(recorded: dict | None) -> dict:
 
 
 REACTIVE_CALLBACK_SIGNER = "0xF9F61C1D3325E2D4ABB55DD9E0DB84F7A0D914B0"  # sender of every delivered callback in run 02
-GAS_PROBE_LIMITS = (600_000, 1_000_000, 1_500_000, 1_745_000, 1_750_000, 2_000_000, 2_275_000, 2_500_000)
+PROXY_RESERVED_GAS_ASSUMED = 200_000  # _extraGas + _maxChargeGas the margin analysis assumes (read from the proxy at preflight)
+GRACE_SECONDS = 30  # callbackGracePeriod the ReactiveTestnet script opens epochs with (TestnetDemo._config default)
+GAS_PROBE_LIMITS = (600_000, 1_000_000, 1_500_000, 1_700_000, 1_750_000, 2_000_000, 2_010_000, 2_300_000, 2_550_000)
+
+
+def check_proxy_overhead(extra_gas: int, max_charge_gas: int) -> int:
+    """The gas analysis assumes the proxy withholds at most PROXY_RESERVED_GAS_ASSUMED; the proxy is upgradeable, so re-read it."""
+    reserved = extra_gas + max_charge_gas
+    if reserved > PROXY_RESERVED_GAS_ASSUMED:
+        raise LaneError(f"callback proxy now withholds {reserved} gas (> {PROXY_RESERVED_GAS_ASSUMED} assumed); re-measure before deploying")
+    return reserved
+
+
+def classify_simulated_call(call: dict) -> str:
+    """Name what an ``eth_simulateV1`` call did on the finalize path, from its status and logs (never from status alone)."""
+    topics = [(log["topics"][0].lower(), log.get("data", "0x")) for log in call.get("logs", [])]
+    if call.get("status") != "0x1":
+        return "REVERT"
+    for topic, data in topics:
+        if topic == TOPIC_CALLBACK_FAILURE:
+            return "CALLBACK_FAILURE"
+    for topic, data in topics:
+        if topic == TOPIC_APPLIED:
+            words = [int(data[2 + i:2 + i + 64], 16) for i in range(0, len(data) - 2, 64)]
+            return "APPLIED_" + ACTIONS.get(words[0], "UNKNOWN") if words else "APPLIED_UNKNOWN"
+        if topic == TOPIC_IGNORED:
+            words = [int(data[2 + i:2 + i + 64], 16) for i in range(0, len(data) - 2, 64)]
+            return "IGNORED_" + OUTCOMES.get(words[0], "UNKNOWN") if words else "IGNORED_UNKNOWN"
+    return "NO_LOG"
+
+
+def bisect_threshold(probe, failing: int, passing: int, resolution: int = 1000, max_steps: int = 40) -> dict:
+    """Bisect the smallest passing limit. ``probe(limit) -> bool``.
+
+    Bisection narrows ``low < high`` by construction, so the recorded steps cannot reveal a non-monotone probe. The bracket
+    ends are therefore re-probed once at the end: ``verified`` is true only if ``low`` still fails and ``high`` still passes.
+    """
+    steps = []
+    low, high = failing, passing
+    for _ in range(max_steps):
+        if high - low <= resolution:
+            break
+        mid = (low + high) // 2
+        ok = probe(mid)
+        steps.append({"gasLimit": mid, "ok": ok})
+        if ok:
+            high = mid
+        else:
+            low = mid
+    verified = (not probe(low)) and probe(high)
+    return {"lowestFailing": low, "minimumPassing": high, "steps": steps, "verified": verified, "resolution": resolution}
 
 
 def delivery_calldata(*, chain_id: int, recipient: str, gas_limit: int, payload: str) -> str:
@@ -310,6 +360,21 @@ class ReactiveRun(Lane):
     def pending_nonce(self, rpc: Rpc) -> int:
         return int(rpc.call("eth_getTransactionCount", [self.wallets.address("deployer"), "pending"]), 16)
 
+    def begin_inflight(self, stage: str, chain: str, rpc: Rpc) -> None:
+        """Journal the intent to sign BEFORE signing. A leftover entry means a previous attempt may have been broadcast."""
+        pending = self.reactive().get("inflight")
+        if pending:
+            raise LaneError(f"a previous signing attempt ({pending['stage']} on {pending['chain']}, pending nonce {pending['nonceBefore']}) may have "
+                            "been broadcast and was never confirmed. Inspect the deployer's transactions, then run with --clear-inflight")
+        self.reactive()["inflight"] = {"stage": stage, "chain": chain, "nonceBefore": self.pending_nonce(rpc), "wall": int(time.time())}
+        self.save()
+
+    def end_inflight_unless_broadcast(self, error: LaneError) -> None:
+        """Failures proven not to have been broadcast release the journal entry; possible broadcasts keep it."""
+        if "NOT retrying" not in str(error):
+            self.reactive().pop("inflight", None)
+            self.save()
+
     def guarded_signing(self, rpc: Rpc, attempt_fn, label: str, attempts: int = 4):
         """Retry a signing command only when it provably sent nothing.
 
@@ -354,7 +419,13 @@ class ReactiveRun(Lane):
         self.expect_chain(rpc, chain)
         self.settle_nonce(rpc, self.wallets.address("deployer"))
         command = ["send", to, signature, *args, "--json", "--value", str(value_wei)]
-        receipt = json.loads(self.guarded_signing(rpc, lambda: self.cast(command, url=url, signer=True), stage))
+        self.begin_inflight(stage, chain, rpc)
+        try:
+            receipt = json.loads(self.guarded_signing(rpc, lambda: self.cast(command, url=url, signer=True), stage))
+        except LaneError as error:
+            self.end_inflight_unless_broadcast(error)
+            raise
+        self.reactive().pop("inflight", None)
         if receipt.get("status") not in ("0x1", 1, "1"):
             raise LaneError(f"{stage} reverted: {receipt.get('transactionHash')}")
         self.record_tx(stage, receipt["transactionHash"], chain, gasUsed=int(receipt["gasUsed"], 16) if isinstance(receipt["gasUsed"], str) else receipt["gasUsed"])
@@ -374,7 +445,12 @@ class ReactiveRun(Lane):
                 raise LaneError(f"forge create {contract} failed: {(process.stdout + process.stderr)[-2000:]}")
             return json.loads(process.stdout)
 
-        result = self.guarded_signing(rpc, attempt, stage)
+        self.begin_inflight(stage, chain, rpc)
+        try:
+            result = self.guarded_signing(rpc, attempt, stage)
+        except LaneError as error:
+            self.end_inflight_unless_broadcast(error)
+            raise
         receipt = rpc.receipt(result["transactionHash"])
         deadline = time.time() + 120
         while receipt is None and time.time() < deadline:
@@ -382,6 +458,7 @@ class ReactiveRun(Lane):
             receipt = rpc.receipt(result["transactionHash"])
         if receipt is None or receipt["status"] != "0x1":
             raise LaneError(f"{stage} deployment did not succeed: {result['transactionHash']}")
+        self.reactive().pop("inflight", None)
         self.record_tx(stage, result["transactionHash"], chain, gasUsed=int(receipt["gasUsed"], 16), contractAddress=result["deployedTo"])
         self.log(f"{stage}: {result['deployedTo']} ({result['transactionHash']})")
         return {**result, "receipt": receipt}
@@ -407,6 +484,12 @@ class ReactiveRun(Lane):
             code = self.rpc.call("eth_getCode", [address, "latest"])
             if code in ("0x", "") or code_sha256(code) != expected:
                 raise LaneError(f"{label} {address} runtime code does not match the reviewed hash; stop")
+        proxy = info["callbackProxy"]
+        extra = int(self.view(proxy, "_extraGas()(uint256)").split()[0])
+        max_charge = int(self.view(proxy, "_maxChargeGas()(uint256)").split()[0])
+        coeff = int(self.view(proxy, "_gasPriceCoeffPer1000()(uint256)").split()[0])
+        check_proxy_overhead(extra, max_charge)
+        self.reactive()["proxyParameters"] = {"_extraGas": extra, "_maxChargeGas": max_charge, "_gasPriceCoeffPer1000": coeff}
         if self.lasna is not None:
             if self.lasna.chain_id() != LASNA["chainId"]:
                 raise LaneError("Lasna RPC reports the wrong chain ID")
@@ -710,6 +793,10 @@ class ReactiveRun(Lane):
         for item in destination:
             if item["event"] == "EpochKeepApplied" or item.get("outcome") == "ALREADY_SATISFIED":
                 keeper["finalReadback"]["adapterConsumed"][item["requestKey"]] = self.view(adapter, "consumed(bytes32)(bool)", item["requestKey"])
+        expected_gas = merged_parameters(self.reactive().get("parameters"))["callbackGasLimit"]
+        keeper["rcRequestGasLimitsMatchConfiguration"] = all(item["gasLimit"] == expected_gas for item in requests)
+        if not keeper["rcRequestGasLimitsMatchConfiguration"]:
+            self.log(f"WARNING: an RC callback request carries a gas limit other than the configured {expected_gas}")
         keeper["rcRequests"] = requests
         keeper["destinationEvents"] = destination
         keeper["proxyCallbackFailures"] = failures
@@ -723,56 +810,51 @@ class ReactiveRun(Lane):
     def gas_probe(self) -> dict:
         """Node-side gas evidence for the finalize path, taken while the Hook is CLOSING past grace (nothing is sent).
 
-        Adapter level: ``eth_call`` of ``keepEpoch`` as the proxy at fixed limits plus a recorded bisection with the revert
-        data. Proxy level: ``eth_simulateV1`` of the validator's ``deliverCallback`` at 600000 and at the configured limit,
-        returning the logs (adapter ``EpochKeepApplied`` versus proxy ``CallbackFailure``) and the gas the whole path used.
+        Every call is an ``eth_simulateV1`` on the live node, so the live gas schedule applies and the logs say what the
+        call actually did (``EpochKeepApplied FINALIZE_MANUAL`` versus a no-op, a revert or the proxy's ``CallbackFailure``).
+        Adapter level: ``keepEpoch`` as the proxy at fixed limits plus a recorded bisection. Proxy level: the validator's
+        ``deliverCallback`` at 600000 and at the configured limit with the gas the whole path used.
         """
         keeper = self.reactive()["keeper"]
         adapter, epoch = keeper["adapter"]["address"], self.reactive()["epoch"]
         hook, proxy = self.state["env"]["LIVE_HOOK"], self.reactive_lane["callbackProxy"]
+        self.expect_chain(self.rpc, "lane")
         state = self.epoch_state()
         if PHASES[state["phase"]] != "CLOSING":
             raise LaneError(f"gas probe needs the Hook in CLOSING, found {PHASES[state['phase']]}")
-        self.wait_until(state["observationEndsAt"] + 31)
+        self.wait_until(state["observationEndsAt"] + GRACE_SECONDS + 1)
         key = "0x" + "7f" * 32
-        args = [adapter, KEEP_EPOCH_SIGNATURE, "0x" + keeper["rc"]["address"].removeprefix("0x"), hook, str(epoch["epoch"]), epoch["configHash"], key]
+        keep_args = ["0x" + keeper["rc"]["address"].removeprefix("0x"), hook, str(epoch["epoch"]), epoch["configHash"], key]
+        keep_input = run([shutil.which("cast") or "cast", "calldata", KEEP_EPOCH_SIGNATURE, *keep_args]).stdout.strip()
 
-        def adapter_call(limit: int) -> dict:
-            process = run([shutil.which("cast") or "cast", "call", args[0], args[1], *args[2:], "--from", proxy, "--gas-limit", str(limit),
-                           "--rpc-url", self.url], check=False)
-            text = (process.stdout + process.stderr).strip()
-            return {"gasLimit": limit, "ok": process.returncode == 0, "output": text[-240:]}
+        def simulate(sender: str, to: str, data: str, limit: int) -> dict:
+            request = {"blockStateCalls": [{"calls": [{"from": sender, "to": to, "input": data, "gas": hex(limit)}]}], "validation": False}
+            call = self.rpc.call("eth_simulateV1", [request, "latest"])[0]["calls"][0]
+            return {"classification": classify_simulated_call(call), "status": call.get("status"), "gasUsed": int(call["gasUsed"], 16),
+                    "error": call.get("error")}
 
-        fixed = [adapter_call(limit) for limit in GAS_PROBE_LIMITS]
-        failing = [row["gasLimit"] for row in fixed if not row["ok"]]
-        passing = [row["gasLimit"] for row in fixed if row["ok"]]
-        bisection = []
+        def adapter_applied(limit: int) -> bool:
+            return simulate(proxy, adapter, keep_input, limit)["classification"] == "APPLIED_FINALIZE_MANUAL"
+
+        ceiling = simulate(proxy, adapter, keep_input, 3_000_000)
+        if ceiling["classification"] != "APPLIED_FINALIZE_MANUAL":
+            raise LaneError(f"probe precondition failed: at 3,000,000 gas the adapter did {ceiling['classification']} "
+                            "(not a finalizable CLOSING state); nothing to measure")
+        fixed = [{"gasLimit": limit, **simulate(proxy, adapter, keep_input, limit)} for limit in GAS_PROBE_LIMITS]
+        failing = [row["gasLimit"] for row in fixed if row["classification"] != "APPLIED_FINALIZE_MANUAL"]
+        passing = [row["gasLimit"] for row in fixed if row["classification"] == "APPLIED_FINALIZE_MANUAL"]
+        bisection = None
         if failing and passing:
-            lo, hi = max(limit for limit in failing if limit < min(passing)), min(passing)
-            while hi - lo > 1000:
-                mid = (lo + hi) // 2
-                row = adapter_call(mid)
-                bisection.append(row)
-                lo, hi = (lo, mid) if row["ok"] else (mid, hi)
+            bisection = bisect_threshold(adapter_applied, max(limit for limit in failing if limit < min(passing)), min(passing))
         proxy_level = []
-        payload = run([shutil.which("cast") or "cast", "calldata", KEEP_EPOCH_SIGNATURE, *args[2:]]).stdout.strip()
-        for limit in (600_000, CALLBACK_GAS_LIMIT):
-            data = delivery_calldata(chain_id=self.lane["chainId"], recipient=adapter, gas_limit=limit, payload=payload)
-            request = {"blockStateCalls": [{"calls": [{"from": REACTIVE_CALLBACK_SIGNER, "to": proxy, "input": data, "gas": hex(limit)}]}],
-                       "validation": False}
-            try:
-                call = self.rpc.call("eth_simulateV1", [request, "latest"])[0]["calls"][0]
-                topics = [log["topics"][0] for log in call.get("logs", [])]
-                proxy_level.append({"callbackGasLimit": limit, "status": call.get("status"), "gasUsed": int(call["gasUsed"], 16),
-                                    "adapterApplied": TOPIC_APPLIED in topics, "adapterIgnored": TOPIC_IGNORED in topics,
-                                    "proxyCallbackFailure": TOPIC_CALLBACK_FAILURE in topics, "logTopic0s": topics})
-            except LaneError as error:
-                proxy_level.append({"callbackGasLimit": limit, "error": str(error)[-240:]})
+        for limit in sorted({600_000, CALLBACK_GAS_LIMIT}):
+            data = delivery_calldata(chain_id=self.lane["chainId"], recipient=adapter, gas_limit=limit, payload=keep_input)
+            proxy_level.append({"callbackGasLimit": limit, **simulate(REACTIVE_CALLBACK_SIGNER, proxy, data, limit)})
         after = PHASES[self.epoch_state()["phase"]]
-        report = {"schema": "ensemblelp-reactive-gas-probe/v1", "adapter": adapter, "hookPhaseBefore": "CLOSING", "hookPhaseAfter": after,
-                  "valid": after == "CLOSING", "adapterLevelFixed": fixed, "adapterLevelBisection": bisection,
+        report = {"schema": "ensemblelp-reactive-gas-probe/v2", "adapter": adapter, "hookPhaseBefore": "CLOSING", "hookPhaseAfter": after,
+                  "valid": after == "CLOSING", "adapterCeilingAt3M": ceiling, "adapterLevelFixed": fixed, "adapterLevelBisection": bisection,
                   "proxyLevelSimulation": proxy_level, "configuredCallbackGasLimit": CALLBACK_GAS_LIMIT,
-                  "note": "eth_call / eth_simulateV1 only; nothing was sent. valid=false means the finalize tick landed during the probe."}
+                  "note": "eth_simulateV1 only; nothing was sent. valid=false means the finalize tick landed during the probe."}
         (self.output / "diagnosis-gas-probe.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
         return report
 
@@ -949,6 +1031,13 @@ class ReactiveRun(Lane):
         self.log("fork rehearsal complete")
 
 
+def _warn_if_subscribed(runner) -> None:
+    keeper = runner.state.get("reactive", {}).get("keeper", {}) if runner is not None else {}
+    if keeper.get("rc") and not runner.done("pause-rc"):
+        print(f"WARNING: RC {keeper['rc']['address']} is deployed and may still be subscribed (Cron100 billing continues). "
+              "Run `python3 -m tools.testnet_live.reactive_lane --finish` (with the same --run) to pause it.", file=sys.stderr)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     group = parser.add_mutually_exclusive_group(required=True)
@@ -956,6 +1045,7 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--live", action="store_true", help="send real testnet transactions (resumable)")
     group.add_argument("--collect", action="store_true", help="gather callback evidence from both chains into state.json")
     group.add_argument("--fallback", action="store_true", help="LABELLED manual close/finalize after a documented callback failure")
+    group.add_argument("--clear-inflight", action="store_true", help="after inspecting the deployer's transactions, drop an unconfirmed signing intent")
     group.add_argument("--gas-probe", action="store_true", help="read-only finalize-path gas probe while the Hook is CLOSING (nothing is sent)")
     group.add_argument("--pause", action="store_true", help="owner pause() of the RC only (stops Cron100 billing and further callbacks)")
     group.add_argument("--finish", action="store_true", help="pause the RC (stops Cron100 billing) and remove the epoch's positions")
@@ -976,8 +1066,11 @@ def main(argv: list[str] | None = None) -> int:
 
     signal.signal(signal.SIGTERM, _terminate)
     signal.signal(signal.SIGINT, _terminate)
+    signal.signal(signal.SIGHUP, _terminate)
     try:
-        wallets.unlock()
+        # Read-only commands never need the keystore passwords, so they never touch the Keychain.
+        if args.live or args.fork or args.pause or args.finish or args.fallback:
+            wallets.unlock()
         if args.fork:
             fork = Fork({**lane, "rpc": args.rpc_url or lane["rpc"]})
             output = OUTPUT / "fork-rehearsal"
@@ -997,6 +1090,10 @@ def main(argv: list[str] | None = None) -> int:
                 runner.collect()
             elif args.summary:
                 runner.write_summary()
+            elif args.clear_inflight:
+                dropped = runner.reactive().pop("inflight", None)
+                runner.save()
+                print(f"dropped: {dropped}")
             elif args.gas_probe:
                 print(json.dumps({k: v for k, v in runner.gas_probe().items() if k in ("valid", "hookPhaseAfter", "proxyLevelSimulation")}, indent=1))
             elif args.pause:
@@ -1015,11 +1112,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     except LaneError as error:
         print(f"ERROR: {error}", file=sys.stderr)
-        keeper = (runner.state.get("reactive", {}).get("keeper", {}) if runner is not None else {})
-        if keeper.get("rc") and not runner.done("pause-rc"):
-            print(f"WARNING: RC {keeper['rc']['address']} is deployed and may still be subscribed (Cron100 billing continues). "
-                  "Run `python3 -m tools.testnet_live.reactive_lane --finish` (with the same --run) to pause it.", file=sys.stderr)
+        _warn_if_subscribed(runner)
         return 2
+    except Exception as error:  # noqa: BLE001 - any failure must still surface the billing warning
+        print(f"UNEXPECTED ERROR ({type(error).__name__}): {error}", file=sys.stderr)
+        _warn_if_subscribed(runner)
+        raise
     finally:
         if fork:
             fork.stop()

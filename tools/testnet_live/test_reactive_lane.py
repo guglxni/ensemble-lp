@@ -58,7 +58,7 @@ class FrozenConstantTests(unittest.TestCase):
     def test_callback_constants_match_frozen_spec(self):
         self.assertEqual(rl.KEEP_EPOCH_SIGNATURE, "keepEpoch(address,address,uint64,bytes32,bytes32)")
         self.assertEqual(rl.KEEP_EPOCH_SELECTOR, "0xeecbeb07")
-        self.assertEqual(rl.CALLBACK_GAS_LIMIT, 2_500_000)  # raised from 600000 by the 2026-12-03 gas decision
+        self.assertEqual(rl.CALLBACK_GAS_LIMIT, 2_550_000)  # raised from 600000 by the 2026-12-03 gas decision
         self.assertEqual(rl.LASNA["chainId"], 5318007)
         self.assertEqual(rl.LASNA["system"], "0x8888888888888888888888888888888888888888")
         self.assertEqual(rl.LASNA["cron100Topic0"], "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70")
@@ -263,17 +263,19 @@ class CallbackFailureDecodingTests(unittest.TestCase):
 
 
 class CallbackGasGateTests(unittest.TestCase):
-    def test_requirement_is_the_measured_worst_case_plus_margin(self):
-        measured = rl.LIVE_FINALIZE_FRAME_GAS + rl.PROXY_RESERVED_GAS + rl.PROXY_INTRINSIC_GAS
-        self.assertEqual(rl.required_callback_gas(), -(-measured * (100 + rl.GAS_MARGIN_PERCENT) // 100))
+    def test_requirement_is_the_live_proxy_path_minimum_plus_margin(self):
+        self.assertEqual(rl.LIVE_PROXY_PATH_MIN_GAS, 2_004_687)
+        self.assertEqual(rl.required_callback_gas(), -(-rl.LIVE_PROXY_PATH_MIN_GAS * (100 + rl.GAS_MARGIN_PERCENT) // 100))
+        self.assertEqual(rl.required_callback_gas(), 2_505_859)
         self.assertGreaterEqual(rl.GAS_MARGIN_PERCENT, 25)
 
-    def test_configured_limit_passes_and_the_old_limit_is_rejected(self):
+    def test_configured_limit_passes_and_both_earlier_limits_are_rejected(self):
         rl.check_callback_gas(rl.CALLBACK_GAS_LIMIT)
         self.assertGreaterEqual(rl.CALLBACK_GAS_LIMIT, rl.required_callback_gas())
-        self.assertLess(rl.CALLBACK_GAS_LIMIT, 2_600_000)  # the smallest round value with the margin, not open-ended
-        with self.assertRaises(lane.LaneError):
-            rl.check_callback_gas(600000)
+        self.assertLessEqual(rl.CALLBACK_GAS_LIMIT * 100, rl.LIVE_PROXY_PATH_MIN_GAS * 130)  # at most 30% over the measurement
+        for earlier in (600_000, 2_500_000):  # the frozen limit, and the first raise (24.7% margin)
+            with self.assertRaises(lane.LaneError):
+                rl.check_callback_gas(earlier)
 
     def test_bounds_are_enforced(self):
         for bad in (0, 99_999, rl.required_callback_gas() - 1, 16_777_217, 10**9):
@@ -282,6 +284,7 @@ class CallbackGasGateTests(unittest.TestCase):
 
     def test_summary_parameters_keep_the_gas_limit_of_each_run(self):
         self.assertEqual(rl.LEGACY_PARAMETERS["callbackGasLimit"], 600000)
+
 
 
 OBSERVED_DELIVERY_INPUT = (
@@ -297,7 +300,7 @@ class GasProbeSupportTests(unittest.TestCase):
 
     def test_a_run_that_records_the_new_limit_reports_it(self):
         recorded = {"rcReserveWei": rl.RC_RESERVE_WEI, "adapterReserveWei": rl.ADAPTER_RESERVE_WEI, "callbackGasLimit": rl.CALLBACK_GAS_LIMIT}
-        self.assertEqual(rl.merged_parameters(recorded)["callbackGasLimit"], 2_500_000)
+        self.assertEqual(rl.merged_parameters(recorded)["callbackGasLimit"], 2_550_000)
 
     def test_preflight_refuses_an_rc_whose_gas_limit_is_below_the_requirement(self):
         runner = object.__new__(rl.ReactiveRun)
@@ -332,9 +335,135 @@ class GasProbeSupportTests(unittest.TestCase):
     def test_probe_limits_bracket_the_measured_threshold_and_the_configured_limit(self):
         self.assertIn(rl.CALLBACK_GAS_LIMIT, rl.GAS_PROBE_LIMITS)
         self.assertIn(600_000, rl.GAS_PROBE_LIMITS)
-        self.assertTrue(any(limit < rl.LIVE_FINALIZE_FRAME_GAS for limit in rl.GAS_PROBE_LIMITS))
-        self.assertTrue(any(limit >= rl.LIVE_FINALIZE_FRAME_GAS for limit in rl.GAS_PROBE_LIMITS))
+        self.assertTrue(any(limit < rl.LIVE_PROXY_PATH_MIN_GAS for limit in rl.GAS_PROBE_LIMITS))
+        self.assertTrue(any(limit >= rl.LIVE_PROXY_PATH_MIN_GAS for limit in rl.GAS_PROBE_LIMITS))
         self.assertEqual(rl.REACTIVE_CALLBACK_SIGNER.lower(), "0xf9f61c1d3325e2d4abb55dd9e0db84f7a0d914b0")
+
+
+def word_hex(value: int) -> str:
+    return f"{value:064x}"
+
+
+class SimulatedCallClassificationTests(unittest.TestCase):
+    def call(self, topic0=None, words=(), status="0x1"):
+        logs = [] if topic0 is None else [{"topics": [topic0, KEY, addr_topic(HOOK), "0x" + word_hex(3)], "data": "0x" + "".join(word_hex(w) for w in words)}]
+        return {"status": status, "logs": logs}
+
+    def test_finalize_close_ignored_failure_revert_and_nothing(self):
+        self.assertEqual(rl.classify_simulated_call(self.call(rl.TOPIC_APPLIED, (2, 4, 5, 0))), "APPLIED_FINALIZE_MANUAL")
+        self.assertEqual(rl.classify_simulated_call(self.call(rl.TOPIC_APPLIED, (1, 3, 4, 0))), "APPLIED_REQUEST_CLOSE")
+        self.assertEqual(rl.classify_simulated_call(self.call(rl.TOPIC_IGNORED, (1, 4))), "IGNORED_NOT_DUE")
+        self.assertEqual(rl.classify_simulated_call(self.call(rl.TOPIC_IGNORED, (3, 5))), "IGNORED_ALREADY_SATISFIED")
+        self.assertEqual(rl.classify_simulated_call({"status": "0x1", "logs": [{"topics": [rl.TOPIC_CALLBACK_FAILURE, KEY], "data": "0x"}]}), "CALLBACK_FAILURE")
+        self.assertEqual(rl.classify_simulated_call(self.call(status="0x0")), "REVERT")
+        self.assertEqual(rl.classify_simulated_call(self.call()), "NO_LOG")
+
+    def test_a_proxy_failure_log_wins_over_an_applied_log_and_status_alone_is_never_success(self):
+        call = {"status": "0x1", "logs": [{"topics": [rl.TOPIC_APPLIED, KEY, KEY, KEY], "data": "0x" + word_hex(2) * 4},
+                                          {"topics": [rl.TOPIC_CALLBACK_FAILURE, KEY], "data": "0x"}]}
+        self.assertEqual(rl.classify_simulated_call(call), "CALLBACK_FAILURE")
+        self.assertNotEqual(rl.classify_simulated_call(self.call()), "APPLIED_FINALIZE_MANUAL")  # status 0x1, no log
+
+
+class BisectionTests(unittest.TestCase):
+    def test_finds_the_threshold_within_the_resolution_and_records_every_step(self):
+        result = rl.bisect_threshold(lambda limit: limit >= 1_737_000, 1_500_000, 2_000_000, resolution=1000)
+        self.assertLessEqual(result["minimumPassing"] - 1_737_000, 1000)
+        self.assertGreaterEqual(result["minimumPassing"], 1_737_000)
+        self.assertTrue(result["verified"])
+        self.assertEqual(len(result["steps"]), len({step["gasLimit"] for step in result["steps"]}))
+
+    def test_a_non_monotone_probe_is_flagged_by_the_final_bracket_verification_and_never_crashes(self):
+        flaky = lambda limit: limit % 2000 == 0  # passes only on some limits, so the bracket cannot verify  # noqa: E731
+        result = rl.bisect_threshold(flaky, 1, 1_000_001, resolution=1000)
+        self.assertFalse(result["verified"])
+        self.assertGreater(len(result["steps"]), 0)
+
+    def test_a_clean_threshold_verifies(self):
+        self.assertTrue(rl.bisect_threshold(lambda limit: limit >= 5000, 0, 100_000, resolution=100)["verified"])
+
+    def test_terminates_when_already_within_resolution_and_when_capped(self):
+        self.assertEqual(rl.bisect_threshold(lambda limit: True, 100, 600, resolution=1000)["steps"], [])
+        self.assertLessEqual(len(rl.bisect_threshold(lambda limit: False, 0, 10**12, resolution=1, max_steps=5)["steps"]), 5)
+
+
+class ProxyOverheadAndJournalTests(unittest.TestCase):
+    def test_proxy_overhead_is_checked_against_the_assumption(self):
+        self.assertEqual(rl.check_proxy_overhead(150_000, 50_000), 200_000)
+        with self.assertRaises(lane.LaneError):
+            rl.check_proxy_overhead(150_000, 50_001)
+
+    def runner(self):
+        instance = object.__new__(rl.ReactiveRun)
+        instance.state = {"reactive": {}}
+        instance.save = lambda: None  # type: ignore[method-assign]
+        instance.pending_nonce = lambda rpc: 7  # type: ignore[method-assign]
+        return instance
+
+    def test_intent_is_journaled_before_signing_and_a_leftover_blocks_the_next_attempt(self):
+        runner = self.runner()
+        runner.begin_inflight("fund-lasna", "lane", None)
+        self.assertEqual(runner.reactive()["inflight"]["nonceBefore"], 7)
+        with self.assertRaises(lane.LaneError) as caught:
+            runner.begin_inflight("deploy-rc", "lasna", None)
+        self.assertIn("--clear-inflight", str(caught.exception))
+
+    def test_failures_proven_not_to_have_broadcast_release_the_intent_but_possible_broadcasts_keep_it(self):
+        runner = self.runner()
+        runner.begin_inflight("x", "lane", None)
+        runner.end_inflight_unless_broadcast(lane.LaneError("execution reverted"))
+        self.assertNotIn("inflight", runner.reactive())
+        runner.begin_inflight("x", "lane", None)
+        runner.end_inflight_unless_broadcast(lane.LaneError("x: the transaction may have been broadcast (nonce moved); NOT retrying."))
+        self.assertIn("inflight", runner.reactive())
+
+
+class CrossBindingAndFundingTests(unittest.TestCase):
+    def runner(self, answers):
+        instance = object.__new__(rl.ReactiveRun)
+        instance.name = "ethereum-sepolia"
+        instance.reactive_lane = rl.REACTIVE_LANES["ethereum-sepolia"]
+        instance.lane = lane.LANES["ethereum-sepolia"]
+        instance.state = {"env": {"LIVE_HOOK": HOOK}, "pool_id": KEY, "done": [], "reactive": {}}
+        instance.lasna = mock.Mock(url="https://lasna.example")
+        instance.view = lambda address, signature, *args, url=None: answers(address, signature)  # type: ignore[method-assign]
+        instance.log = lambda message: None  # type: ignore[method-assign]
+        return instance
+
+    def good_answers(self, rc, adapter):
+        proxy = rl.REACTIVE_LANES["ethereum-sepolia"]["callbackProxy"]
+        table = {
+            (rc, "callback()(address)"): adapter, (rc, "subscribed()(bool)"): "true", (rc, "HOOK()(address)"): HOOK,
+            (rc, "POOL_ID()(bytes32)"): KEY, (rc, "EPOCH()(uint64)"): "4", (rc, "EXPECTED_CONFIG_HASH()(bytes32)"): CONFIG,
+            (rc, "DESTINATION_CHAIN_ID()(uint256)"): "11155111",
+            (adapter, "_CALLBACK_SENDER()(address)"): rc, (adapter, "_SERVICE_PROVIDER()(address)"): proxy, (adapter, "HOOK()(address)"): HOOK,
+            (adapter, "POOL_ID()(bytes32)"): KEY, (adapter, "EPOCH()(uint64)"): "4", (adapter, "EXPECTED_CONFIG_HASH()(bytes32)"): CONFIG,
+        }
+        return table
+
+    def test_matching_bindings_pass_and_any_single_mismatch_stops_before_funding(self):
+        rc, adapter = RC, ADAPTER
+        epoch = {"epoch": 4, "configHash": CONFIG}
+        table = self.good_answers(rc, adapter)
+        self.runner(lambda address, signature: table[(address, signature)]).assert_cross_binding(rc, adapter, epoch)
+        for key in list(table):
+            broken = dict(table)
+            broken[key] = "0x" + "99" * 20 if "address" in key[1] else ("false" if "bool" in key[1] else "9")
+            with self.subTest(field=key), self.assertRaises(lane.LaneError):
+                self.runner(lambda address, signature, t=broken: t[(address, signature)]).assert_cross_binding(rc, adapter, epoch)
+
+    def test_the_faucet_is_not_called_when_the_lasna_balance_already_covers_the_run(self):
+        runner = self.runner(lambda address, signature: "")
+        runner.wallets = mock.Mock()
+        runner.wallets.address = lambda role: "0x" + "55" * 20
+        runner.lasna.balance = lambda address: rl.MIN_REUSE_LREACT_WEI
+        runner.save = lambda: None  # type: ignore[method-assign]
+        runner.mark = lambda stage: runner.state["done"].append(stage)  # type: ignore[method-assign]
+        runner.done = lambda stage: stage in runner.state["done"]  # type: ignore[method-assign]
+        runner.send = mock.Mock(side_effect=AssertionError("faucet must not be called"))
+        runner.fund_lasna()
+        self.assertTrue(runner.state["reactive"]["funding"]["reused"])
+        self.assertIn("fund-lasna", runner.state["done"])
 
 
 if __name__ == "__main__":

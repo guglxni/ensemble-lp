@@ -95,6 +95,16 @@ def _diagnostic_verdict(response: dict[str, Any]) -> str:
     return value
 
 
+def _optional_object(container: dict[str, Any], key: str) -> dict[str, Any]:
+    """An absent nested object is empty; a present one of the wrong type is malformed evidence, not 'nothing reported'."""
+    value = container.get(key)
+    if value is None:
+        return {}
+    if not isinstance(value, dict):
+        raise CanonicalError(f"{key} must be an object when present")
+    return value
+
+
 def _flat_or_nested_int(flat: dict[str, Any], nested: dict[str, Any], key: str) -> int | None:
     """Flat key and the live nested key must agree when both are present; conflicts are malformed evidence."""
     outer = _optional_chain_int(flat, key)
@@ -606,9 +616,9 @@ class Monitor:
             return _unavailable("health", self.mode, exc.code, exc.evidence, {"rc": rc})
         try:
             data = _data(response)
-            account = data.get("account") if isinstance(data.get("account"), dict) else {}
-            subscriptions = data.get("subscriptions") if isinstance(data.get("subscriptions"), dict) else {}
-            revert_rate = data.get("revertRate") if isinstance(data.get("revertRate"), dict) else {}
+            account = _optional_object(data, "account")
+            subscriptions = _optional_object(data, "subscriptions")
+            revert_rate = _optional_object(data, "revertRate")
             # Live MCP shape nests account{debt,reserves,balance}, subscriptions{total,active} and revertRate{reverts};
             # the flat names remain accepted.
             debt = _flat_or_nested_int(data, account, "debt")

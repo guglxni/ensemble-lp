@@ -18,3 +18,21 @@ exit_code: 0
 elapsed_ms: 33335
 ended_at: 2026-12-03T06:57:56.497Z
 ---
+
+## Round 2 (2,550,000): RED
+
+After the pre-finalize state reconstruction measured the whole proxy path at 2,004,687 (verification/reactive-gas-fix/prefinalize-state-simulation.json), 2,500,000 has only a 24.7% margin, below the 25% rule. Tests were updated first to 2,550,000 / the new rule and failed against the 2,500,000 constant:
+
+[FAIL: assertion failed: 250000000 < 250585875] test_callbackGasLimitCoversLiveMeasuredFinalizeWithAtLeast25PercentMargin() (gas: 3499)
+[FAIL: assertion failed: 2500000 != 2550000] test_capturedRealLasnaCron100RecordRequestsCallback() (gas: 1275690)
+Suite result: FAILED. 21 passed; 2 failed; 0 skipped; finished in 14.53ms (27.38ms CPU time)
+[FAIL: assertion failed: 250000000 < 250585875] test_callbackGasLimitCoversLiveMeasuredFinalizeWithAtLeast25PercentMargin() (gas: 3499)
+[FAIL: assertion failed: 2500000 != 2550000] test_capturedRealLasnaCron100RecordRequestsCallback() (gas: 1275690)
+
+---
+exit_code: 0
+elapsed_ms: 16937
+ended_at: 2026-12-03T08:10:27.197Z
+---
+
+Python (same step): python3 -m unittest tools.testnet_live.test_reactive_lane -> FAILED (failures=2, errors=3) before the runner constants changed.

@@ -163,6 +163,13 @@ class LiveShapeHardeningTests(unittest.TestCase):
         response["data"]["reserves"] = response["data"]["account"]["reserves"]  # agreeing duplicates are fine
         self.assertEqual(monitor(response).health(RC)["verdict"], "OK")
 
+
+    def test_a_present_but_non_object_nested_health_section_is_malformed_not_empty(self):
+        for key in ("account", "subscriptions", "revertRate"):
+            response = capture("get_rc_health")
+            response["data"][key] = "unavailable"
+            self.assertEqual(monitor(response).health(RC)["verdict"], "UNAVAILABLE", key)
+
     def test_truncated_subscription_list_is_unavailable_not_a_clean_absence(self):
         response = capture("list_subscriptions")
         response["data"]["subscriptionsTruncated"] = True
@@ -198,19 +205,19 @@ class CallbackGasDecodingTests(unittest.TestCase):
             gas_limit=gas_limit, rc=RC, function_signature=self.SIGNATURE, expected=EXPECTED)
 
     def test_raised_gas_limit_decodes_cleanly(self):
-        result = self.decode(self.response(2_500_000), 2_500_000)
+        result = self.decode(self.response(2_550_000), 2_550_000)
         self.assertEqual(result["verdict"], "OK", result["findings"])
-        self.assertEqual(result["data"]["decoded_gas_limit"], 2_500_000)
+        self.assertEqual(result["data"]["decoded_gas_limit"], 2_550_000)
 
     def test_old_limit_against_the_new_expectation_is_a_mismatch(self):
-        result = self.decode(self.response(600_000), 2_500_000)
+        result = self.decode(self.response(600_000), 2_550_000)
         self.assertEqual(result["verdict"], "FAIL")
         self.assertIn("DECODE_GAS_LIMIT_MISMATCH", {f["code"] for f in result["findings"]})
 
     def test_gas_invalid_flag_still_fails_at_the_new_limit(self):
-        response = self.response(2_500_000)
+        response = self.response(2_550_000)
         response["data"]["gasValid"] = False
-        self.assertIn("CALLBACK_GAS_INVALID", {f["code"] for f in self.decode(response, 2_500_000)["findings"]})
+        self.assertIn("CALLBACK_GAS_INVALID", {f["code"] for f in self.decode(response, 2_550_000)["findings"]})
 
 
 if __name__ == "__main__":

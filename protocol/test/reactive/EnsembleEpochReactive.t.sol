@@ -320,7 +320,7 @@ contract EnsembleEpochReactiveTest is Test {
         assertEq(requested.chainId, lane.destinationChainId);
         assertEq(requested.recipient, recipient);
         assertEq(requested.gasLimit, CALLBACK_GAS_LIMIT);
-        assertEq(uint256(requested.gasLimit), 2_500_000); // literal, not the constant compared to itself (HOOK-10-REACTIVE-GAS-DESIGN-03)
+        assertEq(uint256(requested.gasLimit), 2_550_000); // literal, not the constant compared to itself (HOOK-10-REACTIVE-GAS-DESIGN-03)
         assertEq(
             requested.payload,
             abi.encodeWithSelector(
@@ -330,25 +330,23 @@ contract EnsembleEpochReactiveTest is Test {
         assertEq(_lastRequestKey(), expectedKey);
     }
 
-    /// @dev Node-side Ethereum Sepolia measurements, not Forge figures (Forge under-measures this path about 4x):
-    ///      the smallest gas limit at which `keepEpoch` could finalize a CLOSING epoch past grace was bisected to within
-    ///      5,000 of 1,750,000 (it fails below about 1,748,000); the proxy withholds `_extraGas + _maxChargeGas` (about 200,000) and about 25,224
-    ///      intrinsic gas. See verification/HOOK-10-REACTIVE-GAS-DESIGN-03.md.
-    uint256 internal constant LIVE_FINALIZE_ADAPTER_FRAME_GAS = 1_750_000;
-    uint256 internal constant LIVE_PROXY_RESERVED_GAS = 200_000;
-    uint256 internal constant LIVE_PROXY_INTRINSIC_GAS = 25_224;
+    /// @dev Node-side Ethereum Sepolia measurements, not Forge figures (Forge under-measures this path about 4x). With the
+    ///      epoch-3 Hook state reconstructed from storage on the live node, the proxy's `deliverCallback` finalized the
+    ///      epoch at a 2,004,687 callback gas limit (bisected to within 2,000: it still failed at 2,003,125); the adapter
+    ///      frame alone needed about 1,737,000. See verification/HOOK-10-REACTIVE-GAS-DESIGN-03.md.
+    uint256 internal constant LIVE_PROXY_PATH_MIN_GAS = 2_004_687;
 
     function test_callbackGasLimitCoversLiveMeasuredFinalizeWithAtLeast25PercentMargin() public pure {
-        uint256 measuredWorstCase = LIVE_FINALIZE_ADAPTER_FRAME_GAS + LIVE_PROXY_RESERVED_GAS + LIVE_PROXY_INTRINSIC_GAS;
-        // limit >= 1.25 x measured worst case
-        assertGe(uint256(CALLBACK_GAS_LIMIT) * 100, measuredWorstCase * 125);
-        // the old 600000 limit could not even reach the target with the overhead
-        assertLt(600_000, measuredWorstCase);
+        // limit >= 1.25 x the smallest live limit at which the whole proxy path finalized
+        assertGe(uint256(CALLBACK_GAS_LIMIT) * 100, LIVE_PROXY_PATH_MIN_GAS * 125);
+        // the old 600000 limit and the first raised value (2.5M, 24.7% margin) are both below the rule
+        assertLt(600_000 * 100, LIVE_PROXY_PATH_MIN_GAS * 125);
+        assertLt(uint256(2_500_000) * 100, LIVE_PROXY_PATH_MIN_GAS * 125);
         // stays inside Reactive's documented minimum and a single transaction's cap on the destination (EIP-7825)
         assertGe(CALLBACK_GAS_LIMIT, 100_000);
         assertLe(CALLBACK_GAS_LIMIT, 16_777_216);
-        // and is the smallest round value with that margin, not an open-ended bump
-        assertLe(uint256(CALLBACK_GAS_LIMIT), 2_500_000);
+        // and is not an open-ended bump: at most 30% over the measured requirement
+        assertLe(uint256(CALLBACK_GAS_LIMIT) * 100, LIVE_PROXY_PATH_MIN_GAS * 130);
     }
 
     function test_budgetIsDecrementedBeforeTheSystemCallSoReentryCannotExceedIt() public {

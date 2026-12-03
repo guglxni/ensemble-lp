@@ -133,8 +133,9 @@ def render_reactive(summary: dict, verify: dict | None, diagnosis: dict | None, 
                   f"{'; a labelled manual fallback finished it' if fallback_used else ''}.**", ""]
     else:
         lines += ["**Result: DEPLOYED AND ARMED, BUT NO REACTIVE CALLBACK WAS EVER REQUESTED OR DELIVERED.** "
-                  f"The RC recorded {len(requests)} callback requests; the epoch was finalized by a "
-                  "clearly labelled **manual fallback** (`fallback-*` rows below), not by the keeper. See the finding below.", ""]
+                  f"The RC recorded {len(requests)} callback requests"
+                  + ("; the epoch was finalized by a clearly labelled **manual fallback** (`fallback-*` rows below), not by the keeper" if fallback_used else "")
+                  + ". See the finding below.", ""]
     lines += ["### Keeper contracts", "", "| Item | Value |", "|---|---|",
               f"| RC `EnsembleEpochReactive` (Lasna) | [`{rc['address']}`]({lasna_explorer}/address/{rc['address']}) |",
               f"| Adapter `EnsembleReactiveAdapter` ({summary['lane']}) | {link(lane_explorer, 'address', adapter['address'])} |",
@@ -197,19 +198,20 @@ def render_reactive(summary: dict, verify: dict | None, diagnosis: dict | None, 
             probes = ", ".join(f"{gas}: {'ok' if passed else 'reverts'}" for gas, passed in sorted(gas_simulation["succeeds_at_gas_limit"].items(), key=lambda item: int(item[0])))
             lines += [f"Cause (`eth_call` simulation of the adapter as the proxy, hook in CLOSING past grace; `{rel}/diagnosis-finalize-gas-simulation.json`): "
                       f"gas limit {probes}; bisected minimum about **{gas_simulation['bisectedMinimumGasLimitWithin5000']}**. This run's callback gas limit was "
-                      f"`{summary['parameters']['callbackGasLimit']}` (the proxy withholds about 225k of it), so `finalizeManual()` ran out of gas. "
+                      f"`{summary['parameters']['callbackGasLimit']}` (the proxy withholds about 200k of it plus intrinsic gas), which is consistent with `finalizeManual()` running out of gas (the simulation succeeds only above the bisected minimum). "
                       "That limit was a frozen constant; changing it needed a separate owner decision (`verification/HOOK-10-REACTIVE-TESTNET-FINDING-02.md`).", ""]
     if gas_probe:
         proxy_rows = ", ".join(
-            f"limit {row['callbackGasLimit']}: " + ("error" if "error" in row else
-                                                    ("EpochKeepApplied (adapter succeeded)" if row["adapterApplied"] else
-                                                     "CallbackFailure (callback failed)" if row["proxyCallbackFailure"] else "no applied/failure log")
-                                                    + f", {row['gasUsed']} gas used")
+            f"limit {row['callbackGasLimit']}: " + (f"error {row['error']}" if row.get("error") and not row.get("classification") else
+                                                    f"{row['classification']}, {row['gasUsed']} gas used")
             for row in gas_probe["proxyLevelSimulation"])
-        fixed = ", ".join(f"{row['gasLimit']}: {'ok' if row['ok'] else 'reverts'}" for row in gas_probe["adapterLevelFixed"])
+        fixed = ", ".join(f"{row['gasLimit']}: {row['classification']}" for row in gas_probe["adapterLevelFixed"])
+        bisect = gas_probe.get("adapterLevelBisection")
+        bisect_text = (f" Adapter-level bisection: minimum passing limit about {bisect['minimumPassing']} (resolution {bisect['resolution']}, "
+                       f"{len(bisect['steps'])} steps recorded, bracket re-verified: {bisect['verified']})." if bisect else "")
         lines += ["### Finalize-path gas probe (read-only, Hook CLOSING past grace)", "",
-                  f"`{rel}/diagnosis-gas-probe.json` (valid: **{gas_probe['valid']}**; nothing was sent). Adapter-level `eth_call` by limit: {fixed}. "
-                  f"Proxy-level `eth_simulateV1` of the validator's `deliverCallback`: {proxy_rows}.", ""]
+                  f"`{rel}/diagnosis-gas-probe.json` (valid: **{gas_probe['valid']}**; every call an `eth_simulateV1`, nothing was sent). "
+                  f"Adapter level by limit: {fixed}.{bisect_text} Proxy level (the validator's `deliverCallback`): {proxy_rows}.", ""]
     if diagnosis:
         for tick in diagnosis["observedTicks"]:
             record = tick["logRecordAsDeliveredToReact"]

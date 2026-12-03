@@ -1,5 +1,5 @@
 #!/bin/bash
-cd /Users/aaryanguglani/Projects/ensemble-lp/protocol
+cd "$(cd "$(dirname "$0")" && pwd)/../../protocol"
 forge fmt --check; echo FMT_EXIT=$?
 mapfile -t files < <(find test -name '*.t.sol' | sort) 2>/dev/null || { files=(); while IFS= read -r f; do files+=("$f"); done < <(find test -name '*.t.sol' | sort); }
 batch=4

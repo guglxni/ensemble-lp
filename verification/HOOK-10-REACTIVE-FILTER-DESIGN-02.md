@@ -42,7 +42,7 @@ The filter still returns instead of reverting on a mismatch (a reverted `react()
 
 ## What stays frozen
 
-Adapter authorization and replay protection, selector `0xeecbeb07`, the callback gas limit (`600000` when this record was written; raised to `2500000` by the separate gas decision, HOOK-10-REACTIVE-GAS-DESIGN-03), role limits to `requestClose()` / `finalizeManual()`, `requestKey` fields, owner `setCallback`/`pause`/`resume`, request budget, debt cover, and payment bounds. Their tests are unchanged and must stay green.
+Adapter authorization and replay protection, selector `0xeecbeb07`, the callback gas limit (`600000` when this record was written; raised to `2550000` by the separate gas decision, HOOK-10-REACTIVE-GAS-DESIGN-03), role limits to `requestClose()` / `finalizeManual()`, `requestKey` fields, owner `setCallback`/`pause`/`resume`, request budget, debt cover, and payment bounds. Their tests are unchanged and must stay green.
 
 ## Adversarial cases (each has a named test that must return without a callback and without consuming budget, unless marked)
 

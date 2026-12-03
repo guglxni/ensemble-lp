@@ -1,0 +1,264 @@
+{
+  "adapterLevel": [
+    {
+      "adapterApplied": false,
+      "adapterIgnored": false,
+      "error": {
+        "code": 3,
+        "data": "0x",
+        "message": "execution reverted"
+      },
+      "gasLimit": 375000,
+      "gasUsed": 274136,
+      "logTopic0s": [],
+      "proxyCallbackFailure": false,
+      "returnData": "0x",
+      "status": "0x0"
+    },
+    {
+      "adapterApplied": false,
+      "adapterIgnored": false,
+      "error": {
+        "code": 3,
+        "data": "0x",
+        "message": "execution reverted"
+      },
+      "gasLimit": 600000,
+      "gasUsed": 495620,
+      "logTopic0s": [],
+      "proxyCallbackFailure": false,
+      "returnData": "0x",
+      "status": "0x0"
+    },
+    {
+      "adapterApplied": false,
+      "adapterIgnored": false,
+      "error": {
+        "code": 3,
+        "data": "0x",
+        "message": "execution reverted"
+      },
+      "gasLimit": 1000000,
+      "gasUsed": 889370,
+      "logTopic0s": [],
+      "proxyCallbackFailure": false,
+      "returnData": "0x",
+      "status": "0x0"
+    },
+    {
+      "adapterApplied": false,
+      "adapterIgnored": false,
+      "error": {
+        "code": 3,
+        "data": "0x",
+        "message": "execution reverted"
+      },
+      "gasLimit": 1500000,
+      "gasUsed": 1381558,
+      "logTopic0s": [],
+      "proxyCallbackFailure": false,
+      "returnData": "0x",
+      "status": "0x0"
+    },
+    {
+      "adapterApplied": false,
+      "adapterIgnored": false,
+      "error": {
+        "code": 3,
+        "data": "0x",
+        "message": "execution reverted"
+      },
+      "gasLimit": 1700000,
+      "gasUsed": 1578433,
+      "logTopic0s": [],
+      "proxyCallbackFailure": false,
+      "returnData": "0x",
+      "status": "0x0"
+    },
+    {
+      "adapterApplied": true,
+      "adapterIgnored": false,
+      "error": null,
+      "gasLimit": 1750000,
+      "gasUsed": 1736968,
+      "logTopic0s": [
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xbb86b15c19a98fd8832d127bad733ab642813f2eac574f9c4d769e73acf3ba91",
+        "0x9850d88c84f7dc0f50190ca2f801d1f974fa75ef4d8a945d72de35e18c064603"
+      ],
+      "proxyCallbackFailure": false,
+      "returnData": "0x",
+      "status": "0x1"
+    },
+    {
+      "adapterApplied": true,
+      "adapterIgnored": false,
+      "error": null,
+      "gasLimit": 2000000,
+      "gasUsed": 1736968,
+      "logTopic0s": [
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xbb86b15c19a98fd8832d127bad733ab642813f2eac574f9c4d769e73acf3ba91",
+        "0x9850d88c84f7dc0f50190ca2f801d1f974fa75ef4d8a945d72de35e18c064603"
+      ],
+      "proxyCallbackFailure": false,
+      "returnData": "0x",
+      "status": "0x1"
+    },
+    {
+      "adapterApplied": true,
+      "adapterIgnored": false,
+      "error": null,
+      "gasLimit": 2275000,
+      "gasUsed": 1736968,
+      "logTopic0s": [
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xbb86b15c19a98fd8832d127bad733ab642813f2eac574f9c4d769e73acf3ba91",
+        "0x9850d88c84f7dc0f50190ca2f801d1f974fa75ef4d8a945d72de35e18c064603"
+      ],
+      "proxyCallbackFailure": false,
+      "returnData": "0x",
+      "status": "0x1"
+    },
+    {
+      "adapterApplied": true,
+      "adapterIgnored": false,
+      "error": null,
+      "gasLimit": 2500000,
+      "gasUsed": 1736968,
+      "logTopic0s": [
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xbb86b15c19a98fd8832d127bad733ab642813f2eac574f9c4d769e73acf3ba91",
+        "0x9850d88c84f7dc0f50190ca2f801d1f974fa75ef4d8a945d72de35e18c064603"
+      ],
+      "proxyCallbackFailure": false,
+      "returnData": "0x",
+      "status": "0x1"
+    }
+  ],
+  "observedRun02": {
+    "failedDeliveryGasUsed": 321222,
+    "failedDeliveryTxGasLimit": 600000,
+    "manualFinalizeGasUsed": 1574480
+  },
+  "overriddenSlots": 24,
+  "proxyLevel": [
+    {
+      "adapterApplied": false,
+      "adapterIgnored": false,
+      "callbackGasLimit": 600000,
+      "error": null,
+      "gasUsed": 298676,
+      "logTopic0s": [
+        "0xc8313f695443128e273f1edfcec40b94b7deea8dfbeafd0043290d6601d999db"
+      ],
+      "proxyCallbackFailure": true,
+      "returnData": "0x",
+      "status": "0x1"
+    },
+    {
+      "adapterApplied": false,
+      "adapterIgnored": false,
+      "callbackGasLimit": 1500000,
+      "error": null,
+      "gasUsed": 1170770,
+      "logTopic0s": [
+        "0xc8313f695443128e273f1edfcec40b94b7deea8dfbeafd0043290d6601d999db"
+      ],
+      "proxyCallbackFailure": true,
+      "returnData": "0x",
+      "status": "0x1"
+    },
+    {
+      "adapterApplied": false,
+      "adapterIgnored": false,
+      "callbackGasLimit": 2000000,
+      "error": null,
+      "gasUsed": 1655268,
+      "logTopic0s": [
+        "0xc8313f695443128e273f1edfcec40b94b7deea8dfbeafd0043290d6601d999db"
+      ],
+      "proxyCallbackFailure": true,
+      "returnData": "0x",
+      "status": "0x1"
+    },
+    {
+      "adapterApplied": true,
+      "adapterIgnored": false,
+      "callbackGasLimit": 2200000,
+      "error": null,
+      "gasUsed": 1764378,
+      "logTopic0s": [
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xbb86b15c19a98fd8832d127bad733ab642813f2eac574f9c4d769e73acf3ba91",
+        "0x9850d88c84f7dc0f50190ca2f801d1f974fa75ef4d8a945d72de35e18c064603"
+      ],
+      "proxyCallbackFailure": false,
+      "returnData": "0x",
+      "status": "0x1"
+    },
+    {
+      "adapterApplied": true,
+      "adapterIgnored": false,
+      "callbackGasLimit": 2500000,
+      "error": null,
+      "gasUsed": 1764378,
+      "logTopic0s": [
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xd952fb31a35580eea754131443e315f7ef3f59069995b73726d152e08d382d89",
+        "0xbb86b15c19a98fd8832d127bad733ab642813f2eac574f9c4d769e73acf3ba91",
+        "0x9850d88c84f7dc0f50190ca2f801d1f974fa75ef4d8a945d72de35e18c064603"
+      ],
+      "proxyCallbackFailure": false,
+      "returnData": "0x",
+      "status": "0x1"
+    }
+  ],
+  "proxyLevelBisection": {
+    "lowFailing": 2003125,
+    "minimumSucceeding": 2004687,
+    "steps": [
+      {
+        "adapterApplied": true,
+        "callbackGasLimit": 2100000,
+        "gasUsed": 1764378
+      },
+      {
+        "adapterApplied": true,
+        "callbackGasLimit": 2050000,
+        "gasUsed": 1764378
+      },
+      {
+        "adapterApplied": true,
+        "callbackGasLimit": 2025000,
+        "gasUsed": 1764378
+      },
+      {
+        "adapterApplied": true,
+        "callbackGasLimit": 2012500,
+        "gasUsed": 1764378
+      },
+      {
+        "adapterApplied": true,
+        "callbackGasLimit": 2006250,
+        "gasUsed": 1764378
+      },
+      {
+        "adapterApplied": false,
+        "callbackGasLimit": 2003125,
+        "gasUsed": 1658296
+      },
+      {
+        "adapterApplied": true,
+        "callbackGasLimit": 2004687,
+        "gasUsed": 1764378
+      }
+    ]
+  },
+  "reconstructedPhase": 4
+}

@@ -11,6 +11,10 @@ Recorded verbatim:
 
 > User decision 2026-12-03: approve raising the Reactive callback gas limit (about 2.2M-2.5M) so finalizeManual() callbacks succeed, redeploy a new RC and adapter, run a new epoch and attempt a callback-driven finalize.
 
+## How the approximate range was applied
+
+The decision says "about 2.2M-2.5M" and the accompanying instruction asks for the smallest value with at least a 25-30% margin over the measured worst case. The measured requirement (the smallest limit at which the whole proxy path finalized on the live node) is 2,004,687, so the 25% rule gives 2,505,859 and the value chosen is **2,550,000** (27.2% margin). It is "about 2.5M"; it is above 2,500,000 only because applying the owner's margin rule to the measurement requires it (2,500,000 gives 24.7%). See `HOOK-10-REACTIVE-GAS-DESIGN-03.md`.
+
 ## Scope of the lifted constraint
 
 The frozen-constant rule is lifted **only** for the Reactive callback gas limit (`CALLBACK_GAS_LIMIT` in `protocol/src/reactive/interfaces/IOmniReactiveMinimal.sol`) and for the specification and test text that encodes `600000`.
