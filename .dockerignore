@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!backend/ensemblelp/**
+!backend/requirements.lock.txt
+!research/integrator/math-fixture.json
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig*.json
+!frontend/vite.config.ts
+!frontend/src/**
+**/node_modules
+**/__pycache__
+**/*.pyc
+frontend/src/**/*.js
+frontend/src/test/**
