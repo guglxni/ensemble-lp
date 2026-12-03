@@ -109,7 +109,8 @@ def render_reactive(summary: dict, verify: dict | None, diagnosis: dict | None, 
     applied = [event for event in events if event["event"] == "EpochKeepApplied"]
     actions = {event.get("action") for event in applied}
     callback_proven = bool(requests) and bool(applied)
-    full_cycle = {"REQUEST_CLOSE", "FINALIZE_MANUAL"} <= actions
+    final_phase = (keeper.get("finalReadback", {}).get("state") or {}).get("phase")
+    full_cycle = {"REQUEST_CLOSE", "FINALIZE_MANUAL"} <= actions and final_phase == 5  # the Hook read back as FINALIZED
     fallback_used = any(tx["stage"].startswith("fallback-") for tx in summary["transactions"])
     failures = keeper.get("proxyCallbackFailures", [])
     ignored = [event for event in events if event["event"] == "EpochKeepIgnored"]
@@ -247,8 +248,10 @@ def render_reactive(summary: dict, verify: dict | None, diagnosis: dict | None, 
         lines += [f"- Proven by retained receipts and events: the corrected RC requested callbacks from real Cron100 ticks; the callback proxy delivered "
                   f"{len(ignored)} `NOT_DUE` no-op(s) and {len(applied)} applied action(s) ({', '.join(sorted(a for a in actions if a))}) to the adapter, "
                   "authenticated by `onlyServiceProvider`/`onlyCallbackSender`; each is traced from its Lasna cron log through the RC event to the adapter event above.",
-                  f"- NOT achieved: {len(failures)} later `FINALIZE_MANUAL` deliveries failed at the proxy (see above); the epoch was finalized by a labelled manual fallback, "
-                  "so a Reactive callback did **not** finalize the epoch." if failures else "- NOT achieved: finalization by a Reactive callback."]
+                  (f"- NOT achieved: {len(failures)} later `FINALIZE_MANUAL` deliveries failed at the proxy (see above)"
+                   + ("; the epoch was finalized by a labelled manual fallback, so a Reactive callback did **not** finalize the epoch."
+                      if fallback_used else "; no callback finalized the epoch.")
+                   if failures else "- NOT achieved: finalization by a Reactive callback.")]
     else:
         lines += ["- Proven by retained receipts: the RC and adapter deploy and cross-bind as specified; the RC holds an active RC-owned Cron100 subscription "
                   "(Reactive MCP `list_subscriptions` = `OK_SUBSCRIBED`, `get_rc_health` = `HEALTHY` with zero debt, both read while armed and before the final owner `pause()`); "

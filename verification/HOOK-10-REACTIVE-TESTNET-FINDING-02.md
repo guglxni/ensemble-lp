@@ -24,7 +24,7 @@ The callback gas limit is one of the items the owner's authorization kept frozen
 
 ## Why the local gas measurement was wrong
 
-`docs/agents/REACTIVE-IMPLEMENTATION-02.md` headroom figures (finalize 175,090 to 288,602 gas of headroom under 600,000, i.e. about 311k to 425k used) came from Forge tests, where state touched in test setup is warm and Forge's schedule does not match the live chain (the same effect the lane runner already records for contract creation). The retained figure was labelled "measured" but is a local-EVM figure. Live `finalizeManual()` (1,574,480 gas) is roughly 4x higher than the Forge figure.
+`docs/agents/REACTIVE-IMPLEMENTATION-02.md` headroom figures (finalize 175,090 to 288,602 gas of headroom under 600,000, i.e. about 311k to 425k used) came from Forge tests. Live `finalizeManual()` (1,574,480 gas) is roughly 4x higher. An earlier draft of this finding blamed warm state from test setup; the later quality review showed that explanation was wrong: Ethereum Sepolia currently applies a state-creation repricing (a new storage slot costs about 125,026 gas on the live schedule) that Forge's local EVM does not model, and a local replay of the same finalize used only 435,176 gas. Local Forge numbers are therefore unreliable for this path (see `HOOK-10-REACTIVE-GAS-DESIGN-03.md`).
 
 ## Proposed repair (NOT applied; needs the owner's decision)
 

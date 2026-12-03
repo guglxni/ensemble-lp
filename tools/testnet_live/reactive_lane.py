@@ -76,8 +76,8 @@ KEEP_EPOCH_SELECTOR = "0xeecbeb07"
 CALLBACK_GAS_LIMIT = 2_550_000  # raised from 600000 by the 2026-12-03 owner decision (HOOK-10-REACTIVE-GAS-DESIGN-03)
 # Node-side Ethereum Sepolia measurement behind the limit (Forge under-measures this path about 4x): with epoch 3's Hook state
 # reconstructed from storage on the live node, the proxy's deliverCallback applied FINALIZE_MANUAL from this limit up and
-# failed (CallbackFailure) just below it; bisected to within 2,000 (fails at 2,003,125).
-LIVE_PROXY_PATH_MIN_GAS = 2_004_687
+# failed (CallbackFailure) just below it; bisected to within 500 (fails at 2,003,125; verification/reactive-gas-fix/prefinalize-state-simulation.json).
+LIVE_PROXY_PATH_MIN_GAS = 2_003_515
 LIVE_ADAPTER_FRAME_GAS = 1_736_968  # gas the adapter frame used for the same finalize (adapter-level simulation)
 GAS_MARGIN_PERCENT = 25
 CALLBACK_GAS_MINIMUM = 100_000  # Reactive documented minimum
@@ -141,6 +141,7 @@ def merged_parameters(recorded: dict | None) -> dict:
 REACTIVE_CALLBACK_SIGNER = "0xF9F61C1D3325E2D4ABB55DD9E0DB84F7A0D914B0"  # sender of every delivered callback in run 02
 PROXY_RESERVED_GAS_ASSUMED = 200_000  # _extraGas + _maxChargeGas the margin analysis assumes (read from the proxy at preflight)
 GRACE_SECONDS = 30  # callbackGracePeriod the ReactiveTestnet script opens epochs with (TestnetDemo._config default)
+SIMULATION_GAS_PRICE_WEI = 991  # validator price observed in run 02; without a price the proxy skips its charge and gasUsed is ~22.5k low
 GAS_PROBE_LIMITS = (600_000, 1_000_000, 1_500_000, 1_700_000, 1_750_000, 2_000_000, 2_010_000, 2_300_000, 2_550_000)
 
 
@@ -805,6 +806,8 @@ class ReactiveRun(Lane):
             for label, signature in (("remainingRequests", "remainingRequests()(uint256)"), ("subscribed", "subscribed()(bool)"),
                                      ("callback", "callback()(address)"))}
         self.save()
+        if not keeper["rcRequestGasLimitsMatchConfiguration"]:
+            raise LaneError(f"an RC callback request carries a gas limit other than the configured {expected_gas}; evidence saved, investigate")
         return keeper
 
     def gas_probe(self) -> dict:
@@ -828,7 +831,8 @@ class ReactiveRun(Lane):
         keep_input = run([shutil.which("cast") or "cast", "calldata", KEEP_EPOCH_SIGNATURE, *keep_args]).stdout.strip()
 
         def simulate(sender: str, to: str, data: str, limit: int) -> dict:
-            request = {"blockStateCalls": [{"calls": [{"from": sender, "to": to, "input": data, "gas": hex(limit)}]}], "validation": False}
+            request = {"blockStateCalls": [{"calls": [{"from": sender, "to": to, "input": data, "gas": hex(limit), "gasPrice": hex(SIMULATION_GAS_PRICE_WEI)}]}],
+                       "validation": False}
             call = self.rpc.call("eth_simulateV1", [request, "latest"])[0]["calls"][0]
             return {"classification": classify_simulated_call(call), "status": call.get("status"), "gasUsed": int(call["gasUsed"], 16),
                     "error": call.get("error")}
@@ -1060,6 +1064,7 @@ def main(argv: list[str] | None = None) -> int:
     wallets = Wallets()
     fork = None
     runner = None
+    completed = False
 
     def _terminate(signum, frame):  # noqa: ANN001 - signal handler signature
         raise SystemExit(128 + signum)  # lets the finally block delete the 0600 password files
@@ -1108,17 +1113,19 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 report = runner.verify()
                 print(json.dumps({k: v for k, v in report.items() if k != "transactions"}, indent=2))
+                completed = True
                 return 0 if report["allFinalized"] else 3
+        completed = True
         return 0
     except LaneError as error:
         print(f"ERROR: {error}", file=sys.stderr)
-        _warn_if_subscribed(runner)
         return 2
-    except Exception as error:  # noqa: BLE001 - any failure must still surface the billing warning
+    except Exception as error:  # noqa: BLE001 - reported below; re-raised so the traceback is kept
         print(f"UNEXPECTED ERROR ({type(error).__name__}): {error}", file=sys.stderr)
-        _warn_if_subscribed(runner)
         raise
     finally:
+        if not completed:  # LaneError, any other exception, and SIGTERM/SIGHUP/SIGINT (SystemExit) all land here
+            _warn_if_subscribed(runner)
         if fork:
             fork.stop()
         wallets.cleanup()

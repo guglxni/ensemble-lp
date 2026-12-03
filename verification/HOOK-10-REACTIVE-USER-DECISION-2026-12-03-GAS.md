@@ -13,7 +13,7 @@ Recorded verbatim:
 
 ## How the approximate range was applied
 
-The decision says "about 2.2M-2.5M" and the accompanying instruction asks for the smallest value with at least a 25-30% margin over the measured worst case. The measured requirement (the smallest limit at which the whole proxy path finalized on the live node) is 2,004,687, so the 25% rule gives 2,505,859 and the value chosen is **2,550,000** (27.2% margin). It is "about 2.5M"; it is above 2,500,000 only because applying the owner's margin rule to the measurement requires it (2,500,000 gives 24.7%). See `HOOK-10-REACTIVE-GAS-DESIGN-03.md`.
+The decision says "about 2.2M-2.5M" and the accompanying instruction asks for the smallest value with at least a 25-30% margin over the measured worst case. The measured requirement (the smallest limit at which the whole proxy path finalized on the live node) is 2,003,515, so the 25% rule gives 2,504,394 and the value chosen is **2,550,000** (27.3% margin). It is "about 2.5M"; it is above 2,500,000 only because applying the owner's margin rule to the measurement requires it (2,500,000 gives 24.8%). See `HOOK-10-REACTIVE-GAS-DESIGN-03.md`.
 
 ## Scope of the lifted constraint
 

@@ -332,14 +332,14 @@ contract EnsembleEpochReactiveTest is Test {
 
     /// @dev Node-side Ethereum Sepolia measurements, not Forge figures (Forge under-measures this path about 4x). With the
     ///      epoch-3 Hook state reconstructed from storage on the live node, the proxy's `deliverCallback` finalized the
-    ///      epoch at a 2,004,687 callback gas limit (bisected to within 2,000: it still failed at 2,003,125); the adapter
+    ///      epoch at a 2,003,515 callback gas limit (bisected to within 500: it still failed at 2,003,125); the adapter
     ///      frame alone needed about 1,737,000. See verification/HOOK-10-REACTIVE-GAS-DESIGN-03.md.
-    uint256 internal constant LIVE_PROXY_PATH_MIN_GAS = 2_004_687;
+    uint256 internal constant LIVE_PROXY_PATH_MIN_GAS = 2_003_515;
 
     function test_callbackGasLimitCoversLiveMeasuredFinalizeWithAtLeast25PercentMargin() public pure {
         // limit >= 1.25 x the smallest live limit at which the whole proxy path finalized
         assertGe(uint256(CALLBACK_GAS_LIMIT) * 100, LIVE_PROXY_PATH_MIN_GAS * 125);
-        // the old 600000 limit and the first raised value (2.5M, 24.7% margin) are both below the rule
+        // the old 600000 limit and the first raised value (2.5M, 24.8% margin) are both below the rule
         assertLt(600_000 * 100, LIVE_PROXY_PATH_MIN_GAS * 125);
         assertLt(uint256(2_500_000) * 100, LIVE_PROXY_PATH_MIN_GAS * 125);
         // stays inside Reactive's documented minimum and a single transaction's cap on the destination (EIP-7825)

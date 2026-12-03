@@ -1,6 +1,9 @@
+import json
 import shutil
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from tools.testnet_live import lane, reactive_lane as rl
@@ -264,16 +267,16 @@ class CallbackFailureDecodingTests(unittest.TestCase):
 
 class CallbackGasGateTests(unittest.TestCase):
     def test_requirement_is_the_live_proxy_path_minimum_plus_margin(self):
-        self.assertEqual(rl.LIVE_PROXY_PATH_MIN_GAS, 2_004_687)
+        self.assertEqual(rl.LIVE_PROXY_PATH_MIN_GAS, 2_003_515)
         self.assertEqual(rl.required_callback_gas(), -(-rl.LIVE_PROXY_PATH_MIN_GAS * (100 + rl.GAS_MARGIN_PERCENT) // 100))
-        self.assertEqual(rl.required_callback_gas(), 2_505_859)
+        self.assertEqual(rl.required_callback_gas(), 2_504_394)
         self.assertGreaterEqual(rl.GAS_MARGIN_PERCENT, 25)
 
     def test_configured_limit_passes_and_both_earlier_limits_are_rejected(self):
         rl.check_callback_gas(rl.CALLBACK_GAS_LIMIT)
         self.assertGreaterEqual(rl.CALLBACK_GAS_LIMIT, rl.required_callback_gas())
         self.assertLessEqual(rl.CALLBACK_GAS_LIMIT * 100, rl.LIVE_PROXY_PATH_MIN_GAS * 130)  # at most 30% over the measurement
-        for earlier in (600_000, 2_500_000):  # the frozen limit, and the first raise (24.7% margin)
+        for earlier in (600_000, 2_500_000):  # the frozen limit, and the first raise (24.8% margin)
             with self.assertRaises(lane.LaneError):
                 rl.check_callback_gas(earlier)
 
@@ -464,6 +467,173 @@ class CrossBindingAndFundingTests(unittest.TestCase):
         runner.fund_lasna()
         self.assertTrue(runner.state["reactive"]["funding"]["reused"])
         self.assertIn("fund-lasna", runner.state["done"])
+
+
+class GasProbeWiringTests(unittest.TestCase):
+    ADAPTER_MIN = 1_736_968
+
+    class FakeRpc:
+        """eth_simulateV1 stub: the adapter applies FINALIZE_MANUAL from a threshold; the proxy path from a higher one."""
+
+        def __init__(self, adapter, proxy, adapter_min, proxy_min, finalizable=True):
+            self.adapter, self.proxy = adapter, proxy
+            self.adapter_min, self.proxy_min, self.finalizable = adapter_min, proxy_min, finalizable
+            self.requests = []
+
+        def call(self, method, params):
+            assert method == "eth_simulateV1", method  # the probe must never use any other (e.g. sending) method
+            call = params[0]["blockStateCalls"][0]["calls"][0]
+            self.requests.append(call)
+            limit = int(call["gas"], 16)
+            applied = {"address": "0x" + "44" * 20, "topics": [rl.TOPIC_APPLIED, KEY, addr_topic(HOOK), "0x" + word_hex(4)],
+                       "data": "0x" + "".join(word_hex(w) for w in (2, 4, 5, 0))}
+            ignored = {"address": "0x" + "44" * 20, "topics": [rl.TOPIC_IGNORED, KEY, addr_topic(HOOK), "0x" + word_hex(4)],
+                       "data": "0x" + word_hex(1) + word_hex(4)}
+            failure = {"address": "0x" + "55" * 20, "topics": [rl.TOPIC_CALLBACK_FAILURE, KEY], "data": "0x"}
+            if call["to"] == self.adapter:
+                if not self.finalizable:
+                    logs, status = [ignored], "0x1"
+                elif limit >= self.adapter_min:
+                    logs, status = [applied], "0x1"
+                else:
+                    logs, status = [], "0x0"
+            else:
+                logs, status = ([applied] if limit >= self.proxy_min else [failure]), "0x1"
+            return [{"calls": [{"status": status, "gasUsed": hex(min(limit, 1_700_000)), "logs": logs}]}]
+
+    def runner(self, directory, phases, **rpc_kwargs):
+        adapter = "0x" + "44" * 20
+        instance = object.__new__(rl.ReactiveRun)
+        instance.name = "ethereum-sepolia"
+        instance.reactive_lane = rl.REACTIVE_LANES["ethereum-sepolia"]
+        instance.lane = lane.LANES["ethereum-sepolia"]
+        instance.output = Path(directory)
+        instance.url = "https://rpc.example"
+        instance.state = {"env": {"LIVE_HOOK": HOOK}, "reactive": {"epoch": {"epoch": 4, "configHash": CONFIG},
+                                                                     "keeper": {"adapter": {"address": adapter}, "rc": {"address": RC}}}}
+        instance.rpc = self.FakeRpc(adapter, rl.REACTIVE_LANES["ethereum-sepolia"]["callbackProxy"], self.ADAPTER_MIN, rl.LIVE_PROXY_PATH_MIN_GAS, **rpc_kwargs)
+        instance.expect_chain = lambda rpc, chain: None  # type: ignore[method-assign]
+        instance.wait_until = lambda timestamp: None  # type: ignore[method-assign]
+        sequence = iter(phases)
+        instance.epoch_state = lambda: {"phase": next(sequence), "observationEndsAt": 1000}  # type: ignore[method-assign]
+        return instance
+
+    def probe(self, runner):
+        fake_run = mock.Mock(return_value=mock.Mock(stdout="0xdeadbeef\n"))
+        with mock.patch.object(rl, "run", fake_run), mock.patch.object(rl, "delivery_calldata", lambda **kwargs: "0xfeed"):
+            return runner.gas_probe()
+
+    def test_finalizable_closing_state_yields_a_valid_report_with_a_verified_bracket(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner = self.runner(directory, phases=[4, 4])
+            report = self.probe(runner)
+            self.assertTrue(report["valid"])
+            self.assertEqual(report["adapterCeilingAt3M"]["classification"], "APPLIED_FINALIZE_MANUAL")
+            self.assertTrue(report["adapterLevelBisection"]["verified"])
+            self.assertLess(report["adapterLevelBisection"]["minimumPassing"] - self.ADAPTER_MIN, 1000)
+            by_limit = {row["callbackGasLimit"]: row["classification"] for row in report["proxyLevelSimulation"]}
+            self.assertEqual(by_limit[600_000], "CALLBACK_FAILURE")
+            self.assertEqual(by_limit[rl.CALLBACK_GAS_LIMIT], "APPLIED_FINALIZE_MANUAL")
+            self.assertTrue((Path(directory) / "diagnosis-gas-probe.json").exists())
+            # read-only: every request was a simulation call carrying the observed gas price
+            self.assertTrue(all(call["gasPrice"] == hex(rl.SIMULATION_GAS_PRICE_WEI) for call in runner.rpc.requests))
+
+    def test_a_finalize_tick_landing_during_the_probe_marks_it_invalid(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = self.probe(self.runner(directory, phases=[4, 5]))
+            self.assertFalse(report["valid"])
+            self.assertEqual(report["hookPhaseAfter"], "FINALIZED")
+
+    def test_a_non_closing_hook_is_refused_before_any_simulation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner = self.runner(directory, phases=[3])
+            with self.assertRaises(lane.LaneError):
+                self.probe(runner)
+            self.assertEqual(runner.rpc.requests, [])
+
+    def test_a_non_finalizable_state_fails_the_3m_precondition(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(lane.LaneError) as caught:
+                self.probe(self.runner(directory, phases=[4, 4], finalizable=False))
+            self.assertIn("IGNORED_NOT_DUE", str(caught.exception))
+
+
+class WiringTests(unittest.TestCase):
+    def test_preflight_rereads_the_proxy_overhead_and_refuses_an_upgraded_proxy(self):
+        def runner(extra):
+            instance = object.__new__(rl.ReactiveRun)
+            instance.reactive_lane = rl.REACTIVE_LANES["ethereum-sepolia"]
+            instance.state = {"reactive": {}}
+            instance.rpc = mock.Mock()
+            instance.rpc.call = lambda method, params: "0x" + "00" if method == "eth_getCode" else None
+            instance.preflight = lambda: None  # type: ignore[method-assign]
+            instance.log = lambda message: None  # type: ignore[method-assign]
+            return instance
+
+        instance = runner(0)
+        hashes = [instance.reactive_lane["faucetRuntimeSha256"], instance.reactive_lane["callbackProxyRuntimeSha256"]] * 2
+        with mock.patch.object(rl, "code_sha256", side_effect=hashes):
+            instance.rpc.call = lambda method, params: "0x6000"
+            instance.view = lambda address, signature, *args, url=None: {"_extraGas()(uint256)": "150000", "_maxChargeGas()(uint256)": "50000",
+                                                                         "_gasPriceCoeffPer1000()(uint256)": "1100"}.get(signature, "0x" + "00" * 20)
+            instance.lasna = None
+            instance.state["env"] = {"LIVE_HOOK": HOOK}
+            instance.wallets = mock.Mock(address=lambda role: "0x" + "00" * 20)
+            instance.keeper_preflight()
+            self.assertEqual(instance.state["reactive"]["proxyParameters"], {"_extraGas": 150000, "_maxChargeGas": 50000, "_gasPriceCoeffPer1000": 1100})
+            instance.view = lambda address, signature, *args, url=None: {"_extraGas()(uint256)": "250000", "_maxChargeGas()(uint256)": "50000",
+                                                                         "_gasPriceCoeffPer1000()(uint256)": "1100"}.get(signature, "0x" + "00" * 20)
+            with self.assertRaises(lane.LaneError):
+                instance.keeper_preflight()
+
+    def test_send_journals_the_intent_and_clears_it_only_after_success_or_a_proven_non_broadcast(self):
+        instance = object.__new__(rl.ReactiveRun)
+        instance.lasna = mock.Mock(url="https://lasna.example")
+        instance.rpc = mock.Mock()
+        instance.url = "https://rpc.example"
+        instance.lane = lane.LANES["ethereum-sepolia"]
+        instance.state = {"reactive": {}, "txs": [], "lasnaTxs": []}
+        instance.wallets = mock.Mock(address=lambda role: "0x" + "55" * 20)
+        instance.save = lambda: None  # type: ignore[method-assign]
+        instance.log = lambda message: None  # type: ignore[method-assign]
+        instance.expect_chain = lambda rpc, chain: None  # type: ignore[method-assign]
+        instance.settle_nonce = lambda rpc, address: None  # type: ignore[method-assign]
+        instance.pending_nonce = lambda rpc: 3  # type: ignore[method-assign]
+        receipt = json.dumps({"status": "0x1", "transactionHash": "0x" + "ab" * 32, "gasUsed": "0x10"})
+        instance.guarded_signing = lambda rpc, fn, label: receipt  # type: ignore[method-assign]
+        instance.send("stage", "0x" + "11" * 20, "f()", chain="lane")
+        self.assertNotIn("inflight", instance.reactive())
+        instance.guarded_signing = lambda rpc, fn, label: (_ for _ in ()).throw(lane.LaneError("execution reverted"))  # type: ignore[method-assign]
+        with self.assertRaises(lane.LaneError):
+            instance.send("stage2", "0x" + "11" * 20, "f()", chain="lane")
+        self.assertNotIn("inflight", instance.reactive())  # proven not broadcast
+        instance.guarded_signing = lambda rpc, fn, label: (_ for _ in ()).throw(lane.LaneError("x: may have been broadcast (nonce moved); NOT retrying."))  # type: ignore[method-assign]
+        with self.assertRaises(lane.LaneError):
+            instance.send("stage3", "0x" + "11" * 20, "f()", chain="lane")
+        self.assertIn("inflight", instance.reactive())  # possible broadcast keeps the entry
+        with self.assertRaises(lane.LaneError):
+            instance.send("stage4", "0x" + "11" * 20, "f()", chain="lane")  # and blocks the next send
+
+    def test_the_warning_helper_names_the_unpaused_rc_and_stays_quiet_otherwise(self):
+        import contextlib
+        import io
+
+        runner = mock.Mock()
+        runner.state = {"reactive": {"keeper": {"rc": {"address": RC}}}}
+        runner.done = lambda stage: False
+        buffer = io.StringIO()
+        with contextlib.redirect_stderr(buffer):
+            rl._warn_if_subscribed(runner)
+        self.assertIn(RC, buffer.getvalue())
+        runner.done = lambda stage: stage == "pause-rc"
+        buffer = io.StringIO()
+        with contextlib.redirect_stderr(buffer):
+            rl._warn_if_subscribed(runner)
+            rl._warn_if_subscribed(None)
+        self.assertEqual(buffer.getvalue(), "")
+
+    def test_the_adapter_frame_measurement_is_below_the_proxy_path_requirement(self):
+        self.assertLess(rl.LIVE_ADAPTER_FRAME_GAS, rl.LIVE_PROXY_PATH_MIN_GAS)
 
 
 if __name__ == "__main__":

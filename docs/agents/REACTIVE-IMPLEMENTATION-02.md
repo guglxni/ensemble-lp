@@ -98,7 +98,7 @@ bytes32 constant REACTIVE_KEEPER_DOMAIN =
     keccak256("ENSEMBLELP_REACTIVE_EPOCH_KEEPER_V1");
 ```
 
-**Amended 2026-12-03 (HOOK-10-REACTIVE-GAS-DESIGN-03, owner decision `HOOK-10-REACTIVE-USER-DECISION-2026-12-03-GAS.md`):** `CALLBACK_GAS_LIMIT` is `2_550_000`, not `600000`. The earlier figure came from Forge, which under-measures the finalize path about 4x versus Ethereum Sepolia; live finalization through the proxy path needs a callback limit of at least 2,004,687 (measured on the live node with the epoch state reconstructed); 2,550,000 is that plus a 27% margin. Only this constant changed; the selector, payload and every other frozen item are unchanged.
+**Amended 2026-12-03 (HOOK-10-REACTIVE-GAS-DESIGN-03, owner decision `HOOK-10-REACTIVE-USER-DECISION-2026-12-03-GAS.md`):** `CALLBACK_GAS_LIMIT` is `2_550_000`, not `600000`. The earlier figure came from Forge, which under-measures the finalize path about 4x versus Ethereum Sepolia; live finalization through the proxy path needs a callback limit of at least 2,003,515 (measured on the live node with the epoch state reconstructed); 2,550,000 is that plus a 27% margin. Only this constant changed; the selector, payload and every other frozen item are unchanged.
 
 The callback string must remain canonical. Replacing `address`/`uint64` with aliases or adding parameter names changes the selector and is a test failure. The first payload argument is always `address(0)` for network replacement with the RC address.[1]
 

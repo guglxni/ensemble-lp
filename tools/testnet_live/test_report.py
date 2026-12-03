@@ -98,6 +98,7 @@ class ReactiveSectionTests(unittest.TestCase):
         data["keeper"]["destinationEvents"] = [{**close, "rcRequest": {"transactionHash": TX, "cronTxHash": TX}}, finalize]
         data["keeper"]["rcRequests"] = [{"requestKey": KEY}, {"requestKey": finalize["requestKey"]}]
         data["transactions"] = [tx for tx in data["transactions"] if not tx["stage"].startswith("fallback-")]
+        data["keeper"]["finalReadback"]["state"] = {"phase": 5}
         return data
 
     def test_full_callback_cycle_without_fallback_is_reported_as_proven_with_both_chains_traced(self):
@@ -165,6 +166,21 @@ class ReactiveSectionTests(unittest.TestCase):
         text = report.render_reactive(data, None, None)
         self.assertIn("NO REACTIVE CALLBACK WAS EVER REQUESTED OR DELIVERED", text)
         self.assertNotIn("manual fallback", text.split("### Keeper contracts")[0])
+
+    def test_full_cycle_is_not_called_proven_without_a_finalized_readback(self):
+        data = self.full_cycle()
+        data["keeper"]["finalReadback"]["state"] = {"phase": 4}
+        self.assertNotIn("closed AND finalized the epoch", report.render_reactive(data, None, None))
+        del data["keeper"]["finalReadback"]["state"]
+        self.assertNotIn("closed AND finalized the epoch", report.render_reactive(data, None, None))
+
+    def test_failures_without_a_fallback_do_not_claim_a_manual_fallback(self):
+        data = summary(True)
+        data["transactions"] = [tx for tx in data["transactions"] if not tx["stage"].startswith("fallback-")]
+        data["keeper"]["proxyCallbackFailures"] = [{"requestKey": KEY, "transactionHash": TX, "txGasLimit": 1, "gasUsed": 1, "rcRequest": None}]
+        text = report.render_reactive(data, None, None)
+        self.assertIn("no callback finalized the epoch", text)
+        self.assertNotIn("labelled manual fallback", text)
 
 
 if __name__ == "__main__":

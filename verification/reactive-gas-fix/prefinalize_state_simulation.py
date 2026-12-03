@@ -28,6 +28,7 @@ CURATORS = ["0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC", "0xD20a1fb04096931c92d
 EPOCH = 3
 SLOT = {"_weights": 2, "_rosterHash": 4, "_state": 9, "_forecasts": 24, "_policies": 25, "_curatorScores": 32, "_epochScores": 33}
 rpc = Rpc(E)
+GAS_PRICE = hex(991)  # validator gas price observed in run 02; without a price the proxy skips its charge (gasUsed ~22.5k low)
 
 
 def cast(*args):
@@ -106,12 +107,21 @@ phase = int(sanity["returnData"], 16)
 results = {"reconstructedPhase": phase, "overriddenSlots": len(diff), "adapterLevel": [], "proxyLevel": []}
 assert phase == 4, "state reconstruction failed"
 for limit in (375_000, 600_000, 1_000_000, 1_500_000, 1_700_000, 1_750_000, 2_000_000, 2_275_000, 2_500_000):
-    call = simulate([{"from": PROXY, "to": ADAPTER, "input": cast("calldata", rl.KEEP_EPOCH_SIGNATURE, RC, HOOK, str(EPOCH), CFG, "0x" + "7f" * 32), "gas": hex(limit)}])[0]
+    call = simulate([{"from": PROXY, "to": ADAPTER, "input": cast("calldata", rl.KEEP_EPOCH_SIGNATURE, RC, HOOK, str(EPOCH), CFG, "0x" + "7f" * 32), "gas": hex(limit), "gasPrice": GAS_PRICE}])[0]
     results["adapterLevel"].append({"gasLimit": limit, **summarize(call)})
 for limit in (600_000, 1_500_000, 2_000_000, 2_200_000, 2_500_000):
     data = rl.delivery_calldata(chain_id=11155111, recipient=ADAPTER, gas_limit=limit, payload=payload)
-    call = simulate([{"from": signer, "to": PROXY, "input": data, "gas": hex(limit)}])[0]
+    call = simulate([{"from": signer, "to": PROXY, "input": data, "gas": hex(limit), "gasPrice": GAS_PRICE}])[0]
     results["proxyLevel"].append({"callbackGasLimit": limit, **summarize(call)})
+# proxy-level bisection of the smallest limit at which the whole path applies FINALIZE_MANUAL (every step retained)
+def proxy_applies(limit):
+    data = rl.delivery_calldata(chain_id=11155111, recipient=ADAPTER, gas_limit=limit, payload=payload)
+    return summarize(simulate([{"from": signer, "to": PROXY, "input": data, "gas": hex(limit), "gasPrice": GAS_PRICE}])[0])["adapterApplied"]
+
+
+results["proxyLevelBisection"] = rl.bisect_threshold(proxy_applies, 2_000_000, 2_200_000, resolution=500)
+results["referenceBlock"] = int(rpc.call("eth_blockNumber"), 16)
+results["gasPriceWei"] = int(GAS_PRICE, 16)
 results["observedRun02"] = {"failedDeliveryGasUsed": 321222, "failedDeliveryTxGasLimit": 600000, "manualFinalizeGasUsed": 1574480}
 Path(__file__).with_name("prefinalize-state-simulation.json").write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
 print(json.dumps({"phase": phase, "adapter": [(r["gasLimit"], r["status"], r["adapterApplied"], r["gasUsed"]) for r in results["adapterLevel"]],
