@@ -60,15 +60,30 @@ LASNA = {
     "cron100Topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70",
     "systemRuntimeBytes": 239,
 }
-# https://dev.reactive.network/origins-and-destinations (callback proxy) and
-# https://dev.reactive.network/reactive-mainnet ("Get Testnet REACT": faucet contract on Ethereum Sepolia).
+# https://dev.reactive.network/origins-and-destinations (callback proxies) and
+# https://dev.reactive.network/reactive-mainnet ("Get Testnet REACT": faucet contracts).
+# One RC subscribes once, to Cron100, and stores one destination. A second chain is a second RC.
+# The three proxies share one 218-byte runtime (sha256 below), re-read 2026-12-03. Unichain has no faucet.
+PROXY_RUNTIME_SHA256 = "f5938b3271bd8a450c33e7f0a0930da35e0cb7a1b00183ebd81bf4a0438a13b3"
 REACTIVE_LANES = {
     "ethereum-sepolia": {
         "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
-        "callbackProxyRuntimeSha256": "f5938b3271bd8a450c33e7f0a0930da35e0cb7a1b00183ebd81bf4a0438a13b3",
+        "callbackProxyRuntimeSha256": PROXY_RUNTIME_SHA256,
         "faucet": "0x9b9BB25f1A81078C544C829c5EB7822d747Cf434",
         "faucetRuntimeSha256": "873407a3732b034e94edc2a16c299158a4711dc4a1fb1d2adfc46adff8771b2b",
         "docs": ["https://dev.reactive.network/origins-and-destinations", "https://dev.reactive.network/reactive-mainnet"],
+    },
+    "base-sepolia": {
+        "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+        "callbackProxyRuntimeSha256": PROXY_RUNTIME_SHA256,
+        "faucet": "0x2afaFD298b23b62760711756088F75B7409f5967",
+        "faucetRuntimeSha256": "b9da04a64b51c5007ddc79ef286c6a37ca21d7e8fc821ca0c962ea7e4bf4de6f",
+        "docs": ["https://dev.reactive.network/origins-and-destinations", "https://dev.reactive.network/reactive-mainnet"],
+    },
+    "unichain-sepolia": {
+        "callbackProxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+        "callbackProxyRuntimeSha256": PROXY_RUNTIME_SHA256,
+        "docs": ["https://dev.reactive.network/origins-and-destinations"],
     },
 }
 KEEP_EPOCH_SIGNATURE = "keepEpoch(address,address,uint64,bytes32,bytes32)"
@@ -480,8 +495,10 @@ class ReactiveRun(Lane):
         self.preflight()
         check_callback_gas(CALLBACK_GAS_LIMIT)
         info = self.reactive_lane
-        for label, address, expected in (("faucet", info["faucet"], info["faucetRuntimeSha256"]),
-                                         ("callback proxy", info["callbackProxy"], info["callbackProxyRuntimeSha256"])):
+        checks = [("callback proxy", info["callbackProxy"], info["callbackProxyRuntimeSha256"])]
+        if "faucet" in info:
+            checks.insert(0, ("faucet", info["faucet"], info["faucetRuntimeSha256"]))
+        for label, address, expected in checks:
             code = self.rpc.call("eth_getCode", [address, "latest"])
             if code in ("0x", "") or code_sha256(code) != expected:
                 raise LaneError(f"{label} {address} runtime code does not match the reviewed hash; stop")
@@ -509,7 +526,6 @@ class ReactiveRun(Lane):
         if self.done("fund-lasna"):
             return
         deployer = self.wallets.address("deployer")
-        faucet = self.reactive_lane["faucet"]
         before_lasna = self.lasna.balance(deployer)
         funding = self.reactive().setdefault("funding", {})
         if not funding.get("transaction") and before_lasna >= MIN_REUSE_LREACT_WEI:
@@ -519,6 +535,9 @@ class ReactiveRun(Lane):
             self.save()
             self.mark("fund-lasna")
             return
+        faucet = self.reactive_lane.get("faucet")
+        if not faucet:
+            raise LaneError("Lasna balance is short and this lane has no Reactive faucet; stop")
         amount = check_funding_amount(FUND_WEI)
         if not funding.get("transaction"):
             before_l1 = self.rpc.balance(deployer)
@@ -913,7 +932,7 @@ class ReactiveRun(Lane):
             "lasnaChainId": LASNA["chainId"],
             "explorers": {"lane": self.lane["explorer"], "lasna": LASNA["explorer"]},
             "reactiveNetwork": {"system": LASNA["system"], "cronEmitter": LASNA["cronEmitter"], "cron100Topic0": LASNA["cron100Topic0"],
-                                "callbackProxy": self.reactive_lane["callbackProxy"], "faucet": self.reactive_lane["faucet"],
+                                "callbackProxy": self.reactive_lane["callbackProxy"], "faucet": self.reactive_lane.get("faucet"),
                                 "docs": self.reactive_lane["docs"]},
             "roles": {role: self.wallets.address(role) for role in Wallets.ROLES},
             "hook": self.state["env"]["LIVE_HOOK"],
