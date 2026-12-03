@@ -284,5 +284,58 @@ class CallbackGasGateTests(unittest.TestCase):
         self.assertEqual(rl.LEGACY_PARAMETERS["callbackGasLimit"], 600000)
 
 
+OBSERVED_DELIVERY_INPUT = (
+    "0x8d1f0fa100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000aa36a70000000000000000000000009c282ce8f2933b0ed10c8ee4a3dc00725fcb2e5e00000000000000000000000000000000000000000000000000000000000927c0000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000a4eecbeb070000000000000000000000009b5e9c365f74fea300e759f617f8e9d785bdd591000000000000000000000000d519e52279248fa5d1e64b9201535c295fbb80400000000000000000000000000000000000000000000000000000000000000003d56adf5241c62ca94e56582caa5f9e34e17e3b5f2bd065c6d4c2bf8e39172dc83a146fc4a708ce6ee4c0b161b6243711ba15c9c75e2af44d5741b138ca8e301e00000000000000000000000000000000000000000000000000000000"
+)  # calldata of the real run-02 delivery tx 0x019ce74fdc48327b120e9de1a8e3387eaa4c0a0c259b7a9320ff97260ba0a02f
+
+
+class GasProbeSupportTests(unittest.TestCase):
+    def test_merged_parameters_keep_legacy_values_for_runs_that_recorded_none(self):
+        self.assertEqual(rl.merged_parameters(None)["callbackGasLimit"], 600000)
+        self.assertEqual(rl.merged_parameters({"rcReserveWei": 1})["callbackGasLimit"], 600000)  # run 02 recorded reserves only
+        self.assertEqual(rl.merged_parameters({"rcReserveWei": 1})["rcReserveWei"], 1)
+
+    def test_a_run_that_records_the_new_limit_reports_it(self):
+        recorded = {"rcReserveWei": rl.RC_RESERVE_WEI, "adapterReserveWei": rl.ADAPTER_RESERVE_WEI, "callbackGasLimit": rl.CALLBACK_GAS_LIMIT}
+        self.assertEqual(rl.merged_parameters(recorded)["callbackGasLimit"], 2_500_000)
+
+    def test_preflight_refuses_an_rc_whose_gas_limit_is_below_the_requirement(self):
+        runner = object.__new__(rl.ReactiveRun)
+        runner.preflight = lambda: None  # type: ignore[method-assign]
+        with mock.patch.object(rl, "CALLBACK_GAS_LIMIT", 600000), self.assertRaises(lane.LaneError):
+            runner.keeper_preflight()
+
+    def test_gate_accepts_the_requirement_and_the_destination_cap_but_nothing_above(self):
+        rl.check_callback_gas(rl.required_callback_gas())
+        rl.check_callback_gas(rl.DESTINATION_TX_GAS_CAP)
+        with self.assertRaises(lane.LaneError):
+            rl.check_callback_gas(rl.DESTINATION_TX_GAS_CAP + 1)
+
+    def test_python_and_solidity_agree_on_the_callback_gas_limit(self):
+        source = (lane.ROOT / "protocol" / "src" / "reactive" / "interfaces" / "IOmniReactiveMinimal.sol").read_text()
+        match = __import__("re").search(r"uint64 constant CALLBACK_GAS_LIMIT = ([0-9_]+);", source)
+        self.assertIsNotNone(match)
+        self.assertEqual(int(match.group(1).replace("_", "")), rl.CALLBACK_GAS_LIMIT)
+
+    def test_reserves_keep_the_reviewed_sizes(self):
+        self.assertEqual(rl.ADAPTER_RESERVE_WEI, 5 * 10**15)
+        self.assertEqual(rl.RC_RESERVE_WEI, 5 * 10**17)
+
+    @unittest.skipUnless(shutil.which("cast"), "cast not installed")
+    def test_delivery_calldata_reproduces_the_real_validator_transaction_byte_for_byte(self):
+        words = [OBSERVED_DELIVERY_INPUT[10 + i * 64: 10 + (i + 1) * 64] for i in range((len(OBSERVED_DELIVERY_INPUT) - 10) // 64)]
+        payload = "0x" + "".join(words[9:])[: 0xA4 * 2]
+        rebuilt = rl.delivery_calldata(chain_id=11155111, recipient="0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e",
+                                       gas_limit=600000, payload=payload)
+        self.assertEqual(rebuilt, OBSERVED_DELIVERY_INPUT)
+
+    def test_probe_limits_bracket_the_measured_threshold_and_the_configured_limit(self):
+        self.assertIn(rl.CALLBACK_GAS_LIMIT, rl.GAS_PROBE_LIMITS)
+        self.assertIn(600_000, rl.GAS_PROBE_LIMITS)
+        self.assertTrue(any(limit < rl.LIVE_FINALIZE_FRAME_GAS for limit in rl.GAS_PROBE_LIMITS))
+        self.assertTrue(any(limit >= rl.LIVE_FINALIZE_FRAME_GAS for limit in rl.GAS_PROBE_LIMITS))
+        self.assertEqual(rl.REACTIVE_CALLBACK_SIGNER.lower(), "0xf9f61c1d3325e2d4abb55dd9e0db84f7a0d914b0")
+
+
 if __name__ == "__main__":
     unittest.main()

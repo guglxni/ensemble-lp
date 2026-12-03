@@ -1,5 +1,9 @@
 import copy
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from tools.testnet_live import report
 
@@ -129,6 +133,28 @@ class ReactiveSectionTests(unittest.TestCase):
         self.assertIn("321222", text)
         self.assertIn("did **not** finalize the epoch", text)
         self.assertNotIn("closed AND finalized the epoch", text)
+
+    def test_gas_probe_and_the_runs_own_gas_limit_are_rendered(self):
+        data = summary(True)
+        data["keeper"]["proxyCallbackFailures"] = [{"requestKey": KEY, "transactionHash": TX, "txGasLimit": 2500000, "gasUsed": 1, "rcRequest": None}]
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory) / "deployments" / "reactive" / "run-03"
+            run.mkdir(parents=True)
+            (run / "diagnosis-finalize-gas-simulation.json").write_text(json.dumps(
+                {"succeeds_at_gas_limit": {"1500000": False, "2000000": True}, "bisectedMinimumGasLimitWithin5000": 1750000}))
+            (run / "diagnosis-gas-probe.json").write_text(json.dumps({
+                "valid": True,
+                "adapterLevelFixed": [{"gasLimit": 600000, "ok": False}, {"gasLimit": 2500000, "ok": True}],
+                "proxyLevelSimulation": [
+                    {"callbackGasLimit": 600000, "gasUsed": 321222, "adapterApplied": False, "proxyCallbackFailure": True},
+                    {"callbackGasLimit": 2500000, "gasUsed": 1900000, "adapterApplied": True, "proxyCallbackFailure": False}]}))
+            with mock.patch.object(report, "ROOT", Path(directory)):
+                text = report.render_reactive(data, None, None, heading="## Run 03", rel="deployments/reactive/run-03")
+        self.assertIn("Finalize-path gas probe", text)
+        self.assertIn("EpochKeepApplied (adapter succeeded), 1900000 gas used", text)
+        self.assertIn("CallbackFailure (callback failed), 321222 gas used", text)
+        self.assertIn("This run's callback gas limit was `2500000`", text)
+        self.assertNotIn("frozen 600000", text)
 
 
 if __name__ == "__main__":

@@ -115,6 +115,8 @@ def render_reactive(summary: dict, verify: dict | None, diagnosis: dict | None, 
     ignored = [event for event in events if event["event"] == "EpochKeepIgnored"]
     gas_simulation_path = ROOT / rel / "diagnosis-finalize-gas-simulation.json"
     gas_simulation = json.loads(gas_simulation_path.read_text()) if gas_simulation_path.exists() else None
+    gas_probe_path = ROOT / rel / "diagnosis-gas-probe.json"
+    gas_probe = json.loads(gas_probe_path.read_text()) if gas_probe_path.exists() else None
     lines = [heading, ""]
     lines += [
         "Issue [#6](https://github.com/guglxni/ensemble-lp/issues/6). The Reactive contract (RC) lives on Reactive Lasna "
@@ -194,9 +196,20 @@ def render_reactive(summary: dict, verify: dict | None, diagnosis: dict | None, 
         if gas_simulation:
             probes = ", ".join(f"{gas}: {'ok' if passed else 'reverts'}" for gas, passed in sorted(gas_simulation["succeeds_at_gas_limit"].items(), key=lambda item: int(item[0])))
             lines += [f"Cause (`eth_call` simulation of the adapter as the proxy, hook in CLOSING past grace; `{rel}/diagnosis-finalize-gas-simulation.json`): "
-                      f"gas limit {probes}; bisected minimum about **{gas_simulation['bisectedMinimumGasLimitWithin5000']}**. The frozen callback gas limit is "
-                      f"`{summary['parameters']['callbackGasLimit']}` (about 375k reaches the target after proxy overhead), so `finalizeManual()` runs out of gas. "
-                      "Fixing it changes the frozen callback gas limit and needs a separate decision.", ""]
+                      f"gas limit {probes}; bisected minimum about **{gas_simulation['bisectedMinimumGasLimitWithin5000']}**. This run's callback gas limit was "
+                      f"`{summary['parameters']['callbackGasLimit']}` (the proxy withholds about 225k of it), so `finalizeManual()` ran out of gas. "
+                      "That limit was a frozen constant; changing it needed a separate owner decision (`verification/HOOK-10-REACTIVE-TESTNET-FINDING-02.md`).", ""]
+    if gas_probe:
+        proxy_rows = ", ".join(
+            f"limit {row['callbackGasLimit']}: " + ("error" if "error" in row else
+                                                    ("EpochKeepApplied (adapter succeeded)" if row["adapterApplied"] else
+                                                     "CallbackFailure (callback failed)" if row["proxyCallbackFailure"] else "no applied/failure log")
+                                                    + f", {row['gasUsed']} gas used")
+            for row in gas_probe["proxyLevelSimulation"])
+        fixed = ", ".join(f"{row['gasLimit']}: {'ok' if row['ok'] else 'reverts'}" for row in gas_probe["adapterLevelFixed"])
+        lines += ["### Finalize-path gas probe (read-only, Hook CLOSING past grace)", "",
+                  f"`{rel}/diagnosis-gas-probe.json` (valid: **{gas_probe['valid']}**; nothing was sent). Adapter-level `eth_call` by limit: {fixed}. "
+                  f"Proxy-level `eth_simulateV1` of the validator's `deliverCallback`: {proxy_rows}.", ""]
     if diagnosis:
         for tick in diagnosis["observedTicks"]:
             record = tick["logRecordAsDeliveredToReact"]
@@ -282,12 +295,16 @@ def main() -> None:
                                      json.loads(verify_path.read_text()) if verify_path.exists() else None,
                                      json.loads(diagnosis_path.read_text()) if diagnosis_path.exists() else None,
                                      heading="## Reactive keeper, run 01 (frozen filter; defect found)"))
-    second = REACTIVE_DIR / "run-02"
-    if (second / "summary.json").exists():
-        verify_two = second / "verify.json"
-        parts.append(render_reactive(json.loads((second / "summary.json").read_text()),
-                                     json.loads(verify_two.read_text()) if verify_two.exists() else None, None,
-                                     heading="## Reactive keeper, run 02 (corrected filter)", rel="deployments/reactive/run-02"))
+    run_headings = {"run-02": "## Reactive keeper, run 02 (corrected filter; callback gas limit 600000)",
+                    "run-03": "## Reactive keeper, run 03 (corrected filter; raised callback gas limit)"}
+    for run_dir in sorted(REACTIVE_DIR.glob("run-[0-9][0-9]")):
+        if not (run_dir / "summary.json").exists():
+            continue
+        verify_run = run_dir / "verify.json"
+        parts.append(render_reactive(json.loads((run_dir / "summary.json").read_text()),
+                                     json.loads(verify_run.read_text()) if verify_run.exists() else None, None,
+                                     heading=run_headings.get(run_dir.name, f"## Reactive keeper, {run_dir.name}"),
+                                     rel=f"deployments/reactive/{run_dir.name}"))
     parts += [
         "## Reproduce", "",
         "```bash", "python3 -m tools.testnet_live.lane --lane ethereum-sepolia --fork     # rehearsal on an owned Anvil fork",

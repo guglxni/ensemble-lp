@@ -17,6 +17,6 @@ The frozen-constant rule is lifted **only** for the Reactive callback gas limit 
 
 Everything else stays frozen: the callback signature and selector `0xeecbeb07`, adapter authorization (`onlyServiceProvider`, `onlyCallbackSender`), replay protection by request-key consumption, the role limit to `requestClose()` / `finalizeManual()`, and the corrected `react()` filter (decision `HOOK-10-REACTIVE-USER-DECISION-2026-12-03.md`).
 
-The same instruction also covers testnet transactions for a new RC, adapter and epoch (testnet only; no mainnet) and asks that independent reviewers re-review the earlier review fixes; PR #8 is not to be merged without a separate user decision.
+The same instruction also asks for evidence-based reserve sizing for the higher limit, adding the Python test suites to the CI python-tools job, and independent re-review of the earlier review fixes; these are therefore in scope together with the gas constant. It also covers testnet transactions for a new RC, adapter and epoch (testnet only; no mainnet) and asks that independent reviewers re-review the earlier review fixes; PR #8 is not to be merged without a separate user decision.
 
 Design and measurements: `verification/HOOK-10-REACTIVE-GAS-DESIGN-03.md`. Originating evidence: `verification/HOOK-10-REACTIVE-TESTNET-FINDING-02.md`.

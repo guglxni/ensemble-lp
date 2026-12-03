@@ -571,7 +571,7 @@ Use the existing pinned-v4 test harness and actual `EnsembleHook`; do not rely o
 | Reorder | finalize callback before close; close after manual close; finalize after manual finalize | Phase-safe no-op or valid remaining action only. |
 | Reorg | source block hash replacement; destination receipt noncanonical; finalized-hash conflict | Explicit reorg/failure; no applied acceptance. |
 | Debt | RC debt; adapter debt; zero reserves; balance without reserves; top-up then resume | Execution unavailable until debt clears; state revalidated. |
-| Gas | below callback minimum; proxy overhead; out-of-gas Hook call; high real flush/finalize path | No applied claim; measured limit/headroom required. |
+| Gas | below callback minimum; proxy overhead; out-of-gas Hook call; high real flush/finalize path | No applied claim; measured limit/headroom required. Amended 2026-12-03: headroom is measured node-side on the live chain (Forge under-measures finalize about 4x); see HOOK-10-REACTIVE-GAS-DESIGN-03. |
 | Failed callback | proxy `CallbackFailure`; Hook revert; postcondition mismatch; empty callback record | Failure/unknown stays distinct; consumption rolls back. |
 | Value conservation | unsolicited token before callback; fee-only adapter balance change; malicious mock Hook attempting reentry; behavior-mutating malicious mock Hook making an unexpected token/value transfer | No protocol inventory delta; unexpected external call fails; the unchanged real conservation assertion detects the malicious transfer. |
 | Fuzz domains | random keys, epochs, configs, phases, timestamps, log identities, gas, and caller/proxy/RC combinations | Invariants in design §9 hold for every input. |
@@ -674,7 +674,7 @@ All implementation rows are `PENDING` until real artifacts and outputs exist. A 
 | A10 | Real pinned-v4 Hook integration | WriterA | §5.3 all cases GREEN with actual Hook, exact locked-identity/scoring oracle, reachable one-/two-valid finalize, zero-valid no-op, malformed-scoring rollback | Pending |
 | A11 | Adversarial/fuzz matrix | WriterA | Every §6 class has named executed tests, zero unexpected skips | Pending |
 | A12 | Mutation sensitivity | WriterA | Every §7 mutation fails its named test; malicious-mock transfer fails the unchanged conservation oracle; exact sources/mocks restored; GREEN rerun and hashes retained | Pending |
-| A13 | Gas measurements | WriterA | Real close and one-/two-valid finalize, zero-valid authenticated no-op, other no-op/react measurements with headroom | Pending |
+| A13 | Gas measurements | WriterA | Real close and one-/two-valid finalize, zero-valid authenticated no-op, other no-op/react measurements with headroom (live node-side figures since 2026-12-03: HOOK-10-REACTIVE-GAS-DESIGN-03) | Pending |
 | A14 | Fork/differential simulations | WriterA | §8 named fork results, clearly not live claims | Pending |
 | A15 | MCP source checks | WriterA | Explicit-kind report after every source revision, bound to hashes | Pending |
 | A16 | Repaired WriterB handoff and synthetic regressions | WriterB/monitor repair | Exact repaired source/test/manifest SHA-256 set; fresh run/passed/failed/skipped counts and exits; deterministic seven-component reports including decode and recipient/key policy | Pending repaired handoff |
