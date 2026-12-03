@@ -5,12 +5,14 @@ import type {
   DemoResponse,
   ForecastPreviewRequest,
   ForecastPreviewResponse,
+  HealthResponse,
 } from '../types/api';
 import {
   parseApiErrorEnvelope,
   parseCalibrationPreviewResponse,
   parseDemoResponse,
   parseForecastPreviewResponse,
+  parseHealthResponse,
   ResponseValidationError,
 } from './parsers';
 
@@ -56,6 +58,9 @@ async function request<T>(path: string, parse: (value: unknown) => T, init?: Req
   }
 }
 
+export function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
+  return request('/api/v1/health', parseHealthResponse, signal ? { signal } : undefined);
+}
 export function getDemo(signal?: AbortSignal): Promise<DemoResponse> {
   return request('/api/v1/demo', parseDemoResponse, signal ? { signal } : undefined);
 }

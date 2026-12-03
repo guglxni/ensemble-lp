@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { BINS, type DemoFixture, type ForecastInput, type ForecastPreviewRequest } from '../types/api';
+import { FiveBins } from '../site/ui/charts';
 
 export type EditorValues = ForecastInput[];
 export type FieldErrors = Record<string, string>;
@@ -30,6 +31,13 @@ function exactDecimal(value: string, path: string, errors: FieldErrors): bigint 
   if (amount > wadUnit) errors[path] = 'Value must be no more than 1.';
   else if (amount > 0n && amount < 10n ** 12n) errors[path] = 'Value must be at least 0.000001.';
   return amount;
+}
+
+function CuratorShape({ curator, q }: { curator: string; q: string[] }) {
+  const valid = q.length === BINS.length && q.every((value) => /^(?:0|[1-9]\d*)(?:\.\d{1,18})?$/.test(value));
+  if (!valid) return <p className="curator-shape is-empty">Shape appears when all five values are plain decimals.</p>;
+  const tone = curator === 'alice' ? 'alice' : curator === 'bob' ? 'bob' : 'muted';
+  return <div className="curator-shape"><FiveBins series={[{ key: curator, label: curator, values: q.map(Number), style: 'fill', tone }]} label={`${curator} forecast shape as entered: ${q.join(', ')}`} height={64} showLabels={false} /></div>;
 }
 
 export function validateForecasts(values: EditorValues, baseline: EditorValues = []): FieldErrors {
@@ -136,6 +144,7 @@ export function ForecastEditor({ fixture, values, errors, pending, onChange, onS
           return <fieldset className={`curator-card curator-${row.curator_id}`} key={row.curator_id}>
             <legend className="sr-only">{row.curator_id} forecast</legend>
             <div className="curator-heading"><div><span className="series-key" aria-hidden="true">{row.curator_id === 'alice' ? '◆' : '●'}</span><h3>{row.curator_id}</h3><span className="curator-id">curator_id: {row.curator_id}</span></div><span className="edit-state">{changed || row.weight !== (fixture.prior_weights[rowIndex] ?? '') ? 'EDITED' : 'UNCHANGED'}</span></div>
+            <CuratorShape curator={row.curator_id} q={row.q} />
             <div className="bin-fields">{row.q.map((_value, binIndex) => inputFor(rowIndex, 'q', binIndex))}</div>
             {inputFor(rowIndex, 'weight')}
             <p className="sum-indicator">Vector sum <strong>{vectorSumLabel(row.q)}</strong></p>
