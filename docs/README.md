@@ -4,7 +4,7 @@ Start with the [root README](../README.md) for the project overview, then use th
 
 **Hookathon project ID: `HK-UHI11-1317`** · UHI11 · Active Management and Curation
 
-The 2026-12-04 picture for a judge (three-chain wallet demo, finalized v1 hooks, Reactive keeper limits, and the still-synthetic hosted site) is the [root README status](../README.md#status-on-2026-12-04).
+The 2026-12-04 picture for a judge (three-chain wallet demo, open-roster epoch 2 addresses, finalized v1 hooks, Reactive keeper limits, and the still-synthetic hosted site) is the [root README status](../README.md#status-on-2026-12-04).
 
 ## Understand the protocol
 

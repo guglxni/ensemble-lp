@@ -22,7 +22,7 @@ Forecast calibration and LP economics stay separate. A better score is not a cla
 
 **Hookathon project ID: `HK-UHI11-1317`.** This is testnet software. There is no mainnet deployment, no independent audit, and no economic-performance or return claim. Reactive callback finalize is not proven.
 
-The judge path being built is wallet-connected on all three lanes EnsembleLP already deploys, in the STRATUM live-demo pattern: the same actions, real addresses, and explorer links on each chain. The actions are connect, commit, reveal, and swap.
+The judge epochs are deployed on all three lanes, in the STRATUM live-demo pattern: the same actions, real addresses, and explorer links on each chain. The actions are connect, commit, reveal, and swap. Epoch 2 is still in `COMMIT`. Swaps count only after `activate`.
 
 | Lane | Chain ID | Judge actions |
 |---|---|---|
@@ -30,7 +30,7 @@ The judge path being built is wallet-connected on all three lanes EnsembleLP alr
 | Base Sepolia | `84532` | connect, commit, reveal, swap |
 | Unichain Sepolia | `1301` | connect, commit, reveal, swap |
 
-That UI is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20). Its live hook and router fields stay empty until open-roster deployment files exist. The hosted Azure app does not serve that UI. Redeploy happens only after #20 is merged, with `RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh`.
+That UI is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20). The hosted Azure app does not serve it. The judge-epoch addresses are below and on [pull request #22](https://github.com/guglxni/ensemble-lp/pull/22), which holds the deploy and is not merged. Redeploy of the hosted site happens only after the frontend pull request is merged, with `RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh`.
 
 ### Historical v1 hooks
 
@@ -46,15 +46,23 @@ Deployer [`0x503906a0743D146cb0202b7De09e1218bd05285d`](https://sepolia.ethersca
 
 ### Open roster
 
-Open-roster hooks (any wallet, cohort cap 32, no bond) are in progress on `feat/open-roster`. On 2026-12-04 the open-roster worktree had neither `deployments/DEMO-DEPLOYMENTS-READY` nor `deployments/*/open-roster/deployment.json`, so this page lists no open-roster address and no commit window.
+Epoch 2 is deployed and still in `COMMIT` on all three lanes. Any wallet can commit. The cohort cap is 32 and there is no bond. Swaps count only after `activate`, once the epoch is `ACTIVE`. The deploy is [pull request #22](https://github.com/guglxni/ensemble-lp/pull/22), which is not merged. Addresses and deadlines are from `deployments/judge-demo.json` and `docs/JUDGE-EPOCH.md` on that branch. Those files agree with each other.
+
+| Lane | Hook | Public swap router | Commit deadline | Reveal deadline |
+|---|---|---|---|---|
+| Ethereum Sepolia | [`0x4619f77908B6377a993F5E90B5dEf07F9Af48040`](https://sepolia.etherscan.io/address/0x4619f77908B6377a993F5E90B5dEf07F9Af48040) | [`0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233`](https://sepolia.etherscan.io/address/0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233) | 2026-12-11 16:00:24 UTC | 2026-12-11 20:00:24 UTC |
+| Base Sepolia | [`0xb4904CF42970487C3fD53f7faA7546E6f2ecc040`](https://sepolia.basescan.org/address/0xb4904CF42970487C3fD53f7faA7546E6f2ecc040) | [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.basescan.org/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7) | 2026-12-11 16:00:14 UTC | 2026-12-11 20:00:14 UTC |
+| Unichain Sepolia | [`0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040`](https://sepolia.uniscan.xyz/address/0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040) | [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.uniscan.xyz/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7) | 2026-12-11 16:00:17 UTC | 2026-12-11 20:00:17 UTC |
+
+Each lane's `judgeEpoch.epoch` is `2` and `judgeEpoch.phase` is `COMMIT`. The activation deadline on each lane is 2026-12-11 22:00:00 UTC.
 
 ### Public swap router
 
-| Lane | State |
+| Lane | Public swap router |
 |---|---|
-| Base Sepolia | Deployed at [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.basescan.org/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7), transaction [`0xd1946c56f0c0e0d9e00fab0892210357f10c5786e29f706458e02ff95b2a927c`](https://sepolia.basescan.org/tx/0xd1946c56f0c0e0d9e00fab0892210357f10c5786e29f706458e02ff95b2a927c) |
-| Ethereum Sepolia | No deployment summary on disk |
-| Unichain Sepolia | No deployment summary on disk |
+| Ethereum Sepolia | [`0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233`](https://sepolia.etherscan.io/address/0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233) |
+| Base Sepolia | [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.basescan.org/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7), deploy transaction [`0xd1946c56f0c0e0d9e00fab0892210357f10c5786e29f706458e02ff95b2a927c`](https://sepolia.basescan.org/tx/0xd1946c56f0c0e0d9e00fab0892210357f10c5786e29f706458e02ff95b2a927c) |
+| Unichain Sepolia | [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.uniscan.xyz/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7) |
 
 ### Reactive Lasna keeper
 
@@ -68,7 +76,7 @@ Published Reactive docs at [dev.reactive.network](https://dev.reactive.network) 
 | Base Sepolia | [`0x476F44b11F5C942c58f4c8E3d0300E5710743585`](https://sepolia.basescan.org/address/0x476F44b11F5C942c58f4c8E3d0300E5710743585) |
 | Unichain Sepolia | [`0x775c9B990ADe401060B78D0e98684eEf8d2466C1`](https://sepolia.uniscan.xyz/address/0x775c9B990ADe401060B78D0e98684eEf8d2466C1) |
 
-The keeper is waiting to subscribe to the open-roster hooks on all three chains. Callback finalize is not proven. A destination receipt with status success is not proof of a successful callback.
+No Reactive keeper was deployed for these judge epochs. The keeper is not subscribed to these hooks. Callback finalize is not proven. A destination receipt with status success is not proof of a successful callback.
 
 ### Open pull requests
 
@@ -78,7 +86,8 @@ Checked with `gh pr list` on 2026-12-04. Still open, and not a release log:
 - [#10](https://github.com/guglxni/ensemble-lp/pull/10) pydantic lock bump, 2.14.1 to 2.14.4 in `backend/requirements.txt` and `backend/requirements.lock.txt`.
 - [#11](https://github.com/guglxni/ensemble-lp/pull/11) through [#17](https://github.com/guglxni/ensemble-lp/pull/17) are green Dependabot bumps and are not merged: httpx, pytest, uvicorn, fastapi, `actions/setup-node`, `actions/checkout`, and `actions/setup-python`.
 - [#19](https://github.com/guglxni/ensemble-lp/pull/19) hygiene notes. Issues [#1](https://github.com/guglxni/ensemble-lp/issues/1), [#2](https://github.com/guglxni/ensemble-lp/issues/2), [#3](https://github.com/guglxni/ensemble-lp/issues/3), [#4](https://github.com/guglxni/ensemble-lp/issues/4), and [#5](https://github.com/guglxni/ensemble-lp/issues/5) remain open. v1 contract sources stay `UNLICENSED` because review hashes bind them. This repository does not change those SPDX headers. The repository license is MIT.
-- [#20](https://github.com/guglxni/ensemble-lp/pull/20) connect, commit, reveal, and swap UI for all three testnets. Live hook and router fields are empty until the open-roster deployment files exist.
+- [#20](https://github.com/guglxni/ensemble-lp/pull/20) connect, commit, reveal, and swap UI for all three testnets. The hosted site does not serve it.
+- [#22](https://github.com/guglxni/ensemble-lp/pull/22) open-roster judge epochs. Not merged. The addresses in this status section come from that branch.
 
 [#18](https://github.com/guglxni/ensemble-lp/pull/18) is merged. That is the synthetic studio the hosted site still runs.
 
@@ -86,9 +95,8 @@ Checked with `gh pr list` on 2026-12-04. Still open, and not a release log:
 
 - Testnet only.
 - No audit.
-- The open roster is not live until `deployments/DEMO-DEPLOYMENTS-READY` or `deployments/*/open-roster/deployment.json` exists.
 - Callback finalize is not proven.
-- The Azure site is still the synthetic studio.
+- The Azure site is still the synthetic studio until the frontend pull request is merged and redeployed.
 
 The local acceptance record is unchanged and is not an audit: the protocol is accepted through HOOK-5B, the core lifecycle demo is approved, and the integrated Vault/direct-exit review is still in progress. See [Current status](#current-status).
 
@@ -100,7 +108,7 @@ The local acceptance record is unchanged and is not an audit: the protocol is ac
 | Event and theme | UHI11 · Active Management and Curation |
 | What it is | A Uniswap v4 hook project: precommitted five-bin occupancy forecasts, bounded scoring, deterministic five-range allocation, two-token Vault |
 | Research basis | 24 cited sources, led by proper scoring rules, forecast combination, Hedge and Uniswap v3/v4: [Research foundations](#research-foundations-the-papers-behind-ensemblelp) |
-| Networks | Historical v1 lifecycle on Ethereum Sepolia (`11155111`), Base Sepolia (`84532`) and Unichain Sepolia (`1301`). Those hooks are finalized. The open judge roster is not deployed yet ([status](#status-on-2026-12-04), [live deployments](docs/TESTNET.md)) |
+| Networks | Ethereum Sepolia (`11155111`), Base Sepolia (`84532`) and Unichain Sepolia (`1301`). v1 hooks are finalized. Open-roster epoch 2 is in `COMMIT` ([status](#status-on-2026-12-04), [v1 record](docs/TESTNET.md)) |
 | Hook surface | `afterSwap` only, no return delta, CREATE2-mined address |
 | License | MIT ([LICENSE](LICENSE)) |
 
@@ -471,7 +479,7 @@ Sources that informed rejected or deferred designs (Chainlink feeds, Reactive Om
 3. **Learn.** During the active window, the minimal `afterSwap` hook assigns elapsed time to the previously occupied bin. At close, valid forecasts receive a relative logarithmic score and a bounded weight update.
 4. **Inspect.** The Vault tracks two-token inventory and shares separately from benchmark values. Local runners retain receipts, readbacks, runtime code and artifacts for offline checks and a fresh owned-chain replay.
 
-The frontend on `main`, and the hosted Azure app, are the **synthetic/local forecast studio**. That studio demonstrates editing and aggregation through a real local HTTP path. It is not connected to the protocol runner, a wallet, a chain or an economic data feed. The connect, commit, reveal, and swap UI for all three testnets is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20). That pull request is not merged, its live hook and router fields are empty, and the hosted site does not serve it. See [Status on 2026-12-04](#status-on-2026-12-04).
+The frontend on `main`, and the hosted Azure app, are the **synthetic/local forecast studio**. That studio demonstrates editing and aggregation through a real local HTTP path. It is not connected to the protocol runner, a wallet, a chain or an economic data feed. The connect, commit, reveal, and swap UI for all three testnets is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20). That pull request is not merged, and the hosted site does not serve it. The deployed epoch 2 addresses are in [Status on 2026-12-04](#status-on-2026-12-04) and on [pull request #22](https://github.com/guglxni/ensemble-lp/pull/22).
 
 ## Current status
 
@@ -484,7 +492,7 @@ The judge-facing picture is [Status on 2026-12-04](#status-on-2026-12-04). The t
 | Integrated Vault demo | Real K0/K1/K5 run and fresh replay, plus 14,708 executed evidence mutations across 190 categories; **final integrated-demo review is in progress** | [Candidate manifest](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) · [repair receipt](verification/HOOK-6-VAULT-DEMO-TOOLING-REPAIR-04.md) |
 | Recorded test suites | 288 Forge tests, 77 helper tests, 17 core-demo regressions and 86 Vault-demo Python tests | [Suite inventory](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) |
 | Web interface | `main` and the hosted Azure app are the synthetic studio. The three-chain wallet UI is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20) and is not what the hosted site serves | [UI boundary](frontend/src/components/AppShell.tsx) · [status](#status-on-2026-12-04) |
-| Public testnets | Historical v1 lifecycle on Ethereum Sepolia, Base Sepolia and Unichain Sepolia (30 transactions each, all succeeded). Those hooks are finalized; visitors cannot commit. The open roster is not deployed | [Live deployments](docs/TESTNET.md) · [run summaries](deployments) · [status](#status-on-2026-12-04) |
+| Public testnets | Historical v1 lifecycle on Ethereum Sepolia, Base Sepolia and Unichain Sepolia (30 transactions each, all succeeded). Those hooks are finalized; visitors cannot commit on them. Open-roster epoch 2 is in `COMMIT` | [Live deployments](docs/TESTNET.md) · [run summaries](deployments) · [status](#status-on-2026-12-04) |
 | Reactive keeper | [Pull request #8](https://github.com/guglxni/ensemble-lp/pull/8): run 02 proved `REQUEST_CLOSE` and did not prove callback finalize | [Status](#status-on-2026-12-04) |
 | Root license | MIT. v1 Solidity sources stay `UNLICENSED` because review hashes bind them ([#19](https://github.com/guglxni/ensemble-lp/pull/19); SPDX headers unchanged) | [LICENSE](LICENSE) · [protocol/NOTICE.md](protocol/NOTICE.md) |
 
@@ -584,7 +592,7 @@ For exit, the Vault and Router snapshot ordered positions, free cash, supported 
 
 ## Live testnet deployment
 
-These addresses are the **finalized v1 hooks**. Each has a fixed two-curator roster. Visitors cannot commit on them. They are historical evidence, not the open judge roster. The open-roster deploy is in progress and has no deployment file yet ([status](#status-on-2026-12-04)).
+These addresses are the **finalized v1 hooks**. Each has a fixed two-curator roster. Visitors cannot commit on them. They are historical evidence. The open judge roster is epoch 2, still in `COMMIT`, with addresses in [Status on 2026-12-04](#status-on-2026-12-04).
 
 The recorded core lifecycle ran end to end on **three public testnets** against each chain's canonical Uniswap v4 `PoolManager`. Two curators committed and revealed five-bin forecasts, the planner applied five direct v4-core positions, two real swaps moved the pool while the hook recorded tick occupancy, and the epoch was scored, finalized and unwound. Every lane is an independent deployment; nothing is shared across chains.
 
@@ -607,7 +615,7 @@ Ethereum Sepolia detail:
 
 Pool ID `0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6`. Addresses, pool IDs, every transaction, block and gas figure for all three lanes are on the generated [live deployment page](docs/TESTNET.md).
 
-Honest boundaries: tokens are disposable mintable mocks, price marks are owner-supplied demo inputs, and the swap helper in these historical lanes is a minimal unlock-callback router. That helper is separate from the public swap router. The only public swap router with a deployment summary on disk is the Base Sepolia router in [Status on 2026-12-04](#status-on-2026-12-04). The Vault/direct-exit path is covered by the local evidence, not by this testnet run. A fork rehearsal is part of the process but is not sufficient on its own: Sepolia prices contract creation several times higher than Forge's local EVM, which the runner handles by using node-side gas estimation (details on the live page).
+Honest boundaries: tokens are disposable mintable mocks, price marks are owner-supplied demo inputs, and the swap helper in these historical lanes is a minimal unlock-callback router. That helper is separate from the public swap routers in [Status on 2026-12-04](#status-on-2026-12-04). The Vault/direct-exit path is covered by the local evidence, not by this testnet run. A fork rehearsal is part of the process but is not sufficient on its own: Sepolia prices contract creation several times higher than Forge's local EVM, which the runner handles by using node-side gas estimation (details on the live page).
 
 The commands below reproduce or inspect the recorded historical lanes. They are not an open commit path, and running them broadcasts real testnet transactions. Visitors cannot commit on the finalized v1 hooks.
 
