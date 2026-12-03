@@ -590,6 +590,74 @@ contract EnsembleEpochReactiveTest is Test {
         (,,,, requestKey) = abi.decode(arguments, (address, address, uint64, bytes32, bytes32));
     }
 
+    function test_oneReactRequestsThreeDestinationsInsideTheReactiveCap() public {
+        ReactiveLaneConfig memory ethereum = _lane();
+        EnsembleEpochReactive keeper = new EnsembleEpochReactive(ethereum);
+        ReactiveLaneConfig memory base = ReactiveLaneConfig({
+            destinationChainId: 84532,
+            hook: address(0x2002),
+            poolId: bytes32(uint256(3)),
+            epoch: 2,
+            expectedConfigHash: bytes32(uint256(4)),
+            maxRequests: 4
+        });
+        ReactiveLaneConfig memory unichain = ReactiveLaneConfig({
+            destinationChainId: 1301,
+            hook: address(0x2003),
+            poolId: bytes32(uint256(5)),
+            epoch: 3,
+            expectedConfigHash: bytes32(uint256(6)),
+            maxRequests: 4
+        });
+        keeper.addDestination(base);
+        keeper.addDestination(unichain);
+        address ethRecipient = address(0x3001);
+        address baseRecipient = address(0x3002);
+        address uniRecipient = address(0x3003);
+        keeper.setCallback(ethRecipient);
+        keeper.setExtraCallback(0, baseRecipient);
+        keeper.setExtraCallback(1, uniRecipient);
+        assertEq(system.subscribeCalls(), 1);
+        assertEq(keeper.extraLaneCount(), 2);
+
+        OmniLogRecord memory tick = _tick();
+        uint256 gasBefore = gasleft();
+        vm.prank(SYSTEM);
+        keeper.react(tick);
+        uint256 used = gasBefore - gasleft();
+        emit log_named_uint("REACTIVE_REACT_THREE_DESTINATIONS_GAS", used);
+        // Lasna reactive-transaction cap. This is react(), not the destination callback gasLimit.
+        assertLt(used, 900_000);
+        assertEq(system.requestCount(), 3);
+        assertEq(keeper.remainingRequests(), ethereum.maxRequests - 3);
+
+        ReactiveLaneConfig[3] memory lanes = [ethereum, base, unichain];
+        address[3] memory recipients = [ethRecipient, baseRecipient, uniRecipient];
+        for (uint256 i; i < 3; ++i) {
+            ISystemContractMinimal.CallbackConfiguration_V_1_0 memory requested = system.callbackAt(i);
+            bytes32 key = _requestKey(keeper, tick, lanes[i], recipients[i]);
+            assertEq(requested.chainId, lanes[i].destinationChainId);
+            assertEq(requested.recipient, recipients[i]);
+            assertEq(requested.gasLimit, CALLBACK_GAS_LIMIT);
+            assertEq(
+                requested.payload,
+                abi.encodeWithSelector(
+                    KEEP_EPOCH_SELECTOR, address(0), lanes[i].hook, lanes[i].epoch, lanes[i].expectedConfigHash, key
+                )
+            );
+        }
+
+        vm.prank(SYSTEM);
+        keeper.react(_supersededTick());
+        assertEq(system.requestCount(), 3, "superseded cron shape must not request");
+
+        ReactiveLaneConfig memory fourth = base;
+        fourth.hook = address(0x2004);
+        fourth.epoch = 9;
+        vm.expectRevert(EnsembleEpochReactive.InvalidLaneConfig.selector);
+        keeper.addDestination(fourth);
+    }
+
     function _requestKey(
         EnsembleEpochReactive keeper,
         OmniLogRecord memory tick,

@@ -24,6 +24,7 @@ contract MockOmniSystem is ISystemContractMinimal {
     address public reenterTarget;
     bytes internal _reenterCalldata;
     CallbackConfiguration_V_1_0 internal _lastCallback;
+    CallbackConfiguration_V_1_0[] internal _callbacks;
     mapping(address account => uint256 amount) internal _debt;
     mapping(address account => uint256 amount) internal _reserves;
 
@@ -86,6 +87,7 @@ contract MockOmniSystem is ISystemContractMinimal {
     function requestCallbackV_1_0(CallbackConfiguration_V_1_0 memory config) external {
         if (revertRequests) revert("callback request rejected");
         _lastCallback = config;
+        _callbacks.push(config);
         ++requestCount;
         emit CallbackRequested(msg.sender, config);
         address target = reenterTarget;
@@ -98,6 +100,10 @@ contract MockOmniSystem is ISystemContractMinimal {
 
     function lastCallback() external view returns (CallbackConfiguration_V_1_0 memory) {
         return _lastCallback;
+    }
+
+    function callbackAt(uint256 index) external view returns (CallbackConfiguration_V_1_0 memory) {
+        return _callbacks[index];
     }
 
     receive() external payable {

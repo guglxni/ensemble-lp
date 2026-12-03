@@ -62,6 +62,20 @@ contract EnsembleEpochReactive {
     uint256 public remainingRequests;
     bool public subscribed;
 
+    /// @dev Constructor lane plus these two is the three-destination maximum. One Cron100 subscription covers all of them.
+    uint8 public constant MAX_EXTRA_LANES = 2;
+
+    struct ExtraLane {
+        uint256 destinationChainId;
+        address hook;
+        bytes32 poolId;
+        uint64 epoch;
+        bytes32 expectedConfigHash;
+        address callback;
+    }
+    ExtraLane[2] private _extraLanes;
+    uint8 public extraLaneCount;
+
     constructor(ReactiveLaneConfig memory config) payable {
         if (
             block.chainid != LASNA_CHAIN_ID || config.hook == address(0) || config.poolId == bytes32(0)
@@ -93,6 +107,56 @@ contract EnsembleEpochReactive {
         if (callback != address(0)) revert CallbackAlreadySet(callback);
         callback = callback_;
         emit CallbackRecipientSet(callback_, DESTINATION_CHAIN_ID, HOOK, EPOCH, EXPECTED_CONFIG_HASH);
+    }
+
+    /// @notice Add a second or third destination. The constructor lane stays the first. Does not subscribe again.
+    function addDestination(ReactiveLaneConfig calldata config) external {
+        if (msg.sender != owner) revert NotOwner(msg.sender);
+        if (extraLaneCount >= MAX_EXTRA_LANES) revert InvalidLaneConfig();
+        if (
+            config.hook == address(0) || config.poolId == bytes32(0) || config.epoch == 0
+                || config.expectedConfigHash == bytes32(0) || !_supportedDestination(config.destinationChainId)
+        ) revert InvalidLaneConfig();
+        if (_sameLane(config.destinationChainId, config.hook, config.epoch, DESTINATION_CHAIN_ID, HOOK, EPOCH)) {
+            revert InvalidLaneConfig();
+        }
+        for (uint8 i; i < extraLaneCount; ++i) {
+            ExtraLane storage existing = _extraLanes[i];
+            if (_sameLane(
+                    config.destinationChainId,
+                    config.hook,
+                    config.epoch,
+                    existing.destinationChainId,
+                    existing.hook,
+                    existing.epoch
+                )) {
+                revert InvalidLaneConfig();
+            }
+        }
+        _extraLanes[extraLaneCount] = ExtraLane({
+            destinationChainId: config.destinationChainId,
+            hook: config.hook,
+            poolId: config.poolId,
+            epoch: config.epoch,
+            expectedConfigHash: config.expectedConfigHash,
+            callback: address(0)
+        });
+        ++extraLaneCount;
+    }
+
+    function setExtraCallback(uint8 index, address callback_) external {
+        if (msg.sender != owner) revert NotOwner(msg.sender);
+        if (index >= extraLaneCount) revert InvalidLaneConfig();
+        if (callback_ == address(0)) revert InvalidLaneConfig();
+        ExtraLane storage lane = _extraLanes[index];
+        if (lane.callback != address(0)) revert CallbackAlreadySet(lane.callback);
+        lane.callback = callback_;
+        emit CallbackRecipientSet(callback_, lane.destinationChainId, lane.hook, lane.epoch, lane.expectedConfigHash);
+    }
+
+    function extraLane(uint8 index) external view returns (ExtraLane memory) {
+        if (index >= extraLaneCount) revert InvalidLaneConfig();
+        return _extraLanes[index];
     }
 
     function pause() external {
@@ -142,8 +206,9 @@ contract EnsembleEpochReactive {
     }
 
     function react(OmniLogRecord calldata logRecord) external onlySystem {
-        address recipient = callback;
-        if (recipient == address(0) || !subscribed || remainingRequests == 0) return;
+        if (!subscribed || remainingRequests == 0) return;
+        // No configured recipient at all: same early return as the single-lane contract.
+        if (callback == address(0) && extraLaneCount == 0) return;
         // Real Lasna Cron100 log (HOOK-10-REACTIVE-FILTER-DESIGN-02): two topics, the second being the indexed block
         // number, and an empty data payload, so `opCode` (the topic count) is 2.
         if (
@@ -153,6 +218,32 @@ contract EnsembleEpochReactive {
                 || logRecord.data.length != 0
         ) return;
 
+        _dispatch(logRecord, DESTINATION_CHAIN_ID, callback, HOOK, POOL_ID, EPOCH, EXPECTED_CONFIG_HASH);
+        uint8 count = extraLaneCount;
+        for (uint8 i; i < count; ++i) {
+            ExtraLane storage lane = _extraLanes[i];
+            _dispatch(
+                logRecord,
+                lane.destinationChainId,
+                lane.callback,
+                lane.hook,
+                lane.poolId,
+                lane.epoch,
+                lane.expectedConfigHash
+            );
+        }
+    }
+
+    function _dispatch(
+        OmniLogRecord calldata logRecord,
+        uint256 destinationChainId,
+        address recipient,
+        address hook,
+        bytes32 poolId,
+        uint64 epoch,
+        bytes32 expectedConfigHash
+    ) internal {
+        if (recipient == address(0) || remainingRequests == 0) return;
         bytes32 requestKey = keccak256(
             abi.encode(
                 REACTIVE_KEEPER_DOMAIN,
@@ -164,33 +255,34 @@ contract EnsembleEpochReactive {
                 logRecord.blockHash,
                 logRecord.txHash,
                 logRecord.logIndex,
-                DESTINATION_CHAIN_ID,
+                destinationChainId,
                 recipient,
-                HOOK,
-                POOL_ID,
-                EPOCH,
-                EXPECTED_CONFIG_HASH
+                hook,
+                poolId,
+                epoch,
+                expectedConfigHash
             )
         );
+        // Decrement before the external call so a reentering react() cannot exceed the budget.
         --remainingRequests;
         ISystemContractMinimal(SYSTEM)
             .requestCallbackV_1_0(
                 ISystemContractMinimal.CallbackConfiguration_V_1_0({
-                    chainId: DESTINATION_CHAIN_ID,
+                    chainId: destinationChainId,
                     recipient: recipient,
                     gasLimit: CALLBACK_GAS_LIMIT,
                     payload: abi.encodeWithSelector(
-                        KEEP_EPOCH_SELECTOR, address(0), HOOK, EPOCH, EXPECTED_CONFIG_HASH, requestKey
+                        KEEP_EPOCH_SELECTOR, address(0), hook, epoch, expectedConfigHash, requestKey
                     )
                 })
             );
         emit EpochCallbackRequested(
             requestKey,
             recipient,
-            HOOK,
-            EPOCH,
-            EXPECTED_CONFIG_HASH,
-            DESTINATION_CHAIN_ID,
+            hook,
+            epoch,
+            expectedConfigHash,
+            destinationChainId,
             logRecord.blockNumber,
             logRecord.blockHash,
             logRecord.txHash,
@@ -198,6 +290,14 @@ contract EnsembleEpochReactive {
             CALLBACK_GAS_LIMIT,
             remainingRequests
         );
+    }
+
+    function _sameLane(uint256 chainA, address hookA, uint64 epochA, uint256 chainB, address hookB, uint64 epochB)
+        internal
+        pure
+        returns (bool)
+    {
+        return chainA == chainB && hookA == hookB && epochA == epochB;
     }
 
     function _supportedDestination(uint256 chainId) internal pure returns (bool) {
