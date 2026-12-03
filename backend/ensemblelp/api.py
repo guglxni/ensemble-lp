@@ -1,8 +1,11 @@
 import json
+import os
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr, ValidationError
 
 from .calibration import calculate_calibration
@@ -146,3 +149,35 @@ async def calibration_preview(request: Request):
         return error_response(exc.message, exc.fields, exc.code)
     except ValueError:
         return error_response("Malformed JSON request.", {"request": "must be valid JSON"}, "INVALID_JSON")
+
+
+STATIC_DIR_ENV = "ENSEMBLELP_STATIC_DIR"
+_SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
+}
+
+
+def mount_frontend(target: FastAPI, directory: str | os.PathLike[str]) -> None:
+    """Serve the built synthetic frontend from `/` so `/api` is same-origin (no CORS needed).
+
+    Must be called after all API routes are registered; routes win over the catch-all mount.
+    """
+    root = Path(directory)
+    if not (root / "index.html").is_file():
+        raise RuntimeError(f"{STATIC_DIR_ENV} must point to a built frontend containing index.html: {root}")
+
+    @target.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response = await call_next(request)
+        for name, value in _SECURITY_HEADERS.items():
+            response.headers.setdefault(name, value)
+        return response
+
+    target.mount("/", StaticFiles(directory=root, html=True), name="frontend")
+
+
+if os.environ.get(STATIC_DIR_ENV):
+    mount_frontend(app, os.environ[STATIC_DIR_ENV])

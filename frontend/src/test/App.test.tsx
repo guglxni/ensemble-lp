@@ -47,6 +47,17 @@ describe('forecast studio', () => {
     expect(fetchMock).toHaveBeenCalledWith('/api/v1/demo', expect.objectContaining({ signal: expect.any(AbortSignal) }));
   });
 
+  it('labels the hosted build as a synthetic demo without claiming local-only', async () => {
+    vi.stubEnv('VITE_HOSTED_DEMO', 'true');
+    installFetch();
+    render(<App />);
+    await screen.findByText('30%');
+    expect(screen.getAllByText('SYNTHETIC DEMO (hosted)')).toHaveLength(1);
+    expect(screen.queryByText('SYNTHETIC / LOCAL ONLY')).not.toBeInTheDocument();
+    expect(screen.getByText(/no wallet, chain connection, or economic outcome/i)).toBeInTheDocument();
+    vi.unstubAllEnvs();
+  });
+
   it('edits Alice, submits the exact wire request, and renders the server 35% response', async () => {
     const fetchMock = installFetch();
     render(<App />);
