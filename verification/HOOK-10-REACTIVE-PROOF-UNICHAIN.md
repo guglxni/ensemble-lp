@@ -31,6 +31,8 @@ Unichain Sepolia v1 hook `0xecAC20969ABf12542B1B5F28aF4931f3bE464040`, epoch 2, 
 
 `getCallbacks` on `0x8888888888888888888888888888888888888888` was polled for 40 minutes (2026-12-04 00:12–00:53 UTC) for reactive transactions `0x26518f482475d3281bc2c2b5a7e8a682a598ed7f1b317513468ad3614ddff5df` and `0xa67bf8c156b204268be69714bd7458ff9faad17e84e627f62c03b7141b5ba191`. Both calls returned `[]` on every read. An empty array means the result has not been posted yet, not that `err` is empty. The destination receipts succeeded. The Lasna post-back had not arrived, so #6 stays open.
 
+A later read at Lasna block 9,907,734 (2026-12-04 04:46:35 UTC) is in `verification/HOOK-10-REACTIVE-CALLBACK-POSTBACK.md`. Both calls were still `[]`. `CallbackPosted`, the event `storeCallbacks` emits, has no logs from block 7,900,000 through block 9,907,545.
+
 ## Base v1 side effect
 
 A first proof attempt on the Base v1 hook reset it to IDLE (`0xbc22e64ccf39639a6622b9636c404523ec40bfc10d857b02a0a54264d80f57b3`) and then `openNextEpoch` reverted `InvalidTimeConfig` before a second transaction was mined. That attempt also sent 0.05 ETH to the Base faucet (`0xfbbcc5c9d0e43da830e798a00d600ec6958ed07a876c175ba5e83a8b16fdf95a`). The Base deployer balance was 0.013754 ETH, below the 0.03 ETH floor. One L1 bridge deposit of exactly 0.05 ETH was sent to the Base standard bridge (`0x8604a01ee2890130221c03a4849d110d7663c21278a0f1f12e11a755a1afd974`, status success). The Base balance rose to 0.063754 ETH. Ethereum Sepolia remained 2.145 ETH. The Base v1 hook was left IDLE. No other transaction was sent.
