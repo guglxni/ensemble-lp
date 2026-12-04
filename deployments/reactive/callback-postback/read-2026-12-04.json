@@ -1,0 +1,102 @@
+{
+  "readAt": "2026-12-04T04:46:35Z",
+  "lasna": {
+    "rpc": "https://lasna-rpc.rnk.dev/",
+    "chainId": 5318007,
+    "block": 9907734,
+    "blockTimestamp": 1796359595,
+    "systemContract": "0x8888888888888888888888888888888888888888",
+    "implementation": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "getCallbacks": {
+    "signature": "getCallbacks(uint256)((uint256,address,uint256,uint256,uint256,bytes)[])",
+    "0x26518f482475d3281bc2c2b5a7e8a682a598ed7f1b317513468ad3614ddff5df": [],
+    "0xa67bf8c156b204268be69714bd7458ff9faad17e84e627f62c03b7141b5ba191": [],
+    "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "rnk_getCallBackLogs": {
+    "method": "rnk_getCallBackLogs",
+    "argument": "uint64 block number, decimal, unquoted",
+    "9891901": {
+      "hash": "0x26518f482475d3281bc2c2b5a7e8a682a598ed7f1b317513468ad3614ddff5df",
+      "to": "0x8888888888888888888888888888888888888888",
+      "gasLimit": 900000,
+      "nonce": 4822486,
+      "inputSelector": "0xcebbda8d",
+      "inputBytes": 484,
+      "callbackRequest": {
+        "chainId": 1301,
+        "sender": "0x6f1b7d37259d8debcc9690e966ba9588cb494daa",
+        "recipient": "0x72d24ce6aa0d10a19aae8296f5979fbc837bfc70",
+        "gasLimit": 2550000
+      },
+      "rnkLogCountInBlock": 1
+    },
+    "9892001": {
+      "hash": "0xa67bf8c156b204268be69714bd7458ff9faad17e84e627f62c03b7141b5ba191",
+      "to": "0x8888888888888888888888888888888888888888",
+      "gasLimit": 900000,
+      "nonce": 4822608,
+      "inputSelector": "0xcebbda8d",
+      "inputBytes": 484,
+      "callbackRequest": {
+        "chainId": 1301,
+        "sender": "0x6f1b7d37259d8debcc9690e966ba9588cb494daa",
+        "recipient": "0x72d24ce6aa0d10a19aae8296f5979fbc837bfc70",
+        "gasLimit": 2550000
+      },
+      "rnkLogCountInBlock": 14
+    }
+  },
+  "proofReactiveContract": {
+    "address": "0x6f1B7D37259D8dEbCC9690e966Ba9588cB494DAA",
+    "systemDebtWei": "9804400000000000",
+    "systemReservesWei": "0",
+    "balanceWei": "0"
+  },
+  "reactiveTransactionSigner": {
+    "address": "0x038E06667e42782E571EaB20432b9237F9bD6B82",
+    "role": "INJ_ADDR and INIT_ADDR on the verified system contract",
+    "operator": false
+  },
+  "ownerOperator": {
+    "address": "0x10be5Db673D1FEEA5d0D4C6d57A1098CDC007c89",
+    "operator": true
+  },
+  "callbackPosted": {
+    "topic0": "0xc10efa04ec3c0cf80c1776fbd473f14f41fd73580045dc415ce3abb7a478d817",
+    "signature": "CallbackPosted(uint256,address,uint256,uint256,uint256,uint256,bytes)",
+    "fromBlock": 7900000,
+    "fromTimestamp": 1794205590,
+    "toBlock": 9907545,
+    "count": 0
+  },
+  "destination": {
+    "close": {
+      "hash": "0x1d3e33d948bff6242968d57b97a032cbc61d1cab575cfcbb56f7fec97d094c90",
+      "from": "0xf9f61c1d3325e2d4abb55dd9e0db84f7a0d914b0",
+      "to": "0x775c9b990ade401060b78d0e98684eef8d2466c1",
+      "status": "0x1",
+      "gasUsed": 168057
+    },
+    "finalize": {
+      "hash": "0x3af35d0739733388898d8de441988e4968c1d5385a072b1936734db27464f6e7",
+      "from": "0xf9f61c1d3325e2d4abb55dd9e0db84f7a0d914b0",
+      "to": "0x775c9b990ade401060b78d0e98684eef8d2466c1",
+      "status": "0x1",
+      "gasUsed": 587676
+    }
+  },
+  "v1Hook": {
+    "address": "0xecAC20969ABf12542B1B5F28aF4931f3bE464040",
+    "phase": "FINALIZED",
+    "phaseCode": 5,
+    "epoch": 2
+  },
+  "judgeKeeper": {
+    "address": "0x86B17Bf9eA1029dE5974f7e460dAcf5860100553",
+    "subscribed": false,
+    "systemReservesWei": "1465574100000000000",
+    "touched": false
+  }
+}
