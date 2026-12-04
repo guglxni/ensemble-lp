@@ -1,0 +1,55 @@
+{
+  "adapter": {
+    "consumedAnyKey": "n/a"
+  },
+  "adapterEventsSinceDeployment": 0,
+  "capturedAtUnix": 1796247336,
+  "cron100TicksSinceSetCallback": [
+    {
+      "block": 9804200,
+      "data": "0x",
+      "topicCount": 2,
+      "tx": "0x07b554348aeb038b6f35b16ab4fa86a55addad40331fea3e0e31989e465da823"
+    },
+    {
+      "block": 9804300,
+      "data": "0x",
+      "topicCount": 2,
+      "tx": "0xc0c17257ab98766f5590d1fec55c4085f9f6cdd0f9f05d14c2cdac9d3e5319b0"
+    },
+    {
+      "block": 9804400,
+      "data": "0x",
+      "topicCount": 2,
+      "tx": "0x7b815893dd5b97af248b240984fba01fa0239aae9dc68876c8f630b179fa4f3d"
+    },
+    {
+      "block": 9804500,
+      "data": "0x",
+      "topicCount": 2,
+      "tx": "0xf2cf8f1ade436e3d4d5a9e29d6ef81553106d95adc22d7c51636f5fae4c8d713"
+    },
+    {
+      "block": 9804600,
+      "data": "0x",
+      "topicCount": 2,
+      "tx": "0xcf16798173cd962159ba838ab60dbaa5d4b6edc6f9806bca96c50c9c2a6b432a"
+    },
+    {
+      "block": 9804700,
+      "data": "0x",
+      "topicCount": 2,
+      "tx": "0x79a590cc926eace0f746bbf1a1ff2124dce68297abc9662c56f28ca81a495188"
+    }
+  ],
+  "lasnaHead": 9804695,
+  "rc": {
+    "remainingRequests": "20",
+    "subscribed": "true",
+    "systemDebt": "0",
+    "systemReserves": "1941698500000000000"
+  },
+  "rcLogTopic0s": [
+    "0xdec7653632db4c79e1f385d48d8cc88fbb1b23729f52b2c9cf9c1b907fd0a5d9"
+  ]
+}

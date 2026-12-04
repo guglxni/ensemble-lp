@@ -90,13 +90,15 @@ uint256 constant CRON100_TOPIC_0 =
     0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70;
 uint256 constant REACTIVE_IGNORE =
     0xa65f96fc951c35ead38878e0f0b7a3c744a6f5ccc1476b313353ce31712313ad;
-uint64 constant CALLBACK_GAS_LIMIT = 600000;
+uint64 constant CALLBACK_GAS_LIMIT = 2_550_000; // amended 2026-12-03 from 600000 (verification/HOOK-10-REACTIVE-GAS-DESIGN-03.md)
 string constant KEEP_EPOCH_SIGNATURE =
     "keepEpoch(address,address,uint64,bytes32,bytes32)";
 bytes4 constant KEEP_EPOCH_SELECTOR = 0xeecbeb07;
 bytes32 constant REACTIVE_KEEPER_DOMAIN =
     keccak256("ENSEMBLELP_REACTIVE_EPOCH_KEEPER_V1");
 ```
+
+**Amended 2026-12-03 (HOOK-10-REACTIVE-GAS-DESIGN-03, owner decision `HOOK-10-REACTIVE-USER-DECISION-2026-12-03-GAS.md`):** `CALLBACK_GAS_LIMIT` is `2_550_000`, not `600000`. The earlier figure came from Forge, which under-measures the finalize path about 4x versus Ethereum Sepolia; live finalization through the proxy path needs a callback limit of at least 2,003,515 (measured on the live node with the epoch state reconstructed); 2,550,000 is that plus a 27% margin. Only this constant changed; the selector, payload and every other frozen item are unchanged.
 
 The callback string must remain canonical. Replacing `address`/`uint64` with aliases or adding parameter names changes the selector and is a test failure. The first payload argument is always `address(0)` for network replacement with the RC address.[1]
 
@@ -195,7 +197,7 @@ struct OmniLogRecord {
 }
 ```
 
-The RC's `react(OmniLogRecord calldata)` uses the same field order and ABI as the pinned `IReactive.LogRecord`.[8] The local struct name does not affect the external tuple encoding. `opCode` is the original topic count; Cron100 must use `opCode == 1`, with one non-indexed `uint256` block number in `data`.
+The RC's `react(OmniLogRecord calldata)` uses the same field order and ABI as the pinned `IReactive.LogRecord`.[8] The local struct name does not affect the external tuple encoding. `opCode` is the original topic count. **Amended 2026-12-03 (HOOK-10-REACTIVE-FILTER-DESIGN-02):** the live Lasna Cron100 log has two topics, so Cron100 uses `opCode == 2`, with the block number as the **indexed** `topic1` and an empty `data` payload; the earlier `opCode == 1` / non-indexed-`data` text was contradicted by on-chain evidence.
 
 Both RC and adapter expose `receive() external payable`, `pay(uint256 amount) external` guarded by `onlyServiceProvider`, and `coverDebt() external`. Internal payment logic must send only to the immutable service provider, never to an arbitrary recipient. Canonical payment/auth errors are preserved:
 
@@ -291,9 +293,12 @@ The function must return without a callback when the recipient is unset, paused/
 - `chainId == LASNA_CHAIN_ID`;
 - `contractAddress == CRON_EMITTER`;
 - `topic0 == CRON100_TOPIC_0`;
-- `opCode == 1`;
-- `abi.decode(data, (uint256)) == blockNumber`;
-- `topic1`, `topic2`, and `topic3` are zero in the delivered log.
+- `opCode == 2` (amended 2026-12-03; was `1`);
+- `topic1 == blockNumber`, the indexed Cron block number (amended; was a `data` decode);
+- `topic2` and `topic3` are zero in the delivered log;
+- `data.length == 0` (amended; was a 32-byte payload).
+
+The amendment is limited to this filter and is recorded in `verification/HOOK-10-REACTIVE-FILTER-DESIGN-02.md` under the user decision in `verification/HOOK-10-REACTIVE-USER-DECISION-2026-12-03.md`; the earlier shape is now an explicit negative case.
 
 Do not revert as a log filter; Reactive documents warn that reverted reactions are still charged.[1] The `onlySystem` caller check itself must revert for unauthorized callers.
 
@@ -302,7 +307,7 @@ For an exact live tick:
 1. compute `requestKey` using every field in design §6.4;
 2. decrement `remainingRequests` by one;
 3. encode only `keepEpoch(address,address,uint64,bytes32,bytes32)` with `(address(0), HOOK, EPOCH, EXPECTED_CONFIG_HASH, requestKey)`;
-4. call `SYSTEM.requestCallbackV_1_0` with fixed destination, `_callback`, and `600000` gas;
+4. call `SYSTEM.requestCallbackV_1_0` with fixed destination, `_callback`, and `2550000` gas (amended 2026-12-03 from `600000`);
 5. emit `EpochCallbackRequested` with the full cron and lane identity.
 
 If the system request reverts, the entire RC call reverts and the decrement/event roll back. No other external call is allowed.
@@ -426,7 +431,7 @@ python3 -m tools.reactive --run-root PRIVATE_RUN_ROOT decode-callback \
   --reactive-tx REACTIVE_TX_HASH \
   --destination-chain-id 11155111 \
   --recipient ADAPTER_ADDRESS \
-  --gas-limit 600000 \
+  --gas-limit 2550000 \
   --rc RC_ADDRESS \
   --function-signature 'keepEpoch(address,address,uint64,bytes32,bytes32)'
 
@@ -474,7 +479,7 @@ Normalized callbacks contain `destination_chain_id`, `transaction_hash`, `recipi
 | `diagnostic_verdict` | Exactly `OK_DECODE` with no diagnostic finding | Any other value produces `UNAVAILABLE`, or `FAIL` when the diagnostic reports failure. |
 | `first_address_slot_valid`, `gas_valid`, `recipient_has_code`, `callback_sender_matches_rc` | Every value is exactly `true` | `null`/missing required data produces `UNAVAILABLE`; `false` produces `FAIL`. |
 | `destination_debt`, `destination_debt_clear` | Numeric debt is `0` and debt-clear is `true` | Unknown required debt state is `UNAVAILABLE`; positive debt or `false` is `FAIL`. |
-| Decoded identity | `decoded_destination_chain_id == 11155111`, `decoded_recipient == ADAPTER_ADDRESS`, `decoded_rc == RC_ADDRESS`, and `decoded_gas_limit == 600000` for the reference lane | Any missing decoded identity is `UNAVAILABLE`; any mismatch is `FAIL`. |
+| Decoded identity | `decoded_destination_chain_id == 11155111`, `decoded_recipient == ADAPTER_ADDRESS`, `decoded_rc == RC_ADDRESS`, and `decoded_gas_limit == 2550000` for the reference lane (was `600000` before the 2026-12-03 amendment) | Any missing decoded identity is `UNAVAILABLE`; any mismatch is `FAIL`. |
 | Component/aggregate verdict | Component verdict equals its worst nested finding; all seven authenticated inputs are present; report policy contains the exact expected recipient/key | Missing decode or required expectation is `UNAVAILABLE`; identity/relation mismatch is `FAIL`; a required `WARN` is not acceptance. |
 
 False, mismatched, missing, or unknown required values can never be converted into acceptance by a top-level asserted `OK`. The aggregate must derive component severity from validated findings, authenticate each adjacent output manifest and raw evidence chain, and replay successful component content before a live report is eligible.
@@ -509,7 +514,7 @@ For each row: write the named failing test, observe RED for the intended reason,
 2. Constructor performs exact RC-owned Cron100 subscription with three Omni wildcards.
 3. Non-system `react` caller reverts `NotAuthorized`.
 4. Unset callback, paused state, and exhausted budget return without callback.
-5. Wrong chain/emitter/topic/opCode/data/topics return without callback.
+5. Wrong chain/emitter/topic/opCode/data/topics return without callback, including the superseded `opCode 1` / non-indexed-data shape; the exact record captured from Lasna block 9804500 requests a callback.
 6. Exact tick emits one callback request with canonical selector, zero injected-address placeholder, fixed destination/recipient/gas, and exact arguments.
 7. Request key changes for each of block hash, transaction hash, log index, destination, callback, Hook, PoolId, epoch, and config; exact duplicate input keeps the same key.
 8. Request budget decrements once; system-request revert rolls back decrement/event.
@@ -558,7 +563,7 @@ Use the existing pinned-v4 test harness and actual `EnsembleHook`; do not rely o
 |---|---|---|
 | Authentication | wrong EOA; wrong proxy; correct proxy/wrong RC; wrong RC/wrong proxy; legacy RVM-style caller | Always reject before Hook read/write. |
 | Domain | wrong destination, Hook, PoolId, epoch, config, generation/state mismatch, cross-lane replay | Exact error; no consumption or transition. |
-| Cron decoding | wrong emitter/topic/opCode; malformed data; wrong block number; nonzero unused topics | Return without callback; no budget decrement. |
+| Cron decoding | wrong emitter/topic/opCode (0, 1, 3); non-empty data; `topic1` missing or not equal to `blockNumber`; nonzero `topic2`/`topic3`; the superseded shape | Return without callback; no budget decrement. |
 | Request identity | same tx/different log; same log index/different tx; same block number/different hash; same epoch/different lane | Keys differ; exact duplicate alone collides. |
 | Time | one second before end; at end; before grace; at grace; timestamp/addition overflow | No early write; checked boundary behavior. |
 | Phase | IDLE, COMMIT, REVEAL, ACTIVE, CLOSING, FINALIZED; unexpected mock phase | Only the two specified transitions occur. |
@@ -566,7 +571,7 @@ Use the existing pinned-v4 test harness and actual `EnsembleHook`; do not rely o
 | Reorder | finalize callback before close; close after manual close; finalize after manual finalize | Phase-safe no-op or valid remaining action only. |
 | Reorg | source block hash replacement; destination receipt noncanonical; finalized-hash conflict | Explicit reorg/failure; no applied acceptance. |
 | Debt | RC debt; adapter debt; zero reserves; balance without reserves; top-up then resume | Execution unavailable until debt clears; state revalidated. |
-| Gas | below callback minimum; proxy overhead; out-of-gas Hook call; high real flush/finalize path | No applied claim; measured limit/headroom required. |
+| Gas | below callback minimum; proxy overhead; out-of-gas Hook call; high real flush/finalize path | No applied claim; measured limit/headroom required. Amended 2026-12-03: headroom is measured node-side on the live chain (Forge under-measures finalize about 4x); see HOOK-10-REACTIVE-GAS-DESIGN-03. |
 | Failed callback | proxy `CallbackFailure`; Hook revert; postcondition mismatch; empty callback record | Failure/unknown stays distinct; consumption rolls back. |
 | Value conservation | unsolicited token before callback; fee-only adapter balance change; malicious mock Hook attempting reentry; behavior-mutating malicious mock Hook making an unexpected token/value transfer | No protocol inventory delta; unexpected external call fails; the unchanged real conservation assertion detects the malicious transfer. |
 | Fuzz domains | random keys, epochs, configs, phases, timestamps, log identities, gas, and caller/proxy/RC combinations | Invariants in design §9 hold for every input. |
@@ -580,6 +585,7 @@ WriterA must disclose each temporary mutation, prove the named test fails, resto
 | Mutation | Test that must fail |
 |---|---|
 | Remove `onlySystem` | Non-system fabricated cron log requests a callback. |
+| Weaken any cron-filter check (opCode 2, `topic1 == blockNumber`, `topic2/3 == 0`, empty data) *(added 2026-12-03)* | The labelled vector in `test_malformedOrMismatchedCronLogsReturnWithoutCallback` and the superseded-shape test fail. |
 | Remove `onlyServiceProvider` | Direct EOA forges the injected RC. |
 | Remove `onlyCallbackSender` | Correct proxy with wrong RC reaches the Hook. |
 | Remove PoolId check | Same Hook interface with wrong PoolId is accepted. |
@@ -625,7 +631,7 @@ The captured schema permits `kind: "reactive" | "callback" | "auto"`; WriterA mu
 Before later testnet configuration, the separately authorized implementer must also:
 
 - `validate_subscription` with `chainId: 5318007`, cron emitter, exact Cron100 topic, three `REACTIVE_IGNORE` values, actual `rc`, and `network: "lasna"`;
-- `decode_callback` with exact raw payload or Reactive transaction, destination chain, recipient, `600000` gas, RC, canonical function signature, and `network: "lasna"`;
+- `decode_callback` with exact raw payload or Reactive transaction, destination chain, recipient, `2550000` gas, RC, canonical function signature, and `network: "lasna"`;
 - `estimate_cost` with measured react gas, actual Cron100 policy, expected callback count, and current destination gas;
 - stop on any chain/proxy/selector/sender/overhead/debt mismatch.
 
@@ -638,7 +644,7 @@ No testnet transaction is authorized by this document. After separate approval a
 3. **Subscription:** WriterB `subscriptions` proves exact active RC-owned filter and no active deployer-EOA filter; `validate_subscription` agrees.
 4. **Health:** WriterB `health` proves zero debt, usable reserves/balance, active subscription, `canPay`, and `canReact`; destination proxy reads prove adapter debt zero and adequate native reserves. Positive debt is an execution stop, not a successful-but-delayed state.[3]
 5. **Cron-to-RC trace:** exact cron transaction/log; `trace-origin` relates it to the RC and Reactive transaction; `trace-reactive` proves successful react and exact callback request.
-6. **Callback decode:** run the exact seventh `decode-callback --reactive-tx` command with canonical signature. Require diagnostic `OK_DECODE`; first address slot, gas, recipient code, and sender/RC checks all `true`; destination debt `0` and debt-clear `true`; decoded destination, recipient, RC, and `600000` gas exactly match. Unknown required data is `UNAVAILABLE`; false/mismatch is not acceptance.
+6. **Callback decode:** run the exact seventh `decode-callback --reactive-tx` command with canonical signature. Require diagnostic `OK_DECODE`; first address slot, gas, recipient code, and sender/RC checks all `true`; destination debt `0` and debt-clear `true`; decoded destination, recipient, RC, and `2550000` gas exactly match. Unknown required data is `UNAVAILABLE`; false/mismatch is not acceptance.
 7. **Independent destination:** WriterB `destination` proves receipt status, canonical hash, and finalized block; no `WARN` remains for required finality.
 8. **Applied state:** adapter event and direct Hook readback prove the exact transition or authenticated already-finalized no-op; callback request/receipt alone is insufficient. Locked identity remains unchanged. One-/two-valid finalization matches the exact production scoring writes; zero-valid/no-applied has no score record/hash.
 9. **No value transfer:** inventory and balance snapshots remain unchanged except declared operator fee accounts.
@@ -668,7 +674,7 @@ All implementation rows are `PENDING` until real artifacts and outputs exist. A 
 | A10 | Real pinned-v4 Hook integration | WriterA | §5.3 all cases GREEN with actual Hook, exact locked-identity/scoring oracle, reachable one-/two-valid finalize, zero-valid no-op, malformed-scoring rollback | Pending |
 | A11 | Adversarial/fuzz matrix | WriterA | Every §6 class has named executed tests, zero unexpected skips | Pending |
 | A12 | Mutation sensitivity | WriterA | Every §7 mutation fails its named test; malicious-mock transfer fails the unchanged conservation oracle; exact sources/mocks restored; GREEN rerun and hashes retained | Pending |
-| A13 | Gas measurements | WriterA | Real close and one-/two-valid finalize, zero-valid authenticated no-op, other no-op/react measurements with headroom | Pending |
+| A13 | Gas measurements | WriterA | Real close and one-/two-valid finalize, zero-valid authenticated no-op, other no-op/react measurements with headroom (live node-side figures since 2026-12-03: HOOK-10-REACTIVE-GAS-DESIGN-03) | Pending |
 | A14 | Fork/differential simulations | WriterA | §8 named fork results, clearly not live claims | Pending |
 | A15 | MCP source checks | WriterA | Explicit-kind report after every source revision, bound to hashes | Pending |
 | A16 | Repaired WriterB handoff and synthetic regressions | WriterB/monitor repair | Exact repaired source/test/manifest SHA-256 set; fresh run/passed/failed/skipped counts and exits; deterministic seven-component reports including decode and recipient/key policy | Pending repaired handoff |
@@ -692,7 +698,7 @@ The fresh design reviewer must explicitly answer:
 3. Does the request key bind sufficient cron, RC, destination, Hook, PoolId, epoch, and config identity?
 4. Can any early, duplicate, delayed, reordered, reorged, or manual-racing callback cause an invalid transition?
 5. Can any caller move funds, select scores/marks/weights, allocate/remove inventory, select arbitrary calldata, or bypass owner/time gates, while one-/two-valid finalization still performs the exact expected existing production scoring writes?
-6. Are `600000` gas and the retained cost figures correctly labelled as planning inputs requiring measurement, with zero-valid measured only as an authenticated already-finalized no-op?
+6. Are the callback gas limit (originally `600000`, raised to `2550000` on live evidence) and the retained cost figures correctly labelled, with zero-valid measured only as an authenticated already-finalized no-op?
 7. Does the Lasna v4 finding block only direct LP deployment there, rather than RC automation to canonical-v4 destination chains?
 8. Are WriterA and WriterB paths disjoint and executable, including the exact seventh `decode-callback` CLI, normalized schema/verdicts, aggregate recipient/key inputs, separate close/finalize relations, and repaired-monitor exact-hash/test-count plus fresh specification-review gate?
 9. Does every research citation map to a concrete falsifying test without overstating the paper's guarantee?

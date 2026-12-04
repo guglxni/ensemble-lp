@@ -70,6 +70,10 @@ contract ToggleRevertingScoringModule {
 }
 
 contract ReactiveKeeperIntegrationTest is V4HarnessBase {
+    /// @dev Ceiling for the local-EVM gas measurements below. It is NOT the callback gas limit: node-side measurements on
+    ///      Ethereum Sepolia are about 4x higher for finalization (verification/HOOK-10-REACTIVE-GAS-DESIGN-03.md).
+    uint256 internal constant LOCAL_EVM_GAS_CEILING = 600_000;
+
     event EpochKeepApplied(
         bytes32 indexed requestKey,
         address indexed hook,
@@ -120,7 +124,7 @@ contract ReactiveKeeperIntegrationTest is V4HarnessBase {
             CLOSE_KEY, address(hook), 1, KeepAction.REQUEST_CLOSE, Phase.ACTIVE, Phase.CLOSING, hook.getConfigHash(1)
         );
         uint256 closeGas = _keepMeasured(CLOSE_KEY, "REAL_ADAPTER_CLOSE_ONE_VALID_GAS");
-        assertLt(closeGas, 600000);
+        assertLt(closeGas, LOCAL_EVM_GAS_CEILING);
         assertTrue(adapter.consumed(CLOSE_KEY));
         assertEq(uint256(hook.currentPhase()), uint256(Phase.CLOSING));
         assertEq(hook.getState().lastObservedAt, hook.getState().observationEndsAt);
@@ -138,7 +142,7 @@ contract ReactiveKeeperIntegrationTest is V4HarnessBase {
         ExpectedScores memory expected = _expectedScores(closed, priors);
         vm.warp(1170);
         uint256 finalizeGas = _keepMeasured(FINALIZE_KEY, "REAL_ADAPTER_FINALIZE_ONE_VALID_GAS");
-        assertLt(finalizeGas, 600000);
+        assertLt(finalizeGas, LOCAL_EVM_GAS_CEILING);
         _assertExpectedScores(closed, priors, expected);
         assertEq(_lockedSnapshot(), locked);
 
@@ -168,13 +172,13 @@ contract ReactiveKeeperIntegrationTest is V4HarnessBase {
         bytes32 locked = _lockedSnapshot();
         vm.warp(1140);
         uint256 closeGas = _keepMeasured(CLOSE_KEY, "REAL_ADAPTER_CLOSE_TWO_VALID_GAS");
-        assertLt(closeGas, 600000);
+        assertLt(closeGas, LOCAL_EVM_GAS_CEILING);
         EpochState memory closed = hook.getState();
         (, uint256[2] memory priors,) = hook.getRoster();
         ExpectedScores memory expected = _expectedScores(closed, priors);
         vm.warp(1170);
         uint256 finalizeGas = _keepMeasured(FINALIZE_KEY, "REAL_ADAPTER_FINALIZE_TWO_VALID_GAS");
-        assertLt(finalizeGas, 600000);
+        assertLt(finalizeGas, LOCAL_EVM_GAS_CEILING);
         _assertExpectedScores(closed, priors, expected);
         assertEq(_lockedSnapshot(), locked);
         assertGt(expected.newWeights[0], expected.newWeights[1]);
@@ -195,7 +199,7 @@ contract ReactiveKeeperIntegrationTest is V4HarnessBase {
         bytes32 finalizedState = keccak256(abi.encode(hook.getState()));
         _expectIgnored(CLOSE_KEY, KeepOutcome.ALREADY_SATISFIED, Phase.FINALIZED);
         uint256 noOpGas = _keepMeasured(CLOSE_KEY, "REAL_ADAPTER_ZERO_VALID_ALREADY_FINALIZED_GAS");
-        assertLt(noOpGas, 600000);
+        assertLt(noOpGas, LOCAL_EVM_GAS_CEILING);
         assertTrue(adapter.consumed(CLOSE_KEY));
         assertEq(keccak256(abi.encode(hook.getState())), finalizedState);
         assertEq(_lockedSnapshot(), locked);

@@ -1,0 +1,1 @@
+{"arguments":{"network":"lasna","rc":"0x9b5e9c365f74fea300e759f617f8e9d785bdd591"},"endpoint":"https://mcp.rnk.dev/mcp","invocation":"https://mcp.rnk.dev/mcp.get_rc_health(network: \"lasna\", rc: \"0x9b5e9c365f74fea300e759f617f8e9d785bdd591\")","tool":"get_rc_health"}

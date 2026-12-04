@@ -1,0 +1,69 @@
+{
+  "note": "Read-only tools.reactive runs against the deployed RC. Every component is UNAVAILABLE (or OK for network only): the monitor's MCP parsers did not accept the live MCP verdicts (REACTED_NO_CALLBACK, HEALTHY, OK_SUBSCRIBED). No decode-callback, destination or report run exists because no callback was ever requested. This is not acceptance evidence.",
+  "runs": [
+    {
+      "findingCodes": [],
+      "kind": "network",
+      "mode": "live",
+      "resultSha256": "baa77a268acb40ac92b39f0672380db56a85dbb8de7a3ac3753cc9ae3a14f878",
+      "run": "run-8dtez_ef",
+      "verdict": "OK"
+    },
+    {
+      "findingCodes": [
+        "ORIGIN_EVENT_FILTER_UNAVAILABLE",
+        "ORIGIN_BLOCK_HASH_UNAVAILABLE",
+        "SOURCE_EVIDENCE_UNAVAILABLE",
+        "MCP_VERDICT_UNKNOWN",
+        "REACTIVE_TRANSACTION_NOT_RECORDED",
+        "CALLBACK_NOT_RECORDED",
+        "ORIGIN_FINALITY_UNKNOWN"
+      ],
+      "kind": "trace-origin",
+      "mode": "live",
+      "resultSha256": "d01fcd4de6d6efeb676227802568bf6834b26cd7898f5d00fb22420fb5c11553",
+      "run": "run-poyjf9zz",
+      "verdict": "UNAVAILABLE"
+    },
+    {
+      "findingCodes": [
+        "MALFORMED_MCP_RESPONSE"
+      ],
+      "kind": "subscriptions",
+      "mode": "live",
+      "resultSha256": "cb13ab70f843671036d440e53c6248ddd334793f9ad290a69d3e8b50c515a6e7",
+      "run": "run-sdff9366",
+      "verdict": "UNAVAILABLE"
+    },
+    {
+      "findingCodes": [
+        "ORIGIN_EVENT_FILTER_UNAVAILABLE",
+        "MCP_VERDICT_UNKNOWN",
+        "REACT_EXECUTION_UNKNOWN",
+        "ORIGIN_IDENTITY_UNKNOWN",
+        "ORIGIN_BLOCK_HASH_UNAVAILABLE",
+        "CALLBACK_NOT_RECORDED"
+      ],
+      "kind": "trace-reactive",
+      "mode": "live",
+      "resultSha256": "013752471b564ac534dc4e3fdeb59c3bbe2a3230ddf2b6e4faa2233b4b94c640",
+      "run": "run-vcbf_7ov",
+      "verdict": "UNAVAILABLE"
+    },
+    {
+      "findingCodes": [
+        "MCP_VERDICT_UNKNOWN",
+        "HEALTH_FIELDS_UNAVAILABLE",
+        "ACTIVE_SUBSCRIPTION_COUNT_UNKNOWN",
+        "PAY_CAPABILITY_UNKNOWN",
+        "REACT_CAPABILITY_UNKNOWN"
+      ],
+      "kind": "health",
+      "mode": "live",
+      "resultSha256": "369e5d7b8e6decf0070270e567615ddc75a3df9a0441a6d87daf05cf5e992ea4",
+      "run": "run-vnitvcy5",
+      "verdict": "UNAVAILABLE"
+    }
+  ],
+  "schema": "ensemblelp-reactive-monitor-index/v1"
+}

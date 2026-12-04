@@ -1,0 +1,2 @@
+0
+command: mcporter call https://mcp.rnk.dev/mcp.check_rc_source --args <10560 bytes sha256 d05f4b4e2026bfba4a1d22cdee6db5d878bd2468ada4c0dde9804c4c08c0b2f3>

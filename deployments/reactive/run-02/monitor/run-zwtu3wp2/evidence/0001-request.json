@@ -1,0 +1,1 @@
+{"arguments":{"network":"lasna","txHash":"0x99c5436271225aec7e0abc986791a769e40c9c08d4bb0c7d26f311f0770b868b"},"endpoint":"https://mcp.rnk.dev/mcp","invocation":"https://mcp.rnk.dev/mcp.trace_reactive_tx(network: \"lasna\", txHash: \"0x99c5436271225aec7e0abc986791a769e40c9c08d4bb0c7d26f311f0770b868b\")","tool":"trace_reactive_tx"}

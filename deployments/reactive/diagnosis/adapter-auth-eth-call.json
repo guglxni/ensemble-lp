@@ -1,0 +1,31 @@
+{
+  "adapter": "0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81",
+  "note": "eth_call simulations against the live adapter with a spoofed `from`; NOTHING was sent. They show the adapter's two-sided authentication on the deployed bytecode. They are NOT a Reactive callback and prove nothing about delivery.",
+  "schema": "ensemblelp-adapter-eth-call-simulations/v1",
+  "simulations": [
+    {
+      "exit": 1,
+      "from": "0x503906a0743D146cb0202b7De09e1218bd05285d",
+      "label": "EOA deployer calls keepEpoch directly (expect NotAuthorized)",
+      "reactiveArg": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+      "stderr": "Error: server returned an error response: error code 3: execution reverted, data: \"0xc55ddc97000000000000000000000000503906a0743d146cb0202b7de09e1218bd05285d000000000000000000000000aa14d9cd0f788ca23d11805986c1d8bd035d23b4\"",
+      "stdout": ""
+    },
+    {
+      "exit": 1,
+      "from": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+      "label": "callback proxy as sender, wrong injected RC (expect CallbackNotAuthorized)",
+      "reactiveArg": "0x1111111111111111111111111111111111111111",
+      "stderr": "Error: server returned an error response: error code 3: execution reverted, data: \"0x4e4cd24800000000000000000000000011111111111111111111111111111111111111110000000000000000000000001a7cd2b94ae13d4646528e08332c561b54fbd0df\"",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "from": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+      "label": "callback proxy as sender, correct RC, epoch already FINALIZED (expect success = ALREADY_SATISFIED path)",
+      "reactiveArg": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+      "stderr": "",
+      "stdout": "0x"
+    }
+  ]
+}

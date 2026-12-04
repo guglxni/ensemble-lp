@@ -1,0 +1,47 @@
+{
+  "tool": "trace_reactive_tx",
+  "network": "lasna",
+  "verdict": "REACTED_NO_CALLBACK",
+  "confidence": "proven",
+  "summary": "react() ran without requesting a callback. If one was expected, check the condition inside react().",
+  "findings": [
+    {
+      "stage": "reaction",
+      "verdict": "REACTED",
+      "confidence": "proven",
+      "summary": "react() succeeded and requested 0 callback(s).",
+      "evidence": [
+        {
+          "kind": "reactive tx",
+          "ref": "0x7e8b1471878c3df0b417a9f8849656d71b41d2a08da67b5d3b27385c140cb05c",
+          "note": "block 9804501, gasUsed 65803",
+          "url": "https://lasna.reactscan.net/tx/0x7e8b1471878c3df0b417a9f8849656d71b41d2a08da67b5d3b27385c140cb05c"
+        }
+      ]
+    }
+  ],
+  "fix": [],
+  "limits": [],
+  "data": {
+    "rnkTxType": "r",
+    "reaction": {
+      "tx": "0x7e8b1471878c3df0b417a9f8849656d71b41d2a08da67b5d3b27385c140cb05c",
+      "block": 9804501,
+      "route": "omni (0x8888…8888)",
+      "rc": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+      "rcAttribution": "proven",
+      "origin": {
+        "chainId": 5318007,
+        "chain": "Reactive Lasna",
+        "contract": "0x0000000000000000000000000000000000fffFfF",
+        "block": 9804500,
+        "tx": "0xf2cf8f1ade436e3d4d5a9e29d6ef81553106d95adc22d7c51636f5fae4c8d713",
+        "logIndex": 2,
+        "topicCount": 2
+      },
+      "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c",
+      "gasUsed": 65803
+    },
+    "rpcRequests": 2
+  }
+}

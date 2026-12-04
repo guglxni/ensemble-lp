@@ -1,0 +1,11 @@
+{
+  "schema": "ensemblelp-reactive-funding-observation/v1",
+  "note": "Balance of the Lasna deployer read with eth_getBalance at fixed block numbers after one faucet request of 0.05 ETH. The runner's own check (delta == 100 x ETH sent) passed at the first credit; a second 0.25 lREACT credit followed one block later. Surplus in the deployer's favour; origin of the extra 0.25 lREACT is NOT explained by the first-party docs (documented rate: 1 ETH -> 100 lREACT).",
+  "faucetTransaction": "0x832c24a938f364bbc06dabea650fff2e7b71841045f575dc112288ed46761b37",
+  "deployer": "0x503906a0743D146cb0202b7De09e1218bd05285d",
+  "lasnaBalanceByBlock": [
+    {"block": 9803110, "wei": "0"},
+    {"block": 9803111, "wei": "5000000000000000000"},
+    {"block": 9803112, "wei": "5250000000000000000"}
+  ]
+}

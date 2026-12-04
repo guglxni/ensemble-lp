@@ -1,0 +1,59 @@
+{
+  "tool": "get_rc_health",
+  "network": "lasna",
+  "verdict": "NO_SUBSCRIPTION",
+  "confidence": "proven",
+  "summary": "0x9b5E9c365F74FeA300e759F617f8e9d785BdD591 has no live subscription (and no debt).",
+  "findings": [
+    {
+      "stage": "funding",
+      "verdict": "FUNDED",
+      "confidence": "proven",
+      "summary": "Omni: debt 0 REACT, reserves 0.8480977 REACT. Legacy proxy: debt 0 REACT, reserves 0 REACT. Contract balance 0 REACT (not counted as funding unless the contract implements pay()).",
+      "evidence": [
+        {
+          "kind": "eth_call",
+          "ref": "0x8888888888888888888888888888888888888888",
+          "note": "debt(address), reserves(address) on the Omni system contract"
+        },
+        {
+          "kind": "eth_call",
+          "ref": "0x0000000000000000000000000000000000ffffff",
+          "note": "debts(address), reserves(address) on the legacy proxy; eth_getBalance on the contract"
+        }
+      ]
+    }
+  ],
+  "fix": [
+    "The contract has no subscriptions. Run list_subscriptions with the deployer address to check for subscriptions made from the EOA."
+  ],
+  "limits": [],
+  "data": {
+    "account": {
+      "debt": "0",
+      "reserves": "848097700000000000",
+      "legacyDebt": "0",
+      "legacyReserves": "0",
+      "balance": "0"
+    },
+    "subscriptions": {
+      "total": 0,
+      "active": 0
+    },
+    "feeModel": {
+      "perReaction": "0.016 REACT",
+      "cushion": "0.16 REACT",
+      "assumedReactGas": "60000",
+      "extraGas": "100000",
+      "coeffPer1000": "1000",
+      "feeParamsLive": true
+    },
+    "revertRate": {
+      "reverts": 0,
+      "windowBlocks": 20001,
+      "perHour": 0,
+      "flagAbovePerHour": 6
+    },
+    "rpcRequests": 12
+  }
+}

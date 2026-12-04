@@ -1,0 +1,2 @@
+0
+command: mcporter call https://mcp.rnk.dev/mcp.estimate_cost --args <140 bytes sha256 47aaa66a1f531e2a9c5f949fa9a8763e0965dc7539359ea7d1c5c0d669da3f0a>

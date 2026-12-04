@@ -533,6 +533,8 @@ python3 -m tools.testnet_live.lane --lane ethereum-sepolia --live     # real tes
 python3 -m tools.testnet_live.lane --lane ethereum-sepolia --verify   # receipts + finalized-head check
 ```
 
+**Reactive keeper (issue [#6](https://github.com/guglxni/ensemble-lp/issues/6)) - real callbacks delivered; callback finalization NOT achieved.** Run 01 (frozen `react()` filter) deployed an RC on Reactive Lasna and an adapter on the Ethereum Sepolia lane, but the filter expected a Cron event shape the network does not emit, so no callback was ever requested. With the owner-approved filter correction, run 02 (new RC, adapter and epoch 3) received **real Reactive callbacks**: five `NOT_DUE` no-ops and a **`REQUEST_CLOSE` callback that moved the Hook from ACTIVE to CLOSING**. The following `FINALIZE_MANUAL` callbacks all failed at the callback proxy because the frozen 600000 callback gas limit is far below the roughly 1.6M-1.75M gas that `finalizeManual()` needs on the live chain, so the epoch was finalized by a clearly labelled manual fallback. Evidence: [`deployments/reactive/`](deployments/reactive) (run 01) and [`deployments/reactive/run-02/`](deployments/reactive/run-02), findings [01](verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md) and [02](verification/HOOK-10-REACTIVE-TESTNET-FINDING-02.md), the independent reviews, and the Reactive sections of the [live deployment page](docs/TESTNET.md). Not proven: callback-driven finalization, behavior under a corrected gas limit, validator decentralization, delivery guarantees beyond what was observed, mainnet behavior.
+
 ## Evidence and replay
 
 `demo/vault/` contains the integrated candidate run. `demo/vault-replay/` contains a separately generated fresh-chain run. The trees do not overlap.

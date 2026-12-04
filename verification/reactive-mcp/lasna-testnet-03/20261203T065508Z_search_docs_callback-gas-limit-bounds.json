@@ -1,0 +1,69 @@
+{
+  "tool": "search_docs",
+  "network": "lasna",
+  "verdict": "OK_DOCS",
+  "confidence": "proven",
+  "summary": "5 section(s) from the Reactive documentation (Reactive-Network/reactive-docs@a7904f2); best: Economy & System Interactions › Gas Limits.",
+  "findings": [],
+  "fix": [],
+  "limits": [],
+  "data": {
+    "source": {
+      "repo": "Reactive-Network/reactive-docs",
+      "commit": "a7904f2",
+      "site": "https://dev.reactive.network"
+    },
+    "results": [
+      {
+        "page": "Economy & System Interactions",
+        "slug": "economy",
+        "heading": "Gas Limits",
+        "anchor": "gas-limits",
+        "url": "https://dev.reactive.network/economy#gas-limits",
+        "score": 15.7,
+        "truncated": false,
+        "text": "> **Note:**\n>\n> **Reactive Transaction Gas Cap**\n>\n> The maximum gas limit for reactive transactions is 900,000 units.\n\n> **Note:**\n>\n> **Callback Gas Limit**\n>\n> Reactive Network enforces a minimum callback gas limit of 100,000 gas. Callback requests below this threshold are ignored, as this minimum ensures sufficient gas for internal audits and computations required to process the callback.\n\n> **Warning:**\n>\n> **Not All Requested Gas Reaches the Target**\n>\n> Before invoking a callback recipient, the callback proxy sets aside gas for its own accounting once the call returns (`_extraGas`) and for settling payment if the contract owes anything (`_maxChargeGas`). Only the remainder is forwarded, so size gas limits with both deductions in mind. Delivery fails with `InsufficientGas` if too little is left to cover them."
+      },
+      {
+        "page": "Debugging",
+        "slug": "debugging",
+        "heading": "Callback Not Arriving",
+        "anchor": "callback-not-arriving",
+        "url": "https://dev.reactive.network/debugging#callback-not-arriving",
+        "score": 9.43,
+        "truncated": false,
+        "text": "The system contract records every callback posted to a destination chain, indexed by the hash of the reactive transaction that requested it. Start there:\n\n```bash\ncast call $SYSTEM_CONTRACT_ADDR \"getCallbacks(uint256)((uint256,address,uint256,uint256,uint256,bytes)[])\" $REACTIVE_TX_HASH --rpc-url $REACTIVE_RPC\n```\n\nEach record includes the destination transaction hash and any error data returned by the destination contract; `err` is empty when the callback succeeded. Validators write these records after delivery, so an empty array means no callback has been recorded yet, not that one failed.\n\nIf the callback is missing or failing, check these in order:\n\n- **Gas limit below 100,000.** Requests under the minimum callback gas limit are ignored and never delivered.\n- **Recipient in debt.** The callback proxy reverts with `InDebt` before delivery. Fund the callback contract on the destination chain, as described in [Reactivate the Contract](#reactivate-the-contract).\n- **Recipient has no code.** The proxy reverts with `NotAContract` when the recipient address holds no contract, for example a wrong address or a contract deployed on a different chain. No charge applies.\n- **Gas limit too low for the overhead.** The proxy withholds gas for its own accounting and payment settlement. If too little remains, delivery fails with `InsufficientGas` before the callback method runs.\n- **Callback method reverts.** The proxy emits `CallbackFailure` and still charges the recipient. Common causes are a gas limit that covers the overhead but not the method itself, and an authorization check that rejects the call: `onlyServiceProvider` fails when the contract was deployed with the wrong callback proxy, and `onlyCallbackSender` fails when the authorized reactive contract address doesn't match the one requesting the callback. Both addresses are immutable, so a mismatch means redeploying.\n\nGas limits are set on the reactive side, so a callback contract that keeps failing may need the reactive contract to request a higher `gasLimit` rather than more funding.\n\n[More on Callback Contracts →](/callback-contracts)"
+      },
+      {
+        "page": "Reactive Contracts",
+        "slug": "reactive-contracts",
+        "heading": "Requesting Callbacks",
+        "anchor": "requesting-callbacks",
+        "url": "https://dev.reactive.network/reactive-contracts#requesting-callbacks",
+        "score": 6.25,
+        "truncated": false,
+        "text": "Reacting to an event only changes state on Reactive Network. To act on another chain, ask the system contract to post a callback. This is what `ISystemContract` is imported for, since naming the configuration struct writes that identifier into your own file.\n\n```solidity\nenum CallbackVersion { V_1_0 }\n\nfunction requestCallback(CallbackVersion version_, bytes memory config_) external;\nfunction requestCallbackV_1_0(CallbackConfiguration_V_1_0 memory config_) external;\n\nstruct CallbackConfiguration_V_1_0 {\n    uint256 chainId;    // destination network\n    address recipient;  // target contract on the destination chain\n    uint64 gasLimit;    // execution gas limit\n    bytes payload;      // ABI-encoded function call\n}\n```\n\nReach for `requestCallbackV_1_0()`, which takes the struct directly with no manual encoding or version flag. `requestCallback()` is the generic entry point for choosing a version at runtime, taking configuration ABI-encoded to match it, and reverting with `InvalidCallbackVersion` on anything it doesn't recognize. Both share one code path, since the typed wrapper encodes your struct and calls the generic method with `CallbackVersion.V_1_0`. That's the only version today; future callback types each get their own, with a matching typed wrapper.\n\n> **Note:**\n>\n> **Reserve the first argument of your payload**\n>\n> Reactive Network replaces the first 160 bits of the payload with the address of the reactive contract that requested the callback, so the destination can authenticate the sender. Your payload has to declare an `address` there and pass `address(0)` as a placeholder, whatever you name it in Solidity. Forgetting it is the most common way to break a callback.\n\n```solidity\nuint64 private constant CALLBACK_GAS_LIMIT = 1000000;\n\nfunction _requestCallback(uint256 chainId_, address recipient_, uint256 value_) internal {\n    bytes memory payload = abi.encodeWithSignature(\n        \"myCallback(address,uint256)\",\n        address(0),\n        value_\n    );\n\n    SYSTEM.requestCallbackV_1_0(ISystemContract.CallbackConfiguration_V_1_0({\n        chainId: chainId_,\n        recipient: recipient_,\n        gasLimit: CALLBACK_GAS_LIMIT,\n        payload: payload\n    }));\n}\n```\n\n- Requesting a callback doesn't require an incoming event. It's an ordinary call on `SYSTEM`, so a plain external method can do it too, though most requests come from inside `react()`.\n\n- Callbacks are billed to the recipient on the destination chain, in that chain's native currency, not to the reactive contract that requested them. A recipient in debt receives nothing, and a failed callback still costs it. See [Callback Contracts](/callback-contracts).\n\n- Set `gasLimit` to cover the destination call. The proxy reserves overhead for charging on top of it, and a limit that's too tight surfaces as a `CallbackFailure` event rather than a revert you can catch.\n\n- The recipient's address has to be known before you can call it, while the recipient usually needs your contract's address to authenticate the callback. Deploy the reactive contract first, then the recipient with that address, then set the recipient on the reactive contract through an owner-only setter.\n\n- Emitting a `Callback` event still works for contracts that already rely on it, but it's deprecated.\n\nEither method causes the system contract to emit `CallbackRequest`, which the network picks up to submit the destination transaction. Its three indexed fields are the destination chain, the requesting reactive contract, and the recipient, which makes it cheap for explorers and off-chain infrastructure to filter:\n\n```solidity\nevent CallbackRequest(\n    uint256 indexed chainId,\n    address indexed sender,\n    address indexed recipient,\n    CallbackVersion version,\n    bytes configuration\n);\n```\n\nWriting the contract that receives the callback is covered in [Callback Contracts](/callback-contracts)."
+      },
+      {
+        "page": "Debugging",
+        "slug": "debugging",
+        "heading": "Callback Structure",
+        "anchor": "callback-structure",
+        "url": "https://dev.reactive.network/debugging#callback-structure",
+        "score": 6.16,
+        "truncated": false,
+        "text": "Callbacks **must include at least one argument**, and the first slot **must always be an `address`**, passed as `address(0)`. Reactive Network overwrites the first 160 bits of the payload with the address of the reactive contract that requested the callback, so the destination can authenticate the sender. The overwrite happens whatever the payload contains, so without a reserved slot it corrupts your first real argument.\n\n```solidity\nbytes memory payload = abi.encodeWithSignature(\n    \"stop(address,address,address,bool,uint256,uint256)\",\n    address(0),\n    pair,\n    client,\n    token0,\n    coefficient,\n    threshold\n);\n\nSYSTEM.requestCallbackV_1_0(ISystemContract.CallbackConfiguration_V_1_0({\n    chainId: chainId,\n    recipient: stopOrder,\n    gasLimit: CALLBACK_GAS_LIMIT,\n    payload: payload\n}));\n```\n\n[More on Requesting Callbacks →](/reactive-contracts#requesting-callbacks)"
+      },
+      {
+        "page": "Callback Contracts",
+        "slug": "callback-contracts",
+        "heading": "Paying For Callbacks",
+        "anchor": "paying-for-callbacks",
+        "url": "https://dev.reactive.network/callback-contracts#paying-for-callbacks",
+        "score": 5.77,
+        "truncated": false,
+        "text": "Callbacks are billed to the recipient, not to the reactive contract that requested them. The request happens on Reactive Network, but the charge lands here, in this chain's native token: ETH on Ethereum, BNB on BNB Chain, and so on, never REACT.\n\nA contract in debt receives nothing. The proxy reverts with `InDebt` before it attempts delivery, so callbacks stop arriving until the debt clears. Charges draw on reserves first, and [AbstractPayer](https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/base/AbstractPayer.sol) settles any shortfall automatically through `pay()`, so this only bites a contract that has run out of both. [Economy](/economy) covers funding routes, the fee formula, and the `cast` commands for reading balances, reserves, and debt.\n\nTwo things about callback billing that have no equivalent on the reactive side:\n\n- **A failed callback still costs you.** The proxy charges after the call regardless of the outcome, so a reverting callback method burns gas, emits `CallbackFailure`, and bills you for the attempt.\n\n- **Not all the requested gas reaches you.** The proxy withholds gas for its own accounting and for settling payment if you owe anything, and forwards only the remainder. A `gasLimit` too low to cover that overhead fails with `InsufficientGas` before your method runs; one that clears the overhead but not your method's needs lets your method revert and surfaces as `CallbackFailure`. Both are set on the reactive side, so a recipient that keeps failing may need the requester to raise the limit rather than more funding.\n\n- `_coverDebt()` is internal, so expose it yourself if an outside call should be able to settle:\n\n```solidity\n/// @notice Settles outstanding debt from this contract's own balance.\nfunction coverDebt() external {\n    _coverDebt();\n}\n```"
+      }
+    ]
+  }
+}

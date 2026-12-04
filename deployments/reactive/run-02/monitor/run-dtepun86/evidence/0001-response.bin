@@ -1,0 +1,35 @@
+{
+  "tool": "decode_callback",
+  "network": "lasna",
+  "verdict": "OK_CALLBACK",
+  "confidence": "likely",
+  "summary": "No defects found in the callback request(s).",
+  "findings": [
+    {
+      "stage": "callback",
+      "verdict": "REQUEST",
+      "confidence": "proven",
+      "summary": "To 0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e on chain 11155111, gasLimit 600000, selector 0xeecbeb07",
+      "evidence": []
+    },
+    {
+      "stage": "callback",
+      "verdict": "GAS_BUDGET",
+      "confidence": "likely",
+      "summary": "Of gasLimit 600000, about 374776 reaches the target (proxy overhead 200000, intrinsic ~25224).",
+      "evidence": []
+    },
+    {
+      "stage": "callback",
+      "verdict": "DEST_FUNDING",
+      "confidence": "proven",
+      "summary": "Recipient on Ethereum Sepolia (11155111) now: debt 0 native, reserves 0.004999996491224587 native at proxy 0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4.",
+      "evidence": []
+    }
+  ],
+  "fix": [],
+  "limits": [],
+  "data": {
+    "rpcRequests": 7
+  }
+}

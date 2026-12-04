@@ -1,0 +1,54 @@
+{
+  "tool": "list_subscriptions",
+  "network": "lasna",
+  "verdict": "OK_SUBSCRIBED",
+  "confidence": "proven",
+  "summary": "1 active subscription(s).",
+  "findings": [
+    {
+      "stage": "subscription",
+      "verdict": "OK_SUBSCRIBED",
+      "confidence": "proven",
+      "summary": "1 filter(s) include this contract: 1 active, 0 inactive.",
+      "evidence": [
+        {
+          "kind": "rnk_getFilters",
+          "ref": "0x735f6a6aa93f6d26e12d13fb76b4fd7c",
+          "note": "active: {\"chain\":\"Reactive Lasna (5318007)\",\"contract\":\"0x0000000000000000000000000000000000fffFfF\",\"topic0\":\"0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70 (Cron100(uint256))\",\"topic1\":\"any\",\"topic2\":\"any\",\"topic3\":\"any\",\"cron\":\"Cron100: every 100 Reactive block(s), about 100 s on Omni\"}"
+        }
+      ]
+    }
+  ],
+  "fix": [],
+  "limits": [],
+  "data": {
+    "filtersVersion": 22645,
+    "totalFilters": 9425,
+    "subscriptions": [
+      {
+        "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c",
+        "active": true,
+        "chain": "Reactive Lasna (5318007)",
+        "contract": "0x0000000000000000000000000000000000fffFfF",
+        "topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70 (Cron100(uint256))",
+        "topic1": "any",
+        "topic2": "any",
+        "topic3": "any",
+        "cron": "Cron100: every 100 Reactive block(s), about 100 s on Omni"
+      }
+    ],
+    "subscriptionsTotal": 1,
+    "subscriptionsTruncated": false,
+    "history": [
+      {
+        "kind": "Subscribe",
+        "block": 9804133,
+        "tx": "0x73cf91fc6993a782531f2e1fdf2ff85466a280702477b5c4dceae4c4688da042",
+        "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c"
+      }
+    ],
+    "historyTotal": 1,
+    "historyTruncated": false,
+    "rpcRequests": 12
+  }
+}
