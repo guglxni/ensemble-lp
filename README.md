@@ -473,7 +473,7 @@ Sources that informed rejected or deferred designs (Chainlink feeds, Reactive Om
 3. **Learn.** During the active window, the minimal `afterSwap` hook assigns elapsed time to the previously occupied bin. At close, valid forecasts receive a relative logarithmic score and a bounded weight update.
 4. **Inspect.** The Vault tracks two-token inventory and shares separately from benchmark values. Local runners retain receipts, readbacks, runtime code and artifacts for offline checks and a fresh owned-chain replay.
 
-The wallet epoch on `main` is the judge path: connect, commit, reveal, and swap on the three testnets. The synthetic studio is still in the repository as a calculator. It does not send a transaction. The deployed epoch 2 addresses are in [Status on 2026-12-04](#status-on-2026-12-04).
+The wallet epoch on `main` is the judge path: connect, commit, reveal, and swap on the three testnets. The hosted forecast studio is that same epoch. It reads chain state and does not use a sample roster. A transaction is sent only after the connected wallet confirms it. The deployed epoch 2 addresses are in [Status on 2026-12-04](#status-on-2026-12-04).
 
 ## Current status
 
@@ -485,7 +485,7 @@ The judge-facing picture is [Status on 2026-12-04](#status-on-2026-12-04). The t
 | Core lifecycle demo | Approved for the owned local-Anvil core path, including fresh replay and independent artifact recomputation | [Final authentication review](verification/HOOK-6-DEMO-REVIEW-04.md) |
 | Integrated Vault demo | Real K0/K1/K5 run and fresh replay. The retained mutation report has 14,708 executed cases across 190 categories. Manifest 06 binds a different hash. **Final integrated-demo review is in progress** | [Hash note](docs/VAULT-MUTATION-EVIDENCE.md) · [manifest 06](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) · [manifest 07](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-07.json) |
 | Recorded test suites | 288 Forge tests, 77 helper tests, 17 core-demo regressions and 86 Vault-demo Python tests | [Suite inventory](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) |
-| Web interface | Wallet epoch for connect, commit, reveal, and swap. The synthetic studio is a separate calculator and does not send a transaction | [Judge guide](docs/JUDGE_GUIDE.md) · [UI boundary](frontend/src/components/AppShell.tsx) |
+| Web interface | Forecast studio reads the live epoch on Ethereum Sepolia, Base Sepolia, and Unichain Sepolia. A transaction is sent only after the connected wallet confirms it | [Judge guide](docs/JUDGE_GUIDE.md) · [Live system](docs/LIVE_SYSTEM.md) |
 | Public testnets | Epoch 2 is `COMMIT` on the three open-roster hooks. Historical v1 lifecycles are finalized (30 transactions each, all succeeded) | [Live deployments](docs/TESTNET.md) · [status](#status-on-2026-12-04) |
 | Reactive keeper | Judge RC `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is paused. The separate Unichain v1 callback finalize is not fully attested | [Status](#status-on-2026-12-04) |
 | Root license | MIT. v1 Solidity sources stay `UNLICENSED` because review hashes bind them | [LICENSE](LICENSE) · [SPDX note](docs/LICENSING.md) |
@@ -695,7 +695,7 @@ test "$(git -C lib/forge-std rev-parse HEAD)" = "$FORGE_STD_SHA"
 test -z "$(git -C lib/forge-std status --short)"
 ```
 
-### Synthetic forecast studio
+### Local development
 
 From the repository root:
 
@@ -717,7 +717,7 @@ Start Vite in another:
 npm --prefix frontend run dev
 ```
 
-Open the loopback URL printed by Vite. The UI's `SYNTHETIC / LOCAL ONLY` label is part of the product contract.
+Open the loopback URL printed by Vite. The forecast studio reads the live epoch. A transaction is sent only after the connected wallet confirms it.
 
 ### Tests
 
@@ -796,8 +796,8 @@ All demo runners use owned loopback Anvil processes and unlocked local test acco
 | `demo/local/` | Approved core-demo evidence and captured artifacts |
 | `demo/vault/` | Integrated candidate evidence, logs, artifacts and mutation report |
 | `demo/vault-replay/` | Separate fresh-chain integrated evidence and replay report |
-| `backend/` | Deterministic synthetic FastAPI forecast/calibration service |
-| `frontend/` | React/TypeScript wallet epoch, plus a synthetic studio calculator that does not send a transaction |
+| `backend/` | FastAPI process that serves the site and the local preview API |
+| `frontend/` | React/TypeScript forecast studio. It reads the live epoch on the three testnets |
 | `assets/brand/` | Original five-bin logo and wide banner, SVG and PNG |
 | `assets/diagrams/` | Architecture, lifecycle, allocation, Vault/exit and replay figures |
 | `docs/` | Contract, allocation, integration, research and reproduction documents; start at [docs/README.md](docs/README.md) |

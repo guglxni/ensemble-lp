@@ -253,7 +253,7 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
           return <div key={span.key} className={active ? 'telescope-cell is-now' : 'telescope-cell'}>
             <span className="eyebrow">{span.label}{active && epoch ? ` · ${PHASE_LABEL[epoch.phase]}` : ''}</span>
             <strong>{epoch ? (active ? formatDuration(left) : formatUnixUtc(span.end).slice(5, 16)) : 'Not set'}</strong>
-            <span className="fine">{epoch ? (active ? 'remaining on the chain clock' : formatUnixUtc(span.start)) : 'Waiting for a deployment'}</span>
+            <span className="fine">{epoch ? (active ? 'remaining on the chain clock' : formatUnixUtc(span.start)) : (lane.hook ? 'Reading the epoch.' : 'Not deployed yet.')}</span>
             <span className="telescope-fill" aria-hidden="true"><i style={{ width: `${epoch ? windowProgress(span, now) * 100 : 0}%` }} /></span>
           </div>;
         })}
@@ -262,7 +262,7 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
         <div>
           <section className="desk" aria-labelledby="forecast-desk">
             <h2 id="forecast-desk">Five-bin forecast</h2>
-            <p className="fine">{epoch ? PHASE_DETAIL[epoch.phase] : 'The bins stay in this browser until a hook is configured.'} Each bin is at least 0.000001 and the five sum to 1.</p>
+            <p className="fine">{epoch ? PHASE_DETAIL[epoch.phase] : (lane.hook ? 'Reading the epoch on this chain.' : 'The bins stay in this browser until a hook is configured.')} Each bin is at least 0.000001 and the five sum to 1.</p>
             <div className="bin-row">
               {BIN_LABELS.map((label, index) => <div className="bin" key={label}>
                 <div className="bin-track" aria-hidden="true"><span className="bin-fill" style={{ height: `${Math.max(4, binShare(bins[index] ?? '0') * 100)}%`, background: BIN_COLOURS[index] }} /></div>
@@ -315,7 +315,7 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
         <aside>
           <section className="side-card" aria-labelledby="cohort-title">
             <h2 id="cohort-title">Cohort and scores</h2>
-            {epoch ? <p className="fine">Epoch {epoch.epoch} · {PHASE_LABEL[epoch.phase]} · tick {epoch.pool?.tick ?? 'unread'} · {formatUnixUtc(Math.floor(now))}</p> : <p className="fine">{lane.hook ? 'Reading the epoch.' : 'Not deployed yet.'}</p>}
+            {epoch ? <p className="fine">Epoch {epoch.epoch} · {PHASE_LABEL[epoch.phase]} · tick {epoch.pool?.tick ?? 'unread'} · {formatUnixUtc(Math.floor(now))}</p> : <p className="fine">{epochQuery.isError ? explainError(epochQuery.error) : lane.hook ? 'Reading the epoch.' : 'Not deployed yet.'}</p>}
             {native.data ? <p className="fine">Wallet <TestnetAmount amount={formatEther(native.data.value)} symbol={native.data.symbol} /></p> : null}
             <ul className="cohort-list">
               {(epoch?.cohort.length ? epoch.cohort : []).map((member) => <li key={member.address}>
@@ -344,7 +344,7 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
           </section>
           <section className="side-card" aria-labelledby="feed-title">
             <h2 id="feed-title">Recent hook logs</h2>
-            {feed.data && feed.data.length > 0 ? <ul className="cohort-list">{feed.data.map((event) => <li key={`${event.transactionHash}-${event.logIndex}`}><span>{event.kind}</span>{lane.explorer ? <ExplorerLink explorer={lane.explorer} kind="tx" value={event.transactionHash} label={event.kind} /> : null}</li>)}</ul> : <p className="fine">{lane.hook && epoch?.poolId ? 'No decoded hook events in the last 800 blocks.' : 'Not deployed yet, so there is no log range to read.'}</p>}
+            {feed.data && feed.data.length > 0 ? <ul className="cohort-list">{feed.data.map((event) => <li key={`${event.transactionHash}-${event.logIndex}`}><span>{event.kind}</span>{lane.explorer ? <ExplorerLink explorer={lane.explorer} kind="tx" value={event.transactionHash} label={event.kind} /> : null}</li>)}</ul> : <p className="fine">{lane.hook && epoch?.poolId ? 'No decoded hook events in the last 800 blocks.' : lane.hook ? 'Reading the epoch.' : 'Not deployed yet, so there is no log range to read.'}</p>}
           </section>
         </aside>
       </div>

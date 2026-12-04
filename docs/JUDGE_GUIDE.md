@@ -4,11 +4,7 @@ EnsembleLP on the three public testnets. You connect an injected wallet, commit 
 
 This is testnet software. It is not audited. A forecast score is not a return, and nothing here promises yield. The cohort cap is 32. There is no commit bond: a full cohort is an accepted testnet limitation.
 
-The site at `https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io` still serves the synthetic studio. It changes only after merge, with:
-
-```bash
-RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh
-```
+The forecast studio on the hosted site is that live epoch. It reads the hook for the chain you select. It does not use a sample roster. A transaction is sent only after the connected wallet confirms it.
 
 ## 1. Connect
 
@@ -76,7 +72,7 @@ These v1 hooks are finalized. The live page does not send commit or reveal to th
 | Base Sepolia | `0x26E1868D9A037C642DC85e9f96874Bb9858d4040` |
 | Unichain Sepolia | `0xecAC20969ABf12542B1B5F28aF4931f3bE464040` |
 
-The deployments view is that finalized evidence. The synthetic studio does arithmetic in the browser's API and does not touch a chain.
+The deployments view is that finalized evidence. The forecast studio reads the open-roster hook. It does not send a transaction until the wallet confirms one.
 
 ## 9. Limits
 

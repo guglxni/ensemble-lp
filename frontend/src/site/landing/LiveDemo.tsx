@@ -47,9 +47,9 @@ export function LiveDemoCard() {
   const sameOrigin = hosted !== null && hosted === window.location.origin;
   return <section className="section" aria-labelledby="live">
     <header className="section-head">
-      <p className="eyebrow">Live demo · synthetic API status</p>
+      <p className="eyebrow">Service · API status</p>
       <h2 id="live" tabIndex={-1}>Running right now.</h2>
-      <p className="lead">The forecast studio talks to a small deterministic API. This card checks it from your browser; nothing here touches a chain.</p>
+      <p className="lead">This card checks the site API from your browser. The forecast studio reads the live epoch on the chain you select.</p>
     </header>
     <div className="live-grid">
       <article className="live-card" aria-labelledby="live-hosted">
@@ -61,7 +61,7 @@ export function LiveDemoCard() {
           <p className="live-url"><Chip tone="notice">Deploying</Chip></p>
           <p className="fine">The hosted URL is not published in this build yet. Run the stack locally with the commands in the README.</p>
         </>}
-        <p className="fine">The live epoch is the wallet path. This studio is a separate calculator and does not send a transaction.</p>
+        <p className="fine">The forecast studio is the live epoch. A transaction is sent only after the connected wallet confirms it.</p>
       </article>
       <article className="live-card" aria-labelledby="live-api">
         <div className="live-card-head">
@@ -74,13 +74,13 @@ export function LiveDemoCard() {
             <p><Chip tone="signal">Online</Chip> <span className="muted">checked {state.checkedAt}</span></p>
             <dl className="kv">
               <div><dt>service</dt><dd><code>{state.health.service}</code> v{state.health.version}</dd></div>
-              <div><dt>mode</dt><dd><code>{state.health.mode}</code></dd></div>
+              <div><dt>mode</dt><dd><code>{state.health.mode === 'WALLET_DEMO' ? 'live epoch' : 'local API'}</code></dd></div>
               <div><dt>chain_effects</dt><dd><code>false</code></dd></div>
             </dl>
           </> : null}
           {state.kind === 'offline' ? <>
             <p><Chip tone="danger">Offline</Chip> <span className="muted">checked {state.checkedAt}</span></p>
-            <p className="fine">{state.reason} The studio needs this API; the deployment and research pages are bundled and work without it.</p>
+            <p className="fine">{state.reason} The deployment and research pages are bundled and work without this API. The forecast studio reads the chain directly.</p>
           </> : null}
         </div>
         <p className="fine"><code>status: ok</code> means the HTTP process is alive, not that a pool, oracle or protocol is healthy.</p>

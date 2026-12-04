@@ -42,7 +42,7 @@ describe('site shell and landing', () => {
     expect(within(chips).getByText(/Uniswap v4 hook/)).toBeInTheDocument();
     const hero = screen.getByRole('region', { name: /Forecast the time/ });
     expect(within(hero).getByRole('link', { name: 'Open the live epoch' })).toHaveAttribute('href', '#/live');
-    expect(within(hero).getByRole('link', { name: 'Try the synthetic studio' })).toHaveAttribute('href', '#/studio');
+    expect(within(hero).getByRole('link', { name: 'Open the forecast studio' })).toHaveAttribute('href', '#/studio');
     expect(within(hero).getByRole('link', { name: 'View finalized v1 evidence' })).toHaveAttribute('href', '#/deployments');
     expect(within(hero).getByRole('link', { name: 'Read the research' })).toHaveAttribute('href', '#/research');
     const github = within(hero).getByRole('link', { name: /GitHub repository/ });
@@ -74,12 +74,14 @@ describe('site shell and landing', () => {
     await screen.findByText('Online');
   });
 
-  it('reports the synthetic API online with its declared mode and no chain effects', async () => {
+  it('reports the local API online without a synthetic label', async () => {
     const fetchMock = installFetch();
     render(<Site />);
     expect(screen.getByText('Checking')).toBeInTheDocument();
     expect(await screen.findByText('Online')).toBeInTheDocument();
-    expect(screen.getByText('SYNTHETIC_ONLY')).toBeInTheDocument();
+    const api = screen.getByRole('region', { name: 'Running right now.' });
+    expect(within(api).getByText('local API')).toBeInTheDocument();
+    expect(within(api).queryByText(/synthetic/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Local dev/)).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith('/api/v1/health', expect.objectContaining({ signal: expect.any(AbortSignal) }));
   });
@@ -131,8 +133,8 @@ describe('site shell and landing', () => {
     installFetch();
     render(<Site />);
     expect(screen.getByText('You are on the hosted demo now.')).toBeInTheDocument();
-    expect(screen.getByText('Forecast studio · calculator')).toBeInTheDocument();
-    expect(screen.queryByText('SYNTHETIC DEMO')).not.toBeInTheDocument();
+    expect(screen.getByText('Forecast studio · live epoch')).toBeInTheDocument();
+    expect(screen.queryByText(/synthetic studio|synthetic fixture|SYNTHETIC/)).not.toBeInTheDocument();
     await screen.findByText('Online');
   });
 
@@ -148,8 +150,12 @@ describe('site shell and landing', () => {
     await go('#/research');
     expect(await screen.findByRole('heading', { level: 1, name: 'Research foundations' })).toBeInTheDocument();
     await go('#/studio');
-    expect(await screen.findByText('30%')).toBeInTheDocument();
-    expect(screen.getAllByText('SYNTHETIC / LOCAL ONLY')).toHaveLength(1);
+    const studio = await screen.findByRole('heading', { level: 1, name: 'Commit the five bins.' });
+    await waitFor(() => expect(studio).toHaveFocus());
+    expect(screen.getByText(/0xb4904CF42970487C3fD53f7faA7546E6f2ecc040/i)).toBeInTheDocument();
+    expect(screen.getByText(/Swaps count only after activate/)).toBeInTheDocument();
+    expect(screen.queryByText(/synthetic/i)).not.toBeInTheDocument();
+    expect(document.title).toBe('Forecast studio · EnsembleLP');
   });
 
   it('offers a skip link and a labelled primary navigation with a mobile menu toggle', async () => {
@@ -171,7 +177,19 @@ describe('site shell and landing', () => {
     render(<Site />);
     const footer = screen.getByRole('contentinfo');
     expect(within(footer).getByText(/HK-UHI11-1317 · UHI11 · Active Management and Curation/)).toBeInTheDocument();
-    expect(within(footer).getByRole('link', { name: /MIT License/ })).toHaveAttribute('href', 'https://github.com/guglxni/ensemble-lp/blob/main/LICENSE');
+    expect(within(footer).getByRole('link', { name: /MIT License/ })).toHaveAttribute('href', '/docs/LICENSE');
+    for (const [name, href] of [
+      ['Judge guide', '/docs/JUDGE_GUIDE.md'],
+      ['Live system', '/docs/LIVE_SYSTEM.md'],
+      ['README', '/docs/README.md'],
+      ['MATH.md', '/docs/MATH.md'],
+      ['Testnet record', '/docs/TESTNET.md'],
+      ['Security', '/docs/SECURITY.md'],
+      ['API contract', '/docs/development/API-CONTRACT.md'],
+      ['Frontend design brief', '/docs/UI-UX.md'],
+    ] as const) {
+      expect(within(footer).getByRole('link', { name: new RegExp(name) })).toHaveAttribute('href', href);
+    }
     expect(within(footer).getByText(/Not audited/)).toBeInTheDocument();
     await screen.findByText('Online');
   });
@@ -180,7 +198,7 @@ describe('site shell and landing', () => {
     installFetch();
     render(<Site />);
     const boundaries = screen.getByRole('region', { name: 'Honest by construction.' });
-    for (const title of ['Testnet only', 'Mock tokens, demo marks', 'Not audited', 'No yield or return claims', 'Synthetic studio']) {
+    for (const title of ['Testnet only', 'Mock tokens, demo marks', 'Not audited', 'No yield or return claims', 'Live epoch']) {
       expect(within(boundaries).getByRole('heading', { name: title })).toBeInTheDocument();
     }
     expect(within(boundaries).getByText(/A Reactive callback closing an epoch is not proven by the retained evidence/)).toBeInTheDocument();

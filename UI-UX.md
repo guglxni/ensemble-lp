@@ -1,10 +1,12 @@
 ---
 document: ensemble-lp-ui-ux
 version: 1.0.0
-state: curated UI/UX design contract for local synthetic console
+state: earlier interface contract; the hosted forecast studio reads the live epoch
 ---
 
 # UI/UX design — a calm instrument for uncertain forecasts
+
+The hosted forecast studio reads the live epoch on the chain you select. It does not show a sample roster. The sections below are the earlier interface contract.
 
 ## 1. Design thesis
 

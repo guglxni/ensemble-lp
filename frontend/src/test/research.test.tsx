@@ -46,9 +46,9 @@ describe('research view', () => {
 
 describe('inline markdown', () => {
   it('resolves README-relative links to the repository and keeps absolute links', () => {
-    expect(resolveDocLink('MATH.md#42-logarithmic-occupancy-score')).toBe('https://github.com/guglxni/ensemble-lp/blob/main/MATH.md#42-logarithmic-occupancy-score');
+    expect(resolveDocLink('MATH.md#42-logarithmic-occupancy-score')).toBe('/docs/MATH.md#42-logarithmic-occupancy-score');
     expect(resolveDocLink('deployments')).toBe('https://github.com/guglxni/ensemble-lp/tree/main/deployments');
-    expect(resolveDocLink('#current-status')).toBe('https://github.com/guglxni/ensemble-lp/blob/main/README.md#current-status');
+    expect(resolveDocLink('#current-status')).toBe('/docs/README.md#current-status');
     expect(resolveDocLink('https://doi.org/10.1006/jcss.1997.1504')).toBe('https://doi.org/10.1006/jcss.1997.1504');
   });
 
