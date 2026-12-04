@@ -1,19 +1,19 @@
-# Azure hosting (synthetic demo only)
+# Azure hosting (wallet demo)
 
 Live demo: <https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io>
 
-![Hosted synthetic demo](assets/hosted-app.png)
+This image serves the wallet live epoch. A visitor with no hash route lands on `#/live`. The forecast studio remains a separate calculator at `#/studio`. Hosted `/api/v1/health` reports `mode: WALLET_DEMO`. The local API, with no static directory, still reports `SYNTHETIC_ONLY`.
 
 ## What is hosted, and what is not
 
-Hosted: the synthetic forecast studio (React/Vite frontend) and the deterministic FastAPI API
+Hosted: the React wallet page (connect, commit, reveal, and swap on the three Sepolia lanes) and the deterministic FastAPI calculator
 (`/api/v1/health`, `/api/v1/demo`, `/api/v1/forecast/preview`, `/api/v1/calibration/preview`).
-The UI is labelled **SYNTHETIC DEMO (hosted)**; local builds keep **SYNTHETIC / LOCAL ONLY**.
+The browser calls the public testnet RPCs. The container does not hold a key and does not submit a transaction.
 
-NOT hosted: no wallet, keystore, signing, RPC or chain client, no Reactive/Lasna runner, no protocol
+NOT hosted: no keystore, no signing inside the container, no Reactive/Lasna runner, no protocol
 contracts, no `demo/` or `verification/` material. The image contains only `backend/ensemblelp`,
 the pinned `backend/requirements.lock.txt`, `research/integrator/math-fixture.json` and the built
-frontend. There are no secrets, no database and no persistence; nothing a visitor enters is stored.
+frontend. There are no secrets, no database and no persistence; nothing a visitor types into the studio is stored. The reveal salt stays in the browser.
 
 ## Architecture
 
@@ -31,7 +31,7 @@ and it is testable locally with `ENSEMBLELP_STATIC_DIR=frontend/dist` plus `uvic
 Static Web Apps plus a separate API would need linked-backend or CORS configuration for no benefit here.
 
 Resources (resource group `rg-ensemblelp-demo`, `centralindia`, tags `project=ensemblelp`,
-`hookathon=HK-UHI11-1317`, `scope=synthetic-demo`): container registry (Basic), user-assigned
+`hookathon=HK-UHI11-1317`, `scope=wallet-demo`): container registry (Basic), user-assigned
 identity `ensemblelp-id`, Container Apps environment `ensemblelp-env` (no Log Analytics workspace),
 container app `ensemblelp-web`. Defined in [`infra/azure/main.bicep`](../infra/azure/main.bicep).
 

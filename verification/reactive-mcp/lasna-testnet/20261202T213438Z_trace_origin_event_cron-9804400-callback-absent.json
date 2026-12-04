@@ -1,0 +1,73 @@
+{
+  "tool": "trace_origin_event",
+  "network": "lasna",
+  "verdict": "REACTED_NO_CALLBACK",
+  "confidence": "proven",
+  "summary": "react() ran without requesting a callback. If one was expected, check the condition inside react().",
+  "findings": [
+    {
+      "stage": "sequencing",
+      "verdict": "SEQUENCED_CARRIED",
+      "confidence": "proven",
+      "summary": "Own-chain log reacted to in block 9804401.",
+      "evidence": [
+        {
+          "kind": "origin receipt",
+          "chainId": 5318007,
+          "ref": "0x7b815893dd5b97af248b240984fba01fa0239aae9dc68876c8f630b179fa4f3d",
+          "note": "block 9804400, status 0x1, 3 log(s)"
+        }
+      ]
+    },
+    {
+      "stage": "reaction",
+      "verdict": "REACTED",
+      "confidence": "proven",
+      "summary": "react() succeeded and requested 0 callback(s).",
+      "evidence": [
+        {
+          "kind": "reactive tx",
+          "ref": "0x6801e98fb586e04f2c15aa464ea0ab7f6a66c5bcc8c0def985e8d1ae6fa76f65",
+          "note": "block 9804401, gasUsed 65803",
+          "url": "https://lasna.reactscan.net/tx/0x6801e98fb586e04f2c15aa464ea0ab7f6a66c5bcc8c0def985e8d1ae6fa76f65"
+        }
+      ]
+    }
+  ],
+  "fix": [],
+  "limits": [],
+  "data": {
+    "originLogs": {
+      "items": [
+        {
+          "logIndex": 2,
+          "address": "0x0000000000000000000000000000000000fffFfF",
+          "topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70",
+          "topics": 2
+        }
+      ],
+      "total": 1,
+      "truncated": false
+    },
+    "processedInBlock": 9804401,
+    "reaction": {
+      "tx": "0x6801e98fb586e04f2c15aa464ea0ab7f6a66c5bcc8c0def985e8d1ae6fa76f65",
+      "block": 9804401,
+      "route": "omni (0x8888…8888)",
+      "rc": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+      "rcAttribution": "proven",
+      "origin": {
+        "chainId": 5318007,
+        "chain": "Reactive Lasna",
+        "contract": "0x0000000000000000000000000000000000fffFfF",
+        "block": 9804400,
+        "tx": "0x7b815893dd5b97af248b240984fba01fa0239aae9dc68876c8f630b179fa4f3d",
+        "logIndex": 2,
+        "topicCount": 2
+      },
+      "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c",
+      "gasUsed": 65803
+    },
+    "rpcRequests": 7
+  }
+}

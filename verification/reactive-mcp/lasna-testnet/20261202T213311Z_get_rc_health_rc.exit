@@ -1,0 +1,2 @@
+0
+command: mcporter call https://mcp.rnk.dev/mcp.get_rc_health --args <69 bytes sha256 f5a10dd305d797fdfff5893ace99a01bf79bc1a34e93266240bfff545b94c569>

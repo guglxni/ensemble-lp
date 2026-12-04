@@ -30,7 +30,7 @@ python3 -m tools.reactive --run-root /path/to/private-runs decode-callback \
   --reactive-tx 0x2222222222222222222222222222222222222222222222222222222222222222 \
   --destination-chain-id 1301 \
   --recipient 0x0000000000000000000000000000000000000001 \
-  --gas-limit 600000 \
+  --gas-limit 2550000 \
   --rc 0x00000000000000000000000000000000000000aa \
   --function-signature 'keepEpoch(address,address,uint64,bytes32,bytes32)'
 
@@ -43,7 +43,7 @@ python3 -m tools.reactive --run-root /path/to/private-runs destination \
 
 To use `trace-origin`, `trace-reactive`, or `decode-callback` in an accepting aggregate, also supply the same `--origin-contract`, `--topic0`, `--topic1`, `--topic2`, and `--topic3`; add `--origin-chain-id` for trace-reactive/decode (trace-origin uses its `--chain-id`). The abbreviated commands above without these options are diagnostics only. `expected_filter` is retained in each component and replayed against external aggregate policy. Observed events retain their emitter, chain, and actual topic vector, not a topic0-only projection.
 
-The reference Cron100 policy is `[exact topic0, any, any, any]` and requires a one-topic event (no indexed arguments). `any` is the Omni subscription sentinel, not a zero hash or an observed EVM topic. For another explicitly reviewed lane, indexed expectations can be exact 32-byte hashes; each exact indexed position must exist and match. Observed topics are 1–4 hashes and never contain `any`. This monitor deliberately treats the all-wildcard indexed policy as the no-indexed-argument Cron lane, not as a generic event-count wildcard.
+The reference Cron100 policy is `[exact topic0, any, any, any]`. For the real Lasna cron emitter (`0x0000000000000000000000000000000000fffFfF`) the observed event has exactly two topics: topic0 plus the indexed block number (verified on chain 2026-12-02/03; the earlier one-topic text was wrong). For any other emitter with an all-wildcard policy the one-topic (no indexed argument) rule is unchanged. `any` is the Omni subscription sentinel, not a zero hash or an observed EVM topic. For another explicitly reviewed lane, indexed expectations can be exact 32-byte hashes; each exact indexed position must exist and match. Observed topics are 1–4 hashes and never contain `any`. This monitor deliberately treats the all-wildcard indexed policy as the no-indexed-argument Cron lane, not as a generic event-count wildcard.
 
 Aggregate prior `result.json` files:
 
@@ -154,3 +154,7 @@ The CLI end-to-end tests execute all seven component commands and the aggregate 
 - Origin finality evidence/policy, authenticated origin and destination block timestamps for cross-chain relations, and an accepted block-delay or explicit second-delay policy.
 - Separately trusted live collection and expected-deployment authentication; offline replay and CLI labels are not cryptographic provenance.
 - Reviewed destination adapter identity and runtime authorization checks; this monitor can compare observed sender/proxy identities but cannot prove contract code or destination state transition semantics from a receipt alone.
+
+## Live Reactive MCP compatibility (2026-12-03)
+
+`list_subscriptions` verdict `OK_SUBSCRIBED` and `get_rc_health` verdict `HEALTHY` are accepted as the reviewed `OK_SUBSCRIPTIONS` / `OK_HEALTH` for those tools only; the live nested shapes (`chain: "Reactive Lasna (5318007)"`, `topic0: "0x<hash> (Cron100(uint256))"`, `account{debt,reserves,balance}`, `subscriptions{active}`, `revertRate{reverts}`) are normalized. The deployer-EOA check is **not** claimed when the live MCP does not return deployer subscriptions (`deployer_check: not-reported-by-mcp`, WARN). Tests use the retained raw MCP captures (`tools/reactive/tests/test_live_mcp_compat.py`). `trace-origin`, `trace-reactive` and `decode-callback` still require the strict source-evidence envelope that the live MCP does not provide, so they remain `UNAVAILABLE` for live acceptance; this monitor still cannot produce live acceptance by itself.

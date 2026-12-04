@@ -1,0 +1,89 @@
+{
+  "chainId": 84532,
+  "done": [
+    "fund-lasna",
+    "reset-epoch"
+  ],
+  "env": {
+    "LIVE_HOOK": "0x26E1868D9A037C642DC85e9f96874Bb9858d4040",
+    "LIVE_ROUTER": "0x4709CC6F4d439C03e40bAAa76dbFA2e999c7BceB",
+    "LIVE_SCORING": "0x86B17Bf9eA1029dE5974f7e460dAcf5860100553",
+    "LIVE_SWAP_ROUTER": "0x2009707Ea99E6D41Cdeb1673A656D9d297B5184f",
+    "LIVE_TOKEN0": "0x1f2680bA2A8DF0380058f55dBF3f9e20333C71D7",
+    "LIVE_TOKEN1": "0x797054D8eC2238E1C66cF34631832f4e483350C5",
+    "LIVE_TOKEN_A": "0x797054D8eC2238E1C66cF34631832f4e483350C5",
+    "LIVE_TOKEN_B": "0x1f2680bA2A8DF0380058f55dBF3f9e20333C71D7"
+  },
+  "lasnaTxs": [],
+  "libraries": {
+    "DirectExitEvidenceLib": "0x9b5E9c365F74FeA300e759F617f8e9d785BdD591",
+    "DirectExitExecution": "0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b",
+    "DirectExitLegacy": "0x19401526D11aDC4eEf71cA1295584a3d79e11384",
+    "FiveRangeAllocationExecution": "0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe",
+    "ForecastValidation": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF"
+  },
+  "pool_id": "0xef203ddb2461b3340d832778232f9fe8652d331df43a5fdea2899e1ba8636507",
+  "reactive": {
+    "funding": {
+      "expectedLreactWei": 5000000000000000000,
+      "faucet": "0x2afaFD298b23b62760711756088F75B7409f5967",
+      "l1BalanceAfterWei": 13756860772590450,
+      "l1BalanceBeforeWei": 113758079153336840,
+      "l1SpentWeiIncludingGas": 100001218380746390,
+      "lasnaBalanceAfterWei": 5352546099996025461,
+      "lasnaBalanceBeforeWei": 352546099996025461,
+      "lasnaDeltaWei": 5000000000000000000,
+      "transaction": "0xfbbcc5c9d0e43da830e798a00d600ec6958ed07a876c175ba5e83a8b16fdf95a",
+      "valueWei": 50000000000000000
+    },
+    "parameters": {
+      "adapterReserveWei": 5000000000000000,
+      "callbackGasLimit": 2550000,
+      "rcReserveWei": 500000000000000000
+    },
+    "priorEpoch": {
+      "activationDeadline": 1796240629,
+      "activePositionSetHash": "0x5a0d3f18e952376ea6a538278750e0f845b5f28fc24b3f7b2c8d897213020b3c",
+      "allocationHash": "0x92aa27f0b6ae49c9eaa5832a63cae65800b8422467e1078d9a0003c8ce296163",
+      "commitDeadline": 1796239260,
+      "configHash": "0xaf8b1fc6558b3ba390ab99e828883aa49d56a642ec9fff4aba96b7ec1b6a11dc",
+      "elapsedSeconds": "[0, 0, 420, 0, 0]",
+      "epoch": 1,
+      "finalizeReason": "2",
+      "fixedCloseCap": 1796241829,
+      "generation": "1",
+      "gridHash": "0x8f29e3cb2418f161069d52ccb519976d6f6fdb82590419e8b807a5f075b8d04d",
+      "lastObservedAt": "1796240232 [1.796e9]",
+      "lastTick": "-120",
+      "observationEndsAt": 1796240232,
+      "observationInitialized": "true",
+      "observationStartedAt": 1796239812,
+      "observationSwapCount": 2,
+      "openedAt": 1796238840,
+      "openingReferenceTick": "-120",
+      "phase": 5,
+      "policyDigest": "0x1ea5d76dbd40538996ee253871d0a86474ef155abe5699e36d4400f03f016156",
+      "revealDeadline": 1796239740,
+      "rosterHash": "0xc419c69be83b20216750fe6f363334bae767ed053673e2dbbd1f4232195d031f",
+      "startingTick": "-120",
+      "validCohortLocked": "true"
+    },
+    "proxyParameters": {
+      "_extraGas": 80000,
+      "_gasPriceCoeffPer1000": 1100,
+      "_maxChargeGas": 50000
+    }
+  },
+  "txs": [
+    {
+      "chain": "lane",
+      "gasUsed": 25597,
+      "hash": "0xfbbcc5c9d0e43da830e798a00d600ec6958ed07a876c175ba5e83a8b16fdf95a",
+      "stage": "fund-lasna"
+    },
+    {
+      "hash": "0xbc22e64ccf39639a6622b9636c404523ec40bfc10d857b02a0a54264d80f57b3",
+      "stage": "reset-epoch"
+    }
+  ]
+}

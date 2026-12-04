@@ -1,0 +1,43 @@
+{
+  "finalPhase": "FINALIZED",
+  "note": "Anvil fork of Ethereum Sepolia; the callback proxy account was impersonated (code cleared on the fork only) and a placeholder address stood in for the Lasna RC. Rehearses epoch 2 + adapter vs the real Hook; does NOT exercise Lasna or the Reactive Network.",
+  "schema": "ensemblelp-reactive-fork-rehearsal/v1",
+  "steps": [
+    {
+      "label": "before-end",
+      "outcomes": [
+        "NOT_DUE"
+      ]
+    },
+    {
+      "label": "close",
+      "outcomes": [
+        "REQUEST_CLOSE"
+      ]
+    },
+    {
+      "label": "close-duplicate",
+      "outcomes": [
+        "DUPLICATE"
+      ]
+    },
+    {
+      "label": "early-finalize",
+      "outcomes": [
+        "NOT_DUE"
+      ]
+    },
+    {
+      "label": "finalize",
+      "outcomes": [
+        "FINALIZE_MANUAL"
+      ]
+    },
+    {
+      "label": "after-finalized",
+      "outcomes": [
+        "ALREADY_SATISFIED"
+      ]
+    }
+  ]
+}

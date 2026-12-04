@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy (or redeploy) the synthetic EnsembleLP demo to Azure Container Apps.
+# Deploy (or redeploy) the EnsembleLP wallet demo to Azure Container Apps.
 # Requires: az CLI logged in (`az login`) with rights to create resources in the target subscription.
 # No credentials are read or stored by this script; ACR build and image pull use your az session / managed identity.
 set -euo pipefail
@@ -15,7 +15,7 @@ az provider register --namespace Microsoft.App --wait >/dev/null
 az provider register --namespace Microsoft.ContainerRegistry --wait >/dev/null
 
 az group create -n "$RG" -l "$LOCATION" \
-  --tags project=ensemblelp hookathon=HK-UHI11-1317 scope=synthetic-demo -o none
+  --tags project=ensemblelp hookathon=HK-UHI11-1317 scope=wallet-demo -o none
 
 # Phase 1: registry + identity (+ AcrPull). Idempotent.
 az deployment group create -g "$RG" -n ensemblelp-registry \

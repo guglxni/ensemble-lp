@@ -1,0 +1,172 @@
+{
+  "callbackProxy": {
+    "address": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+    "codeBytes": 218,
+    "sha256": "f5938b3271bd8a450c33e7f0a0930da35e0cb7a1b00183ebd81bf4a0438a13b3"
+  },
+  "done": [
+    "public-router",
+    "token-a",
+    "token-b",
+    "scoring",
+    "activator",
+    "hook",
+    "set-hook",
+    "initialize-pool",
+    "open-rehearsal",
+    "commit-deployer",
+    "commit-alice",
+    "commit-bob",
+    "begin-reveal",
+    "reveal-deployer",
+    "reveal-alice",
+    "reveal-bob",
+    "lock",
+    "expire",
+    "reset",
+    "open-judge"
+  ],
+  "env": {
+    "LIVE_ACTIVATOR": "0x00C95D4164b9Df4e16eB6CA83247b8dDA5490c0f",
+    "LIVE_HOOK": "0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040",
+    "LIVE_PUBLIC_ROUTER": "0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7",
+    "LIVE_SCORING": "0xF050738E360751820BBdbd3653738793BFEe02ed",
+    "LIVE_TOKEN0": "0x93b20A2ede62562e37197B7BAf492dA2AA5CAc0d",
+    "LIVE_TOKEN1": "0xFB08F7f8Fb3105f15349bab2E3b67035424E4e49",
+    "LIVE_TOKEN_A": "0x93b20A2ede62562e37197B7BAf492dA2AA5CAc0d",
+    "LIVE_TOKEN_B": "0xFB08F7f8Fb3105f15349bab2E3b67035424E4e49"
+  },
+  "failed": {},
+  "hookMining": {
+    "attempts": 6530,
+    "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "predicted": "0xb7efb6462ac8b96b0d2673877b6542b25cb9c040",
+    "salt": "0x0000000000000000000000000000000000000000000000000000000000001981"
+  },
+  "judge": {
+    "activationDeadline": 1797026400,
+    "commitDeadline": 1797004800,
+    "configHash": "0x5e6070581bf1015e32687a73b6c8cac765698a7585aef180c959db77d0d1a7c9",
+    "epoch": 2,
+    "fixedCloseCap": 1797055200,
+    "openedAt": 1796335834,
+    "planned": {
+      "activationDeadline": 1797026400,
+      "activationDeadlineUtc": "2026-12-11 22:00:00 UTC",
+      "callbackGracePeriod": 120,
+      "commitDeadline": 1797004800,
+      "commitDeadlineUtc": "2026-12-11 16:00:00 UTC",
+      "commitDuration": 668981,
+      "fixedCloseCap": 1797055200,
+      "fixedCloseCapUtc": "2026-12-12 06:00:00 UTC",
+      "observationDuration": 36000,
+      "revealDeadline": 1797019200,
+      "revealDeadlineUtc": "2026-12-11 20:00:00 UTC",
+      "revealDuration": 14400
+    },
+    "revealDeadline": 1797019200,
+    "rosterHash": "0xc615a3645bf1153d4368056d4116249edbd4c2d40f3e4d8a16372ad708110525"
+  },
+  "poolId": "0x1b0c71027e46625f012c9f8b75f3454728d6ce88cfacab64d034af225ad778fb",
+  "publicRouter": {
+    "address": "0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7",
+    "reused": false,
+    "transaction": "0x1c43026ca0532ee6e48b93508389e9869c1c5a348e28218971b1a286cf63b912"
+  },
+  "rehearsal": {
+    "activationDeadline": 1796335758,
+    "commitDeadline": 1796335338,
+    "configHash": "0x51f429e13ef12cf9ee1fe4c53433024104ea86b06a50db184b50cc135afddcb2",
+    "epoch": 1,
+    "fixedCloseCap": 1796335998,
+    "openedAt": 1796335038,
+    "revealDeadline": 1796335578,
+    "rosterHash": "0x49d0f42558aa13bfe2e3b70d59c330a9e9cce25253b1117c0478605c2bd6f3a4"
+  },
+  "txs": [
+    {
+      "hash": "0x1c43026ca0532ee6e48b93508389e9869c1c5a348e28218971b1a286cf63b912",
+      "stage": "public-router"
+    },
+    {
+      "hash": "0x3113bcecf8c2ebb60c8758c4f69ab525edd6c9eccb8cee4f951e7edcdae7ea7e",
+      "stage": "token-a"
+    },
+    {
+      "hash": "0xfe3dbb2ab46cb8aefe7807d855b6fb4e560cb3e0856ccb36b357dac5c4f266da",
+      "stage": "token-a"
+    },
+    {
+      "hash": "0xf30dd2547cf42467b1134664bed7a534a13af9f350715866c222693893ffb7ca",
+      "stage": "token-b"
+    },
+    {
+      "hash": "0xbc480daf3e1d317f38d6ab0e9de212d167725596907ce3aa7e8a8557102dd011",
+      "stage": "scoring"
+    },
+    {
+      "hash": "0x3b8f2bc96be94b5ac6867e66d63f97d0dba8f71bca273b3ef0d7e6c65095adb4",
+      "stage": "activator"
+    },
+    {
+      "hash": "0x578b254fffd8a66760db70a0db9cfa519395b57d8bde4205ad614d8e85223af0",
+      "stage": "hook"
+    },
+    {
+      "hash": "0xde847e435f4e78c1efa4da1782034fe4d537c18f1334b5389a5c853dcb85012e",
+      "stage": "set-hook"
+    },
+    {
+      "hash": "0x5aed5d81663714751efe15a83961ae8c52b65c2703f48c16735f8e7b8f2db325",
+      "stage": "initialize-pool"
+    },
+    {
+      "hash": "0xe26304cf318077904314b46f24629f52a2cf3afcc17d5569009a5b41cfc217a4",
+      "stage": "open-rehearsal"
+    },
+    {
+      "hash": "0x76713b4fe724d68e8a44e0b094900fcec5e81333c03db79b99bccb0877e871e7",
+      "stage": "commit-deployer"
+    },
+    {
+      "hash": "0xf62f30f8526bd5086df74ac98aba639d66abf046ea64a9f9ab89cabc2ec3a2b7",
+      "stage": "commit-alice"
+    },
+    {
+      "hash": "0x473008e79203fda221c4b4ac928da2618f8e6feab874047b7795049e91bb2dcb",
+      "stage": "commit-bob"
+    },
+    {
+      "hash": "0xfe0fed5eaa3e6118c41e8770c79e5b78520a48cc1d40b4215d285a86352f992a",
+      "stage": "begin-reveal"
+    },
+    {
+      "hash": "0x7a322e792a67021fcbd431d998856fc29ea7e6549f8e8f5a96be0639e715b0a1",
+      "stage": "reveal-deployer"
+    },
+    {
+      "hash": "0x4fd614820f75c0475af5a117fd0bd7b3842996d67c5981d2c18d8b009b70f1a5",
+      "stage": "reveal-alice"
+    },
+    {
+      "hash": "0xb64fea28992215e999e216c96faa495efa214c625b8f20e0409e7c8f34fc40c3",
+      "stage": "reveal-bob"
+    },
+    {
+      "hash": "0xc787eb159d4974dad88d544ec143005f12362f6fa7d0880f39d566b2ed585629",
+      "stage": "lock"
+    },
+    {
+      "hash": "0x603e667b50ba47944a1b73e698abd9e6d33cfd5ccf6a99b69a5a30bccfb44e19",
+      "stage": "expire"
+    },
+    {
+      "hash": "0x1c74147d0ff1328c1fd6ad86c611d4b5a8e53b14becd1e93bb9f76f4899feadb",
+      "stage": "reset"
+    },
+    {
+      "hash": "0x32d864091975ab94bf09d44fecb192a3b2221bc94562175a0345d9ad03574669",
+      "stage": "open-judge"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
-# Synthetic-only hosted demo: built frontend + FastAPI API in one same-origin container.
-# Contains no wallet, keystore, chain client, or secrets. See docs/DEPLOY-AZURE.md.
+# Hosted wallet demo: built frontend + FastAPI API. The browser may call public testnet RPCs.
+# The image contains no keystore, private key, or secret. See docs/DEPLOY-AZURE.md.
+# Azure is not updated by a pull request. After merge: RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh
 
 FROM node:22-slim AS frontend
 WORKDIR /app/frontend

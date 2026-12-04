@@ -4,7 +4,7 @@
 
 **Hookathon project ID: `HK-UHI11-1317`** · UHI11 · Active Management and Curation
 
-**Hosted site:** [https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io) is still the synthetic forecast studio from merged [pull request #18](https://github.com/guglxni/ensemble-lp/pull/18). It has no wallet and no chain. It scales to zero, so the first load after idle can take up to a minute. It is not the three-chain judge UI. See [Status on 2026-12-04](#status-on-2026-12-04) and [Azure hosting](docs/DEPLOY-AZURE.md).
+**Live demo:** [https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io). The page in this repository is the wallet epoch. Connect an injected wallet, commit one five-bin forecast, reveal it, and swap. Swaps count only after `activate`. The steps are in [docs/JUDGE_GUIDE.md](docs/JUDGE_GUIDE.md) and [docs/JUDGE-EPOCH.md](docs/JUDGE-EPOCH.md). Redeploy from this main with `RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh`. The container scales to zero, so the first load after idle can take up to a minute. See [Azure hosting](docs/DEPLOY-AZURE.md).
 
 [![CI](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml/badge.svg)](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -30,7 +30,7 @@ The judge epochs are deployed on all three lanes, in the STRATUM live-demo patte
 | Base Sepolia | `84532` | connect, commit, reveal, swap |
 | Unichain Sepolia | `1301` | connect, commit, reveal, swap |
 
-That UI is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20). The hosted Azure app does not serve it. The judge-epoch addresses are below and on [pull request #22](https://github.com/guglxni/ensemble-lp/pull/22), which holds the deploy and is not merged. Redeploy of the hosted site happens only after the frontend pull request is merged, with `RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh`.
+That UI is on `main`. A judge opens the live epoch, connects an injected wallet, commits, reveals, and swaps. Swaps count only after `activate`. Addresses and deadlines are below and in [docs/JUDGE_GUIDE.md](docs/JUDGE_GUIDE.md).
 
 ### Historical v1 hooks
 
@@ -46,7 +46,7 @@ Deployer [`0x503906a0743D146cb0202b7De09e1218bd05285d`](https://sepolia.ethersca
 
 ### Open roster
 
-Epoch 2 is deployed and still in `COMMIT` on all three lanes. Any wallet can commit. The cohort cap is 32 and there is no bond. Swaps count only after `activate`, once the epoch is `ACTIVE`. The deploy is [pull request #22](https://github.com/guglxni/ensemble-lp/pull/22), which is not merged. Addresses and deadlines are from `deployments/judge-demo.json` and `docs/JUDGE-EPOCH.md` on that branch. Those files agree with each other.
+Epoch 2 is deployed and still in `COMMIT` on all three lanes. Any wallet can commit. The cohort cap is 32 and there is no bond. Swaps count only after `activate`, once the epoch is `ACTIVE`. Addresses and deadlines are from `deployments/judge-demo.json` and [docs/JUDGE-EPOCH.md](docs/JUDGE-EPOCH.md).
 
 | Lane | Hook | Public swap router | Commit deadline | Reveal deadline |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@ Epoch 2 is deployed and still in `COMMIT` on all three lanes. Any wallet can com
 | Base Sepolia | [`0xb4904CF42970487C3fD53f7faA7546E6f2ecc040`](https://sepolia.basescan.org/address/0xb4904CF42970487C3fD53f7faA7546E6f2ecc040) | [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.basescan.org/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7) | 2026-12-11 16:00:14 UTC | 2026-12-11 20:00:14 UTC |
 | Unichain Sepolia | [`0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040`](https://sepolia.uniscan.xyz/address/0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040) | [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.uniscan.xyz/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7) | 2026-12-11 16:00:17 UTC | 2026-12-11 20:00:17 UTC |
 
-Each lane's `judgeEpoch.epoch` is `2` and `judgeEpoch.phase` is `COMMIT`. The activation deadline on each lane is 2026-12-11 22:00:00 UTC.
+Each lane's `judgeEpoch.epoch` is `2` and `judgeEpoch.phase` is `COMMIT`. The activation deadline on each lane is 2026-12-11 22:00:00 UTC. The fixed close cap is 2026-12-12 06:00:00 UTC.
 
 ### Public swap router
 
@@ -66,9 +66,7 @@ Each lane's `judgeEpoch.epoch` is `2` and `judgeEpoch.phase` is `COMMIT`. The ac
 
 ### Reactive Lasna keeper
 
-[Pull request #8](https://github.com/guglxni/ensemble-lp/pull/8) is open and is not merged. It holds the keeper. The copy on `main` still has the earlier 600,000 callback gas limit and the earlier Cron100 filter.
-
-The judge reactive contract `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is deployed and paused. `subscribedAfterPause` is false. It is armed for the three epoch-2 judge hooks in the table above and was not left running. It had already been subscribed and held about 1.47 lREACT. Cron100 bills every tick for a week before the 2026-12-11 close window, and that reserve cannot cover the gap, so the pause keeps the reserve for a resume at the close window. The judge epochs were not shortened or finalized.
+The judge reactive contract `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is deployed and paused. It is armed for the three epoch-2 judge hooks in the table above and was not left running. It holds about 1.465 lREACT. Cron100 would bill that reserve before the 2026-12-11 close window, so the pause stays in place. The judge epochs were not activated, shortened, or finalized.
 
 | Lane | Adapter | Epoch-2 hook |
 |---|---|---|
@@ -86,25 +84,13 @@ Published Reactive docs at [dev.reactive.network](https://dev.reactive.network) 
 | Base Sepolia | [`0x476F44b11F5C942c58f4c8E3d0300E5710743585`](https://sepolia.basescan.org/address/0x476F44b11F5C942c58f4c8E3d0300E5710743585) |
 | Unichain Sepolia | [`0x775c9B990ADe401060B78D0e98684eEf8d2466C1`](https://sepolia.uniscan.xyz/address/0x775c9B990ADe401060B78D0e98684eEf8d2466C1) |
 
-### Open pull requests
-
-Checked with `gh pr list` on 2026-12-04. Still open, and not a release log:
-
-- [#8](https://github.com/guglxni/ensemble-lp/pull/8) Reactive Lasna keeper, described above. Not merged.
-- [#10](https://github.com/guglxni/ensemble-lp/pull/10) pydantic lock bump, 2.14.1 to 2.14.4 in `backend/requirements.txt` and `backend/requirements.lock.txt`.
-- [#11](https://github.com/guglxni/ensemble-lp/pull/11) through [#17](https://github.com/guglxni/ensemble-lp/pull/17) are green Dependabot bumps and are not merged: httpx, pytest, uvicorn, fastapi, `actions/setup-node`, `actions/checkout`, and `actions/setup-python`.
-- [#19](https://github.com/guglxni/ensemble-lp/pull/19) hygiene notes. Issues [#1](https://github.com/guglxni/ensemble-lp/issues/1), [#2](https://github.com/guglxni/ensemble-lp/issues/2), [#3](https://github.com/guglxni/ensemble-lp/issues/3), [#4](https://github.com/guglxni/ensemble-lp/issues/4), and [#5](https://github.com/guglxni/ensemble-lp/issues/5) remain open. v1 contract sources stay `UNLICENSED` because review hashes bind them. This repository does not change those SPDX headers. The repository license is MIT.
-- [#20](https://github.com/guglxni/ensemble-lp/pull/20) connect, commit, reveal, and swap UI for all three testnets. The hosted site does not serve it.
-- [#22](https://github.com/guglxni/ensemble-lp/pull/22) open-roster judge epochs. Not merged. The addresses in this status section come from that branch.
-
-[#18](https://github.com/guglxni/ensemble-lp/pull/18) is merged. That is the synthetic studio the hosted site still runs.
-
 ### Limits
 
-- Testnet only.
-- No audit.
+- Testnet only. No mainnet.
+- No audit. No promised return.
+- The judge keeper stays paused. Do not treat a paused keeper as a running closer.
 - The Unichain v1 callback finalize is not fully attested. [Issue #6](https://github.com/guglxni/ensemble-lp/issues/6) stays open.
-- The Azure site is still the synthetic studio until the frontend pull request is merged and redeployed.
+- v1 Solidity sources stay `UNLICENSED` because review hashes bind them. Issues [#1](https://github.com/guglxni/ensemble-lp/issues/1) through [#5](https://github.com/guglxni/ensemble-lp/issues/5) stay open. The repository license is MIT.
 
 The local acceptance record is unchanged and is not an audit: the protocol is accepted through HOOK-5B, the core lifecycle demo is approved, and the integrated Vault/direct-exit review is still in progress. See [Current status](#current-status).
 
@@ -487,7 +473,7 @@ Sources that informed rejected or deferred designs (Chainlink feeds, Reactive Om
 3. **Learn.** During the active window, the minimal `afterSwap` hook assigns elapsed time to the previously occupied bin. At close, valid forecasts receive a relative logarithmic score and a bounded weight update.
 4. **Inspect.** The Vault tracks two-token inventory and shares separately from benchmark values. Local runners retain receipts, readbacks, runtime code and artifacts for offline checks and a fresh owned-chain replay.
 
-The frontend on `main`, and the hosted Azure app, are the **synthetic/local forecast studio**. That studio demonstrates editing and aggregation through a real local HTTP path. It is not connected to the protocol runner, a wallet, a chain or an economic data feed. The connect, commit, reveal, and swap UI for all three testnets is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20). That pull request is not merged, and the hosted site does not serve it. The deployed epoch 2 addresses are in [Status on 2026-12-04](#status-on-2026-12-04) and on [pull request #22](https://github.com/guglxni/ensemble-lp/pull/22).
+The wallet epoch on `main` is the judge path: connect, commit, reveal, and swap on the three testnets. The synthetic studio is still in the repository as a calculator. It does not send a transaction. The deployed epoch 2 addresses are in [Status on 2026-12-04](#status-on-2026-12-04).
 
 ## Current status
 
@@ -497,12 +483,12 @@ The judge-facing picture is [Status on 2026-12-04](#status-on-2026-12-04). The t
 |---|---|---|
 | Protocol | Local Hook, Router, Scoring, allocation, Vault and direct-exit implementation accepted through HOOK-5B | [Acceptance](verification/HOOK-5B-ACCEPTANCE.md) · [manifest](verification/HOOK-5B-REVIEW-MANIFEST-03.json) |
 | Core lifecycle demo | Approved for the owned local-Anvil core path, including fresh replay and independent artifact recomputation | [Final authentication review](verification/HOOK-6-DEMO-REVIEW-04.md) |
-| Integrated Vault demo | Real K0/K1/K5 run and fresh replay, plus 14,708 executed evidence mutations across 190 categories; **final integrated-demo review is in progress** | [Candidate manifest](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) · [repair receipt](verification/HOOK-6-VAULT-DEMO-TOOLING-REPAIR-04.md) |
+| Integrated Vault demo | Real K0/K1/K5 run and fresh replay. The retained mutation report has 14,708 executed cases across 190 categories. Manifest 06 binds a different hash. **Final integrated-demo review is in progress** | [Hash note](docs/VAULT-MUTATION-EVIDENCE.md) · [manifest 06](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) · [manifest 07](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-07.json) |
 | Recorded test suites | 288 Forge tests, 77 helper tests, 17 core-demo regressions and 86 Vault-demo Python tests | [Suite inventory](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) |
-| Web interface | `main` and the hosted Azure app are the synthetic studio. The three-chain wallet UI is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20) and is not what the hosted site serves | [UI boundary](frontend/src/components/AppShell.tsx) · [status](#status-on-2026-12-04) |
-| Public testnets | Historical v1 lifecycle on Ethereum Sepolia, Base Sepolia and Unichain Sepolia (30 transactions each, all succeeded). Those hooks are finalized; visitors cannot commit on them. Open-roster epoch 2 is in `COMMIT` | [Live deployments](docs/TESTNET.md) · [run summaries](deployments) · [status](#status-on-2026-12-04) |
-| Reactive keeper | Judge RC `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is deployed and paused. A separate Unichain v1 proof was callback-closed and callback-finalized, and that finalize is not fully attested. [Pull request #8](https://github.com/guglxni/ensemble-lp/pull/8) is not merged | [Status](#status-on-2026-12-04) |
-| Root license | MIT. v1 Solidity sources stay `UNLICENSED` because review hashes bind them ([#19](https://github.com/guglxni/ensemble-lp/pull/19); SPDX headers unchanged) | [LICENSE](LICENSE) · [protocol/NOTICE.md](protocol/NOTICE.md) |
+| Web interface | Wallet epoch for connect, commit, reveal, and swap. The synthetic studio is a separate calculator and does not send a transaction | [Judge guide](docs/JUDGE_GUIDE.md) · [UI boundary](frontend/src/components/AppShell.tsx) |
+| Public testnets | Epoch 2 is `COMMIT` on the three open-roster hooks. Historical v1 lifecycles are finalized (30 transactions each, all succeeded) | [Live deployments](docs/TESTNET.md) · [status](#status-on-2026-12-04) |
+| Reactive keeper | Judge RC `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is paused. The separate Unichain v1 callback finalize is not fully attested | [Status](#status-on-2026-12-04) |
+| Root license | MIT. v1 Solidity sources stay `UNLICENSED` because review hashes bind them | [LICENSE](LICENSE) · [SPDX note](docs/LICENSING.md) |
 
 Test counts come from the retained execution records; run the commands under [Tests](#tests) for current numbers. The integrated candidate manifest is not a final acceptance receipt; independent specification and quality/security review remain in progress.
 
@@ -633,6 +619,8 @@ python3 -m tools.testnet_live.lane --lane ethereum-sepolia --live     # real tes
 python3 -m tools.testnet_live.lane --lane ethereum-sepolia --verify   # receipts + finalized-head check
 ```
 
+**Reactive keeper (issue [#6](https://github.com/guglxni/ensemble-lp/issues/6)) - real callbacks delivered; callback finalization NOT achieved.** Run 01 (frozen `react()` filter) deployed an RC on Reactive Lasna and an adapter on the Ethereum Sepolia lane, but the filter expected a Cron event shape the network does not emit, so no callback was ever requested. With the owner-approved filter correction, run 02 (new RC, adapter and epoch 3) received **real Reactive callbacks**: five `NOT_DUE` no-ops and a **`REQUEST_CLOSE` callback that moved the Hook from ACTIVE to CLOSING**. The following `FINALIZE_MANUAL` callbacks all failed at the callback proxy because the frozen 600000 callback gas limit is far below the roughly 1.6M-1.75M gas that `finalizeManual()` needs on the live chain, so the epoch was finalized by a clearly labelled manual fallback. Evidence: [`deployments/reactive/`](deployments/reactive) (run 01) and [`deployments/reactive/run-02/`](deployments/reactive/run-02), findings [01](verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md) and [02](verification/HOOK-10-REACTIVE-TESTNET-FINDING-02.md), the independent reviews, and the Reactive sections of the [live deployment page](docs/TESTNET.md). Not proven: callback-driven finalization, behavior under a corrected gas limit, validator decentralization, delivery guarantees beyond what was observed, mainnet behavior.
+
 ## Evidence and replay
 
 `demo/vault/` contains the integrated candidate run. `demo/vault-replay/` contains a separately generated fresh-chain run. The trees do not overlap.
@@ -657,7 +645,7 @@ The integrated candidate record includes 37 stages, 75 transactions and receipts
 
 ## Integration and sponsor research
 
-The [multi-chain and Reactive research](verification/HOOK-8-MULTICHAIN-REACTIVE-RESEARCH.md) verifies the official v4 deployment surface and Reactive's historical UHI8/UHI9 prize relationships. It recommends independent per-chain deployments, with Base Sepolia as the first additional Reactive-compatible testnet. Keeper and adapter sources are in `protocol/src/reactive/`. The deployed judge reactive contract, the pause, and the Unichain v1 proof receipts are recorded in [Status on 2026-12-04](#status-on-2026-12-04). [Pull request #8](https://github.com/guglxni/ensemble-lp/pull/8) is not merged. There is no bridge, shared Vault, or fund-moving cross-chain coordination. The Unichain v1 callback finalize is not fully attested.
+The [multi-chain and Reactive research](verification/HOOK-8-MULTICHAIN-REACTIVE-RESEARCH.md) verifies the official v4 deployment surface and Reactive's historical UHI8/UHI9 prize relationships. It recommends independent per-chain deployments, with Base Sepolia as the first additional Reactive-compatible testnet. Keeper and adapter sources are in `protocol/src/reactive/`. The deployed judge reactive contract, the pause, and the Unichain v1 proof receipts are recorded in [Status on 2026-12-04](#status-on-2026-12-04). The judge keeper stays paused. There is no bridge, shared Vault, or fund-moving cross-chain coordination. The Unichain v1 callback finalize is not fully attested. Issue #6 stays open.
 
 The [current UHI11 sponsor and track review](verification/HOOK-9-CURRENT-UHI11-SPONSOR-RESEARCH.md) verifies the **Active Management and Curation / Curated Liquidity** theme and separates current facts from historical sponsor results. It finds no evidence-based reason to put a partner integration on the critical path. The resulting [multiagent instruction pack](docs/agents/ENSEMBLELP-SPONSOR-INTEGRATIONS.md) and [Reactive MCP runbook](docs/agents/REACTIVE-MCP.md) describe an optional read-only monitoring path and the gates for a callback keeper. No Reactive MCP is connected for the 2026-12-04 keeper status. That status uses the published docs at [dev.reactive.network](https://dev.reactive.network). The runbook holds no keys and sends no transactions.
 
@@ -809,7 +797,7 @@ All demo runners use owned loopback Anvil processes and unlocked local test acco
 | `demo/vault/` | Integrated candidate evidence, logs, artifacts and mutation report |
 | `demo/vault-replay/` | Separate fresh-chain integrated evidence and replay report |
 | `backend/` | Deterministic synthetic FastAPI forecast/calibration service |
-| `frontend/` | React/TypeScript synthetic forecast studio on `main`. The three-chain wallet UI is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20) and is not the hosted site |
+| `frontend/` | React/TypeScript wallet epoch, plus a synthetic studio calculator that does not send a transaction |
 | `assets/brand/` | Original five-bin logo and wide banner, SVG and PNG |
 | `assets/diagrams/` | Architecture, lifecycle, allocation, Vault/exit and replay figures |
 | `docs/` | Contract, allocation, integration, research and reproduction documents; start at [docs/README.md](docs/README.md) |
@@ -822,4 +810,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing behavior. Protocol chang
 
 Do not commit credentials, `.env` files, keystores, signing material, raw secret-scan reports or unrelated nested dependency checkouts. Never place private keys or passphrases in source, issues, logs or chat. Commits use the contributor's existing signing configuration; do not bypass a locked key.
 
-Licensed under the [MIT License](LICENSE). Dependencies retain their own notices; see [`protocol/NOTICE.md`](protocol/NOTICE.md) and [`protocol/dependencies.lock.json`](protocol/dependencies.lock.json). Solidity sources under `protocol/` still carry the `SPDX-License-Identifier: UNLICENSED` headers from the reviewed baseline. They stay unchanged because the review manifests bind exact source hashes. [Pull request #19](https://github.com/guglxni/ensemble-lp/pull/19) records that boundary. Issue [#2](https://github.com/guglxni/ensemble-lp/issues/2) remains open. This change does not edit SPDX headers.
+Licensed under the [MIT License](LICENSE). Dependencies retain their own notices; see [`protocol/NOTICE.md`](protocol/NOTICE.md) and [`protocol/dependencies.lock.json`](protocol/dependencies.lock.json). How that root license relates to the retained `UNLICENSED` Solidity headers is described in [`docs/LICENSING.md`](docs/LICENSING.md). Issue [#2](https://github.com/guglxni/ensemble-lp/issues/2) remains open. This repository does not edit those SPDX headers.

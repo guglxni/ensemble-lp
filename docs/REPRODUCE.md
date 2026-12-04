@@ -154,7 +154,7 @@ Useful retained files:
 | `demo/local/artifacts/` | Exact 12 core-demo Forge artifacts |
 | `demo/vault/evidence.json` | Integrated K0/K1/K5 candidate run |
 | `demo/vault/final-verification-summary.json` | Integrated execution summary |
-| `demo/vault/mutation-report.json` | 13,608 executed evidence-derived mutations |
+| `demo/vault/mutation-report.json` | Retained report: 14,708 executed cases. Manifest 06 binds a different hash. See [VAULT-MUTATION-EVIDENCE.md](VAULT-MUTATION-EVIDENCE.md) |
 | `demo/vault/artifacts/` | Exact 16 integrated run artifacts |
 | `demo/vault-replay/evidence.json` | Separate fresh-chain integrated run |
 | `demo/vault-replay/replay-report.json` | Integrated raw/semantic replay comparison |
@@ -203,7 +203,7 @@ python3 tools/vault_demo/local_vault_demo.py mutate \
   --evidence "$WORK/vault/evidence.json"
 ```
 
-`--jobs N` parallelizes eligible offline CLI cases only. Owned-chain controls remain sequential. The current retained candidate report has 13,608 generated and executed cases, zero skipped, across 169 categories. This is a historical execution record for the candidate snapshot, not a target for a changed tree and not independent acceptance.
+`--jobs N` parallelizes eligible offline CLI cases only. Owned-chain controls remain sequential. The retained `demo/vault/mutation-report.json` has 14,708 generated and executed cases, zero skipped, across 190 categories, and SHA-256 `660f27da8e9fb24d200dc5f41fea66d26d058a5f1158cd55f6af0d9066fbddaf`. Manifest 06 still binds `9ac1027ad2e8aa7226af082ea6835c1b1e46b352ce1f4014cdf1e9cc0205125a`. See [VAULT-MUTATION-EVIDENCE.md](VAULT-MUTATION-EVIDENCE.md). This file is the retained record, not a target for a changed tree and not independent acceptance.
 
 ## 8. Artifact and evidence inclusion policy
 

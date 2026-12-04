@@ -71,6 +71,9 @@ async def _request_json(request: Request) -> Any:
 
 @app.get("/api/v1/health")
 def health():
+    # The hosted container serves the wallet epoch. The studio routes stay a calculator.
+    if os.environ.get("ENSEMBLELP_STATIC_DIR"):
+        return {"service": "ensemblelp-web", "version": "0.1.0", "mode": "WALLET_DEMO", "chain_effects": False, "status": "ok"}
     return {"service": "ensemblelp-local-api", "version": "0.1.0", "mode": "SYNTHETIC_ONLY", "chain_effects": False, "status": "ok"}
 
 
@@ -152,11 +155,26 @@ async def calibration_preview(request: Request):
 
 
 STATIC_DIR_ENV = "ENSEMBLELP_STATIC_DIR"
+# Public testnet RPCs the wallet page reads. Keep this list aligned with frontend/src/live/chains.ts.
+_RPC_ORIGINS = (
+    "https://ethereum-sepolia-rpc.publicnode.com",
+    "https://sepolia.drpc.org",
+    "https://1rpc.io",
+    "https://sepolia.base.org",
+    "https://base-sepolia-rpc.publicnode.com",
+    "https://base-sepolia.drpc.org",
+    "https://sepolia.unichain.org",
+    "https://unichain-sepolia-rpc.publicnode.com",
+    "https://unichain-sepolia.drpc.org",
+)
 _SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
-    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
+    "Content-Security-Policy": (
+        "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+        "connect-src 'self' " + " ".join(_RPC_ORIGINS) + "; frame-ancestors 'none'"
+    ),
 }
 
 

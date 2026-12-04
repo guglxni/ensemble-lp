@@ -1,0 +1,387 @@
+{
+  "recognised": true,
+  "schema": "ensemblelp-reactive-keeper/v1",
+  "lane": "ethereum-sepolia",
+  "laneChainId": 11155111,
+  "lasnaChainId": 5318007,
+  "explorers": {
+    "lane": "https://sepolia.etherscan.io",
+    "lasna": "https://lasna.reactscan.net"
+  },
+  "issue": "https://github.com/guglxni/ensemble-lp/issues/6",
+  "hook": "0xD519E52279248fa5D1e64B9201535C295fBB8040",
+  "poolId": "0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6",
+  "epoch": {
+    "epoch": 2,
+    "configHash": "0x0ccadea0cd55f70584079d7820faf71ae594a7087db44949cd463f5fd516f881",
+    "observationStartedAt": 1796246712,
+    "observationEndsAt": 1796247312,
+    "finalPhase": "FINALIZED"
+  },
+  "rc": {
+    "address": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+    "transaction": "0x73cf91fc6993a782531f2e1fdf2ff85466a280702477b5c4dceae4c4688da042",
+    "block": 9804133
+  },
+  "adapter": {
+    "address": "0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81",
+    "transaction": "0x0c4b34d71c76bdf194b9c9a5605bde451d3915fda74b2b76cc438528869f5cf1",
+    "block": 12259091
+  },
+  "network": {
+    "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+    "system": "0x8888888888888888888888888888888888888888",
+    "cronEmitter": "0x0000000000000000000000000000000000fffFfF",
+    "cron100Topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70"
+  },
+  "parameters": {
+    "callbackSignature": "keepEpoch(address,address,uint64,bytes32,bytes32)",
+    "callbackSelector": "0xeecbeb07",
+    "callbackGasLimit": 600000,
+    "maxRequests": 20
+  },
+  "armed": {
+    "rcSubscribed": "true",
+    "rcCallback": "0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81",
+    "adapterCallbackSender": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+    "adapterServiceProvider": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4"
+  },
+  "final": {
+    "subscribed": "false",
+    "remainingRequests": "20",
+    "paused": {
+      "transaction": "0x920c961ea7ff2789f022837909cc5bcc552ffbf1bc160a8b5b345c72a32275fa",
+      "block": 9804788
+    }
+  },
+  "callbacks": {
+    "requested": 0,
+    "destinationEvents": [],
+    "applied": 0,
+    "proven": false
+  },
+  "manualFallback": [
+    "fallback-close",
+    "fallback-finalize"
+  ],
+  "monitor": {
+    "note": "Read-only tools.reactive runs against the deployed RC. Every component is UNAVAILABLE (or OK for network only): the monitor's MCP parsers did not accept the live MCP verdicts (REACTED_NO_CALLBACK, HEALTHY, OK_SUBSCRIBED). No decode-callback, destination or report run exists because no callback was ever requested. This is not acceptance evidence.",
+    "runs": [
+      {
+        "kind": "network",
+        "verdict": "OK"
+      },
+      {
+        "kind": "trace-origin",
+        "verdict": "UNAVAILABLE"
+      },
+      {
+        "kind": "subscriptions",
+        "verdict": "UNAVAILABLE"
+      },
+      {
+        "kind": "trace-reactive",
+        "verdict": "UNAVAILABLE"
+      },
+      {
+        "kind": "health",
+        "verdict": "UNAVAILABLE"
+      }
+    ]
+  },
+  "verify": {
+    "phase": "FINALIZED",
+    "allFinalized": true,
+    "finalizedCount": 21,
+    "total": 21
+  },
+  "finding": {
+    "summary": "The frozen RC react() filter never matches real Lasna Cron100 logs",
+    "expected": {
+      "opCode": 1,
+      "topic1": 0,
+      "dataLength": 32
+    },
+    "ticks": [
+      {
+        "cronTransaction": "0xf2cf8f1ade436e3d4d5a9e29d6ef81553106d95adc22d7c51636f5fae4c8d713",
+        "cronBlock": 9804500,
+        "reactiveTransaction": "0x7e8b1471878c3df0b417a9f8849656d71b41d2a08da67b5d3b27385c140cb05c",
+        "reactiveGasUsed": 65803,
+        "opCode": 2,
+        "topic1": "0x959ad4",
+        "dataLength": 0,
+        "outcome": "react() returned early (topic1 != 0, opCode != 1, data.length != 32); remainingRequests unchanged; 65803 gas charged"
+      }
+    ],
+    "document": "verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md"
+  },
+  "transactions": [
+    {
+      "index": 1,
+      "stage": "fund-lasna",
+      "label": "Fund Lasna deployer (official faucet)",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0x832c24a938f364bbc06dabea650fff2e7b71841045f575dc112288ed46761b37",
+      "block": 12259006,
+      "gasUsed": 25428,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 2,
+      "stage": "reset-epoch",
+      "label": "Reset finished epoch",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0xb35c196e2feb917e0df273182c5f00c3179daf2a8c80b054c02831b31d343cf9",
+      "block": 12259009,
+      "gasUsed": 1504475,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 3,
+      "stage": "open-epoch",
+      "label": "Open epoch 2 (new epoch)",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0xa63d7b8b1996c8b2a6f96cab6c211439dff61b9585b0999dae96c3b9511eabfe",
+      "block": 12259012,
+      "gasUsed": 242917,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 4,
+      "stage": "commit-alice",
+      "label": "Curator A commits",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0x552b5cc3de111d5da11eac112731b07ee15e7c9630058397cd12ce573b2cdf21",
+      "block": 12259015,
+      "gasUsed": 133581,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 5,
+      "stage": "commit-bob",
+      "label": "Curator B commits",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0x6b8902a899a632be68622f740963f1c9f8afb84607b8b0db8648533fa12de92a",
+      "block": 12259018,
+      "gasUsed": 135724,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 6,
+      "stage": "begin-reveal",
+      "label": "Start reveal phase",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0x371bd7d619888d6f710531dce532241caea5011a8c79e3ac580233446e641b62",
+      "block": 12259044,
+      "gasUsed": 30624,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 7,
+      "stage": "reveal-alice",
+      "label": "Curator A reveals",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0x6adeaa0699dd169082953ae8d4fe5897247703e95a0694d35262d90136feb5e6",
+      "block": 12259046,
+      "gasUsed": 700171,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 8,
+      "stage": "reveal-bob",
+      "label": "Curator B reveals",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0xe29bc1cebcdd409a9201a5e213d31b6dba277064156af041d97494e072b56f83",
+      "block": 12259049,
+      "gasUsed": 702314,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 9,
+      "stage": "lock",
+      "label": "Lock valid cohort",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0x6ea1c0aabf895c30c0d8b65c907da784102db980fc8ed71e7a901044922f7e10",
+      "block": 12259084,
+      "gasUsed": 1293758,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 10,
+      "stage": "apply",
+      "label": "Apply five-range allocation",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0xf80238b39d8aad0d4c1e8983f456701feb43c4ff2df0c2553a5116ba8eb06cfe",
+      "block": 12259088,
+      "gasUsed": 4351168,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 11,
+      "stage": "deploy-adapter",
+      "label": "Deploy destination adapter",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0x0c4b34d71c76bdf194b9c9a5605bde451d3915fda74b2b76cc438528869f5cf1",
+      "block": 12259091,
+      "gasUsed": 6722456,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 12,
+      "stage": "fund-adapter-reserves",
+      "label": "Fund adapter reserves at callback proxy",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0xf154ccca5f019555116fb9634f8efec2056cd30c3ee2d69d7b21f8972ebf886c",
+      "block": 12259094,
+      "gasUsed": 140409,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 13,
+      "stage": "swap-one",
+      "label": "Swap 1 (observed)",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0x3245da52e6afa981a6f5aa471d465bd2804a3c93403d46f155f82fe7a04342e5",
+      "block": 12259100,
+      "gasUsed": 293870,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 14,
+      "stage": "swap-two",
+      "label": "Swap 2, opposite direction (observed)",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0x77dfd4a38500d327e25b8d9bd9105033ab8805941b830318a5ef9e4089fdcd09",
+      "block": 12259103,
+      "gasUsed": 195674,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 15,
+      "stage": "fallback-close",
+      "label": "Manual fallback: close",
+      "chain": "lane",
+      "manualFallback": true,
+      "hash": "0x97b810ea4133ad96bfac2d8beb06b10c1986cd683c3ffb9c1e477fff34d35692",
+      "block": 12259137,
+      "gasUsed": 74087,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 16,
+      "stage": "fallback-finalize",
+      "label": "Manual fallback: finalize",
+      "chain": "lane",
+      "manualFallback": true,
+      "hash": "0xf496451c935b73ad42a2d5878af70c31f88bdb3a642c6a2a9c2bf49b4c0d7874",
+      "block": 12259140,
+      "gasUsed": 1574480,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 17,
+      "stage": "remove",
+      "label": "Remove five positions",
+      "chain": "lane",
+      "manualFallback": false,
+      "hash": "0x2b2c96a82df6e1d71ea832b9aacd6779c1af0d25f0b306759358a05d864af2b7",
+      "block": 12259146,
+      "gasUsed": 843042,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 18,
+      "stage": "deploy-rc",
+      "label": "Deploy Reactive contract (Lasna)",
+      "chain": "lasna",
+      "manualFallback": false,
+      "hash": "0x73cf91fc6993a782531f2e1fdf2ff85466a280702477b5c4dceae4c4688da042",
+      "block": 9804133,
+      "gasUsed": 926248,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 19,
+      "stage": "set-callback",
+      "label": "Bind RC callback to adapter",
+      "chain": "lasna",
+      "manualFallback": false,
+      "hash": "0x81f8cf744b4eff2ad282a278eef6e865a5dc0c47b4e16d4e6e044c328a40dd18",
+      "block": 9804175,
+      "gasUsed": 46551,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 20,
+      "stage": "fund-rc-reserves",
+      "label": "Fund RC reserves (Lasna)",
+      "chain": "lasna",
+      "manualFallback": false,
+      "hash": "0x255d0f5ad6a3a7c70a9a71cfd4b351248f7a53a1b9f467f514a31b9b29484890",
+      "block": 9804184,
+      "gasUsed": 51795,
+      "status": "SUCCESS",
+      "finalized": true
+    },
+    {
+      "index": 21,
+      "stage": "pause-rc",
+      "label": "Pause RC subscription",
+      "chain": "lasna",
+      "manualFallback": false,
+      "hash": "0x920c961ea7ff2789f022837909cc5bcc552ffbf1bc160a8b5b345c72a32275fa",
+      "block": 9804788,
+      "gasUsed": 35776,
+      "status": "SUCCESS",
+      "finalized": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "deployments/reactive/summary.json",
+      "sha256": "8f9f3b3f41c478718ea70db966fbc81e9418681e71421de4c1049eaab6b0402b"
+    },
+    {
+      "path": "deployments/reactive/verify.json",
+      "sha256": "7a6b3f323037934e6967ad23c9e56b292746c97f4bfaaecd0f4b32b1ddaa10f1"
+    },
+    {
+      "path": "deployments/reactive/diagnosis/cron100-record-vs-react-filter.json",
+      "sha256": "243b3935c5f527f21164ab07120e5f1077096b1e9be352e8593243dc46439555"
+    }
+  ]
+}

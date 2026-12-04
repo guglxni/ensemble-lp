@@ -1,0 +1,2065 @@
+{
+  "schema": "ensemblelp-frontend-deployments/v1",
+  "generatedBy": "frontend/scripts/sync-deployments.mjs",
+  "phases": [
+    {
+      "id": "deploy",
+      "label": "Deploy"
+    },
+    {
+      "id": "pool",
+      "label": "Initialise pool"
+    },
+    {
+      "id": "open",
+      "label": "Open epoch"
+    },
+    {
+      "id": "commit",
+      "label": "Commit"
+    },
+    {
+      "id": "inventory",
+      "label": "Mint inventory"
+    },
+    {
+      "id": "reveal",
+      "label": "Reveal"
+    },
+    {
+      "id": "aggregate",
+      "label": "Aggregate"
+    },
+    {
+      "id": "allocate",
+      "label": "Allocate five ranges"
+    },
+    {
+      "id": "observe",
+      "label": "Observe tick time"
+    },
+    {
+      "id": "score",
+      "label": "Score and update weights"
+    },
+    {
+      "id": "unwind",
+      "label": "Unwind positions"
+    }
+  ],
+  "lanes": [
+    {
+      "lane": "ethereum-sepolia",
+      "name": "Ethereum Sepolia",
+      "short": "Ethereum",
+      "chainId": 11155111,
+      "explorer": "https://sepolia.etherscan.io",
+      "mode": "live",
+      "schema": "ensemblelp-testnet-lane/v1",
+      "poolId": "0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6",
+      "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+      "hook": {
+        "address": "0xD519E52279248fa5D1e64B9201535C295fBB8040",
+        "low14Bits": "0x0040",
+        "afterSwapOnly": true,
+        "salt": "0x00000000000000000000000000000000000000000000000000000000000002f7",
+        "attempts": 760,
+        "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C"
+      },
+      "contracts": [
+        {
+          "name": "EnsembleHook",
+          "role": "Hook · AFTER_SWAP only, CREATE2-mined",
+          "kind": "core",
+          "address": "0xD519E52279248fa5D1e64B9201535C295fBB8040"
+        },
+        {
+          "name": "EnsembleRouter",
+          "role": "Router · owns direct v4 positions",
+          "kind": "core",
+          "address": "0x810fa240b2a644da1e5a8bc6C9C06136E94ef164"
+        },
+        {
+          "name": "EnsembleScoring",
+          "role": "Scoring · log score and bounded weights",
+          "kind": "core",
+          "address": "0xe5B6E5f83525dB11Aa2DC6D63C2A01AD2D690EBB"
+        },
+        {
+          "name": "SwapHelper",
+          "role": "Swap helper · minimal unlock-callback router",
+          "kind": "helper",
+          "address": "0xAa60d0Aa4D96A92EFFd691e5d6E462149d8AE603"
+        },
+        {
+          "name": "PoolManager",
+          "role": "Canonical Uniswap v4 PoolManager",
+          "kind": "v4",
+          "address": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+        },
+        {
+          "name": "token0",
+          "role": "Demo token0 · disposable mintable mock",
+          "kind": "mock-token",
+          "address": "0x3E3Cf50F76E3d387b3130a0901E8f1D834f13683"
+        },
+        {
+          "name": "token1",
+          "role": "Demo token1 · disposable mintable mock",
+          "kind": "mock-token",
+          "address": "0x6f1B7D37259D8dEbCC9690e966Ba9588cB494DAA"
+        },
+        {
+          "name": "DirectExitEvidenceLib",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0x9b5E9c365F74FeA300e759F617f8e9d785BdD591"
+        },
+        {
+          "name": "DirectExitExecution",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b"
+        },
+        {
+          "name": "DirectExitLegacy",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0x19401526D11aDC4eEf71cA1295584a3d79e11384"
+        },
+        {
+          "name": "FiveRangeAllocationExecution",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe"
+        },
+        {
+          "name": "ForecastValidation",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF"
+        }
+      ],
+      "roles": [
+        {
+          "role": "curatorA",
+          "address": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC"
+        },
+        {
+          "role": "curatorB",
+          "address": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F"
+        },
+        {
+          "role": "deployer",
+          "address": "0x503906a0743D146cb0202b7De09e1218bd05285d"
+        }
+      ],
+      "epoch": {
+        "epoch": 1,
+        "phase": "FINALIZED",
+        "openedAt": 1796234940,
+        "commitDeadline": 1796235360,
+        "revealDeadline": 1796235840,
+        "observationStartedAt": 1796236200,
+        "observationEndsAt": 1796236620,
+        "observationSeconds": 420,
+        "elapsedSeconds": [
+          0,
+          0,
+          420,
+          0,
+          0
+        ],
+        "swapCount": 2,
+        "startingTick": -120,
+        "lastTick": -120,
+        "finalizeReason": 2,
+        "finalizeReasonName": "OBSERVATION_COMPLETE",
+        "configHash": "0x73422bfaf79dc276b68ef4762eaa4193c2f23704591c4989345822821c5dce09",
+        "gridHash": "0x449ca03963308c0623d7313af2f751b34292ad4393f94976b8267a46a410d5bb",
+        "rosterHash": "0xc419c69be83b20216750fe6f363334bae767ed053673e2dbbd1f4232195d031f",
+        "policyDigest": "0x378cb454eb593cbd634e3b9c98a7d67dcb4986ff846a09093d14ccc9d1ee6381"
+      },
+      "allocation": {
+        "activeSetHash": "0xecf678a0bb5b97f1495b81d588f63405d23fd584612559cf74e1ee8155993510",
+        "evidenceHash": "0x4799c0926ab1c934748ca80d45506a31560b49ed9ccc4e548772e2b1c78a5650"
+      },
+      "reveals": [
+        {
+          "curator": "alice",
+          "address": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC",
+          "tx": "0xf805c7c1bf81c08e8fb07e587448d345d24add5cdaa219841c05e81e75bcff6c",
+          "qWad": [
+            "100000000000000000",
+            "200000000000000000",
+            "400000000000000000",
+            "200000000000000000",
+            "100000000000000000"
+          ],
+          "q": [
+            "0.1",
+            "0.2",
+            "0.4",
+            "0.2",
+            "0.1"
+          ]
+        },
+        {
+          "curator": "bob",
+          "address": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F",
+          "tx": "0x09f02782932e6f007808548276f2c0bb1c0858d0ed0f1be9ad3aa1408537ae0c",
+          "qWad": [
+            "100000000000000000",
+            "100000000000000000",
+            "200000000000000000",
+            "250000000000000000",
+            "350000000000000000"
+          ],
+          "q": [
+            "0.1",
+            "0.1",
+            "0.2",
+            "0.25",
+            "0.35"
+          ]
+        }
+      ],
+      "verify": {
+        "phase": "FINALIZED",
+        "allFinalized": true,
+        "finalizedHead": 12258651,
+        "finalizedCount": 30,
+        "successCount": 30,
+        "total": 30
+      },
+      "totals": {
+        "transactions": 30,
+        "gasUsed": 192829903,
+        "firstBlock": 12258108,
+        "lastBlock": 12258355
+      },
+      "transactions": [
+        {
+          "index": 1,
+          "stage": "library-ForecastValidation",
+          "label": "Library ForecastValidation",
+          "phase": "deploy",
+          "hash": "0x72521290528fc5c7a403f136373389126eff7d5c8cb7887d8357f1bfdaf90b47",
+          "block": 12258108,
+          "gasUsed": 2726857,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 2,
+          "stage": "library-FiveRangeAllocationExecution",
+          "label": "Library FiveRangeAllocationExecution",
+          "phase": "deploy",
+          "hash": "0x6d47d141d0969a6747f143de8b007dc7438fef08a45d2552d63a13d3d76d470e",
+          "block": 12258109,
+          "gasUsed": 22121784,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 3,
+          "stage": "library-DirectExitExecution",
+          "label": "Library DirectExitExecution",
+          "phase": "deploy",
+          "hash": "0xad59e2a9c587731076e3bcbce5c5a87cdd1076304bd063fe2d72563544710e5e",
+          "block": 12258110,
+          "gasUsed": 23802070,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 4,
+          "stage": "library-DirectExitLegacy",
+          "label": "Library DirectExitLegacy",
+          "phase": "deploy",
+          "hash": "0x81e04455e18bb3341e09ac49fb008a8783391d35a395b1f43df00b22ec8e905e",
+          "block": 12258111,
+          "gasUsed": 23501441,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 5,
+          "stage": "library-DirectExitEvidenceLib",
+          "label": "Library DirectExitEvidenceLib",
+          "phase": "deploy",
+          "hash": "0x6a70375e25585f00cf37cf0b9fb3ca498c1373d820bc152d506e75c80f72aef3",
+          "block": 12258112,
+          "gasUsed": 14032242,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 6,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0xb6010e3f5c7757d76b2c9e4c915814012aca9468fd09094e4173896064ad236b",
+          "block": 12258209,
+          "gasUsed": 4617874,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 7,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0xe900d6aa039536509eb39646defccad6f23c3993970917771aea3baa18c7b74b",
+          "block": 12258210,
+          "gasUsed": 4617850,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 8,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0xeeb715adfe2f94aea43c35de61d9d2842f18bb7a6f75c83e0b11d4636e809e29",
+          "block": 12258211,
+          "gasUsed": 37468200,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 9,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0x7d37fc891a68eb9024e7695af239487d96ccea615c42088786f183eb52f1d0bf",
+          "block": 12258212,
+          "gasUsed": 5384556,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 10,
+          "stage": "hook",
+          "label": "Hook (CREATE2), Router wiring, swap helper",
+          "phase": "deploy",
+          "hash": "0x68fb3cb74280b19e7a963418f33756962fcbc5e5c2d8d216b21b0c75393619eb",
+          "block": 12258214,
+          "gasUsed": 38747761,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 11,
+          "stage": "hook",
+          "label": "Hook (CREATE2), Router wiring, swap helper",
+          "phase": "deploy",
+          "hash": "0x9e5987544f4cea39a32977b63fe8f8b17564935f92609ad80ab378cc4cd4714b",
+          "block": 12258215,
+          "gasUsed": 131272,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 12,
+          "stage": "hook",
+          "label": "Hook (CREATE2), Router wiring, swap helper",
+          "phase": "deploy",
+          "hash": "0x48c5a8ed60ee49ceff66666662a5fb3894c8250ed4bd5f641c25e29544b9c641",
+          "block": 12258217,
+          "gasUsed": 3703938,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 13,
+          "stage": "pool-init",
+          "label": "Initialise canonical v4 pool",
+          "phase": "pool",
+          "hash": "0x7f81e3e29b9fe2a7ab962c3e09a2b256a355202d9aeec1b4e76dbac3681a0744",
+          "block": 12258218,
+          "gasUsed": 145430,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 14,
+          "stage": "open-epoch",
+          "label": "Open epoch 1",
+          "phase": "open",
+          "hash": "0xa5e311c1dcb4d6fcc6bb9302d1389a29449139f6181a5bfe2e9d52ce082a989a",
+          "block": 12258220,
+          "gasUsed": 1050765,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 15,
+          "stage": "commit-alice",
+          "label": "Curator A commits",
+          "phase": "commit",
+          "hash": "0x9a76135921105c588b6dc80de63492d48c06dd050fc69243b94d741bf7afd9a7",
+          "block": 12258226,
+          "gasUsed": 133581,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 16,
+          "stage": "commit-bob",
+          "label": "Curator B commits",
+          "phase": "commit",
+          "hash": "0x85a17d49df8011e60909e5b1001fd25dcf78317cef310d52c52f3537749dad3c",
+          "block": 12258228,
+          "gasUsed": 135724,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 17,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0xa81e98c30eec06c8ef988e37a24532fca92dfcd86c6e5b5785be8b3b0ccda6dd",
+          "block": 12258230,
+          "gasUsed": 238194,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 18,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0x89ea4287ef1e04fe565e50f5ab60638abe7e4d8a62b405c80bc680896a465027",
+          "block": 12258231,
+          "gasUsed": 238194,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 19,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0x3c23e32f7bcb2f9a838db51313264a73ed1a0a868555ca91d06697aca91ca96b",
+          "block": 12258232,
+          "gasUsed": 140274,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 20,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0x3b1472a4139e7c1d706ea3b7772b229c61c80a68148b6757c72c903ea3b7f687",
+          "block": 12258233,
+          "gasUsed": 140274,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 21,
+          "stage": "begin-reveal",
+          "label": "Start reveal phase",
+          "phase": "reveal",
+          "hash": "0x6d536e979ea262235ef44498c2680ab227b80a4ee6a03685b2836f1c1a7ef9db",
+          "block": 12258254,
+          "gasUsed": 30624,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 22,
+          "stage": "reveal-alice",
+          "label": "Curator A reveals",
+          "phase": "reveal",
+          "hash": "0xf805c7c1bf81c08e8fb07e587448d345d24add5cdaa219841c05e81e75bcff6c",
+          "block": 12258255,
+          "gasUsed": 700171,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 23,
+          "stage": "reveal-bob",
+          "label": "Curator B reveals",
+          "phase": "reveal",
+          "hash": "0x09f02782932e6f007808548276f2c0bb1c0858d0ed0f1be9ad3aa1408537ae0c",
+          "block": 12258259,
+          "gasUsed": 702314,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 24,
+          "stage": "lock",
+          "label": "Lock valid cohort",
+          "phase": "aggregate",
+          "hash": "0xc3d06096f5f66f2f3dfc31d07c9d62e7d32f6c3bd4097d06a8bcc22dab06a9bd",
+          "block": 12258289,
+          "gasUsed": 1290126,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 25,
+          "stage": "apply",
+          "label": "Apply five-range allocation",
+          "phase": "allocate",
+          "hash": "0x302f13b3af7160153f809dea8fde5667ed9190ea508c43e9973fedee2f550dcb",
+          "block": 12258315,
+          "gasUsed": 3899380,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 26,
+          "stage": "swap-one",
+          "label": "Swap 1 (observed)",
+          "phase": "observe",
+          "hash": "0x01d5bc71c6b9b33a50fd18f264ac066401cd0459bd239051f257985783158fd3",
+          "block": 12258319,
+          "gasUsed": 391794,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 27,
+          "stage": "swap-two",
+          "label": "Swap 2, opposite direction (observed)",
+          "phase": "observe",
+          "hash": "0x5f31aa759c927f7915e11039fd4fe3b31ca4a0568b3131d5af50d4606e25d135",
+          "block": 12258322,
+          "gasUsed": 293594,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 28,
+          "stage": "close",
+          "label": "Flush occupancy at exclusive end",
+          "phase": "observe",
+          "hash": "0x748718f2bdf71d57521f8a52219d1e17c41a58a2b2ca85cfee0e3953c0bd2751",
+          "block": 12258347,
+          "gasUsed": 74087,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 29,
+          "stage": "finalize",
+          "label": "Score epoch, update weights",
+          "phase": "score",
+          "hash": "0x869dcc7acd9a3fe56277cebac65f22571137adb621e01446a24ebd12dbdd9512",
+          "block": 12258351,
+          "gasUsed": 1574480,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 30,
+          "stage": "remove",
+          "label": "Remove five positions",
+          "phase": "unwind",
+          "hash": "0x20931458b50dac47fb61f29a5b95e65322f11022cea32236cf2ea6ab81667dc8",
+          "block": 12258355,
+          "gasUsed": 795052,
+          "status": "SUCCESS",
+          "finalized": true
+        }
+      ],
+      "publicDemo": null,
+      "sources": [
+        {
+          "path": "deployments/ethereum-sepolia/live/summary.json",
+          "sha256": "916208c62826dd35af0f6e02e434e0ad2c8f429b062a2e5cbf75614babc2b5d7"
+        },
+        {
+          "path": "deployments/ethereum-sepolia/live/verify.json",
+          "sha256": "01e7c8f16f13debf47662ace0fdf18ba1547e89da927da400e96a41fb43d20df"
+        },
+        {
+          "path": "deployments/ethereum-sepolia/live/broadcast/reveal-alice.json",
+          "sha256": "29c467a23a4439c8c1f835b520bca4c0107cfd589ad748674e9bc41af89f556a"
+        },
+        {
+          "path": "deployments/ethereum-sepolia/live/broadcast/reveal-bob.json",
+          "sha256": "163db082866e7cba17adcc93b474995ce9c4bc7c29be815194b5ccbebccfca39"
+        }
+      ]
+    },
+    {
+      "lane": "base-sepolia",
+      "name": "Base Sepolia",
+      "short": "Base",
+      "chainId": 84532,
+      "explorer": "https://sepolia.basescan.org",
+      "mode": "live",
+      "schema": "ensemblelp-testnet-lane/v1",
+      "poolId": "0xef203ddb2461b3340d832778232f9fe8652d331df43a5fdea2899e1ba8636507",
+      "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+      "hook": {
+        "address": "0x26E1868D9A037C642DC85e9f96874Bb9858d4040",
+        "low14Bits": "0x0040",
+        "afterSwapOnly": true,
+        "salt": "0x000000000000000000000000000000000000000000000000000000000000138d",
+        "attempts": 5006,
+        "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C"
+      },
+      "contracts": [
+        {
+          "name": "EnsembleHook",
+          "role": "Hook · AFTER_SWAP only, CREATE2-mined",
+          "kind": "core",
+          "address": "0x26E1868D9A037C642DC85e9f96874Bb9858d4040"
+        },
+        {
+          "name": "EnsembleRouter",
+          "role": "Router · owns direct v4 positions",
+          "kind": "core",
+          "address": "0x4709CC6F4d439C03e40bAAa76dbFA2e999c7BceB"
+        },
+        {
+          "name": "EnsembleScoring",
+          "role": "Scoring · log score and bounded weights",
+          "kind": "core",
+          "address": "0x86B17Bf9eA1029dE5974f7e460dAcf5860100553"
+        },
+        {
+          "name": "SwapHelper",
+          "role": "Swap helper · minimal unlock-callback router",
+          "kind": "helper",
+          "address": "0x2009707Ea99E6D41Cdeb1673A656D9d297B5184f"
+        },
+        {
+          "name": "PoolManager",
+          "role": "Canonical Uniswap v4 PoolManager",
+          "kind": "v4",
+          "address": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408"
+        },
+        {
+          "name": "token0",
+          "role": "Demo token0 · disposable mintable mock",
+          "kind": "mock-token",
+          "address": "0x1f2680bA2A8DF0380058f55dBF3f9e20333C71D7"
+        },
+        {
+          "name": "token1",
+          "role": "Demo token1 · disposable mintable mock",
+          "kind": "mock-token",
+          "address": "0x797054D8eC2238E1C66cF34631832f4e483350C5"
+        },
+        {
+          "name": "DirectExitEvidenceLib",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0x9b5E9c365F74FeA300e759F617f8e9d785BdD591"
+        },
+        {
+          "name": "DirectExitExecution",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b"
+        },
+        {
+          "name": "DirectExitLegacy",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0x19401526D11aDC4eEf71cA1295584a3d79e11384"
+        },
+        {
+          "name": "FiveRangeAllocationExecution",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe"
+        },
+        {
+          "name": "ForecastValidation",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF"
+        }
+      ],
+      "roles": [
+        {
+          "role": "curatorA",
+          "address": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC"
+        },
+        {
+          "role": "curatorB",
+          "address": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F"
+        },
+        {
+          "role": "deployer",
+          "address": "0x503906a0743D146cb0202b7De09e1218bd05285d"
+        }
+      ],
+      "epoch": {
+        "epoch": 1,
+        "phase": "FINALIZED",
+        "openedAt": 1796238840,
+        "commitDeadline": 1796239260,
+        "revealDeadline": 1796239740,
+        "observationStartedAt": 1796239812,
+        "observationEndsAt": 1796240232,
+        "observationSeconds": 420,
+        "elapsedSeconds": [
+          0,
+          0,
+          420,
+          0,
+          0
+        ],
+        "swapCount": 2,
+        "startingTick": -120,
+        "lastTick": -120,
+        "finalizeReason": 2,
+        "finalizeReasonName": "OBSERVATION_COMPLETE",
+        "configHash": "0xaf8b1fc6558b3ba390ab99e828883aa49d56a642ec9fff4aba96b7ec1b6a11dc",
+        "gridHash": "0x8f29e3cb2418f161069d52ccb519976d6f6fdb82590419e8b807a5f075b8d04d",
+        "rosterHash": "0xc419c69be83b20216750fe6f363334bae767ed053673e2dbbd1f4232195d031f",
+        "policyDigest": "0x1ea5d76dbd40538996ee253871d0a86474ef155abe5699e36d4400f03f016156"
+      },
+      "allocation": {
+        "activeSetHash": "0x5a0d3f18e952376ea6a538278750e0f845b5f28fc24b3f7b2c8d897213020b3c",
+        "evidenceHash": "0x92aa27f0b6ae49c9eaa5832a63cae65800b8422467e1078d9a0003c8ce296163"
+      },
+      "reveals": [
+        {
+          "curator": "alice",
+          "address": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC",
+          "tx": "0x604f12ae78b5fb99c27f5e565225e736cac16223405f6ba7081184303cd5e36a",
+          "qWad": [
+            "100000000000000000",
+            "200000000000000000",
+            "400000000000000000",
+            "200000000000000000",
+            "100000000000000000"
+          ],
+          "q": [
+            "0.1",
+            "0.2",
+            "0.4",
+            "0.2",
+            "0.1"
+          ]
+        },
+        {
+          "curator": "bob",
+          "address": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F",
+          "tx": "0xc83c600a60d6821702a127a8b12823b2aa1a09758d00ea25b678731ffa9a599d",
+          "qWad": [
+            "100000000000000000",
+            "100000000000000000",
+            "200000000000000000",
+            "250000000000000000",
+            "350000000000000000"
+          ],
+          "q": [
+            "0.1",
+            "0.1",
+            "0.2",
+            "0.25",
+            "0.35"
+          ]
+        }
+      ],
+      "verify": {
+        "phase": "FINALIZED",
+        "allFinalized": true,
+        "finalizedHead": 66593306,
+        "finalizedCount": 30,
+        "successCount": 30,
+        "total": 30
+      },
+      "totals": {
+        "transactions": 30,
+        "gasUsed": 29910645,
+        "firstBlock": 66584184,
+        "lastBlock": 66592325
+      },
+      "transactions": [
+        {
+          "index": 1,
+          "stage": "library-ForecastValidation",
+          "label": "Library ForecastValidation",
+          "phase": "deploy",
+          "hash": "0xd547f54f538c5cb041f2c48929d2d8095e995c616d7769526557922f8ad92e50",
+          "block": 66584184,
+          "gasUsed": 405381,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 2,
+          "stage": "library-FiveRangeAllocationExecution",
+          "label": "Library FiveRangeAllocationExecution",
+          "phase": "deploy",
+          "hash": "0x64024a605430fbdec0e68dd21bce2eec5e2bd27491dfd791eda56aab34ea69e2",
+          "block": 66584203,
+          "gasUsed": 3115766,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 3,
+          "stage": "library-DirectExitExecution",
+          "label": "Library DirectExitExecution",
+          "phase": "deploy",
+          "hash": "0xce17df46fb7d048cfd498960cae78915c151d9ec065d4c6a2ebe439c828b62bf",
+          "block": 66584228,
+          "gasUsed": 3351468,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 4,
+          "stage": "library-DirectExitLegacy",
+          "label": "Library DirectExitLegacy",
+          "phase": "deploy",
+          "hash": "0x96dfea7479076b2a8b8cac6a87c85e6f3e17f51f7820502698fbc745626fc64a",
+          "block": 66584253,
+          "gasUsed": 3310225,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 5,
+          "stage": "library-DirectExitEvidenceLib",
+          "label": "Library DirectExitEvidenceLib",
+          "phase": "deploy",
+          "hash": "0x211978cce41ab516fcf9fa5f2600f79031c02867f645c16769bdb1d02f1141b7",
+          "block": 66584271,
+          "gasUsed": 1985762,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 6,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0x471b19115ff66d39eb72f0c2b4edfb8a3ac042d887d9b4431ebbde5a92ab47b5",
+          "block": 66584495,
+          "gasUsed": 702374,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 7,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0x20ff5b466ab1cb649b8a0b62144edef1b37c32e44e5f0c185af26de8082e13c3",
+          "block": 66584503,
+          "gasUsed": 702350,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 8,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0xef713142a31a71a105b4d99f16e14d085295a48e65fe5e14d0183b3346a7172e",
+          "block": 66584512,
+          "gasUsed": 5262732,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 9,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0x2c912462d7b423feb1e3e02a179a0ac42d7393e1776cc22f44598ddf02f6da60",
+          "block": 66584519,
+          "gasUsed": 776486,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 10,
+          "stage": "hook",
+          "label": "Hook (CREATE2), Router wiring, swap helper",
+          "phase": "deploy",
+          "hash": "0xe525807dc47bd7f649ca0da1dce75ae811151de2660f1641aa3a21f9f1dce929",
+          "block": 66584637,
+          "gasUsed": 5538989,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 11,
+          "stage": "hook",
+          "label": "Hook (CREATE2), Router wiring, swap helper",
+          "phase": "deploy",
+          "hash": "0x61eefb68c6a8af7480ff036ed7faf29810b4fb887777f5a10d50287fe6de7f9a",
+          "block": 66584644,
+          "gasUsed": 48852,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 12,
+          "stage": "hook",
+          "label": "Hook (CREATE2), Router wiring, swap helper",
+          "phase": "deploy",
+          "hash": "0x9eef751599fd9a0cbe50d61de012ad7e2b5d57f4d22ca81e80be698a59e48ad1",
+          "block": 66584651,
+          "gasUsed": 543112,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 13,
+          "stage": "pool-init",
+          "label": "Initialise canonical v4 pool",
+          "phase": "pool",
+          "hash": "0xda365d12a96b54c071bf95dbbc402ccfb591b9efef480697031c5d5147e2f3bb",
+          "block": 66584745,
+          "gasUsed": 63010,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 14,
+          "stage": "open-epoch",
+          "label": "Open epoch 1",
+          "phase": "open",
+          "hash": "0x7578512b3d3f8cac5fb68cc2921e3f021ef62363a5e9c6f03b0e27467db47583",
+          "block": 66584859,
+          "gasUsed": 265385,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 15,
+          "stage": "commit-alice",
+          "label": "Curator A commits",
+          "phase": "commit",
+          "hash": "0xd63c5568dabaacc3bedc2657c870fd35c4d00a4750e484c3706ea714e573c5fa",
+          "block": 66584975,
+          "gasUsed": 51561,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 16,
+          "stage": "commit-bob",
+          "label": "Curator B commits",
+          "phase": "commit",
+          "hash": "0xc027ce098f4ddfd605264eba079276fd0ee3abbb5dbc43504fd077865f4d277a",
+          "block": 66585089,
+          "gasUsed": 53704,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 17,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0x8574d8128913ebe7ebfae320175551004dbe4e8adef9009bfd765ad9e09f1c53",
+          "block": 66585184,
+          "gasUsed": 68154,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 18,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0xe134c2e2f69679b0102d3d5be8915bc30a81f05126d27f7e68deff22114eb3f4",
+          "block": 66585192,
+          "gasUsed": 68154,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 19,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0xe6331f585b9f915597dad6ea8fea1c2c5183806fe88363d72f1339211e45413c",
+          "block": 66585200,
+          "gasUsed": 51054,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 20,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0x99ac9dacb23bf3e58fe6df62247794b2986f98605b430a1d1892f391761fd3d0",
+          "block": 66585207,
+          "gasUsed": 51054,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 21,
+          "stage": "begin-reveal",
+          "label": "Start reveal phase",
+          "phase": "reveal",
+          "hash": "0x009471bae6db1ef3b205a8dccf1f6cfdf631934603505c078ce4df5d13259a19",
+          "block": 66587060,
+          "gasUsed": 29424,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 22,
+          "stage": "reveal-alice",
+          "label": "Curator A reveals",
+          "phase": "reveal",
+          "hash": "0x604f12ae78b5fb99c27f5e565225e736cac16223405f6ba7081184303cd5e36a",
+          "block": 66587165,
+          "gasUsed": 178051,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 23,
+          "stage": "reveal-bob",
+          "label": "Curator B reveals",
+          "phase": "reveal",
+          "hash": "0xc83c600a60d6821702a127a8b12823b2aa1a09758d00ea25b678731ffa9a599d",
+          "block": 66587272,
+          "gasUsed": 180194,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 24,
+          "stage": "lock",
+          "label": "Lock valid cohort",
+          "phase": "aggregate",
+          "hash": "0x5a7faf6416e804eaf19cd10b0fa613ff8ecdf8f680272f58170f7b673a57e05e",
+          "block": 66589497,
+          "gasUsed": 328406,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 25,
+          "stage": "apply",
+          "label": "Apply five-range allocation",
+          "phase": "allocate",
+          "hash": "0xabc2514043741f68b576f4072c4e62c5f2059ae4dd5593a0bc14e7404be9f9c1",
+          "block": 66589718,
+          "gasUsed": 1424224,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 26,
+          "stage": "swap-one",
+          "label": "Swap 1 (observed)",
+          "phase": "observe",
+          "hash": "0x3bc7bfd923c86b84fcc894ff3aed48acd0cf9eae9c3cd0a5ba2dd2067a84ed95",
+          "block": 66589910,
+          "gasUsed": 176742,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 27,
+          "stage": "swap-two",
+          "label": "Swap 2, opposite direction (observed)",
+          "phase": "observe",
+          "hash": "0x0678ef19a1a492c5e5d8d59e7a5f882624b0313f09c5d4df2ff904c53d0e07bb",
+          "block": 66590142,
+          "gasUsed": 159362,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 28,
+          "stage": "close",
+          "label": "Flush occupancy at exclusive end",
+          "phase": "observe",
+          "hash": "0x29a159cb14bb01ce8c13a77a03e333f2ac1b2d7ba79fde27740aafde6020934c",
+          "block": 66591922,
+          "gasUsed": 58487,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 29,
+          "stage": "finalize",
+          "label": "Score epoch, update weights",
+          "phase": "score",
+          "hash": "0x82a29b6424928d6abad1574e4e3791e9979c5bf1ade51133a9d36d331d5953e6",
+          "block": 66592137,
+          "gasUsed": 474240,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 30,
+          "stage": "remove",
+          "label": "Remove five positions",
+          "phase": "unwind",
+          "hash": "0x609968cc4e1ae422574978dac87fcc59222d7c2812ebd6a16c213050a35c5d4f",
+          "block": 66592325,
+          "gasUsed": 485942,
+          "status": "SUCCESS",
+          "finalized": true
+        }
+      ],
+      "publicDemo": null,
+      "sources": [
+        {
+          "path": "deployments/base-sepolia/live/summary.json",
+          "sha256": "6e7b9eaf457257d59e0a062d86c82ed0b2e9e0044e294f3723412d3e5de34e1a"
+        },
+        {
+          "path": "deployments/base-sepolia/live/verify.json",
+          "sha256": "71b86a8c500b1c0303aa85640798c9e2969bf265b029da03056b1b33eda64db7"
+        },
+        {
+          "path": "deployments/base-sepolia/live/broadcast/reveal-alice.json",
+          "sha256": "86f7131287ee00a220f4e713247a52d18d7e0cd1382b2c624ebdb3af90c2ad94"
+        },
+        {
+          "path": "deployments/base-sepolia/live/broadcast/reveal-bob.json",
+          "sha256": "e9fd8182e0a444a3e0fdcc0901642f83f68f96437103c6fb03ec035823cf93f0"
+        }
+      ]
+    },
+    {
+      "lane": "unichain-sepolia",
+      "name": "Unichain Sepolia",
+      "short": "Unichain",
+      "chainId": 1301,
+      "explorer": "https://sepolia.uniscan.xyz",
+      "mode": "live",
+      "schema": "ensemblelp-testnet-lane/v1",
+      "poolId": "0xc882f47cce10e11434f1530a0d7026a1c84b8162d46e6823a7b7ad442f0d43ae",
+      "poolManager": "0x00B036B58a818B1BC34d502D3fE730Db729e62AC",
+      "hook": {
+        "address": "0xecAC20969ABf12542B1B5F28aF4931f3bE464040",
+        "low14Bits": "0x0040",
+        "afterSwapOnly": true,
+        "salt": "0x0000000000000000000000000000000000000000000000000000000000000801",
+        "attempts": 2050,
+        "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C"
+      },
+      "contracts": [
+        {
+          "name": "EnsembleHook",
+          "role": "Hook · AFTER_SWAP only, CREATE2-mined",
+          "kind": "core",
+          "address": "0xecAC20969ABf12542B1B5F28aF4931f3bE464040"
+        },
+        {
+          "name": "EnsembleRouter",
+          "role": "Router · owns direct v4 positions",
+          "kind": "core",
+          "address": "0x4709CC6F4d439C03e40bAAa76dbFA2e999c7BceB"
+        },
+        {
+          "name": "EnsembleScoring",
+          "role": "Scoring · log score and bounded weights",
+          "kind": "core",
+          "address": "0x86B17Bf9eA1029dE5974f7e460dAcf5860100553"
+        },
+        {
+          "name": "SwapHelper",
+          "role": "Swap helper · minimal unlock-callback router",
+          "kind": "helper",
+          "address": "0x2009707Ea99E6D41Cdeb1673A656D9d297B5184f"
+        },
+        {
+          "name": "PoolManager",
+          "role": "Canonical Uniswap v4 PoolManager",
+          "kind": "v4",
+          "address": "0x00B036B58a818B1BC34d502D3fE730Db729e62AC"
+        },
+        {
+          "name": "token0",
+          "role": "Demo token0 · disposable mintable mock",
+          "kind": "mock-token",
+          "address": "0x1f2680bA2A8DF0380058f55dBF3f9e20333C71D7"
+        },
+        {
+          "name": "token1",
+          "role": "Demo token1 · disposable mintable mock",
+          "kind": "mock-token",
+          "address": "0x797054D8eC2238E1C66cF34631832f4e483350C5"
+        },
+        {
+          "name": "DirectExitEvidenceLib",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0x9b5E9c365F74FeA300e759F617f8e9d785BdD591"
+        },
+        {
+          "name": "DirectExitExecution",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0xac340BEa60b4BA6c01C2d811aBaC6aBCf1Bd117b"
+        },
+        {
+          "name": "DirectExitLegacy",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0x19401526D11aDC4eEf71cA1295584a3d79e11384"
+        },
+        {
+          "name": "FiveRangeAllocationExecution",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0xf3Afed16E7f0bF93A3F6d9b3D33Fc2757A805CCe"
+        },
+        {
+          "name": "ForecastValidation",
+          "role": "Linked library",
+          "kind": "library",
+          "address": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF"
+        }
+      ],
+      "roles": [
+        {
+          "role": "curatorA",
+          "address": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC"
+        },
+        {
+          "role": "curatorB",
+          "address": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F"
+        },
+        {
+          "role": "deployer",
+          "address": "0x503906a0743D146cb0202b7De09e1218bd05285d"
+        }
+      ],
+      "epoch": {
+        "epoch": 1,
+        "phase": "FINALIZED",
+        "openedAt": 1796238874,
+        "commitDeadline": 1796239294,
+        "revealDeadline": 1796239774,
+        "observationStartedAt": 1796239863,
+        "observationEndsAt": 1796240283,
+        "observationSeconds": 420,
+        "elapsedSeconds": [
+          0,
+          0,
+          420,
+          0,
+          0
+        ],
+        "swapCount": 2,
+        "startingTick": -120,
+        "lastTick": -120,
+        "finalizeReason": 2,
+        "finalizeReasonName": "OBSERVATION_COMPLETE",
+        "configHash": "0x67e1b1dae9bebb67be9aca64bc9c07998277e7fac6f4d2869a5014ad574a35bf",
+        "gridHash": "0x2f6b14adaecbbc914a20f0a4f6efe28dea11f3730de9fa49272e6146f1355bc6",
+        "rosterHash": "0xc419c69be83b20216750fe6f363334bae767ed053673e2dbbd1f4232195d031f",
+        "policyDigest": "0xccff9d8b2813bba7c19865e1de6a290cdfede8cc2b98ebba7e9a01192762ebfb"
+      },
+      "allocation": {
+        "activeSetHash": "0x67794be7f7336cc1173826b468c67fa6ee6235b70072c3d4d7d46905acf24e22",
+        "evidenceHash": "0xc09cf7a7f7911988a59dff6cf6f202389bf7c2388a3dc0be3ca4aaa3bc387cdf"
+      },
+      "reveals": [
+        {
+          "curator": "alice",
+          "address": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC",
+          "tx": "0xcfbf5077c9f11c3ee84423271231e8fd656dd8a04e8eb8488b1675b5b84aaa86",
+          "qWad": [
+            "100000000000000000",
+            "200000000000000000",
+            "400000000000000000",
+            "200000000000000000",
+            "100000000000000000"
+          ],
+          "q": [
+            "0.1",
+            "0.2",
+            "0.4",
+            "0.2",
+            "0.1"
+          ]
+        },
+        {
+          "curator": "bob",
+          "address": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F",
+          "tx": "0x708837c81f25e0df417368126b776a4a470b9deb77a370a6889264fb0c575509",
+          "qWad": [
+            "100000000000000000",
+            "100000000000000000",
+            "200000000000000000",
+            "250000000000000000",
+            "350000000000000000"
+          ],
+          "q": [
+            "0.1",
+            "0.1",
+            "0.2",
+            "0.25",
+            "0.35"
+          ]
+        }
+      ],
+      "verify": {
+        "phase": "FINALIZED",
+        "allFinalized": true,
+        "finalizedHead": 69388003,
+        "finalizedCount": 30,
+        "successCount": 30,
+        "total": 30
+      },
+      "totals": {
+        "transactions": 30,
+        "gasUsed": 29910633,
+        "firstBlock": 69386302,
+        "lastBlock": 69387972
+      },
+      "transactions": [
+        {
+          "index": 1,
+          "stage": "library-ForecastValidation",
+          "label": "Library ForecastValidation",
+          "phase": "deploy",
+          "hash": "0x3c46384c79ae9bfa24796a924f1da092a880ed022fcbc742186318c305c70602",
+          "block": 69386302,
+          "gasUsed": 405381,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 2,
+          "stage": "library-FiveRangeAllocationExecution",
+          "label": "Library FiveRangeAllocationExecution",
+          "phase": "deploy",
+          "hash": "0x63b84964dc1395866449a131c3ca2b56b77dbff487ebb017cdee35fef3776fe3",
+          "block": 69386307,
+          "gasUsed": 3115766,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 3,
+          "stage": "library-DirectExitExecution",
+          "label": "Library DirectExitExecution",
+          "phase": "deploy",
+          "hash": "0xd997645042c23a057d12558267e4f7bda43521ade121da0dd76148c1c4b83d40",
+          "block": 69386313,
+          "gasUsed": 3351468,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 4,
+          "stage": "library-DirectExitLegacy",
+          "label": "Library DirectExitLegacy",
+          "phase": "deploy",
+          "hash": "0xf33bb3abc0659dcf3cb9edd37bdb3c40507c48ee6a137bdc943a1d42ba8413ff",
+          "block": 69386318,
+          "gasUsed": 3310225,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 5,
+          "stage": "library-DirectExitEvidenceLib",
+          "label": "Library DirectExitEvidenceLib",
+          "phase": "deploy",
+          "hash": "0xf70b80c26bad01002650c4d2ce42d50d3d2f2f85ec3513e6916d44d5f506da3f",
+          "block": 69386323,
+          "gasUsed": 1985762,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 6,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0x39da22127ce5b0625cb4e79a2e4be0d48eb3a8d0b27b4e83c67b1ef290df1f85",
+          "block": 69386347,
+          "gasUsed": 702374,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 7,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0xfecdf46db81554923fd9247c369b1107893e5fdcdceebbc739e724ef0474a025",
+          "block": 69386351,
+          "gasUsed": 702350,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 8,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0x73bf10a6cc2b8e32b10f13b9f6c376da20495d75769a7c34cf0f260106517f3b",
+          "block": 69386354,
+          "gasUsed": 5262720,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 9,
+          "stage": "core",
+          "label": "Tokens, Router, Scoring",
+          "phase": "deploy",
+          "hash": "0x22f83892ba192f5892e050bfd6ac1b6b2763f703f4d8ff2c9ab2fa119a70858b",
+          "block": 69386357,
+          "gasUsed": 776486,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 10,
+          "stage": "hook",
+          "label": "Hook (CREATE2), Router wiring, swap helper",
+          "phase": "deploy",
+          "hash": "0x6294643b288e54992abefdcae8206de447fa4ba78d102940234f61ca422b245e",
+          "block": 69386388,
+          "gasUsed": 5538977,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 11,
+          "stage": "hook",
+          "label": "Hook (CREATE2), Router wiring, swap helper",
+          "phase": "deploy",
+          "hash": "0x9abd6a97c8f1e3debc3be17085457b35859032233ee6129d37d9dda5f97a0dc7",
+          "block": 69386392,
+          "gasUsed": 48852,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 12,
+          "stage": "hook",
+          "label": "Hook (CREATE2), Router wiring, swap helper",
+          "phase": "deploy",
+          "hash": "0x38cafd5af9ece1571108b6943460e2f9d9e380ce157798fa8e08657536ec629e",
+          "block": 69386395,
+          "gasUsed": 543100,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 13,
+          "stage": "pool-init",
+          "label": "Initialise canonical v4 pool",
+          "phase": "pool",
+          "hash": "0x7f69ee1648c06cd0cb441952e5be9a675f94e70da1e185c1b6d678f910de1be5",
+          "block": 69386418,
+          "gasUsed": 63010,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 14,
+          "stage": "open-epoch",
+          "label": "Open epoch 1",
+          "phase": "open",
+          "hash": "0x90bbbf21e942604dc7f8e4bce220cf572e2745919ddc1ad3eecdff693b75e5c7",
+          "block": 69386446,
+          "gasUsed": 265385,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 15,
+          "stage": "commit-alice",
+          "label": "Curator A commits",
+          "phase": "commit",
+          "hash": "0xc72be4ed02c5bdb5b0f01672f98efe2a176400633161f1731e2f53656814a3f2",
+          "block": 69386481,
+          "gasUsed": 51561,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 16,
+          "stage": "commit-bob",
+          "label": "Curator B commits",
+          "phase": "commit",
+          "hash": "0x48785855212ac759f01a68d28d5d46aa803977c08a985cb326dc1a2dced83002",
+          "block": 69386509,
+          "gasUsed": 53704,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 17,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0xd31ac835f126b0630f164e56b1ad2ccc94f9262841427f437aadfc97a19a69f1",
+          "block": 69386532,
+          "gasUsed": 68154,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 18,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0xd628ec6b67f7ab1498a8a10bfda9e5830542ca6a1775097549af996e1bcd1742",
+          "block": 69386535,
+          "gasUsed": 68154,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 19,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0xa21b5754e9551fddf8ff654e2b98345bd4b8169b1e965cb3db0be3e8e01f6d8d",
+          "block": 69386539,
+          "gasUsed": 51054,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 20,
+          "stage": "mint-inventory",
+          "label": "Mint demo inventory",
+          "phase": "inventory",
+          "hash": "0x76d82abf864fb145282cbe80e64059360bd54fc47420ec4dbf3110ddb8e2c27d",
+          "block": 69386543,
+          "gasUsed": 51054,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 21,
+          "stage": "begin-reveal",
+          "label": "Start reveal phase",
+          "phase": "reveal",
+          "hash": "0x1e654d1e6af956639383830850102fe13c497209a6b95738875d0defb3118ac3",
+          "block": 69386893,
+          "gasUsed": 29424,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 22,
+          "stage": "reveal-alice",
+          "label": "Curator A reveals",
+          "phase": "reveal",
+          "hash": "0xcfbf5077c9f11c3ee84423271231e8fd656dd8a04e8eb8488b1675b5b84aaa86",
+          "block": 69386920,
+          "gasUsed": 178051,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 23,
+          "stage": "reveal-bob",
+          "label": "Curator B reveals",
+          "phase": "reveal",
+          "hash": "0x708837c81f25e0df417368126b776a4a470b9deb77a370a6889264fb0c575509",
+          "block": 69386946,
+          "gasUsed": 180194,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 24,
+          "stage": "lock",
+          "label": "Lock valid cohort",
+          "phase": "aggregate",
+          "hash": "0x903f4e1e6fe68fd2190d6b7d51790f26bd5c1fb3e16202a2ede26b51eba7bc53",
+          "block": 69387386,
+          "gasUsed": 328406,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 25,
+          "stage": "apply",
+          "label": "Apply five-range allocation",
+          "phase": "allocate",
+          "hash": "0xf687a367b3cd1f03714afab7985bf50700389bd72f5fccf8746c28f8e2c07c7b",
+          "block": 69387435,
+          "gasUsed": 1424236,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 26,
+          "stage": "swap-one",
+          "label": "Swap 1 (observed)",
+          "phase": "observe",
+          "hash": "0xe47b2ba5fb5bdafdf726dca3b82d7461b827db025935411215c14635108c84fa",
+          "block": 69387483,
+          "gasUsed": 176742,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 27,
+          "stage": "swap-two",
+          "label": "Swap 2, opposite direction (observed)",
+          "phase": "observe",
+          "hash": "0xccb13c65caae23bbc6ec7c172b676993253954e6632212966b419a94ba880166",
+          "block": 69387529,
+          "gasUsed": 159362,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 28,
+          "stage": "close",
+          "label": "Flush occupancy at exclusive end",
+          "phase": "observe",
+          "hash": "0xffcf6840264b43f960602ec5cb8df2c0095e471eb9158cb8c940d4d65918a109",
+          "block": 69387884,
+          "gasUsed": 58487,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 29,
+          "stage": "finalize",
+          "label": "Score epoch, update weights",
+          "phase": "score",
+          "hash": "0x1e4c634b0207c5c36cbe88dbb9b29315b1bf67b3d3567e8396501b98ee808653",
+          "block": 69387927,
+          "gasUsed": 474240,
+          "status": "SUCCESS",
+          "finalized": true
+        },
+        {
+          "index": 30,
+          "stage": "remove",
+          "label": "Remove five positions",
+          "phase": "unwind",
+          "hash": "0xb4f79f10092e45814e1d18c00fb8bc53e6073fef5f296290b8f70763648fb023",
+          "block": 69387972,
+          "gasUsed": 485954,
+          "status": "SUCCESS",
+          "finalized": true
+        }
+      ],
+      "publicDemo": null,
+      "sources": [
+        {
+          "path": "deployments/unichain-sepolia/live/summary.json",
+          "sha256": "8dc4a55f12c0ed775f75dac6cbc43d23fcaf24c684fa8593e2327099f274b31c"
+        },
+        {
+          "path": "deployments/unichain-sepolia/live/verify.json",
+          "sha256": "407de8ee9d079a65b9fbaca7e331ed6e335b100e5d4fcae06b6b909d957c98f9"
+        },
+        {
+          "path": "deployments/unichain-sepolia/live/broadcast/reveal-alice.json",
+          "sha256": "5d3145931fb7b471d8c7c3eb10dbc4ffdd7338e65d536088d6424fc2d283bfa0"
+        },
+        {
+          "path": "deployments/unichain-sepolia/live/broadcast/reveal-bob.json",
+          "sha256": "c8464a8e5388bab7c0589273163e92a20716a3389ceba5e2c71b0c0931ff89bf"
+        }
+      ]
+    }
+  ],
+  "reactive": {
+    "recognised": true,
+    "schema": "ensemblelp-reactive-keeper/v1",
+    "lane": "ethereum-sepolia",
+    "laneChainId": 11155111,
+    "lasnaChainId": 5318007,
+    "explorers": {
+      "lane": "https://sepolia.etherscan.io",
+      "lasna": "https://lasna.reactscan.net"
+    },
+    "issue": "https://github.com/guglxni/ensemble-lp/issues/6",
+    "hook": "0xD519E52279248fa5D1e64B9201535C295fBB8040",
+    "poolId": "0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6",
+    "epoch": {
+      "epoch": 2,
+      "configHash": "0x0ccadea0cd55f70584079d7820faf71ae594a7087db44949cd463f5fd516f881",
+      "observationStartedAt": 1796246712,
+      "observationEndsAt": 1796247312,
+      "finalPhase": "FINALIZED"
+    },
+    "rc": {
+      "address": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+      "transaction": "0x73cf91fc6993a782531f2e1fdf2ff85466a280702477b5c4dceae4c4688da042",
+      "block": 9804133
+    },
+    "adapter": {
+      "address": "0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81",
+      "transaction": "0x0c4b34d71c76bdf194b9c9a5605bde451d3915fda74b2b76cc438528869f5cf1",
+      "block": 12259091
+    },
+    "network": {
+      "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+      "system": "0x8888888888888888888888888888888888888888",
+      "cronEmitter": "0x0000000000000000000000000000000000fffFfF",
+      "cron100Topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70"
+    },
+    "parameters": {
+      "callbackSignature": "keepEpoch(address,address,uint64,bytes32,bytes32)",
+      "callbackSelector": "0xeecbeb07",
+      "callbackGasLimit": 600000,
+      "maxRequests": 20
+    },
+    "armed": {
+      "rcSubscribed": "true",
+      "rcCallback": "0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81",
+      "adapterCallbackSender": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+      "adapterServiceProvider": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4"
+    },
+    "final": {
+      "subscribed": "false",
+      "remainingRequests": "20",
+      "paused": {
+        "transaction": "0x920c961ea7ff2789f022837909cc5bcc552ffbf1bc160a8b5b345c72a32275fa",
+        "block": 9804788
+      }
+    },
+    "callbacks": {
+      "requested": 0,
+      "destinationEvents": [],
+      "applied": 0,
+      "proven": false
+    },
+    "manualFallback": [
+      "fallback-close",
+      "fallback-finalize"
+    ],
+    "monitor": {
+      "note": "Read-only tools.reactive runs against the deployed RC. Every component is UNAVAILABLE (or OK for network only): the monitor's MCP parsers did not accept the live MCP verdicts (REACTED_NO_CALLBACK, HEALTHY, OK_SUBSCRIBED). No decode-callback, destination or report run exists because no callback was ever requested. This is not acceptance evidence.",
+      "runs": [
+        {
+          "kind": "network",
+          "verdict": "OK"
+        },
+        {
+          "kind": "trace-origin",
+          "verdict": "UNAVAILABLE"
+        },
+        {
+          "kind": "subscriptions",
+          "verdict": "UNAVAILABLE"
+        },
+        {
+          "kind": "trace-reactive",
+          "verdict": "UNAVAILABLE"
+        },
+        {
+          "kind": "health",
+          "verdict": "UNAVAILABLE"
+        }
+      ]
+    },
+    "verify": {
+      "phase": "FINALIZED",
+      "allFinalized": true,
+      "finalizedCount": 21,
+      "total": 21
+    },
+    "finding": {
+      "summary": "The frozen RC react() filter never matches real Lasna Cron100 logs",
+      "expected": {
+        "opCode": 1,
+        "topic1": 0,
+        "dataLength": 32
+      },
+      "ticks": [
+        {
+          "cronTransaction": "0xf2cf8f1ade436e3d4d5a9e29d6ef81553106d95adc22d7c51636f5fae4c8d713",
+          "cronBlock": 9804500,
+          "reactiveTransaction": "0x7e8b1471878c3df0b417a9f8849656d71b41d2a08da67b5d3b27385c140cb05c",
+          "reactiveGasUsed": 65803,
+          "opCode": 2,
+          "topic1": "0x959ad4",
+          "dataLength": 0,
+          "outcome": "react() returned early (topic1 != 0, opCode != 1, data.length != 32); remainingRequests unchanged; 65803 gas charged"
+        }
+      ],
+      "document": "verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md"
+    },
+    "transactions": [
+      {
+        "index": 1,
+        "stage": "fund-lasna",
+        "label": "Fund Lasna deployer (official faucet)",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0x832c24a938f364bbc06dabea650fff2e7b71841045f575dc112288ed46761b37",
+        "block": 12259006,
+        "gasUsed": 25428,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 2,
+        "stage": "reset-epoch",
+        "label": "Reset finished epoch",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0xb35c196e2feb917e0df273182c5f00c3179daf2a8c80b054c02831b31d343cf9",
+        "block": 12259009,
+        "gasUsed": 1504475,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 3,
+        "stage": "open-epoch",
+        "label": "Open epoch 2 (new epoch)",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0xa63d7b8b1996c8b2a6f96cab6c211439dff61b9585b0999dae96c3b9511eabfe",
+        "block": 12259012,
+        "gasUsed": 242917,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 4,
+        "stage": "commit-alice",
+        "label": "Curator A commits",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0x552b5cc3de111d5da11eac112731b07ee15e7c9630058397cd12ce573b2cdf21",
+        "block": 12259015,
+        "gasUsed": 133581,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 5,
+        "stage": "commit-bob",
+        "label": "Curator B commits",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0x6b8902a899a632be68622f740963f1c9f8afb84607b8b0db8648533fa12de92a",
+        "block": 12259018,
+        "gasUsed": 135724,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 6,
+        "stage": "begin-reveal",
+        "label": "Start reveal phase",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0x371bd7d619888d6f710531dce532241caea5011a8c79e3ac580233446e641b62",
+        "block": 12259044,
+        "gasUsed": 30624,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 7,
+        "stage": "reveal-alice",
+        "label": "Curator A reveals",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0x6adeaa0699dd169082953ae8d4fe5897247703e95a0694d35262d90136feb5e6",
+        "block": 12259046,
+        "gasUsed": 700171,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 8,
+        "stage": "reveal-bob",
+        "label": "Curator B reveals",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0xe29bc1cebcdd409a9201a5e213d31b6dba277064156af041d97494e072b56f83",
+        "block": 12259049,
+        "gasUsed": 702314,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 9,
+        "stage": "lock",
+        "label": "Lock valid cohort",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0x6ea1c0aabf895c30c0d8b65c907da784102db980fc8ed71e7a901044922f7e10",
+        "block": 12259084,
+        "gasUsed": 1293758,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 10,
+        "stage": "apply",
+        "label": "Apply five-range allocation",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0xf80238b39d8aad0d4c1e8983f456701feb43c4ff2df0c2553a5116ba8eb06cfe",
+        "block": 12259088,
+        "gasUsed": 4351168,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 11,
+        "stage": "deploy-adapter",
+        "label": "Deploy destination adapter",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0x0c4b34d71c76bdf194b9c9a5605bde451d3915fda74b2b76cc438528869f5cf1",
+        "block": 12259091,
+        "gasUsed": 6722456,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 12,
+        "stage": "fund-adapter-reserves",
+        "label": "Fund adapter reserves at callback proxy",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0xf154ccca5f019555116fb9634f8efec2056cd30c3ee2d69d7b21f8972ebf886c",
+        "block": 12259094,
+        "gasUsed": 140409,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 13,
+        "stage": "swap-one",
+        "label": "Swap 1 (observed)",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0x3245da52e6afa981a6f5aa471d465bd2804a3c93403d46f155f82fe7a04342e5",
+        "block": 12259100,
+        "gasUsed": 293870,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 14,
+        "stage": "swap-two",
+        "label": "Swap 2, opposite direction (observed)",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0x77dfd4a38500d327e25b8d9bd9105033ab8805941b830318a5ef9e4089fdcd09",
+        "block": 12259103,
+        "gasUsed": 195674,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 15,
+        "stage": "fallback-close",
+        "label": "Manual fallback: close",
+        "chain": "lane",
+        "manualFallback": true,
+        "hash": "0x97b810ea4133ad96bfac2d8beb06b10c1986cd683c3ffb9c1e477fff34d35692",
+        "block": 12259137,
+        "gasUsed": 74087,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 16,
+        "stage": "fallback-finalize",
+        "label": "Manual fallback: finalize",
+        "chain": "lane",
+        "manualFallback": true,
+        "hash": "0xf496451c935b73ad42a2d5878af70c31f88bdb3a642c6a2a9c2bf49b4c0d7874",
+        "block": 12259140,
+        "gasUsed": 1574480,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 17,
+        "stage": "remove",
+        "label": "Remove five positions",
+        "chain": "lane",
+        "manualFallback": false,
+        "hash": "0x2b2c96a82df6e1d71ea832b9aacd6779c1af0d25f0b306759358a05d864af2b7",
+        "block": 12259146,
+        "gasUsed": 843042,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 18,
+        "stage": "deploy-rc",
+        "label": "Deploy Reactive contract (Lasna)",
+        "chain": "lasna",
+        "manualFallback": false,
+        "hash": "0x73cf91fc6993a782531f2e1fdf2ff85466a280702477b5c4dceae4c4688da042",
+        "block": 9804133,
+        "gasUsed": 926248,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 19,
+        "stage": "set-callback",
+        "label": "Bind RC callback to adapter",
+        "chain": "lasna",
+        "manualFallback": false,
+        "hash": "0x81f8cf744b4eff2ad282a278eef6e865a5dc0c47b4e16d4e6e044c328a40dd18",
+        "block": 9804175,
+        "gasUsed": 46551,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 20,
+        "stage": "fund-rc-reserves",
+        "label": "Fund RC reserves (Lasna)",
+        "chain": "lasna",
+        "manualFallback": false,
+        "hash": "0x255d0f5ad6a3a7c70a9a71cfd4b351248f7a53a1b9f467f514a31b9b29484890",
+        "block": 9804184,
+        "gasUsed": 51795,
+        "status": "SUCCESS",
+        "finalized": true
+      },
+      {
+        "index": 21,
+        "stage": "pause-rc",
+        "label": "Pause RC subscription",
+        "chain": "lasna",
+        "manualFallback": false,
+        "hash": "0x920c961ea7ff2789f022837909cc5bcc552ffbf1bc160a8b5b345c72a32275fa",
+        "block": 9804788,
+        "gasUsed": 35776,
+        "status": "SUCCESS",
+        "finalized": true
+      }
+    ],
+    "sources": [
+      {
+        "path": "deployments/reactive/summary.json",
+        "sha256": "8f9f3b3f41c478718ea70db966fbc81e9418681e71421de4c1049eaab6b0402b"
+      },
+      {
+        "path": "deployments/reactive/verify.json",
+        "sha256": "7a6b3f323037934e6967ad23c9e56b292746c97f4bfaaecd0f4b32b1ddaa10f1"
+      },
+      {
+        "path": "deployments/reactive/diagnosis/cron100-record-vs-react-filter.json",
+        "sha256": "243b3935c5f527f21164ab07120e5f1077096b1e9be352e8593243dc46439555"
+      }
+    ]
+  }
+}

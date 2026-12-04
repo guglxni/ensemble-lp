@@ -31,7 +31,7 @@ EnsembleLP does not claim a new academic proof, a reproduced empirical result, o
 | ERC-4626's single-underlying-asset boundary[31] | EnsembleLP uses an explicit two-token share and redemption model, not a claimed ERC-4626 adapter | `EnsembleVault.sol` | Two-token deposit/exit tests; no single-asset ERC-4626 conformance claim |
 | Foundry test library at the selected pin[30] | Forge unit, integration, fuzz and negative controls | `forge-std` under `protocol/lib/forge-std` | Pin and HEAD verification in `protocol/dependencies.lock.json`; retained Forge JSON reports |
 
-The integrated candidate manifest records 288 Forge tests, 77 helper tests, 17 core-demo tests, 61 Vault-demo Python tests, real K0/K1/K5 run/replay, and 13,608 executed evidence mutations. Its status is **final integrated-demo review in progress**, not accepted. The core demo is approved separately. Neither record establishes production security, external oracle authenticity, economic improvement, deployment or submission.
+The retained mutation report contains 14,708 executed cases across 190 categories. Manifest 06 binds a different hash of that file, and older notes cite 13,608 cases. The counts and hashes are recorded in [VAULT-MUTATION-EVIDENCE.md](VAULT-MUTATION-EVIDENCE.md). Final integrated-demo review is in progress and is not accepted. The core demo is approved separately. Neither record establishes production security, external oracle authenticity, economic improvement, deployment or submission.
 
 ## Complete research register
 

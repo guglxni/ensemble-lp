@@ -1,0 +1,23 @@
+REACTIVE MONITOR REPORT: FAIL
+mode: offline-internal-consistency
+components:
+- network: OK sha256=023d796d7c4e8a476ead0cda7348324f4b32c6d80b40a0b625cb5c6a5cef2273
+- subscriptions: FAIL sha256=d03fd831374181de159e356d55a96239e2285e8e3adfc4be7d51bd2727a91c91
+- health: FAIL sha256=27df231cec383cf97fd0bcad19c1c4df2843d7a3c1df930bee5efd4a8a7c641d
+- trace-origin: UNAVAILABLE sha256=b4a35d419b5235f00f651eff95e5995d00e76203918f8d94634efe084c250433
+- trace-reactive: UNAVAILABLE sha256=361643159c4a8234a9d5323e499be81c9f2141a553b9986042aa31b4b3bb00af
+- decode-callback: UNAVAILABLE sha256=69612e4723decb8d5043924c085c21aba50a93e325cd23a4782ee4c11c894777
+- destination: OK sha256=8eb7b38e019208140f266acec2a1b558ea2b38bd9470edba62af9ab0e5062415
+findings:
+- LIVE_PROVENANCE_UNAVAILABLE: offline replay is internal-consistency evidence only; trusted live collection and deployment authentication are unavailable
+- ORIGIN_FILTER_POLICY_MISMATCH: origin chain, contract, four topics, or active subscription differs from reviewed policy
+- ORIGIN_EVENT_FILTER_UNAVAILABLE: authenticated origin chain, contract, and event topics are required by the reviewed policy
+- EVENT_RELATION_INPUT_UNAVAILABLE: partial trace or destination evidence cannot support event relations
+research checks:
+- xchainwatcher-event-relation: UNAVAILABLE - decoded origin/Reactive/destination records are related by explicit detection rules
+- conditional-callback-atomicity: UNAVAILABLE - callback execution is separate and non-atomic; delay and duplicate delivery remain observable
+- xir-domain-delivery-identity: FAIL - chain, RC sender, proxy and delivery identities are bound across protocol boundaries
+- bridge-accounting-conservation: NOT_APPLICABLE - no bridge or token-flow accounting inputs exist in this read-only monitor
+- value-transfer-conservation: NOT_APPLICABLE - no value-transfer amounts are observed or invented
+MCP diagnostic evidence is not independent RPC proof; destination JSON-RPC supplies independent receipt/finality evidence.
+No live deployment is authenticated by synthetic, offline internal-consistency, or not-configured evidence.

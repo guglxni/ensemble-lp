@@ -1,4 +1,4 @@
-// EnsembleLP synthetic hosted demo: ACR (Basic) + Container Apps (Consumption, scale to zero).
+// EnsembleLP hosted wallet demo: ACR (Basic) + Container Apps (Consumption, scale to zero).
 // One container serves the built frontend at / and the FastAPI API at /api (same origin, no CORS).
 // No secrets: the app pulls from ACR using a user-assigned managed identity with AcrPull.
 targetScope = 'resourceGroup'
@@ -20,7 +20,7 @@ param deployApp bool = false
 var tags = {
   project: 'ensemblelp'
   hookathon: 'HK-UHI11-1317'
-  scope: 'synthetic-demo'
+  scope: 'wallet-demo'
 }
 var suffix = uniqueString(resourceGroup().id)
 var registryName = '${prefix}${suffix}'

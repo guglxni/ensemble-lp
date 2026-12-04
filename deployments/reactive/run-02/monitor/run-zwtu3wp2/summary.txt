@@ -1,0 +1,4 @@
+TRACE-REACTIVE: UNAVAILABLE
+mode: live
+- MALFORMED_MCP_RESPONSE: required read-only evidence is unavailable
+evidence records: 1

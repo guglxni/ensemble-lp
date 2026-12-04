@@ -1,0 +1,48 @@
+{
+  "transactions": [
+    {
+      "hash": "0x1b6eb809f724cb5b8f64c413a59b5a64ddfd0b28876585ab23dbae8ad70906bb",
+      "transactionType": "CALL",
+      "contractName": null,
+      "contractAddress": "0x4619f77908b6377a993f5e90b5def07f9af48040",
+      "function": "expireAllocation()",
+      "arguments": [],
+      "transaction": {
+        "from": "0x503906a0743d146cb0202b7de09e1218bd05285d",
+        "to": "0x4619f77908b6377a993f5e90b5def07f9af48040",
+        "value": "0x0",
+        "input": "0xaaca2a83",
+        "nonce": "0x54",
+        "chainId": "0xaa36a7"
+      },
+      "additionalContracts": [],
+      "isFixedGasLimit": false
+    }
+  ],
+  "receipts": [
+    {
+      "status": "0x1",
+      "cumulativeGasUsed": "0x7632b03",
+      "logs": [],
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "type": "0x2",
+      "transactionHash": "0x1b6eb809f724cb5b8f64c413a59b5a64ddfd0b28876585ab23dbae8ad70906bb",
+      "transactionIndex": "0x74",
+      "blockHash": "0xdbac9db5b3214d8475ff2c528956c9f1f094017fbf1ae920a77423d4d87c60e9",
+      "blockNumber": "0xbb28e0",
+      "gasUsed": "0xd813",
+      "effectiveGasPrice": "0x1f",
+      "from": "0x503906a0743d146cb0202b7de09e1218bd05285d",
+      "to": "0x4619f77908b6377a993f5e90b5def07f9af48040",
+      "contractAddress": null
+    }
+  ],
+  "libraries": [
+    "src/libraries/ForecastValidation.sol:ForecastValidation:0x03D79e3AF183f799A047933b85E39b0D98B56018"
+  ],
+  "pending": [],
+  "returns": {},
+  "timestamp": 1796336858059,
+  "chain": 11155111,
+  "commit": "07edcdc"
+}
