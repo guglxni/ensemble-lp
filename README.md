@@ -4,19 +4,95 @@
 
 **Hookathon project ID: `HK-UHI11-1317`** · UHI11 · Active Management and Curation
 
-**Live demo:** [https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io) still serves the synthetic forecast studio until the next Azure deploy. The wallet epoch (connect, commit, reveal, swap on Ethereum Sepolia, Base Sepolia, and Unichain Sepolia) is documented in [docs/JUDGE_GUIDE.md](docs/JUDGE_GUIDE.md) and [docs/LIVE_SYSTEM.md](docs/LIVE_SYSTEM.md). Azure updates only after merge, with `RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh`. See [Azure hosting](docs/DEPLOY-AZURE.md). The hosted container scales to zero, so the first load after idle can take up to a minute.
+**Live demo:** [https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io). The page in this repository is the wallet epoch. Connect an injected wallet, commit one five-bin forecast, reveal it, and swap. Swaps count only after `activate`. The steps are in [docs/JUDGE_GUIDE.md](docs/JUDGE_GUIDE.md) and [docs/JUDGE-EPOCH.md](docs/JUDGE-EPOCH.md). Redeploy from this main with `RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh`. The container scales to zero, so the first load after idle can take up to a minute. See [Azure hosting](docs/DEPLOY-AZURE.md).
 
 [![CI](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml/badge.svg)](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Solidity 0.8.26](https://img.shields.io/badge/solidity-0.8.26-363636)
 ![Uniswap v4 hook](https://img.shields.io/badge/uniswap-v4%20hook-ff007a)
 ![Ethereum Sepolia](https://img.shields.io/badge/testnet-Ethereum%20Sepolia-627eea)
+![Base Sepolia](https://img.shields.io/badge/testnet-Base%20Sepolia-0052ff)
+![Unichain Sepolia](https://img.shields.io/badge/testnet-Unichain%20Sepolia-fc0fa4)
 
 EnsembleLP turns forecasts about where a Uniswap v4 pool's tick will spend time into an inspectable liquidity allocation. The mechanism is built from published research: proper scoring rules, forecast combination, Hedge-style exponential weights, Uniswap's concentrated-liquidity and hook designs, and the LP-economics literature that tells us what *not* to claim. Every borrowed idea is mapped to a formula, a contract and a test in [Research foundations](#research-foundations-the-papers-behind-ensemblelp). Curators commit to five probability bins before the observation window. The protocol aggregates valid reveals, fits at most five router-owned concentrated-liquidity positions, measures actual tick occupancy, and updates forecaster influence with a bounded scoring rule.
 
 Forecast calibration and LP economics stay separate. A better score is not a claim of profit, and a chart is not evidence of a position.
 
-> **Status:** the protocol is implemented and accepted through HOOK-5B, the core lifecycle demo is approved, and the **complete lifecycle has been executed on Ethereum Sepolia** against Uniswap's canonical v4 `PoolManager` (see [Live testnet deployment](#live-testnet-deployment)). The integrated Vault/direct-exit demo has local run, replay and mutation evidence with final review still in progress. This is **testnet software**: there is no mainnet deployment, no independent audit, and no economic-performance claim.
+## Status on 2026-12-04
+
+**Hookathon project ID: `HK-UHI11-1317`.** This is testnet software. There is no mainnet deployment, no independent audit, and no economic-performance or return claim. The Unichain v1 callback finalize is not fully attested.
+
+The judge epochs are deployed on all three lanes, in the STRATUM live-demo pattern: the same actions, real addresses, and explorer links on each chain. The actions are connect, commit, reveal, and swap. Epoch 2 is still in `COMMIT`. Swaps count only after `activate`.
+
+| Lane | Chain ID | Judge actions |
+|---|---|---|
+| Ethereum Sepolia | `11155111` | connect, commit, reveal, swap |
+| Base Sepolia | `84532` | connect, commit, reveal, swap |
+| Unichain Sepolia | `1301` | connect, commit, reveal, swap |
+
+That UI is on `main`. A judge opens the live epoch, connects an injected wallet, commits, reveals, and swaps. Swaps count only after `activate`. Addresses and deadlines are below and in [docs/JUDGE_GUIDE.md](docs/JUDGE_GUIDE.md).
+
+### Historical v1 hooks
+
+The v1 hooks are finalized historical evidence with a fixed two-curator roster. Visitors cannot commit on them. Receipts for the recorded lifecycle are in [Live testnet deployment](#live-testnet-deployment).
+
+| Lane | Chain ID | `EnsembleHook` |
+|---|---|---|
+| Ethereum Sepolia | `11155111` | [`0xD519E52279248fa5D1e64B9201535C295fBB8040`](https://sepolia.etherscan.io/address/0xD519E52279248fa5D1e64B9201535C295fBB8040) |
+| Base Sepolia | `84532` | [`0x26E1868D9A037C642DC85e9f96874Bb9858d4040`](https://sepolia.basescan.org/address/0x26E1868D9A037C642DC85e9f96874Bb9858d4040) |
+| Unichain Sepolia | `1301` | [`0xecAC20969ABf12542B1B5F28aF4931f3bE464040`](https://sepolia.uniscan.xyz/address/0xecAC20969ABf12542B1B5F28aF4931f3bE464040) |
+
+Deployer [`0x503906a0743D146cb0202b7De09e1218bd05285d`](https://sepolia.etherscan.io/address/0x503906a0743D146cb0202b7De09e1218bd05285d). Curators [`0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC`](https://sepolia.etherscan.io/address/0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC) and [`0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F`](https://sepolia.etherscan.io/address/0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F). These are public testnet addresses.
+
+### Open roster
+
+Epoch 2 is deployed and still in `COMMIT` on all three lanes. Any wallet can commit. The cohort cap is 32 and there is no bond. Swaps count only after `activate`, once the epoch is `ACTIVE`. Addresses and deadlines are from `deployments/judge-demo.json` and [docs/JUDGE-EPOCH.md](docs/JUDGE-EPOCH.md).
+
+| Lane | Hook | Public swap router | Commit deadline | Reveal deadline |
+|---|---|---|---|---|
+| Ethereum Sepolia | [`0x4619f77908B6377a993F5E90B5dEf07F9Af48040`](https://sepolia.etherscan.io/address/0x4619f77908B6377a993F5E90B5dEf07F9Af48040) | [`0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233`](https://sepolia.etherscan.io/address/0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233) | 2026-12-11 16:00:24 UTC | 2026-12-11 20:00:24 UTC |
+| Base Sepolia | [`0xb4904CF42970487C3fD53f7faA7546E6f2ecc040`](https://sepolia.basescan.org/address/0xb4904CF42970487C3fD53f7faA7546E6f2ecc040) | [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.basescan.org/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7) | 2026-12-11 16:00:14 UTC | 2026-12-11 20:00:14 UTC |
+| Unichain Sepolia | [`0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040`](https://sepolia.uniscan.xyz/address/0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040) | [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.uniscan.xyz/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7) | 2026-12-11 16:00:17 UTC | 2026-12-11 20:00:17 UTC |
+
+Each lane's `judgeEpoch.epoch` is `2` and `judgeEpoch.phase` is `COMMIT`. The activation deadline on each lane is 2026-12-11 22:00:00 UTC. The fixed close cap is 2026-12-12 06:00:00 UTC.
+
+### Public swap router
+
+| Lane | Public swap router |
+|---|---|
+| Ethereum Sepolia | [`0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233`](https://sepolia.etherscan.io/address/0x3b2AA16DB35cBC5F8168B4A00aEd0B65a9232233) |
+| Base Sepolia | [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.basescan.org/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7), deploy transaction [`0xd1946c56f0c0e0d9e00fab0892210357f10c5786e29f706458e02ff95b2a927c`](https://sepolia.basescan.org/tx/0xd1946c56f0c0e0d9e00fab0892210357f10c5786e29f706458e02ff95b2a927c) |
+| Unichain Sepolia | [`0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7`](https://sepolia.uniscan.xyz/address/0x127352C9d90b2747CE2D3E9bBbdb34d3F07c76F7) |
+
+### Reactive Lasna keeper
+
+The judge reactive contract `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is deployed and paused. It is armed for the three epoch-2 judge hooks in the table above and was not left running. It holds about 1.465 lREACT. Cron100 would bill that reserve before the 2026-12-11 close window, so the pause stays in place. The judge epochs were not activated, shortened, or finalized.
+
+| Lane | Adapter | Epoch-2 hook |
+|---|---|---|
+| Ethereum Sepolia | [`0x64369E7C77C64Ab8B90999B5147c4E0e6b9dF80c`](https://sepolia.etherscan.io/address/0x64369E7C77C64Ab8B90999B5147c4E0e6b9dF80c) | `0x4619f77908B6377a993F5E90B5dEf07F9Af48040` |
+| Base Sepolia | [`0x94b45f08B554e6522b75F8B0388f312981FeD7E7`](https://sepolia.basescan.org/address/0x94b45f08B554e6522b75F8B0388f312981FeD7E7) | `0xb4904CF42970487C3fD53f7faA7546E6f2ecc040` |
+| Unichain Sepolia | [`0x94b45f08B554e6522b75F8B0388f312981FeD7E7`](https://sepolia.uniscan.xyz/address/0x94b45f08B554e6522b75F8B0388f312981FeD7E7) | `0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040` |
+
+A separate Unichain v1 proof epoch, on the historical hook [`0xecAC20969ABf12542B1B5F28aF4931f3bE464040`](https://sepolia.uniscan.xyz/address/0xecAC20969ABf12542B1B5F28aF4931f3bE464040), was callback-closed and callback-finalized. That proof used Lasna contract `0x6f1B7D37259D8dEbCC9690e966Ba9588cB494DAA`, not the paused judge reactive contract. The destination receipts are [`0x1d3e33d948bff6242968d57b97a032cbc61d1cab575cfcbb56f7fec97d094c90`](https://sepolia.uniscan.xyz/tx/0x1d3e33d948bff6242968d57b97a032cbc61d1cab575cfcbb56f7fec97d094c90) (`REQUEST_CLOSE`, phase moved to `CLOSING`) and [`0x3af35d0739733388898d8de441988e4968c1d5385a072b1936734db27464f6e7`](https://sepolia.uniscan.xyz/tx/0x3af35d0739733388898d8de441988e4968c1d5385a072b1936734db27464f6e7) (`FINALIZE_MANUAL`, phase moved to `FINALIZED`). `getCallbacks` had not posted those results, so [issue #6](https://github.com/guglxni/ensemble-lp/issues/6) stays open. This is not a fully attested finalize. A destination receipt status of success is not that attestation.
+
+Published Reactive docs at [dev.reactive.network](https://dev.reactive.network) say one Lasna reactive contract can callback to several destinations. No Reactive MCP is connected; that sentence is from the published docs. Verified Omni callback proxies:
+
+| Chain | Callback proxy |
+|---|---|
+| Ethereum Sepolia | [`0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4`](https://sepolia.etherscan.io/address/0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4) |
+| Base Sepolia | [`0x476F44b11F5C942c58f4c8E3d0300E5710743585`](https://sepolia.basescan.org/address/0x476F44b11F5C942c58f4c8E3d0300E5710743585) |
+| Unichain Sepolia | [`0x775c9B990ADe401060B78D0e98684eEf8d2466C1`](https://sepolia.uniscan.xyz/address/0x775c9B990ADe401060B78D0e98684eEf8d2466C1) |
+
+### Limits
+
+- Testnet only. No mainnet.
+- No audit. No promised return.
+- The judge keeper stays paused. Do not treat a paused keeper as a running closer.
+- The Unichain v1 callback finalize is not fully attested. [Issue #6](https://github.com/guglxni/ensemble-lp/issues/6) stays open.
+- v1 Solidity sources stay `UNLICENSED` because review hashes bind them. Issues [#1](https://github.com/guglxni/ensemble-lp/issues/1) through [#5](https://github.com/guglxni/ensemble-lp/issues/5) stay open. The repository license is MIT.
+
+The local acceptance record is unchanged and is not an audit: the protocol is accepted through HOOK-5B, the core lifecycle demo is approved, and the integrated Vault/direct-exit review is still in progress. See [Current status](#current-status).
 
 ## Project facts
 
@@ -26,12 +102,13 @@ Forecast calibration and LP economics stay separate. A better score is not a cla
 | Event and theme | UHI11 · Active Management and Curation |
 | What it is | A Uniswap v4 hook project: precommitted five-bin occupancy forecasts, bounded scoring, deterministic five-range allocation, two-token Vault |
 | Research basis | 24 cited sources, led by proper scoring rules, forecast combination, Hedge and Uniswap v3/v4: [Research foundations](#research-foundations-the-papers-behind-ensemblelp) |
-| Networks | Full core lifecycle executed on Ethereum Sepolia, Base Sepolia and Unichain Sepolia ([live deployments](docs/TESTNET.md)) |
+| Networks | Ethereum Sepolia (`11155111`), Base Sepolia (`84532`) and Unichain Sepolia (`1301`). v1 hooks are finalized. Open-roster epoch 2 is in `COMMIT` ([status](#status-on-2026-12-04), [v1 record](docs/TESTNET.md)) |
 | Hook surface | `afterSwap` only, no return delta, CREATE2-mined address |
 | License | MIT ([LICENSE](LICENSE)) |
 
 ## Contents
 
+- [Status on 2026-12-04](#status-on-2026-12-04)
 - [Research foundations: the papers behind EnsembleLP](#research-foundations-the-papers-behind-ensemblelp)
   - [The papers at a glance](#the-papers-at-a-glance)
   - [Concept-to-code flow](#concept-to-code-flow)
@@ -396,9 +473,11 @@ Sources that informed rejected or deferred designs (Chainlink feeds, Reactive Om
 3. **Learn.** During the active window, the minimal `afterSwap` hook assigns elapsed time to the previously occupied bin. At close, valid forecasts receive a relative logarithmic score and a bounded weight update.
 4. **Inspect.** The Vault tracks two-token inventory and shares separately from benchmark values. Local runners retain receipts, readbacks, runtime code and artifacts for offline checks and a fresh owned-chain replay.
 
-The browser in `frontend/` is a **synthetic/local forecast studio**. It demonstrates editing and aggregation through a real local HTTP path. It is not connected to the protocol runner, a wallet, a chain or an economic data feed.
+The wallet epoch on `main` is the judge path: connect, commit, reveal, and swap on the three testnets. The synthetic studio is still in the repository as a calculator. It does not send a transaction. The deployed epoch 2 addresses are in [Status on 2026-12-04](#status-on-2026-12-04).
 
 ## Current status
+
+The judge-facing picture is [Status on 2026-12-04](#status-on-2026-12-04). The table below is the retained local acceptance record. It is not a mainnet launch, an audit, an open commit surface, or a proven Reactive finalize.
 
 | Area | Current state | Evidence |
 |---|---|---|
@@ -406,9 +485,10 @@ The browser in `frontend/` is a **synthetic/local forecast studio**. It demonstr
 | Core lifecycle demo | Approved for the owned local-Anvil core path, including fresh replay and independent artifact recomputation | [Final authentication review](verification/HOOK-6-DEMO-REVIEW-04.md) |
 | Integrated Vault demo | Real K0/K1/K5 run and fresh replay. The retained mutation report has 14,708 executed cases across 190 categories. Manifest 06 binds a different hash. **Final integrated-demo review is in progress** | [Hash note](docs/VAULT-MUTATION-EVIDENCE.md) · [manifest 06](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) · [manifest 07](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-07.json) |
 | Recorded test suites | 288 Forge tests, 77 helper tests, 17 core-demo regressions and 86 Vault-demo Python tests | [Suite inventory](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) |
-| Web interface | Synthetic arithmetic and interface behavior only; execution and economics remain explicitly unavailable | [UI boundary](frontend/src/components/AppShell.tsx) |
-| Public testnets | **Full core lifecycle executed on chain on Ethereum Sepolia, Base Sepolia and Unichain Sepolia** (30 transactions each, all succeeded; the finalized-head tally is regenerated on the live page) | [Live deployments](docs/TESTNET.md) · [run summaries](deployments) |
-| Root license | MIT | [LICENSE](LICENSE) · dependency notices in [protocol/NOTICE.md](protocol/NOTICE.md) · [SPDX note](docs/LICENSING.md) |
+| Web interface | Wallet epoch for connect, commit, reveal, and swap. The synthetic studio is a separate calculator and does not send a transaction | [Judge guide](docs/JUDGE_GUIDE.md) · [UI boundary](frontend/src/components/AppShell.tsx) |
+| Public testnets | Epoch 2 is `COMMIT` on the three open-roster hooks. Historical v1 lifecycles are finalized (30 transactions each, all succeeded) | [Live deployments](docs/TESTNET.md) · [status](#status-on-2026-12-04) |
+| Reactive keeper | Judge RC `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is paused. The separate Unichain v1 callback finalize is not fully attested | [Status](#status-on-2026-12-04) |
+| Root license | MIT. v1 Solidity sources stay `UNLICENSED` because review hashes bind them | [LICENSE](LICENSE) · [SPDX note](docs/LICENSING.md) |
 
 Test counts come from the retained execution records; run the commands under [Tests](#tests) for current numbers. The integrated candidate manifest is not a final acceptance receipt; independent specification and quality/security review remain in progress.
 
@@ -506,7 +586,11 @@ For exit, the Vault and Router snapshot ordered positions, free cash, supported 
 
 ## Live testnet deployment
 
-The full core lifecycle runs end to end on **three public testnets** against each chain's canonical Uniswap v4 `PoolManager`. Two curators commit and reveal five-bin forecasts, the planner applies five direct v4-core positions, two real swaps move the pool while the hook records tick occupancy, and the epoch is scored, finalized and unwound. Every lane is an independent deployment; nothing is shared across chains.
+These addresses are the **finalized v1 hooks**. Each has a fixed two-curator roster. Visitors cannot commit on them. They are historical evidence. The open judge roster is epoch 2, still in `COMMIT`, with addresses in [Status on 2026-12-04](#status-on-2026-12-04).
+
+The recorded core lifecycle ran end to end on **three public testnets** against each chain's canonical Uniswap v4 `PoolManager`. Two curators committed and revealed five-bin forecasts, the planner applied five direct v4-core positions, two real swaps moved the pool while the hook recorded tick occupancy, and the epoch was scored, finalized and unwound. Every lane is an independent deployment; nothing is shared across chains.
+
+Deployer [`0x503906a0743D146cb0202b7De09e1218bd05285d`](https://sepolia.etherscan.io/address/0x503906a0743D146cb0202b7De09e1218bd05285d). Curators [`0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC`](https://sepolia.etherscan.io/address/0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC) and [`0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F`](https://sepolia.etherscan.io/address/0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F).
 
 | Lane | Chain ID | `EnsembleHook` | Transactions | Succeeded |
 |---|---|---|---:|---:|
@@ -525,7 +609,9 @@ Ethereum Sepolia detail:
 
 Pool ID `0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6`. Addresses, pool IDs, every transaction, block and gas figure for all three lanes are on the generated [live deployment page](docs/TESTNET.md).
 
-Honest boundaries: tokens are disposable mintable mocks, price marks are owner-supplied demo inputs, and the swap helper is a minimal unlock-callback router. The Vault/direct-exit path is covered by the local evidence, not by this testnet run. A fork rehearsal is part of the process but is not sufficient on its own: Sepolia prices contract creation several times higher than Forge's local EVM, which the runner handles by using node-side gas estimation (details on the live page).
+Honest boundaries: tokens are disposable mintable mocks, price marks are owner-supplied demo inputs, and the swap helper in these historical lanes is a minimal unlock-callback router. That helper is separate from the public swap routers in [Status on 2026-12-04](#status-on-2026-12-04). The Vault/direct-exit path is covered by the local evidence, not by this testnet run. A fork rehearsal is part of the process but is not sufficient on its own: Sepolia prices contract creation several times higher than Forge's local EVM, which the runner handles by using node-side gas estimation (details on the live page).
+
+The commands below reproduce or inspect the recorded historical lanes. They are not an open commit path, and running them broadcasts real testnet transactions. Visitors cannot commit on the finalized v1 hooks.
 
 ```bash
 python3 -m tools.testnet_live.lane --lane ethereum-sepolia --fork     # rehearse on an owned Anvil fork
@@ -559,9 +645,9 @@ The integrated candidate record includes 37 stages, 75 transactions and receipts
 
 ## Integration and sponsor research
 
-The [multi-chain and Reactive research](verification/HOOK-8-MULTICHAIN-REACTIVE-RESEARCH.md) verifies the official v4 deployment surface and Reactive's historical UHI8/UHI9 prize relationships. It recommends independent per-chain deployments, with Base Sepolia as the first additional Reactive-compatible testnet. No Reactive adapter, bridge, shared Vault, or fund-moving cross-chain coordination is implemented.
+The [multi-chain and Reactive research](verification/HOOK-8-MULTICHAIN-REACTIVE-RESEARCH.md) verifies the official v4 deployment surface and Reactive's historical UHI8/UHI9 prize relationships. It recommends independent per-chain deployments, with Base Sepolia as the first additional Reactive-compatible testnet. Keeper and adapter sources are in `protocol/src/reactive/`. The deployed judge reactive contract, the pause, and the Unichain v1 proof receipts are recorded in [Status on 2026-12-04](#status-on-2026-12-04). The judge keeper stays paused. There is no bridge, shared Vault, or fund-moving cross-chain coordination. The Unichain v1 callback finalize is not fully attested. Issue #6 stays open.
 
-The [current UHI11 sponsor and track review](verification/HOOK-9-CURRENT-UHI11-SPONSOR-RESEARCH.md) verifies the **Active Management and Curation / Curated Liquidity** theme and separates current facts from historical sponsor results. It finds no evidence-based reason to put a partner integration on the critical path. The resulting [multiagent instruction pack](docs/agents/ENSEMBLELP-SPONSOR-INTEGRATIONS.md) and [Reactive MCP runbook](docs/agents/REACTIVE-MCP.md) define the optional monitoring path and the stricter gates for any future callback keeper. Reactive MCP is configured for read-only research and code assistance; it holds no keys and sends no transactions.
+The [current UHI11 sponsor and track review](verification/HOOK-9-CURRENT-UHI11-SPONSOR-RESEARCH.md) verifies the **Active Management and Curation / Curated Liquidity** theme and separates current facts from historical sponsor results. It finds no evidence-based reason to put a partner integration on the critical path. The resulting [multiagent instruction pack](docs/agents/ENSEMBLELP-SPONSOR-INTEGRATIONS.md) and [Reactive MCP runbook](docs/agents/REACTIVE-MCP.md) describe an optional read-only monitoring path and the gates for a callback keeper. No Reactive MCP is connected for the 2026-12-04 keeper status. That status uses the published docs at [dev.reactive.network](https://dev.reactive.network). The runbook holds no keys and sends no transactions.
 
 ## Run locally
 
@@ -711,7 +797,7 @@ All demo runners use owned loopback Anvil processes and unlocked local test acco
 | `demo/vault/` | Integrated candidate evidence, logs, artifacts and mutation report |
 | `demo/vault-replay/` | Separate fresh-chain integrated evidence and replay report |
 | `backend/` | Deterministic synthetic FastAPI forecast/calibration service |
-| `frontend/` | React/TypeScript synthetic forecast studio |
+| `frontend/` | React/TypeScript wallet epoch, plus a synthetic studio calculator that does not send a transaction |
 | `assets/brand/` | Original five-bin logo and wide banner, SVG and PNG |
 | `assets/diagrams/` | Architecture, lifecycle, allocation, Vault/exit and replay figures |
 | `docs/` | Contract, allocation, integration, research and reproduction documents; start at [docs/README.md](docs/README.md) |
@@ -724,4 +810,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing behavior. Protocol chang
 
 Do not commit credentials, `.env` files, keystores, signing material, raw secret-scan reports or unrelated nested dependency checkouts. Never place private keys or passphrases in source, issues, logs or chat. Commits use the contributor's existing signing configuration; do not bypass a locked key.
 
-Licensed under the [MIT License](LICENSE). Dependencies retain their own notices; see [`protocol/NOTICE.md`](protocol/NOTICE.md) and [`protocol/dependencies.lock.json`](protocol/dependencies.lock.json). How that root license relates to the retained `UNLICENSED` Solidity headers is described in [`docs/LICENSING.md`](docs/LICENSING.md).
+Licensed under the [MIT License](LICENSE). Dependencies retain their own notices; see [`protocol/NOTICE.md`](protocol/NOTICE.md) and [`protocol/dependencies.lock.json`](protocol/dependencies.lock.json). How that root license relates to the retained `UNLICENSED` Solidity headers is described in [`docs/LICENSING.md`](docs/LICENSING.md). Issue [#2](https://github.com/guglxni/ensemble-lp/issues/2) remains open. This repository does not edit those SPDX headers.

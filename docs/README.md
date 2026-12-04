@@ -4,6 +4,8 @@ Start with the [root README](../README.md) for the project overview, then use th
 
 **Hookathon project ID: `HK-UHI11-1317`** · UHI11 · Active Management and Curation
 
+The 2026-12-04 picture for a judge (three-chain wallet epoch, open-roster epoch 2 addresses, finalized v1 hooks, and the paused Reactive keeper) is the [root README status](../README.md#status-on-2026-12-04). Connect, commit, reveal, and swap are in [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md).
+
 ## Understand the protocol
 
 | Document | Read it for |
@@ -23,7 +25,9 @@ Start with the [root README](../README.md) for the project overview, then use th
 
 | Document | Read it for |
 |---|---|
-| [`TESTNET.md`](TESTNET.md) | **Live Ethereum Sepolia deployment**: addresses, transactions, how to reproduce and verify |
+| [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md) | How a judge connects, commits, reveals, and swaps. Swaps count only after activate |
+| [`JUDGE-EPOCH.md`](JUDGE-EPOCH.md) | Epoch 2 addresses, deadlines, and the COMMIT phase on the three lanes |
+| [`TESTNET.md`](TESTNET.md) | Historical v1 deployments on Ethereum, Base and Unichain Sepolia. Read the [root status](../README.md#status-on-2026-12-04) before treating a lane as an open commit surface |
 | [`REPRODUCE.md`](REPRODUCE.md) | Exact commands, toolchain pins and artifact rules for the local evidence |
 | [`VAULT-MUTATION-EVIDENCE.md`](VAULT-MUTATION-EVIDENCE.md) | Which mutation-report hash matches the retained file |
 | [`DOC-LINK-AUDIT.md`](DOC-LINK-AUDIT.md) | Current documentation-link audit findings |
