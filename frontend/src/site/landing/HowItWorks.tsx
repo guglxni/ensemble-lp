@@ -28,10 +28,10 @@ function StageVisual({ stage }: { stage: LifecycleStage }) {
       </div>;
     }
     case 'aggregate': {
-      const series: BinSeries[] = [{ key: 'agg', label: 'Equal-weight pool (canonical fixture)', values: sharesOf(CANONICAL_AGGREGATE), style: 'fill', tone: 'signal' }];
+      const series: BinSeries[] = [{ key: 'agg', label: 'Equal-weight pool', values: sharesOf(CANONICAL_AGGREGATE), style: 'fill', tone: 'signal' }];
       return <div className="stage-visual">
-        <FiveBins series={series} label={`Canonical Alice and Bob pool: ${CANONICAL_AGGREGATE.join(', ')}`} />
-        <p className="visual-caption">Canonical fixture pool <code>[{CANONICAL_AGGREGATE.join(', ')}]</code> (README).</p>
+        <FiveBins series={series} label={`Equal-weight pool from the README: ${CANONICAL_AGGREGATE.join(', ')}`} />
+        <p className="visual-caption">Equal-weight pool <code>[{CANONICAL_AGGREGATE.join(', ')}]</code> (README).</p>
       </div>;
     }
     case 'ranges':
@@ -50,9 +50,9 @@ function StageVisual({ stage }: { stage: LifecycleStage }) {
     }
     case 'scores':
       return <div className="stage-visual worked">
-        <p className="worked-tag"><Chip tone="notice">Synthetic worked fixture</Chip></p>
+        <p className="worked-tag"><Chip tone="notice">Worked example from the README</Chip></p>
         <dl className="worked-grid">
-          <div><dt>y (synthetic)</dt><dd><code>[{WORKED_OBSERVED.join(', ')}]</code></dd></div>
+          <div><dt>y (worked example)</dt><dd><code>[{WORKED_OBSERVED.join(', ')}]</code></dd></div>
           <div><dt>Alice S</dt><dd className="tone-alice-text">{WORKED_SCORES.alice} nats</dd></div>
           <div><dt>Bob S</dt><dd className="tone-bob-text">{WORKED_SCORES.bob} nats</dd></div>
         </dl>
@@ -60,7 +60,7 @@ function StageVisual({ stage }: { stage: LifecycleStage }) {
       </div>;
     case 'weights':
       return <div className="stage-visual worked">
-        <p className="worked-tag"><Chip tone="notice">Synthetic worked fixture</Chip></p>
+        <p className="worked-tag"><Chip tone="notice">Worked example from the README</Chip></p>
         <div className="weight-bars" aria-hidden="true">
           {(['alice', 'bob'] as const).map((who, index) => <div key={who} className={`weight-bar tone-${who}`}>
             <span className="weight-name">{who}</span>

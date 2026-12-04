@@ -2,13 +2,14 @@ import { DEPLOYMENTS } from '../../data/deployments';
 import { RESEARCH } from '../../data/research';
 import { STATUS } from '../../data/status';
 import { formatInteger } from '../../lib/format';
-import { DOCS, PROJECT_ID, REPO_URL, hostedDemoBuild } from '../config';
+import { formatUnixUtc } from '../../lib/format';
+import { OPEN_LANES } from '../../live/addresses';
+import { DOCS, PROJECT_ID, REPO_URL } from '../config';
 import { href } from '../router';
 import { DeploymentsOverview } from '../deployments/Overview';
 import { ConceptFlows, SourceCard } from '../research/cards';
-import { FiveBins, SeriesLegend, type BinSeries } from '../ui/charts';
 import { InlineMarkdown } from '../ui/InlineMarkdown';
-import { Chip, ExternalLink, SectionHead } from '../ui/primitives';
+import { ExternalLink, SectionHead } from '../ui/primitives';
 
 // The deliberate example from DESIGN.md §2: only Alice's vector changes.
 export const STORY = {
@@ -19,38 +20,16 @@ export const STORY = {
   targetAfter: ['0.10', '0.125', '0.35', '0.20', '0.225'],
 } as const;
 
-const shares = (values: readonly string[]) => values.map(Number);
-
 export function StudioStory() {
-  const before: BinSeries[] = [
-    { key: 'alice', label: 'Alice', values: shares(STORY.aliceBefore), style: 'diamond', tone: 'alice' },
-    { key: 'bob', label: 'Bob', values: shares(STORY.bob), style: 'circle', tone: 'bob' },
-    { key: 'target', label: 'Target', values: shares(STORY.targetBefore), style: 'fill', tone: 'muted' },
-  ];
-  const after: BinSeries[] = [
-    { key: 'alice', label: 'Alice (edited)', values: shares(STORY.aliceAfter), style: 'diamond', tone: 'alice' },
-    { key: 'bob', label: 'Bob (unchanged)', values: shares(STORY.bob), style: 'circle', tone: 'bob' },
-    { key: 'target', label: 'Target', values: shares(STORY.targetAfter), style: 'fill', tone: 'signal' },
-  ];
   return <section className="section section-alt" aria-labelledby="studio-story">
-    <SectionHead id="studio-story" eyebrow={hostedDemoBuild() ? 'Forecast studio · calculator' : 'Forecast studio · synthetic, local'} title="One curator changes her mind. Watch the target move." lead="The studio runs the aggregation through a real HTTP API on a declared synthetic fixture. It never claims an allocation happened." />
-    <div className="story">
-      <figure className="story-frame">
-        <FiveBins series={before} label="Before: Alice 0.10, 0.20, 0.40, 0.20, 0.10; Bob 0.10, 0.10, 0.20, 0.25, 0.35; target 0.10, 0.15, 0.30, 0.225, 0.225" />
-        <figcaption><strong>Before.</strong> Equal weights; target centre mass 30%.</figcaption>
-      </figure>
-      <ol className="story-steps">
-        <li><span className="story-k">Alice</span> moves 5% out of each adjacent bin into the centre: 40% becomes 50%.</li>
-        <li><span className="story-k">Bob</span> and both 0.50 weights stay exactly as they were.</li>
-        <li><span className="story-k">Server</span> recomputes the pool: target centre mass goes from 30% to 35%, with the full vector returned as exact decimal strings.</li>
-      </ol>
-      <figure className="story-frame">
-        <FiveBins series={after} label="After: Alice 0.10, 0.15, 0.50, 0.15, 0.10; Bob unchanged; target 0.10, 0.125, 0.35, 0.20, 0.225" />
-        <figcaption><strong>After.</strong> Target centre mass 35%; allocation status still not attempted.</figcaption>
-      </figure>
-    </div>
-    <SeriesLegend series={after} />
-    <div className="cta-row"><a className="button-link primary" href={href.studio()}>Run the Alice example in the studio</a><span className="fine">Synthetic fixture values from DESIGN.md §2. Target mass is a forecast of time, not tokens or fees.</span></div>
+    <SectionHead id="studio-story" eyebrow="Forecast studio · live epoch" title="Epoch 2 is in commit on every lane." lead="The studio reads the open-roster hook for the chain you select. It does not use a sample roster. Swaps count only after activate moves the epoch to ACTIVE." />
+    <ul className="boundary-grid">{OPEN_LANES.map((lane) => <li key={lane.slug}>
+      <h3>{lane.name}</h3>
+      <p>Hook <code>{lane.hook}</code></p>
+      <p>Commit until {lane.commitDeadline ? formatUnixUtc(lane.commitDeadline) : 'unread'}.</p>
+      <p>Reveal until {lane.revealDeadline ? formatUnixUtc(lane.revealDeadline) : 'unread'}.</p>
+    </li>)}</ul>
+    <div className="cta-row"><a className="button-link primary" href={href.studio()}>Open the forecast studio</a><span className="fine">Reading chain state is the studio. A transaction is sent only after the connected wallet confirms it.</span></div>
   </section>;
 }
 
@@ -114,14 +93,14 @@ export function ArchitectureSection() {
       <div className="arch-col" role="listitem">
         <p className="arch-tag">Off chain</p>
         <div className="arch-box is-offchain"><h3>Curators</h3><p>Commit, then reveal a positive five-bin vector q.</p></div>
-        <div className="arch-box is-offchain"><h3>Synthetic API + this site</h3><p>FastAPI preview and calibration over a declared fixture. No wallet, no chain.</p></div>
+        <div className="arch-box is-offchain"><h3>This site</h3><p>Reads the open-roster epoch on the selected testnet. A transaction is sent only after the connected wallet confirms it.</p></div>
       </div>
       <div className="arch-col" role="listitem">
         <p className="arch-tag">EnsembleLP contracts</p>
         <div className="arch-box is-core"><h3>EnsembleHook</h3><p>Epoch state, commitments, reveals, fixed pool/grid identity, occupancy and finalization. <code>afterSwap</code> only.</p></div>
         <div className="arch-box is-core"><h3>EnsembleScoring</h3><p>Occupancy-normalised relative log scores and bounded weight updates for valid reveals.</p></div>
         <div className="arch-box is-core"><h3>EnsembleRouter</h3><p>Owns direct v4 core positions; bounded unlock, settlement, collection and exit.</p></div>
-        <div className="arch-box is-core is-local"><h3>EnsembleVault</h3><p>Two-token deposits, actual and synthetic share supplies, partial or full exits. Covered by local evidence, not the testnet run.</p></div>
+        <div className="arch-box is-core is-local"><h3>EnsembleVault</h3><p>Two-token deposits, actual and benchmark share supplies, partial or full exits. Covered by local evidence, not the testnet run.</p></div>
       </div>
       <div className="arch-col" role="listitem">
         <p className="arch-tag">Uniswap v4</p>
@@ -140,7 +119,7 @@ export function BoundariesSection() {
     { title: 'Mock tokens, demo marks', body: 'Demo tokens are disposable mintable mocks; price marks are owner-supplied demo inputs.' },
     { title: 'Not audited', body: 'There is no independent audit. Specification and quality/security review of the integrated Vault demo are in progress.' },
     { title: 'No yield or return claims', body: 'No APY, profit or performance figure is computed or shown. A better forecast score is not LP income.' },
-    { title: 'Synthetic studio', body: 'The studio arithmetic is real; execution, observation and economics are explicitly not connected.' },
+    { title: 'Live epoch', body: 'The forecast studio reads the open-roster hook. It does not show a sample roster. Swaps count only after activate.' },
     { title: 'Reactive automation', body: reactive ? (reactive.callbacks.proven ? 'A Reactive callback is evidenced in the retained keeper run; delivery guarantees are not claimed.' : 'A Reactive callback closing an epoch is not proven by the retained evidence.') : 'No Reactive evidence is bundled in this build, so no automation is claimed.' },
   ];
   return <section className="section" aria-labelledby="boundaries">
@@ -154,7 +133,7 @@ export function ClosingCta() {
     <h2 id="closing-title">Edit a forecast. Then check the chain.</h2>
     <p>{PROJECT_ID} · UHI11 · Active Management and Curation</p>
     <div className="cta-row center">
-      <a className="button-link primary" href={href.studio()}>Try the studio</a>
+      <a className="button-link primary" href={href.studio()}>Open the forecast studio</a>
       <a className="button-link" href={href.deployments()}>View on-chain deployments</a>
       <ExternalLink className="button-link quiet" href={REPO_URL}>GitHub <span aria-hidden="true">↗</span></ExternalLink>
     </div>

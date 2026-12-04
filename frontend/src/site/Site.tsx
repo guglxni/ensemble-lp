@@ -9,7 +9,6 @@ import { HeaderWallet, LiveView } from './live/LiveView';
 import { BinMark, ExternalLink } from './ui/primitives';
 import { revealAndFocus, scrollToTop } from './ui/scroll';
 
-const Studio = lazy(() => import('../App').then((module) => ({ default: module.App })));
 const Deployments = lazy(() => import('./deployments/DeploymentsView'));
 const Research = lazy(() => import('./research/ResearchView'));
 
@@ -123,8 +122,7 @@ function SiteFrame() {
     <SiteHeader route={route} />
     <main id="main" tabIndex={-1}>
       {route.view === 'home' ? <><Landing /><RouteFocus route={route} initial={initial} /></> : <Suspense fallback={<ViewFallback />}>
-        {route.view === 'live' ? <LiveView initialSlug={route.param} /> : null}
-        {route.view === 'studio' ? <div className="view view-studio"><Studio /></div> : null}
+        {route.view === 'live' || route.view === 'studio' ? <LiveView initialSlug={route.view === 'live' ? route.param : null} /> : null}
         {route.view === 'deployments' ? <Deployments param={route.param} /> : null}
         {route.view === 'research' ? <Research param={route.param} /> : null}
         <RouteFocus route={route} initial={initial} />

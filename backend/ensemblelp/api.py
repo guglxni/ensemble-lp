@@ -4,11 +4,12 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr, ValidationError
 
 from .calibration import calculate_calibration
+from .docs_pages import document_html
 from .domain import RequestError, forecast_result, validate_forecasts
 from .fixtures import load_fixture
 
@@ -69,9 +70,18 @@ async def _request_json(request: Request) -> Any:
     return json.loads(await request.body(), parse_constant=_reject_json_constant)
 
 
+@app.get("/docs/{doc_path:path}", response_model=None)
+def published_document(doc_path: str) -> HTMLResponse:
+    """Footer documents. Same host, so a private GitHub blob URL is not required."""
+    page = document_html(doc_path)
+    if page is None:
+        return HTMLResponse("<!doctype html><title>Not found</title><p>Document not published.</p>", status_code=404)
+    return page
+
+
 @app.get("/api/v1/health")
 def health():
-    # The hosted container serves the wallet epoch. The studio routes stay a calculator.
+    # The hosted container serves the wallet epoch. Chain writes stay in the browser.
     if os.environ.get("ENSEMBLELP_STATIC_DIR"):
         return {"service": "ensemblelp-web", "version": "0.1.0", "mode": "WALLET_DEMO", "chain_effects": False, "status": "ok"}
     return {"service": "ensemblelp-local-api", "version": "0.1.0", "mode": "SYNTHETIC_ONLY", "chain_effects": False, "status": "ok"}
@@ -179,7 +189,7 @@ _SECURITY_HEADERS = {
 
 
 def mount_frontend(target: FastAPI, directory: str | os.PathLike[str]) -> None:
-    """Serve the built synthetic frontend from `/` so `/api` is same-origin (no CORS needed).
+    """Serve the built frontend from `/` so `/api` is same-origin (no CORS needed).
 
     Must be called after all API routes are registered; routes win over the catch-all mount.
     """
