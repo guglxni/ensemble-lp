@@ -5,6 +5,7 @@ import { formatInteger, formatUnixUtc, plural } from '../../lib/format';
 import { OccupancyInstrument } from '../ui/charts';
 import { revealAndFocus } from '../ui/scroll';
 import { Chip, CopyButton, ExplorerLink, HashValue } from '../ui/primitives';
+import { v1ProofForHook, v1ProofSummary } from '../../live/keepers';
 import { FinalityBadge, PhaseBadge } from './shared';
 
 // Uniswap v4 Hooks permission bits, most significant first (v4-core Hooks.sol, bits 13..0).
@@ -81,6 +82,7 @@ function TransactionTimeline({ lane, phases }: { lane: LaneDeployment; phases: D
 
 export function LaneDetail({ lane, phases }: { lane: LaneDeployment; phases: DeploymentsData['phases'] }) {
   const { epoch } = lane;
+  const v1Proof = v1ProofForHook(lane.hook.address);
   return <article className="lane-detail" aria-labelledby={`lane-${lane.lane}`}>
     <header className="lane-detail-head">
       <div>
@@ -90,6 +92,7 @@ export function LaneDetail({ lane, phases }: { lane: LaneDeployment; phases: Dep
       <div className="chip-row"><PhaseBadge phase={epoch.phase} /><FinalityBadge lane={lane} /><Chip tone="neutral">{epoch.swapCount} observed swaps</Chip><Chip tone="notice">Finalized v1 evidence</Chip></div>
     </header>
     <p className="fine">This hook is a finalized v1 deployment with a fixed roster. The live epoch does not send commit or reveal here.</p>
+    {v1Proof ? <p className="fine">{v1ProofSummary(v1Proof)} This is a separate v1 proof, not the open-roster judge epoch. Close <ExplorerLink explorer={lane.explorer} kind="tx" value={v1Proof.closeTx} label="callback close" /> Finalize <ExplorerLink explorer={lane.explorer} kind="tx" value={v1Proof.finalizeTx} label="callback finalize" /></p> : null}
 
     <div className="detail-grid">
       <section className="panel-lite" aria-labelledby={`identity-${lane.lane}`}>

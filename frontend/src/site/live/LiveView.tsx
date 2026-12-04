@@ -25,7 +25,7 @@ import { decodeFeed, getLogsChunked } from '../../live/events';
 import { fetchOpenEpoch, type OpenEpoch } from '../../live/epoch';
 import { explainError } from '../../live/errors';
 import { BIN_LABELS, CENTRE_BINS, EVEN_BINS, balanceBin, binShare, parseBins } from '../../live/forecastForm';
-import { keeperAddresses, keeperForChain, keeperSummary } from '../../live/keepers';
+import { keeperAddresses, judgeKeeperForChain, keeperSummary, v1ProofForHook, v1ProofSummary } from '../../live/keepers';
 import { LIVE_LANES } from '../../live/lanes';
 import { primaryAction, type PrimaryAction } from '../../live/primaryAction';
 import { forecastCommitment, wadToDecimal, type PhaseName } from '../../live/protocol';
@@ -171,7 +171,7 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
   const currentWindow = epoch ? activeWindow(epoch.phase) : null;
   const accrual = epoch ? pendingAccrual(epoch as unknown as LaneSnapshot, now) : null;
   const swapState = epoch ? swapAvailability({ phase: epoch.phase, observationEndsAt: epoch.observationEndsAt, pool: { liquidity: epoch.pool?.liquidity ?? 0n } } as LaneSnapshot, now) : { ok: false as const, reason: lane.hook ? 'Reading the pool.' : 'Not deployed yet.' };
-  const keeper = keeperForChain(lane.chainId);
+  const keeper = judgeKeeperForChain(lane.chainId);
   const keeperAddrs = keeperAddresses(keeper);
   const v1 = V1_FINALIZED_HOOKS.find((item) => item.chainId === lane.chainId);
 
@@ -330,8 +330,8 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
           <section className="side-card" aria-labelledby="keeper-title">
             <h2 id="keeper-title">Keeper</h2>
             <p className="fine">{keeperSummary(keeper, lane)}</p>
-            {keeper && keeperAddrs.adapter ? <p className="fine">Adapter <AddressChip address={keeperAddrs.adapter} explorer={keeper.laneExplorer ?? lane.explorer} label="Keeper adapter" /></p> : null}
-            {keeper && keeperAddrs.rc ? <p className="fine">Reactive contract <AddressChip address={keeperAddrs.rc} explorer={keeper.lasnaExplorer ?? undefined} label="Reactive contract" /></p> : null}
+            {keeper && keeperAddrs.adapter ? <p className="fine">Adapter <AddressChip address={keeperAddrs.adapter} explorer={lane.explorer} label="Keeper adapter" /></p> : null}
+            {keeper && keeperAddrs.rc ? <p className="fine">Lasna reactive contract <AddressChip address={keeperAddrs.rc} label="Lasna reactive contract" /></p> : null}
             {keeper ? <p className="fine">Source {keeper.source}{keeper.epoch !== null ? ` · recorded epoch ${keeper.epoch}` : ''}.</p> : null}
           </section>
           <section className="side-card" aria-labelledby="contracts-title">
@@ -351,7 +351,10 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
       <section className="side-card" aria-labelledby="v1-title">
         <h2 id="v1-title">Finalized v1 evidence</h2>
         <p className="fine">These hooks finished with a fixed two-curator roster. They are not the live epoch.</p>
-        <ul className="cohort-list">{LIVE_LANES.map((item) => <li key={item.slug}><span>{item.name}</span><AddressChip address={item.hook} explorer={item.explorer} label={`${item.name} v1 hook`} /><a href={href.deployments(item.slug)}>Evidence</a></li>)}</ul>
+        <ul className="cohort-list">{LIVE_LANES.map((item) => {
+          const proof = v1ProofForHook(item.hook);
+          return <li key={item.slug}><span>{item.name}</span><AddressChip address={item.hook} explorer={item.explorer} label={`${item.name} v1 hook`} /><a href={href.deployments(item.slug)}>Evidence</a>{proof ? <span className="fine">{v1ProofSummary(proof)} Close <ExplorerLink explorer={item.explorer} kind="tx" value={proof.closeTx} label="callback close" /> Finalize <ExplorerLink explorer={item.explorer} kind="tx" value={proof.finalizeTx} label="callback finalize" /></span> : null}</li>;
+        })}</ul>
       </section>
     </div>
   </div>;

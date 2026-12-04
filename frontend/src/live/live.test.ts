@@ -13,7 +13,7 @@ import { buildCommit, buildReveal, buildSwap } from '../live/calls';
 import { decodeFeed } from '../live/events';
 import { normalizeRoster, phaseOf } from '../live/epochParse';
 import { balanceBin, parseBins } from '../live/forecastForm';
-import { keeperForChain, keeperSummary } from '../live/keepers';
+import { judgeKeeperForChain, keeperSummary, v1ProofForHook, v1ProofSummary } from '../live/keepers';
 import { primaryAction } from '../live/primaryAction';
 import { FORECAST_DOMAIN, forecastCommitment } from '../live/protocol';
 import { saltFromHex } from '../live/salt';
@@ -120,16 +120,25 @@ describe('address config', () => {
     expect(publishedRouter.every(routerWasPublished)).toBe(true);
   });
 
-  it('shows a keeper only where a reactive summary recorded one', () => {
-    const ethereum = keeperForChain(11155111);
-    expect(ethereum?.adapter).toBe('0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e');
-    expect(ethereum?.rc).toBe('0x9b5E9c365F74FeA300e759F617f8e9d785BdD591');
-    expect(ethereum?.paused).toBe(true);
-    expect(isFinalizedV1Hook(ethereum?.hook)).toBe(true);
-    expect(keeperForChain(84532)).toBeUndefined();
-    expect(keeperForChain(1301)).toBeUndefined();
-    expect(keeperSummary(ethereum, OPEN_LANES[0]!)).toMatch(/finalized v1 hook/);
+  it('binds the paused judge keeper and keeps the Unichain v1 proof unattested', () => {
+    const ethereum = judgeKeeperForChain(11155111);
+    const baseLane = judgeKeeperForChain(84532);
+    const unichain = judgeKeeperForChain(1301);
+    expect(ethereum).toMatchObject({ adapter: '0x64369E7C77C64Ab8B90999B5147c4E0e6b9dF80c', rc: '0x86B17Bf9eA1029dE5974f7e460dAcf5860100553', hook: '0x4619f77908B6377a993F5E90B5dEf07F9Af48040', paused: true, epoch: 2 });
+    expect(baseLane).toMatchObject({ adapter: '0x94b45f08B554e6522b75F8B0388f312981FeD7E7', hook: '0xb4904CF42970487C3fD53f7faA7546E6f2ecc040', paused: true });
+    expect(unichain).toMatchObject({ adapter: '0x94b45f08B554e6522b75F8B0388f312981FeD7E7', hook: '0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040', rc: ethereum?.rc, paused: true });
+    expect(keeperSummary(ethereum, OPEN_LANES[0]!)).toMatch(/Paused/);
+    expect(keeperSummary(ethereum, OPEN_LANES[0]!)).toMatch(/did not close or finalize/);
     expect(keeperSummary(undefined, OPEN_LANES[1]!)).toMatch(/No keeper record/);
+    const proof = v1ProofForHook('0xecAC20969ABf12542B1B5F28aF4931f3bE464040');
+    expect(proof).toMatchObject({
+      attested: false,
+      epoch: 2,
+      closeTx: '0x1d3e33d948bff6242968d57b97a032cbc61d1cab575cfcbb56f7fec97d094c90',
+      finalizeTx: '0x3af35d0739733388898d8de441988e4968c1d5385a072b1936734db27464f6e7',
+    });
+    expect(v1ProofSummary(proof!)).toMatch(/not fully attested/);
+    expect(v1ProofForHook(OPEN_LANES[2]!.hook!)).toBeUndefined();
   });
 });
 

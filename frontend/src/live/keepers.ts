@@ -1,20 +1,29 @@
-import { isFinalizedV1Hook, parseAddress, type OpenLane } from './addresses';
-import { keeperRecords, type KeeperRecord } from './keepers.generated';
+import { parseAddress, type OpenLane } from './addresses';
+import { judgeKeepers, v1CallbackProofs, type JudgeKeeperRecord, type V1CallbackProof } from './keepers.generated';
 
-export function keeperForChain(chainId: number): KeeperRecord | undefined {
-  return keeperRecords.find((record) => record.chainId === chainId);
+export function judgeKeeperForChain(chainId: number): JudgeKeeperRecord | undefined {
+  return judgeKeepers.find((record) => record.chainId === chainId);
 }
 
-/** Status copied from the recorded summary. A missing file is not described as a running keeper. */
-export function keeperSummary(record: KeeperRecord | undefined, lane: OpenLane): string {
+/** The judge keeper is paused. That pause did not close or finalize epoch 2. */
+export function keeperSummary(record: JudgeKeeperRecord | undefined, lane: OpenLane): string {
   if (!record) return 'No keeper record on disk for this chain.';
-  const paused = record.paused ? ' The recorded run paused the reactive contract.' : '';
   const sameHook = lane.hook && record.hook.toLowerCase() === lane.hook.toLowerCase();
-  if (sameHook) return `The recorded keeper watches this open-roster hook.${paused}`;
-  if (isFinalizedV1Hook(record.hook)) return `The recorded keeper watches the finalized v1 hook on this chain, not the open-roster hook.${paused}`;
-  return `A keeper record is on disk for hook ${record.hook}.${paused}`;
+  const watching = sameHook ? 'It watches this open-roster hook.' : `It watches hook ${record.hook}.`;
+  if (record.paused) return `Paused. ${watching} The pause did not close or finalize the judge epoch.`;
+  return watching;
 }
 
-export function keeperAddresses(record: KeeperRecord | undefined): { adapter: ReturnType<typeof parseAddress>; rc: ReturnType<typeof parseAddress> } {
+export function keeperAddresses(record: JudgeKeeperRecord | undefined): { adapter: ReturnType<typeof parseAddress>; rc: ReturnType<typeof parseAddress> } {
   return { adapter: parseAddress(record?.adapter), rc: parseAddress(record?.rc) };
+}
+
+export function v1ProofForHook(hook: string): V1CallbackProof | undefined {
+  return v1CallbackProofs.find((proof) => proof.hook.toLowerCase() === hook.toLowerCase());
+}
+
+export function v1ProofSummary(proof: V1CallbackProof): string {
+  const done = `Callback-closed and callback-finalized epoch ${proof.epoch} of this v1 hook.`;
+  if (proof.attested) return done;
+  return `${done} Lasna getCallbacks had not posted those results, so this proof is not fully attested.`;
 }

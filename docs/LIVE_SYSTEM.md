@@ -40,7 +40,7 @@ The three finalized v1 hooks are listed in the same module so the page can refus
 
 `frontend/scripts/sync-keepers.mjs` reads `deployments/reactive/**/summary.json` from the protocol worktree. A record is kept only when the summary has a keeper adapter address, a reactive contract address, a hook, and a chain id taken from a destination-chain field or from the summary's lane explorer.
 
-The only record on disk is still Ethereum Sepolia `run-02/summary.json`: adapter `0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e`, reactive contract `0x9b5E9c365F74FeA300e759F617f8e9d785BdD591`, hook `0xD519E52279248fa5D1e64B9201535C295fBB8040`, epoch 3, and a `pause-rc` transaction. That keeper watches the finalized v1 hook, not the open-roster hook. No reactive summary names the open-roster hooks, so no keeper address is shown for them. Base Sepolia and Unichain Sepolia have no keeper record.
+The judge keeper is `deployments/reactive/judge-hooks/summary.json`: Lasna RC `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` (paused), Ethereum Sepolia adapter `0x64369E7C77C64Ab8B90999B5147c4E0e6b9dF80c` for hook `0x4619f77908B6377a993F5E90B5dEf07F9Af48040`, and Base and Unichain adapter `0x94b45f08B554e6522b75F8B0388f312981FeD7E7` for hooks `0xb4904CF42970487C3fD53f7faA7546E6f2ecc040` and `0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040`. The pause did not close or finalize epoch 2. `proof-uni/state.json` records a separate Unichain v1 callback close and finalize for hook `0xecAC20969ABf12542B1B5F28aF4931f3bE464040` epoch 2. That file has no getCallbacks posting, so the proof is not fully attested and is shown only on the v1 lane.
 
 ## Wallet and chain reads
 

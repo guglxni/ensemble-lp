@@ -64,7 +64,7 @@ The four windows are Commit, Reveal, Observe, and Close. The clock is the chain'
 
 The cohort lists wallets that the hook reports, up to 32, with committed, revealed, and score when the contract has them. Measured occupancy is the epoch score. It is not a profit figure.
 
-The keeper panel shows a Reactive keeper only when `deployments/reactive` in the protocol worktree has a summary with both an adapter and a reactive contract for that chain. Today that record exists for Ethereum Sepolia only, and it watches the finalized v1 hook, not an open-roster hook. The recorded run paused that reactive contract. Base Sepolia and Unichain Sepolia say that no keeper record is on disk.
+The judge keeper is paused (Lasna RC `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553`; Ethereum adapter `0x64369E7C77C64Ab8B90999B5147c4E0e6b9dF80c`; Base and Unichain adapter `0x94b45f08B554e6522b75F8B0388f312981FeD7E7`) and has not closed or finalized epoch 2, which stays in Commit until 2026-12-11. A separate Unichain v1 proof callback-closed (`0x1d3e33d948bff6242968d57b97a032cbc61d1cab575cfcbb56f7fec97d094c90`) and callback-finalized (`0x3af35d0739733388898d8de441988e4968c1d5385a072b1936734db27464f6e7`) hook `0xecAC20969ABf12542B1B5F28aF4931f3bE464040` epoch 2, but that proof is not fully attested because Lasna getCallbacks had not posted those results.
 
 ## 8. What not to use
 

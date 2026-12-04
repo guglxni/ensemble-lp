@@ -9,6 +9,28 @@ export interface KeeperRecord {
   laneExplorer: string | null;
   lasnaExplorer: string | null;
   source: string;
+  role: 'historical';
+}
+
+export interface JudgeKeeperRecord {
+  chainId: number;
+  hook: string;
+  adapter: string;
+  rc: string;
+  epoch: number | null;
+  paused: boolean;
+  source: string;
+}
+
+export interface V1CallbackProof {
+  chainId: number;
+  hook: string;
+  epoch: number;
+  closeTx: string;
+  finalizeTx: string;
+  /** False when the source file has destination txs but no Lasna getCallbacks posting. */
+  attested: boolean;
+  source: string;
 }
 
 export const keeperRecords: readonly KeeperRecord[] = [
@@ -21,6 +43,49 @@ export const keeperRecords: readonly KeeperRecord[] = [
     "paused": true,
     "laneExplorer": "https://sepolia.etherscan.io",
     "lasnaExplorer": "https://lasna.reactscan.net",
-    "source": "run-02/summary.json"
+    "source": "run-02/summary.json",
+    "role": "historical"
+  }
+];
+
+export const judgeKeepers: readonly JudgeKeeperRecord[] = [
+  {
+    "chainId": 1301,
+    "hook": "0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040",
+    "adapter": "0x94b45f08B554e6522b75F8B0388f312981FeD7E7",
+    "rc": "0x86B17Bf9eA1029dE5974f7e460dAcf5860100553",
+    "epoch": 2,
+    "paused": true,
+    "source": "judge-hooks/summary.json"
+  },
+  {
+    "chainId": 84532,
+    "hook": "0xb4904CF42970487C3fD53f7faA7546E6f2ecc040",
+    "adapter": "0x94b45f08B554e6522b75F8B0388f312981FeD7E7",
+    "rc": "0x86B17Bf9eA1029dE5974f7e460dAcf5860100553",
+    "epoch": 2,
+    "paused": true,
+    "source": "judge-hooks/summary.json"
+  },
+  {
+    "chainId": 11155111,
+    "hook": "0x4619f77908B6377a993F5E90B5dEf07F9Af48040",
+    "adapter": "0x64369E7C77C64Ab8B90999B5147c4E0e6b9dF80c",
+    "rc": "0x86B17Bf9eA1029dE5974f7e460dAcf5860100553",
+    "epoch": 2,
+    "paused": true,
+    "source": "judge-hooks/summary.json"
+  }
+];
+
+export const v1CallbackProofs: readonly V1CallbackProof[] = [
+  {
+    "chainId": 1301,
+    "hook": "0xecAC20969ABf12542B1B5F28aF4931f3bE464040",
+    "epoch": 2,
+    "closeTx": "0x1d3e33d948bff6242968d57b97a032cbc61d1cab575cfcbb56f7fec97d094c90",
+    "finalizeTx": "0x3af35d0739733388898d8de441988e4968c1d5385a072b1936734db27464f6e7",
+    "attested": false,
+    "source": "proof-uni/state.json"
   }
 ];
