@@ -1,0 +1,2 @@
+0
+command: mcporter call https://mcp.rnk.dev/mcp.get_network_info --args <19 bytes sha256 f48ff893043e16e6207e63c96549af29660fc73ca5e519377c69d82cf560b59f>

@@ -1,0 +1,110 @@
+{
+  "note": "Read-only tools.reactive runs against the run-02 RC after the run (the RC had been paused, so subscriptions and health FAIL by design). network OK and destination OK (receipt of the applied REQUEST_CLOSE callback, finalized). trace-origin, trace-reactive and decode-callback are UNAVAILABLE: they require a source-evidence envelope the live MCP does not provide, and the aggregate report is FAIL/offline-internal-consistency. This is NOT acceptance evidence for the monitor; the callback evidence is the on-chain events and receipts in summary.json and verify.json.",
+  "runs": [
+    {
+      "findingCodes": [],
+      "kind": "network",
+      "mode": "live",
+      "resultSha256": "023d796d7c4e8a476ead0cda7348324f4b32c6d80b40a0b625cb5c6a5cef2273",
+      "run": "run-6wbq9jv6",
+      "verdict": "OK"
+    },
+    {
+      "findingCodes": [
+        "MCP_VERDICT_UNKNOWN",
+        "NO_ACTIVE_SUBSCRIPTION",
+        "EXPECTED_FILTER_NOT_ACTIVE"
+      ],
+      "kind": "subscriptions",
+      "mode": "live",
+      "resultSha256": "d03fd831374181de159e356d55a96239e2285e8e3adfc4be7d51bd2727a91c91",
+      "run": "run-xcmave5i",
+      "verdict": "FAIL"
+    },
+    {
+      "findingCodes": [
+        "MCP_VERDICT_UNKNOWN",
+        "CANNOT_REACT",
+        "HEALTH_NO_ACTIVE_SUBSCRIPTION"
+      ],
+      "kind": "health",
+      "mode": "live",
+      "resultSha256": "27df231cec383cf97fd0bcad19c1c4df2843d7a3c1df930bee5efd4a8a7c641d",
+      "run": "run-gx6ga2vw",
+      "verdict": "FAIL"
+    },
+    {
+      "findingCodes": [
+        "MALFORMED_MCP_RESPONSE"
+      ],
+      "kind": "trace-origin",
+      "mode": "live",
+      "resultSha256": "b4a35d419b5235f00f651eff95e5995d00e76203918f8d94634efe084c250433",
+      "run": "run-3cek0ao5",
+      "verdict": "UNAVAILABLE"
+    },
+    {
+      "findingCodes": [
+        "MALFORMED_MCP_RESPONSE"
+      ],
+      "kind": "trace-reactive",
+      "mode": "live",
+      "resultSha256": "361643159c4a8234a9d5323e499be81c9f2141a553b9986042aa31b4b3bb00af",
+      "run": "run-zwtu3wp2",
+      "verdict": "UNAVAILABLE"
+    },
+    {
+      "findingCodes": [
+        "ORIGIN_EVENT_FILTER_UNAVAILABLE",
+        "MCP_VERDICT_UNKNOWN",
+        "FIRST_ADDRESS_SLOT_UNKNOWN",
+        "CALLBACK_GAS_UNKNOWN",
+        "RECIPIENT_CODE_UNKNOWN",
+        "CALLBACK_SENDER_CHECK_UNKNOWN",
+        "DESTINATION_DEBT_UNKNOWN",
+        "DESTINATION_DEBT_CLEAR_UNKNOWN",
+        "DECODE_IDENTITY_UNAVAILABLE",
+        "DECODE_IDENTITY_UNAVAILABLE",
+        "DECODE_IDENTITY_UNAVAILABLE",
+        "DECODE_IDENTITY_UNAVAILABLE"
+      ],
+      "kind": "decode-callback",
+      "mode": "live",
+      "resultSha256": "69612e4723decb8d5043924c085c21aba50a93e325cd23a4782ee4c11c894777",
+      "run": "run-dtepun86",
+      "verdict": "UNAVAILABLE"
+    },
+    {
+      "findingCodes": [
+        "DESTINATION_NOT_FINAL"
+      ],
+      "kind": "destination",
+      "mode": "live",
+      "resultSha256": "5c446023bbb8e64d70ed64dc5e418f620189d1e78390a58b5212c08634710fa7",
+      "run": "run-sz8eroeo",
+      "verdict": "WARN"
+    },
+    {
+      "findingCodes": [],
+      "kind": "destination",
+      "mode": "live",
+      "resultSha256": "8eb7b38e019208140f266acec2a1b558ea2b38bd9470edba62af9ab0e5062415",
+      "run": "run-0rfyufxm",
+      "verdict": "OK"
+    },
+    {
+      "findingCodes": [
+        "LIVE_PROVENANCE_UNAVAILABLE",
+        "ORIGIN_FILTER_POLICY_MISMATCH",
+        "ORIGIN_EVENT_FILTER_UNAVAILABLE",
+        "EVENT_RELATION_INPUT_UNAVAILABLE"
+      ],
+      "kind": "reactive-monitor-report",
+      "mode": "offline-internal-consistency",
+      "resultSha256": "ff728b0c689a043092357a92de2915d7d14be221c1574592d968490d4fcd25ba",
+      "run": "run-vju8i3u9",
+      "verdict": "FAIL"
+    }
+  ],
+  "schema": "ensemblelp-reactive-monitor-index/v1"
+}

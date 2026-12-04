@@ -1,0 +1,66 @@
+{
+  "tool": "validate_subscription",
+  "network": "lasna",
+  "verdict": "NO_RECENT_EVENTS",
+  "confidence": "proven",
+  "summary": "No matching events on Reactive Lasna in the last 5000 blocks; the contract would not have fired in that window.",
+  "findings": [
+    {
+      "stage": "validation",
+      "verdict": "NO_RECENT_EVENTS",
+      "confidence": "proven",
+      "summary": "No matching events on Reactive Lasna in the last 5000 blocks; the contract would not have fired in that window.",
+      "evidence": []
+    }
+  ],
+  "fix": [],
+  "limits": [],
+  "data": {
+    "criteria": {
+      "chain": "Reactive Lasna (5318007)",
+      "contract": "0x0000000000000000000000000000000000fffFfF",
+      "topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70 (Cron100(uint256))",
+      "topic1": "any",
+      "topic2": "any",
+      "topic3": "any",
+      "cron": "Cron100: every 100 Reactive block(s), about 100 s on Omni"
+    },
+    "signature": {
+      "name": "Cron100",
+      "canonical": "Cron100(uint256)",
+      "topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70",
+      "indexedCount": 1,
+      "params": [
+        {
+          "name": "number",
+          "type": "uint256",
+          "indexed": true
+        }
+      ]
+    },
+    "topic0Known": [
+      {
+        "label": "Reactive cron Cron100",
+        "signature": "event Cron100(uint256 indexed number)"
+      }
+    ],
+    "recentEvents": {
+      "blocks": 5000,
+      "count": 0,
+      "perDayEstimate": 0,
+      "perDayApproximate": false,
+      "rateSpan": {
+        "fromBlock": 9799661,
+        "toBlock": 9804660
+      },
+      "capped": false
+    },
+    "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c",
+    "registered": {
+      "subscribers": 185,
+      "rcListed": true,
+      "rcActive": true
+    },
+    "rpcRequests": 6
+  }
+}

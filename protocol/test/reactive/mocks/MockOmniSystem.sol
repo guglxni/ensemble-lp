@@ -21,7 +21,10 @@ contract MockOmniSystem is ISystemContractMinimal {
     uint256 public requestCount;
     bool public revertRequests;
     bool public rejectPayments;
+    address public reenterTarget;
+    bytes internal _reenterCalldata;
     CallbackConfiguration_V_1_0 internal _lastCallback;
+    CallbackConfiguration_V_1_0[] internal _callbacks;
     mapping(address account => uint256 amount) internal _debt;
     mapping(address account => uint256 amount) internal _reserves;
 
@@ -29,6 +32,12 @@ contract MockOmniSystem is ISystemContractMinimal {
 
     function setRevertRequests(bool value) external {
         revertRequests = value;
+    }
+
+    /// @dev Makes the next `requestCallbackV_1_0` call `target` (as this system contract) once, to test effect ordering.
+    function setReenter(address target, bytes calldata data) external {
+        reenterTarget = target;
+        _reenterCalldata = data;
     }
 
     function setRejectPayments(bool value) external {
@@ -78,12 +87,23 @@ contract MockOmniSystem is ISystemContractMinimal {
     function requestCallbackV_1_0(CallbackConfiguration_V_1_0 memory config) external {
         if (revertRequests) revert("callback request rejected");
         _lastCallback = config;
+        _callbacks.push(config);
         ++requestCount;
         emit CallbackRequested(msg.sender, config);
+        address target = reenterTarget;
+        if (target != address(0)) {
+            reenterTarget = address(0);
+            (bool ok,) = target.call(_reenterCalldata);
+            require(ok, "reentrant call failed");
+        }
     }
 
     function lastCallback() external view returns (CallbackConfiguration_V_1_0 memory) {
         return _lastCallback;
+    }
+
+    function callbackAt(uint256 index) external view returns (CallbackConfiguration_V_1_0 memory) {
+        return _callbacks[index];
     }
 
     receive() external payable {

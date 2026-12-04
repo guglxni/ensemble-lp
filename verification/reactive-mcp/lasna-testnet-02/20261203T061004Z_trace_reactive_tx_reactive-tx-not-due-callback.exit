@@ -1,0 +1,2 @@
+0
+command: mcporter call https://mcp.rnk.dev/mcp.trace_reactive_tx --args <169 bytes sha256 91d663ba5db24e5a27f99a05eb9ed14adc2df42525af9395e302b7e12988fb9f>

@@ -241,7 +241,7 @@ def _validate_data(kind: str, data: dict[str, Any]) -> None:
             raise CanonicalError("subscriptions diagnostic verdict must be text")
         if data["deployer"] is not None:
             validate_address(data["deployer"], "deployer")
-        if data["deployer_check"] not in {"checked", "not-configured"}:
+        if data["deployer_check"] not in {"checked", "not-configured", "not-reported-by-mcp"}:
             raise CanonicalError("deployer check state is invalid")
         expected = data["expected_filter"]
         _validate_expected_filter(expected)

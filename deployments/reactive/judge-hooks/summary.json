@@ -1,0 +1,29 @@
+{
+  "schema": "ensemblelp-reactive-judge-hooks/v1",
+  "rc": "0x86B17Bf9eA1029dE5974f7e460dAcf5860100553",
+  "deployTx": "0x0636a68aec1ac04b97d0b5e11f4f4a3a491853a96e517ee8b6470ab7dbb31eb1",
+  "pauseTx": "0x1aa7b77ff770046b985abfbdd6e862b18e434ca9e4ffc24b7be0693281c255bc",
+  "subscribedAfterPause": false,
+  "maxRequests": 20000,
+  "adapters": {
+    "ethereum-sepolia": {
+      "address": "0x64369E7C77C64Ab8B90999B5147c4E0e6b9dF80c",
+      "hook": "0x4619f77908B6377a993F5E90B5dEf07F9Af48040",
+      "proxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+      "epoch": 2
+    },
+    "base-sepolia": {
+      "address": "0x94b45f08B554e6522b75F8B0388f312981FeD7E7",
+      "hook": "0xb4904CF42970487C3fD53f7faA7546E6f2ecc040",
+      "proxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "epoch": 2
+    },
+    "unichain-sepolia": {
+      "address": "0x94b45f08B554e6522b75F8B0388f312981FeD7E7",
+      "hook": "0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040",
+      "proxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+      "epoch": 2
+    }
+  },
+  "pausedBecause": "The keeper was already subscribed and held about 1.47 lREACT. Cron100 bills every tick for a week before the 2026-12-11 close window, which that reserve cannot cover. Pause keeps the reserve for a resume at the close window. The judge epochs were not shortened or finalized."
+}

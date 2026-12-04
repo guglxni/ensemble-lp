@@ -1,0 +1,8 @@
+HEALTH: UNAVAILABLE
+mode: live
+- MCP_VERDICT_UNKNOWN: MCP diagnostic verdict is not the required OK_HEALTH
+- HEALTH_FIELDS_UNAVAILABLE: debt or reserves were not returned; balance is not a reserve substitute
+- ACTIVE_SUBSCRIPTION_COUNT_UNKNOWN: active subscription count is unavailable
+- PAY_CAPABILITY_UNKNOWN: RC payment capability is unknown
+- REACT_CAPABILITY_UNKNOWN: RC reaction capability is unknown
+evidence records: 1
