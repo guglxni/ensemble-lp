@@ -8,6 +8,7 @@ import { hostedEntryHash } from './site/router';
 import './styles/app.css';
 import './styles/site.css';
 import './styles/live.css';
+import './styles/studio.css';
 
 const entry = hostedEntryHash(window.location.hash, import.meta.env.VITE_HOSTED_DEMO === 'true');
 if (entry) {

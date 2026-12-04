@@ -2,6 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { buildDeployments } from '../../scripts/sync-deployments.mjs';
 import { DEPLOYMENTS } from '../data/deployments';
@@ -40,7 +41,7 @@ describe('reactive panel', () => {
   });
 
   it('labels the deployments tab as pending when evidence is absent', () => {
-    render(<DeploymentsView param={null} data={data(null)} />);
+    render(<QueryClientProvider client={new QueryClient()}><DeploymentsView param={null} data={data(null)} /></QueryClientProvider>);
     expect(screen.getByRole('link', { name: 'Reactive Lasna (pending)' })).toHaveAttribute('href', '#/deployments/reactive');
   });
 

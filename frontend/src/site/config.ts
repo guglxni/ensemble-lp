@@ -48,6 +48,8 @@ export const HOSTED_DOCS = {
   'ARCHITECTURE.md': '/docs/ARCHITECTURE.md',
   'LICENSE': '/docs/LICENSE',
   'UI-UX.md': '/docs/UI-UX.md',
+  'docs/agents/RESEARCH-STACK-IMPLEMENTATION-PLAN.md': '/docs/agents/RESEARCH-STACK-IMPLEMENTATION-PLAN.md',
+  'docs/RESEARCH-STUDIO.md': '/docs/RESEARCH-STUDIO.md',
   'docs/JUDGE_GUIDE.md': '/docs/JUDGE_GUIDE.md',
   'docs/LIVE_SYSTEM.md': '/docs/LIVE_SYSTEM.md',
   'docs/TESTNET.md': '/docs/TESTNET.md',

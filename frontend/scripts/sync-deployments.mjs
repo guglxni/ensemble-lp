@@ -20,6 +20,7 @@ export const LANES = [
   { lane: 'ethereum-sepolia', name: 'Ethereum Sepolia', short: 'Ethereum' },
   { lane: 'base-sepolia', name: 'Base Sepolia', short: 'Base' },
   { lane: 'unichain-sepolia', name: 'Unichain Sepolia', short: 'Unichain' },
+  { lane: 'arbitrum-sepolia', name: 'Arbitrum Sepolia', short: 'Arbitrum' },
 ];
 
 // Same labels as tools/testnet_live/report.py, so the site and docs/TESTNET.md read identically.

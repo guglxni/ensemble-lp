@@ -14,6 +14,8 @@ from fastapi.responses import HTMLResponse
 
 # URL path under /docs/ -> repository path. Keep this aligned with frontend HOSTED_DOCS.
 DOC_FILES: dict[str, str] = {
+    "agents/RESEARCH-STACK-IMPLEMENTATION-PLAN.md": "docs/agents/RESEARCH-STACK-IMPLEMENTATION-PLAN.md",
+    "RESEARCH-STUDIO.md": "docs/RESEARCH-STUDIO.md",
     "JUDGE_GUIDE.md": "docs/JUDGE_GUIDE.md",
     "LIVE_SYSTEM.md": "docs/LIVE_SYSTEM.md",
     "TESTNET.md": "docs/TESTNET.md",

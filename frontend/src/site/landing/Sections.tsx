@@ -22,7 +22,7 @@ export const STORY = {
 
 export function StudioStory() {
   return <section className="section section-alt" aria-labelledby="studio-story">
-    <SectionHead id="studio-story" eyebrow="Forecast studio · live epoch" title="Epoch 2 is in commit on every lane." lead="The studio reads the open-roster hook for the chain you select. It does not use a sample roster. Swaps count only after activate moves the epoch to ACTIVE." />
+    <SectionHead id="studio-story" eyebrow="Forecast studio · live epoch" title="Choose a chain for your forecast." lead="The studio reads the open-roster hook for the chain you select. It does not use a sample roster. Swaps count only after activate moves the epoch to ACTIVE." />
     <ul className="boundary-grid">{OPEN_LANES.map((lane) => <li key={lane.slug}>
       <h3>{lane.name}</h3>
       <p>Hook <code>{lane.hook}</code></p>
@@ -35,7 +35,7 @@ export function StudioStory() {
 
 export function TestnetsSection() {
   return <section className="section" aria-labelledby="testnets">
-    <SectionHead id="testnets" eyebrow={`Testnet · ${DEPLOYMENTS.lanes.length} lanes · ${DEPLOYMENTS.lanes.reduce((sum, lane) => sum + lane.verify.total, 0)} transactions`} title="Executed end to end on three public testnets." lead="Each lane is an independent deployment against the chain's canonical v4 PoolManager. Every number below is bundled from the retained summaries and finality checks." />
+    <SectionHead id="testnets" eyebrow={`Testnet · ${DEPLOYMENTS.lanes.length} lanes · ${DEPLOYMENTS.lanes.reduce((sum, lane) => sum + lane.verify.total, 0)} transactions`} title={`Executed end to end on ${DEPLOYMENTS.lanes.length} public testnets.`} lead="Each lane is an independent deployment against the chain's canonical v4 PoolManager. Every number below is bundled from the retained summaries and finality checks." />
     <DeploymentsOverview data={DEPLOYMENTS} level={3} />
     <div className="cta-row"><a className="button-link primary" href={href.deployments()}>Open the deployment explorer</a><ExternalLink className="button-link quiet" href={DOCS.testnet}>docs/TESTNET.md <span aria-hidden="true">↗</span></ExternalLink></div>
   </section>;

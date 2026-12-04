@@ -5,6 +5,7 @@
 !research/integrator/math-fixture.json
 !frontend/package.json
 !frontend/package-lock.json
+!frontend/public/**
 !frontend/index.html
 !frontend/tsconfig*.json
 !frontend/vite.config.ts
@@ -16,6 +17,9 @@
 !LICENSE
 !UI-UX.md
 !docs/
+!docs/agents/
+!docs/agents/RESEARCH-STACK-IMPLEMENTATION-PLAN.md
+!docs/RESEARCH-STUDIO.md
 !docs/JUDGE_GUIDE.md
 !docs/LIVE_SYSTEM.md
 !docs/TESTNET.md

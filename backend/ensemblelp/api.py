@@ -169,6 +169,10 @@ STATIC_DIR_ENV = "ENSEMBLELP_STATIC_DIR"
 _RPC_ORIGINS = (
     "https://ethereum-sepolia-rpc.publicnode.com",
     "https://sepolia.drpc.org",
+    "https://rpc-gel-sepolia.inkonchain.com",
+    "https://sepolia-rollup.arbitrum.io",
+    "https://iris-api-sandbox.circle.com",
+    "https://testnet.across.to",
     "https://1rpc.io",
     "https://sepolia.base.org",
     "https://base-sepolia-rpc.publicnode.com",

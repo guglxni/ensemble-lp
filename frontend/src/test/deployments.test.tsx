@@ -1,11 +1,17 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { cleanup, fireEvent, render as renderView, screen, within } from '@testing-library/react';
 import { DEPLOYMENTS, laneVerified, occupancy, testnetTotals } from '../data/deployments';
 import type { DeploymentsData } from '../data/types';
 import { DeploymentsView } from '../site/deployments/DeploymentsView';
 import { decodeHookFlags, HOOK_FLAGS } from '../site/deployments/LaneDetail';
 
 afterEach(cleanup);
+
+function render(view: ReactElement) {
+  return renderView(<QueryClientProvider client={new QueryClient()}>{view}</QueryClientProvider>);
+}
 
 function withLane(mutate: (data: DeploymentsData) => void): DeploymentsData {
   const copy = structuredClone(DEPLOYMENTS);

@@ -14,7 +14,7 @@ export function Hero() {
     <div className="hero-copy">
       <p className="hero-id"><span className="project-id">{PROJECT_ID}</span><span>{EVENT} · {TRACK}</span></p>
       <h1 id="hero-title" tabIndex={-1} data-route-heading>Forecast the time.<br /><span className="h1-second">Inspect the liquidity.</span></h1>
-      <p className="hero-pitch">A Uniswap v4 hook that turns curators' five-bin forecasts of where the tick will spend time into five concentrated-liquidity ranges, then scores every forecast against the time the pool actually spent.</p>
+      <p className="hero-pitch">Curators forecast where a pool will spend its time. EnsembleLP turns their probabilities into Uniswap v4 liquidity ranges and scores each forecast onchain.</p>
       <ul className="chip-row hero-chips" aria-label="Project status">
         <li><Chip tone={verified ? 'signal' : 'notice'}>{verified ? `Testnet verified on ${totals.lanes} chains` : `Testnet runs on ${totals.lanes} chains`}</Chip></li>
         <li><Chip tone="neutral" shape="square">MIT</Chip></li>
@@ -23,9 +23,11 @@ export function Hero() {
       <div className="cta-row">
         <a className="button-link primary" href={href.live()}>Open the live epoch</a>
         <a className="button-link" href={href.studio()}>Open the forecast studio</a>
-        <a className="button-link" href={href.deployments()}>View finalized v1 evidence</a>
-        <a className="button-link" href={href.research()}>Read the research</a>
-        <ExternalLink className="button-link quiet" href={REPO_URL}>GitHub repository <span aria-hidden="true">↗</span></ExternalLink>
+      </div>
+      <div className="hero-resources">
+        <a href={href.deployments()}>View finalized v1 evidence</a>
+        <a href={href.research()}>Read the research</a>
+        <ExternalLink href={REPO_URL}>GitHub repository <span aria-hidden="true">↗</span></ExternalLink>
       </div>
     </div>
     <figure className="hero-figure">

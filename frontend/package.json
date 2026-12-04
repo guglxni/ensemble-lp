@@ -12,7 +12,7 @@
     "build": "tsc --noEmit --pretty false && vite build --config vite.config.ts",
     "pretypecheck": "npm run sync:data",
     "typecheck": "tsc --noEmit --pretty false",
-    "pretest": "npm run sync:data",
+    "pretest": "npm run sync:data && node --test scripts/treasury-receipt.test.mjs",
     "test": "vitest --config vite.config.ts"
   },
   "dependencies": {

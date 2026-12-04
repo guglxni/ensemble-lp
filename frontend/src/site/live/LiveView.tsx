@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ForecastProfile } from './ForecastProfile';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { formatEther, formatUnits, type Hex, type PublicClient } from 'viem';
 import { useAccount, useBalance, useConnect, useDisconnect, usePublicClient, useSwitchChain } from 'wagmi';
@@ -70,13 +71,13 @@ function TestnetAmount({ amount, symbol }: { amount: string; symbol: string }) {
 
 export function HeaderWallet() {
   const { address, isConnected, chain } = useAccount();
-  const { connectAsync, connectors, isPending, error } = useConnect();
+  const { connect, connectors, isPending, error } = useConnect();
   const { disconnect } = useDisconnect();
   const injected = connectors.find((connector) => connector.type === 'injected') ?? connectors[0];
   const lane = openLaneByChain(chain?.id);
   if (!isConnected || !address) {
     return <div className="header-wallet">
-      <button type="button" className="button-link" disabled={isPending || !injected} onClick={() => { if (injected) void connectAsync({ connector: injected }); }}>{isPending ? 'Connecting…' : 'Connect wallet'}</button>
+      <button type="button" className="button-link" disabled={isPending || !injected} onClick={() => { if (injected) connect({ connector: injected }); }}>{isPending ? 'Connecting…' : 'Connect wallet'}</button>
       {error ? <span className="sr-only">{explainError(error)}</span> : null}
     </div>;
   }
@@ -113,6 +114,7 @@ function actionContext(lane: OpenLane, connected: boolean, walletChainId: number
 export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
   const initial = openLaneBySlug(initialSlug)?.chainId ?? 84532;
   const [picked, setPicked] = useState<LiveChainId>(initial);
+  useEffect(() => setPicked(initial), [initial]);
   const { address, isConnected, chainId } = useAccount();
   const lane = openLaneByChain(isLivePick(picked) ? picked : 84532) ?? OPEN_LANES[1] ?? OPEN_LANES[0]!;
   const client = usePublicClient({ chainId: lane.chainId });
@@ -138,21 +140,32 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
   const [saltDraft, setSaltDraft] = useState('');
   const [pending, setPending] = useState<string | null>(null);
   const [txError, setTxError] = useState<string | null>(null);
-  const [txHash, setTxHash] = useState<Hex | null>(null);
+  const [confirmation, setConfirmation] = useState<{ chainId: number; hash: Hex } | null>(null);
+  const txHash = confirmation?.chainId === lane.chainId ? confirmation.hash : null;
   const [direction, setDirection] = useState(true);
   const [swapAmount, setSwapAmount] = useState('0.01');
   const storageKey = address && lane.hook && epoch ? revealStorageKey(lane.chainId, lane.hook, epoch.epoch, address) : null;
-  const [stored, setStored] = useState<StoredReveal | null>(null);
+  const [saved, setSaved] = useState<{ key: string; reveal: StoredReveal } | null>(null);
+  const stored = saved?.key === storageKey ? saved.reveal : null;
   useEffect(() => {
-    setStored(storageKey ? readStoredReveal(window.localStorage, storageKey) : null);
+    setSaltDraft('');
+    setTxError(null);
+    try {
+      const reveal = storageKey ? readStoredReveal(window.localStorage, storageKey) : null;
+      setSaved(storageKey && reveal ? { key: storageKey, reveal } : null);
+    } catch {
+      setSaved(null);
+      setTxError('Browser storage is unavailable. Allow local storage to save a commitment.');
+    }
   }, [storageKey]);
   const parsed = parseBins(bins);
   const boundPool = epoch?.poolId && BigInt(epoch.gridHash) !== 0n && BigInt(epoch.rosterHash) !== 0n ? epoch.poolId : null;
   const canBind = Boolean(address && lane.hook && epoch && boundPool && BigInt(epoch.gridHash) !== 0n && BigInt(epoch.rosterHash) !== 0n && parsed.qWad);
   const revealReady = stored ?? saltRecord(saltDraft, bins);
+  const revealBins = stored ? parseBins(stored.bins) : parsed;
   const action: PrimaryAction = epochQuery.isError
     ? { id: 'commit', label: 'Commit forecast', pendingLabel: 'Committing…', enabled: false, reason: explainError(epochQuery.error) }
-    : primaryAction(actionContext(lane, Boolean(isConnected && address), chainId ?? null, epoch, now, parsed.error === null, canBind, revealReady));
+    : primaryAction(actionContext(lane, Boolean(isConnected && address), chainId ?? null, epoch, now, (epoch?.phase === 'REVEAL' ? revealBins : parsed).error === null, canBind, revealReady));
   const native = useBalance({ address, chainId: lane.chainId, query: { enabled: Boolean(address) } });
   const feed = useQuery({
     queryKey: ['open-feed', lane.chainId, lane.hook],
@@ -177,10 +190,10 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
 
   const run = async (id: string, call: BuiltCall | { error: string }) => {
     if ('error' in call) { setTxError(call.error); return; }
-    setPending(id); setTxError(null); setTxHash(null);
+    setPending(id); setTxError(null); setConfirmation(null);
     try {
       const hash = await sendAndConfirm(config, lane.chainId, call);
-      setTxHash(hash);
+      setConfirmation({ chainId: lane.chainId, hash });
       await queryClient.invalidateQueries({ queryKey: ['open-epoch', lane.chainId] });
     } catch (error) {
       setTxError(explainError(error));
@@ -193,12 +206,12 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
     if (action.id === 'connect') {
       if (!injected) { setTxError('No injected wallet was found. Install MetaMask, Rabby, or Brave Wallet, then reload.'); return; }
       setPending('connect');
-      void connectAsync({ connector: injected }).finally(() => setPending(null));
+      void connectAsync({ connector: injected }).catch(error => setTxError(explainError(error))).finally(() => setPending(null));
       return;
     }
     if (action.id === 'switch') {
       setPending('switch');
-      void switchChainAsync({ chainId: lane.chainId }).finally(() => setPending(null));
+      void switchChainAsync({ chainId: lane.chainId }).catch(error => setTxError(explainError(error))).finally(() => setPending(null));
       return;
     }
     if (!lane.hook || !epoch) return;
@@ -207,18 +220,24 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
       void run(action.id, buildNoArg(openHookAbi as never, lane.hook, name));
       return;
     }
-    if (!address || !parsed.qWad || !boundPool) return;
-    if (action.id === 'commit') {
+    if (!address || !boundPool) return;
+    if (action.id === 'commit' && parsed.qWad && !parsed.error) {
       const salt = stored && stored.bins.join('|') === bins.join('|') ? stored.salt : randomSalt();
       const commitment = forecastCommitment({ chainId: lane.chainId, hook: lane.hook, poolId: boundPool, epoch: epoch.epoch, openingReferenceTick: epoch.openingReferenceTick, gridHash: epoch.gridHash, rosterHash: epoch.rosterHash, curator: address, qWad: parsed.qWad as unknown as readonly [bigint, bigint, bigint, bigint, bigint], salt });
       const record = { salt, bins: [...bins], commitment };
-      if (storageKey) writeStoredReveal(window.localStorage, storageKey, record);
-      setStored(record);
+      if (!storageKey) return;
+      try {
+        writeStoredReveal(window.localStorage, storageKey, record);
+      } catch {
+        setTxError('Could not save the reveal in this browser. No commitment was submitted.');
+        return;
+      }
+      setSaved({ key: storageKey, reveal: record });
       void run('commit', buildCommit(openHookAbi as never, lane.hook, commitment));
       return;
     }
-    if (action.id === 'reveal' && revealReady) {
-      void run('reveal', buildReveal(openHookAbi as never, lane.hook, parsed.qWad, revealReady.salt));
+    if (action.id === 'reveal' && revealReady && revealBins.qWad && !revealBins.error) {
+      void run('reveal', buildReveal(openHookAbi as never, lane.hook, revealBins.qWad, revealReady.salt));
     }
   };
 
@@ -230,20 +249,27 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
 
   return <div className="view view-live">
     <div className="live-wrap">
-      <header className="view-head">
-        <p className="live-kicker"><span className="eyebrow">Live epoch · open roster</span><span className="live-limits">Testnet · not audited · cohort cap 32 · no yield</span></p>
-        <h1 tabIndex={-1} data-route-heading>Commit the five bins.</h1>
-        <p className="lead">Connect a wallet, pick Ethereum Sepolia, Base Sepolia, or Unichain Sepolia, and use the same epoch: commit a forecast, reveal it, then swap through the public router. The three v1 hooks stay finalized evidence and do not take new forecasts.</p>
+      <header className="studio-mast">
+        <div>
+          <p className="eyebrow">Uniswap v4 / Forecast studio</p>
+          <h1 tabIndex={-1} data-route-heading>Commit the <em>five bins.</em></h1>
+          <p className="lead">Where will the pool spend its time? Set your probabilities, seal the forecast and compare it with the observed tick time.</p>
+          <p className="live-limits">Public testnet · Open roster · 32 curator limit</p>
+        </div>
+        <ForecastProfile bins={bins} valid={parsed.error === null} />
       </header>
       <div className="chain-switch" role="group" aria-label="Live chain">
-        {OPEN_LANES.map((item) => <button key={item.slug} type="button" aria-pressed={item.chainId === lane.chainId} onClick={() => setPicked(item.chainId)}>{item.name}{item.hook ? '' : ' · not deployed yet'}</button>)}
+        {OPEN_LANES.map((item) => <button key={item.slug} type="button" aria-pressed={item.chainId === lane.chainId} onClick={() => {
+          setPicked(item.chainId);
+          window.location.hash = href.live(item.slug);
+        }}>{item.name}{item.hook ? '' : ' · not deployed yet'}</button>)}
       </div>
-      <ol className="live-steps">
+      <details className="epoch-guide"><summary>How to participate</summary><ol className="live-steps">
         <li><span>1 · Connect</span>Use the injected wallet on this chain.</li>
         <li><span>2 · Fund</span>{lane.faucets[0] ? <ExternalLink href={lane.faucets[0].href}>{lane.faucets[0].label}</ExternalLink> : 'Use a public faucet for this chain.'}</li>
         <li><span>3 · Forecast</span>Commit five bins, then reveal the same bins and salt.</li>
         <li><span>4 · Swap</span>Move the pool while the hook meters tick time.</li>
-      </ol>
+      </ol></details>
       {!lane.hook ? <p className="not-deployed" role="status">Not deployed yet. {lane.name} has no open-roster deployment json in this build. Commit, reveal, and swap stay off until that file names a hook.</p> : null}
       {lane.hook && isFinalizedV1Hook(lane.hook) ? <p className="not-deployed" role="alert">This configured hook is a finalized v1 deployment. The page will not send commit or reveal to it.</p> : null}
       <section className="telescope" aria-label="Epoch windows">
@@ -252,8 +278,8 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
           const left = epoch ? remainingSeconds(span.end, now) : 0;
           return <div key={span.key} className={active ? 'telescope-cell is-now' : 'telescope-cell'}>
             <span className="eyebrow">{span.label}{active && epoch ? ` · ${PHASE_LABEL[epoch.phase]}` : ''}</span>
-            <strong>{epoch ? (active ? formatDuration(left) : formatUnixUtc(span.end).slice(5, 16)) : 'Not set'}</strong>
-            <span className="fine">{epoch ? (active ? 'remaining on the chain clock' : formatUnixUtc(span.start)) : (lane.hook ? 'Reading the epoch.' : 'Not deployed yet.')}</span>
+            <strong>{epoch ? (active ? formatDuration(left) : formatUnixUtc(span.end).slice(5, 16)) : '—'}</strong>
+            <span className="fine">{epoch ? (active ? 'remaining on the chain clock' : formatUnixUtc(span.start)) : (epochQuery.isError ? 'RPC unavailable.' : lane.hook ? 'Reading the epoch.' : 'Not deployed yet.')}</span>
             <span className="telescope-fill" aria-hidden="true"><i style={{ width: `${epoch ? windowProgress(span, now) * 100 : 0}%` }} /></span>
           </div>;
         })}
@@ -265,9 +291,9 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
             <p className="fine">{epoch ? PHASE_DETAIL[epoch.phase] : (lane.hook ? 'Reading the epoch on this chain.' : 'The bins stay in this browser until a hook is configured.')} Each bin is at least 0.000001 and the five sum to 1.</p>
             <div className="bin-row">
               {BIN_LABELS.map((label, index) => <div className="bin" key={label}>
-                <div className="bin-track" aria-hidden="true"><span className="bin-fill" style={{ height: `${Math.max(4, binShare(bins[index] ?? '0') * 100)}%`, background: BIN_COLOURS[index] }} /></div>
+                <div className="bin-track" aria-hidden="true"><span className="bin-fill" style={{ height: `${Math.min(100, Math.max(0, binShare(bins[index] ?? '0') * 100))}%`, background: BIN_COLOURS[index] }} /></div>
                 <label htmlFor={`bin-${index}`}>{label}</label>
-                <input id={`bin-${index}`} inputMode="decimal" value={bins[index] ?? ''} onChange={(event) => { const next = [...bins]; next[index] = event.target.value; setBins(next); setTxError(null); }} />
+                <input id={`bin-${index}`} aria-describedby="bin-sum" inputMode="decimal" value={bins[index] ?? ''} onChange={(event) => { const next = [...bins]; next[index] = event.target.value; setBins(next); setTxError(null); }} />
               </div>)}
             </div>
             <p className={parsed.error ? 'bin-sum is-bad' : 'bin-sum'} id="bin-sum">{parsed.error ?? 'The five bins sum to 1.'}</p>
@@ -277,7 +303,7 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
               <button type="button" className="button-link" onClick={() => { const next = balanceBin(bins, 2); if (next) setBins(next); }}>Put the remainder in the centre</button>
             </div>
             {epoch?.phase === 'REVEAL' && !stored ? <label className="fine">Salt from the commit<input value={saltDraft} onChange={(event) => setSaltDraft(event.target.value)} spellCheck={false} /></label> : null}
-            {stored ? <p className="fine">Salt for this wallet and epoch is saved in this browser. <CopyButton value={stored.salt} label="reveal salt" /></p> : <p className="fine">The salt is created when you commit and kept in this browser. Another browser cannot reveal without it.</p>}
+            {stored ? <p className="fine">Saved reveal for this wallet and epoch: {stored.bins.join(' / ')}. <CopyButton value={stored.salt} label="reveal salt" /></p> : <p className="fine">The salt is created when you commit and kept in this browser. Another browser cannot reveal without it.</p>}
             <div className="desk-actions">
               <button type="button" className="button-link primary" disabled={!action.enabled || pending !== null || connecting || switching} onClick={onPrimary}>
                 {pending === action.id || (action.id === 'connect' && connecting) || (action.id === 'switch' && switching) ? <><span className="live-spinner" aria-hidden="true" />{action.pendingLabel}</> : action.label}
@@ -344,7 +370,7 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
           </section>
           <section className="side-card" aria-labelledby="feed-title">
             <h2 id="feed-title">Recent hook logs</h2>
-            {feed.data && feed.data.length > 0 ? <ul className="cohort-list">{feed.data.map((event) => <li key={`${event.transactionHash}-${event.logIndex}`}><span>{event.kind}</span>{lane.explorer ? <ExplorerLink explorer={lane.explorer} kind="tx" value={event.transactionHash} label={event.kind} /> : null}</li>)}</ul> : <p className="fine">{lane.hook && epoch?.poolId ? 'No decoded hook events in the last 800 blocks.' : lane.hook ? 'Reading the epoch.' : 'Not deployed yet, so there is no log range to read.'}</p>}
+            {feed.data && feed.data.length > 0 ? <ul className="cohort-list">{feed.data.map((event) => <li key={`${event.transactionHash}-${event.logIndex}`}><span>{event.kind}</span>{lane.explorer ? <ExplorerLink explorer={lane.explorer} kind="tx" value={event.transactionHash} label={event.kind} /> : null}</li>)}</ul> : <p className="fine">{lane.hook && epoch?.poolId ? (feed.isError ? 'Event read unavailable.' : feed.isPending ? 'Reading recent events…' : 'No decoded hook events in the last 800 blocks.') : lane.hook ? 'Reading the epoch.' : 'Not deployed yet, so there is no log range to read.'}</p>}
           </section>
         </aside>
       </div>
@@ -356,6 +382,7 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
           return <li key={item.slug}><span>{item.name}</span><AddressChip address={item.hook} explorer={item.explorer} label={`${item.name} v1 hook`} /><a href={href.deployments(item.slug)}>Evidence</a>{proof ? <span className="fine">{v1ProofSummary(proof)} Close <ExplorerLink explorer={item.explorer} kind="tx" value={proof.closeTx} label="callback close" /> Finalize <ExplorerLink explorer={item.explorer} kind="tx" value={proof.finalizeTx} label="callback finalize" /></span> : null}</li>;
         })}</ul>
       </section>
+      <a className="button-link" href={href.deployments()}>Open the testnet observatory ↗</a>
     </div>
   </div>;
 }

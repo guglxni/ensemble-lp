@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from tools.testnet_live.lane import LANES, ROOT
+from tools.testnet_live.lane import CORE_LANES, ROOT
 
 OUT = ROOT / "docs" / "TESTNET.md"
 STAGE_LABELS = {
@@ -281,7 +281,7 @@ def main() -> None:
         "chain's finalized head.", "",
     ]
     found = False
-    for name in LANES:
+    for name in CORE_LANES:
         base = ROOT / "deployments" / name / "live"
         summary_path, verify_path = base / "summary.json", base / "verify.json"
         if not summary_path.exists():

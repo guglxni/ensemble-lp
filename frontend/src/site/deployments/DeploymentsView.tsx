@@ -1,5 +1,7 @@
+import { ResearchSignals } from '../research/ResearchSignals';
 import { DEPLOYMENTS, laneBySlug, recognisedReactive, testnetTotals } from '../../data/deployments';
 import type { DeploymentsData } from '../../data/types';
+import { v1CallbackProofs } from '../../live/keepers.generated';
 import { STATUS } from '../../data/status';
 import { DOCS } from '../config';
 import { href } from '../router';
@@ -39,8 +41,16 @@ export function DeploymentsView({ param, data = DEPLOYMENTS }: { param: string |
     <Tabs data={data} current={unknown ? null : param} />
     {unknown ? <div className="empty-state" role="note"><p>No retained lane is called <code>{param}</code>. Choose a lane above.</p></div> : null}
     {!unknown && lane ? <LaneDetail lane={lane} phases={data.phases} /> : null}
+    {param === 'reactive' && data.reactive ? v1CallbackProofs.map(proof => {
+      const sourceLane = data.lanes.find(item => item.chainId === proof.chainId);
+      if (!sourceLane) return null;
+      return <article className="block" key={proof.finalizeTx}><p className="eyebrow">{sourceLane.name} · retained destination receipts</p>
+        <h2>Callback-driven close and finalization</h2><p>Reactive moved v1 epoch {proof.epoch} through both transitions. The separate judge epoch uses its own keeper and schedule.</p>
+        <div className="cta-row"><ExternalLink className="button-link" href={sourceLane.explorer + '/tx/' + proof.closeTx}>Close receipt ↗</ExternalLink><ExternalLink className="button-link" href={sourceLane.explorer + '/tx/' + proof.finalizeTx}>Finalization receipt ↗</ExternalLink></div>
+      </article>;
+    }) : null}
     {!unknown && param === 'reactive' ? <ReactivePanel data={data} /> : null}
-    {!unknown && param === null ? <DeploymentsOverview data={data} /> : null}
+    {!unknown && param === null ? <><DeploymentsOverview data={data} /><ResearchSignals /></> : null}
     <aside className="boundary-note" aria-label="Testnet boundaries">
       <h2 className="h-block">Boundaries</h2>
       {STATUS.testnetBoundaries ? <p><InlineMarkdown source={`Honest boundaries: ${STATUS.testnetBoundaries}`} /></p> : null}

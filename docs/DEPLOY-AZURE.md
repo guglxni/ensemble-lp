@@ -2,7 +2,7 @@
 
 Live demo: <https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io>
 
-This image serves the wallet live epoch. A visitor with no hash route lands on `#/live`. The forecast studio remains a separate calculator at `#/studio`. Hosted `/api/v1/health` reports `mode: WALLET_DEMO`. The local API, with no static directory, still reports `SYNTHETIC_ONLY`.
+This image serves the wallet live epoch. A visitor with no hash route lands on `#/live`. The studio at `#/studio` opens the forecast editor. The research replay and baseline comparisons are at `#/research`, and the testnet observatory is at `#/deployments`. Hosted `/api/v1/health` reports `mode: WALLET_DEMO`. The local API, with no static directory, still reports `SYNTHETIC_ONLY`.
 
 ## What is hosted, and what is not
 
@@ -58,8 +58,7 @@ RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh
 
 The script registers `Microsoft.App` and `Microsoft.ContainerRegistry`, creates the resource group,
 deploys the registry and identity, builds the image remotely with `az acr build` (no local Docker
-needed), and deploys the Container App at the new tag. Re-running it redeploys the current checkout
-(tag defaults to the git short SHA). It prints the live URL.
+needed), and deploys the Container App at the new tag. It archives the committed HEAD and tags the image with its first 12 hash characters. The image includes the full SHA at `/release.json`. The deployment finishes when public ingress serves the requested revision, wallet-mode health, built JavaScript and CSS, and the published judge and research guides.
 
 The Dockerfile sets `VITE_HOSTED_DEMO=true` at build time, which switches the UI label to the hosted wording.
 No credentials are stored in the repository or in GitHub; there is intentionally no CI deploy workflow

@@ -1,3 +1,4 @@
+import { ReplayLab } from './ReplayLab';
 import { RESEARCH } from '../../data/research';
 import type { ResearchData } from '../../data/types';
 import { DOCS } from '../config';
@@ -15,9 +16,10 @@ export function ResearchView({ param, data = RESEARCH }: { param: string | null;
     <header className="view-head">
       <p className="eyebrow">{data.sources.length} sources · {data.linkCheck.summary[0] ?? ''}</p>
       <h1 tabIndex={-1} data-route-heading>Research foundations</h1>
-      <p className="lead">Adapted, not reproduced. Each source is cited for what it actually establishes; no paper's theorem, empirical result or performance claim is transferred. Calibration is not profit.</p>
+      <p className="lead">Explore the forecasting rules and liquidity research behind the hook. Replay a measured epoch, then follow each method from its paper to its implementation.</p>
       {data.discipline ? <p className="discipline"><InlineMarkdown source={data.discipline} /></p> : null}
     </header>
+    <ReplayLab />
     <nav className="view-tabs" aria-label="Research groups">
       <ul>
         <li><a href={href.research()} aria-current={group === null ? 'page' : undefined}>All {data.sources.length}</a></li>

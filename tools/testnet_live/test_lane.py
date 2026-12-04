@@ -30,6 +30,12 @@ class LaneConfigTests(unittest.TestCase):
             self.assertTrue(config["rpc"].startswith("https://"))
             self.assertRegex(config["poolManager"], r"^0x[0-9a-fA-F]{40}$")
 
+    def test_arbitrum_sepolia_is_configured_for_core_execution(self):
+        config = lane.CORE_LANES["arbitrum-sepolia"]
+        self.assertEqual(config["chainId"], 421614)
+        self.assertEqual(config["poolManager"], "0xFB3e0C6F74eB1a21CC1Da29aeC80D2Dfe6C9a317")
+        self.assertNotIn("arbitrum-sepolia", lane.LANES)
+
     def test_pool_manager_addresses_are_distinct_per_chain(self):
         managers = [config["poolManager"].lower() for config in lane.LANES.values()]
         self.assertEqual(len(set(managers)), len(managers))

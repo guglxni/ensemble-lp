@@ -65,6 +65,15 @@ LANES = {
         "explorer": "https://sepolia.basescan.org",
     },
 }
+# Additional v4 execution lane. Open-roster and keeper runners have separate capabilities.
+CORE_LANES = {
+    **LANES,
+    "arbitrum-sepolia": {
+        "chainId": 421614, "rpc": "https://sepolia-rollup.arbitrum.io/rpc",
+        "poolManager": "0xFB3e0C6F74eB1a21CC1Da29aeC80D2Dfe6C9a317",
+        "explorer": "https://sepolia.arbiscan.io",
+    },
+}
 TESTNET_CHAIN_IDS = {lane["chainId"] for lane in LANES.values()}
 STATE_FIELDS = (
     "phase epoch generation openingReferenceTick openedAt commitDeadline revealDeadline activationDeadline "
@@ -253,7 +262,7 @@ class Lane:
     script_file = SCRIPT_FILE
 
     def __init__(self, name: str, *, live: bool, url: str, wallets: Wallets, output: Path):
-        self.name, self.live, self.lane = name, live, LANES[name]
+        self.name, self.live, self.lane = name, live, CORE_LANES[name]
         self.rpc, self.url, self.wallets, self.output = Rpc(url), url, wallets, output
         self.is_fork = not live
         self.state_path = output / "state.json"
@@ -329,7 +338,7 @@ class Lane:
     # -- stages ----------------------------------------------------------------------------------------------
     def preflight(self) -> None:
         chain_id = self.rpc.chain_id()
-        if chain_id != self.lane["chainId"] or chain_id not in TESTNET_CHAIN_IDS:
+        if chain_id != CORE_LANES[self.name]["chainId"] or chain_id != self.lane["chainId"]:
             raise LaneError(f"wrong chain: expected {self.lane['chainId']}, got {chain_id}")
         code = self.rpc.call("eth_getCode", [self.lane["poolManager"], "latest"])
         if code in ("0x", ""):
@@ -571,7 +580,7 @@ class Lane:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--lane", choices=sorted(LANES), required=True)
+    parser.add_argument("--lane", choices=sorted(CORE_LANES), required=True)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--fork", action="store_true", help="rehearse on an owned local Anvil fork")
     group.add_argument("--live", action="store_true", help="send real testnet transactions")
@@ -581,7 +590,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="archive an unfinished journal under attempts/ and start a new lifecycle (deployed libraries are reused)")
     args = parser.parse_args(argv)
 
-    lane = LANES[args.lane]
+    lane = CORE_LANES[args.lane]
     base = ROOT / "deployments" / args.lane
     wallets = Wallets()
     fork = None

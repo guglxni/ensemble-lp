@@ -6,6 +6,8 @@
 
 **Live demo:** [https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io). The page in this repository is the wallet epoch. Connect an injected wallet, commit one five-bin forecast, reveal it, and swap. Swaps count only after `activate`. The steps are in [docs/JUDGE_GUIDE.md](docs/JUDGE_GUIDE.md) and [docs/JUDGE-EPOCH.md](docs/JUDGE-EPOCH.md). Redeploy from this main with `RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh`. The container scales to zero, so the first load after idle can take up to a minute. See [Azure hosting](docs/DEPLOY-AZURE.md).
 
+The [research studio guide](docs/RESEARCH-STUDIO.md) covers testnet provider reads, recorded forecast replay and the experimental contracts.
+
 [![CI](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml/badge.svg)](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Solidity 0.8.26](https://img.shields.io/badge/solidity-0.8.26-363636)
