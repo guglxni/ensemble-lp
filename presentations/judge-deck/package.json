@@ -1,0 +1,24 @@
+{
+  "name": "ensemblelp-judge-deck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Silent 16:9 judge deck for EnsembleLP, HK-UHI11-1317.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts JudgeDeck out/ensemblelp-judge-deck.mp4 --codec=h264 --crf=20",
+    "stills": "remotion still src/index.ts JudgeDeck out/slide-01.png --frame=72 && remotion still src/index.ts JudgeDeck out/slide-10.png --frame=1694",
+    "compositions": "remotion compositions src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}
