@@ -5,7 +5,11 @@ date: 2026-12-04
 
 # Lasna callback post-back
 
-Issue #6 stays open. The Unichain proof callbacks were requested and delivered. `getCallbacks` is still an empty array, so the result has not been posted.
+Issue #6 stays open. `getCallbacks` on `0x8888888888888888888888888888888888888888` is still empty for both Unichain proof transactions. A later read found that this is not because nobody posts callback results.
+
+The later read is `verification/HOOK-10-REACTIVE-CALLBACK-POSTER.md`. `storeCallbacks` on the Omni system contract is `onlyOperators`, and that contract has no `CallbackPosted` logs in the windows checked. The signer `0x4e25a24af26e02073461f368150703ddbe844662` does post results, on the legacy system contract `0x0000000000000000000000000000000000fffFfF`, and only for legacy triggers whose destination chain is Lasna. Cross-chain deliveries, including the Unichain proof, are not in that store. Empty `err` was not observed for these two transactions.
+
+The sections below are the earlier Omni-contract read. They remain accurate for `0x8888…8888`. They are not accurate for the legacy contract.
 
 ## Reads at block 9,907,734
 
@@ -24,7 +28,7 @@ The destination receipts are unchanged and successful. Close `0x1d3e33d948bff624
 
 The system-contract implementation `0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb` is a Sourcify exact match (match 57579646, verified 2026-10-29). `getCallbacks` reads storage that `storeCallbacks` writes. `storeCallbacks` is `onlyOperators` and emits `CallbackPosted(uint256,address,uint256,uint256,uint256,uint256,bytes)`.
 
-That event has no logs from block 7,900,000 (2026-11-09 06:26:30 UTC) through block 9,907,545. Other requests in the same window are also unposted, including the RNK docs example `0x6dacb1e252ccd5d556ce62e90770bcd8c6a923430a8aed4b1b710b8f17208137` at block 7,973,280. No operator has stored a callback result in those 25 days, so there is no empty-`err` record for these two transactions.
+That event has no logs on `0x8888…8888` from block 7,900,000 (2026-11-09 06:26:30 UTC) through block 9,907,545. The same topic on the legacy system contract is not empty. See the later read. There is still no empty-`err` record for these two transactions on either contract.
 
 The injected signer is `INJ_ADDR` and `_operators` for that address is false. The owner `0x10be5Db673D1FEEA5d0D4C6d57A1098CDC007c89` is an operator. The reactive transactions are valid `trigger` calls. They are not `storeCallbacks` calls, and that signer cannot make one.
 
