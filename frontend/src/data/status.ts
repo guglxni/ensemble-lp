@@ -15,8 +15,8 @@ export const STATUS: StatusData = {
     },
     {
       "area": "Integrated Vault demo",
-      "state": "Real K0/K1/K5 run and fresh replay, plus 14,708 executed evidence mutations across 190 categories; **final integrated-demo review is in progress**",
-      "evidence": "[Candidate manifest](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) · [repair receipt](verification/HOOK-6-VAULT-DEMO-TOOLING-REPAIR-04.md)"
+      "state": "Real K0/K1/K5 run and fresh replay. The retained mutation report has 14,708 executed cases across 190 categories. Manifest 06 binds a different hash. **Final integrated-demo review is in progress**",
+      "evidence": "[Hash note](docs/VAULT-MUTATION-EVIDENCE.md) · [manifest 06](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) · [manifest 07](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-07.json)"
     },
     {
       "area": "Recorded test suites",
@@ -36,7 +36,7 @@ export const STATUS: StatusData = {
     {
       "area": "Root license",
       "state": "MIT",
-      "evidence": "[LICENSE](LICENSE) · dependency notices in [protocol/NOTICE.md](protocol/NOTICE.md)"
+      "evidence": "[LICENSE](LICENSE) · dependency notices in [protocol/NOTICE.md](protocol/NOTICE.md) · [SPDX note](docs/LICENSING.md)"
     }
   ],
   "suites": {

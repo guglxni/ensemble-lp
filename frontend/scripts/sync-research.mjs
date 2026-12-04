@@ -252,7 +252,7 @@ export function buildStatus(readme) {
     return Number(match[1].replace(/,/g, ''));
   };
   const vault = rows.find((row) => row.area === 'Integrated Vault demo')?.state ?? '';
-  const mutations = /([\d,]+) executed evidence mutations across (\d+) categories/.exec(vault);
+  const mutations = /([\d,]+) executed (?:evidence mutations|cases) across (\d+) categories/.exec(vault);
   if (!mutations) throw new Error('mutation count not found');
   const testnet = section(readme, '## Live testnet deployment', '\n## Evidence and replay');
   const boundaries = /Honest boundaries: (.+?)\n/.exec(testnet)?.[1] ?? null;
