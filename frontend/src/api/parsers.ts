@@ -352,10 +352,13 @@ export function parseHealthResponse(value: unknown): HealthResponse {
   const body = record(value, 'response');
   const service = boundedString(body.service, 'response.service', 80);
   const version = boundedString(body.version, 'response.version', 40);
-  if (body.mode !== 'SYNTHETIC_ONLY') throw new ResponseValidationError('response.mode', 'expected SYNTHETIC_ONLY.');
+  if (body.mode !== 'SYNTHETIC_ONLY' && body.mode !== 'WALLET_DEMO') {
+    throw new ResponseValidationError('response.mode', 'expected SYNTHETIC_ONLY or WALLET_DEMO.');
+  }
+  const mode: HealthResponse['mode'] = body.mode === 'WALLET_DEMO' ? 'WALLET_DEMO' : 'SYNTHETIC_ONLY';
   if (body.chain_effects !== false) throw new ResponseValidationError('response.chain_effects', 'expected false.');
   if (body.status !== 'ok') throw new ResponseValidationError('response.status', 'expected ok.');
-  return { service, version, mode: 'SYNTHETIC_ONLY', chain_effects: false, status: 'ok' };
+  return { service, version, mode, chain_effects: false, status: 'ok' };
 }
 
 export function parseApiErrorEnvelope(value: unknown): ApiErrorEnvelope {

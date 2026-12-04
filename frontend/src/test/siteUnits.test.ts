@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parseHealthResponse, ResponseValidationError } from '../api/parsers';
 import { formatUnixUtc, plural, shortHex } from '../lib/format';
 import { configuredHostedUrl, hostedDemoUrl, repoFile, runtimeEnvironment } from '../site/config';
-import { href, parseRoute } from '../site/router';
+import { hostedEntryHash, href, parseRoute } from '../site/router';
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -29,6 +29,16 @@ describe('hash routes', () => {
       expect(parseRoute(link).view).not.toBeUndefined();
     }
     expect(parseRoute(href.deployments('unichain-sepolia')).param).toBe('unichain-sepolia');
+  });
+
+  it('opens the wallet epoch for a hosted visitor who has not picked a route', () => {
+    expect(hostedEntryHash('', true)).toBe('#/live');
+    expect(hostedEntryHash('#', true)).toBe('#/live');
+    expect(hostedEntryHash('#/', true)).toBe('#/live');
+    expect(hostedEntryHash('#/studio', true)).toBeNull();
+    expect(hostedEntryHash('#/live', true)).toBeNull();
+    expect(hostedEntryHash('', false)).toBeNull();
+    expect(hostedEntryHash('#/', false)).toBeNull();
   });
 });
 
@@ -64,6 +74,8 @@ describe('health response parser', () => {
   const ok = { service: 'ensemblelp-local-api', version: '0.1.0', mode: 'SYNTHETIC_ONLY', chain_effects: false, status: 'ok' };
   it('accepts the contract response', () => {
     expect(parseHealthResponse(ok)).toEqual(ok);
+    const hosted = { service: 'ensemblelp-web', version: '0.1.0', mode: 'WALLET_DEMO', chain_effects: false, status: 'ok' };
+    expect(parseHealthResponse(hosted)).toEqual(hosted);
   });
   it.each([
     ['mode', { ...ok, mode: 'LIVE' }],

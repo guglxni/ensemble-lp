@@ -35,7 +35,7 @@ export function runtimeEnvironment(location: Pick<Location, 'hostname'> = window
   return hostedDemoBuild() ? 'hosted' : 'preview';
 }
 
-/** The public URL of the hosted synthetic demo: explicit config first, then this origin when this build is the hosted one. */
+/** The public URL of the hosted demo: explicit config first, then this origin when this build is the hosted one. */
 export function hostedDemoUrl(location: Pick<Location, 'origin'> = window.location): string | null {
   return configuredHostedUrl() ?? (hostedDemoBuild() ? location.origin : null);
 }

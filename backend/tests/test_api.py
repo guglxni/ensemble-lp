@@ -76,6 +76,15 @@ def test_health_reports_synthetic_only_mode():
     assert response.json() == {"service": "ensemblelp-local-api", "version": "0.1.0", "mode": "SYNTHETIC_ONLY", "chain_effects": False, "status": "ok"}
 
 
+def test_hosted_health_reports_wallet_demo(monkeypatch):
+    from backend.ensemblelp.api import app
+
+    monkeypatch.setenv("ENSEMBLELP_STATIC_DIR", "/tmp/ensemblelp-static-unused")
+    response = TestClient(app).get("/api/v1/health")
+    assert response.status_code == 200
+    assert response.json() == {"service": "ensemblelp-web", "version": "0.1.0", "mode": "WALLET_DEMO", "chain_effects": False, "status": "ok"}
+
+
 def test_demo_returns_canonical_fixture_and_targets():
     from backend.ensemblelp.api import app
 

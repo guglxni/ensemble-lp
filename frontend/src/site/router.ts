@@ -10,6 +10,13 @@ export interface Route {
 
 export const LANDING_SECTIONS = ['how', 'studio-story', 'testnets', 'live', 'evidence', 'research-teaser', 'architecture', 'boundaries'] as const;
 
+/** Hosted builds open the wallet epoch when the visitor has not chosen a route. */
+export function hostedEntryHash(hash: string, hosted: boolean): '#/live' | null {
+  if (!hosted) return null;
+  if (hash === '' || hash === '#' || hash === '#/') return '#/live';
+  return null;
+}
+
 export function parseRoute(hash: string): Route {
   const path = hash.replace(/^#\/?/, '').split('?')[0] ?? '';
   const [head = '', tail = null] = path.split('/').filter(Boolean) as [string?, string?];

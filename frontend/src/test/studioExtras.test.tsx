@@ -120,14 +120,15 @@ describe('studio calibration, receipt and hosted wording', () => {
     expect(screen.getByText(/Synthetic receipt downloaded/)).toBeInTheDocument();
   });
 
-  it('labels the hosted build as a synthetic demo without claiming local-only', async () => {
+  it('labels the hosted studio as a calculator and points at the live epoch', async () => {
     vi.stubEnv('VITE_HOSTED_DEMO', 'true');
     installFetch();
     render(<App />);
     await screen.findByText('30%');
-    expect(screen.getAllByText('SYNTHETIC DEMO (hosted)')).toHaveLength(1);
+    expect(screen.getAllByText('SYNTHETIC STUDIO')).toHaveLength(1);
+    expect(screen.queryByText('SYNTHETIC DEMO (hosted)')).not.toBeInTheDocument();
     expect(screen.queryByText('SYNTHETIC / LOCAL ONLY')).not.toBeInTheDocument();
-    expect(screen.getByText(/no wallet, chain connection, or economic outcome/i)).toBeInTheDocument();
+    expect(screen.getByText(/does not send a transaction/i)).toBeInTheDocument();
     expect(screen.getByText('HOSTED DEMO')).toBeInTheDocument();
   });
 

@@ -107,7 +107,7 @@ export interface CalibrationPreviewResponse {
 export interface HealthResponse {
   service: string;
   version: string;
-  mode: 'SYNTHETIC_ONLY';
+  mode: 'SYNTHETIC_ONLY' | 'WALLET_DEMO';
   chain_effects: false;
   status: 'ok';
 }

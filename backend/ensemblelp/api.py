@@ -71,6 +71,9 @@ async def _request_json(request: Request) -> Any:
 
 @app.get("/api/v1/health")
 def health():
+    # The hosted container serves the wallet epoch. The studio routes stay a calculator.
+    if os.environ.get("ENSEMBLELP_STATIC_DIR"):
+        return {"service": "ensemblelp-web", "version": "0.1.0", "mode": "WALLET_DEMO", "chain_effects": False, "status": "ok"}
     return {"service": "ensemblelp-local-api", "version": "0.1.0", "mode": "SYNTHETIC_ONLY", "chain_effects": False, "status": "ok"}
 
 

@@ -131,7 +131,8 @@ describe('site shell and landing', () => {
     installFetch();
     render(<Site />);
     expect(screen.getByText('You are on the hosted demo now.')).toBeInTheDocument();
-    expect(screen.getByText('Forecast studio · synthetic demo')).toBeInTheDocument();
+    expect(screen.getByText('Forecast studio · calculator')).toBeInTheDocument();
+    expect(screen.queryByText('SYNTHETIC DEMO')).not.toBeInTheDocument();
     await screen.findByText('Online');
   });
 
@@ -182,7 +183,7 @@ describe('site shell and landing', () => {
     for (const title of ['Testnet only', 'Mock tokens, demo marks', 'Not audited', 'No yield or return claims', 'Synthetic studio']) {
       expect(within(boundaries).getByRole('heading', { name: title })).toBeInTheDocument();
     }
-    expect(within(boundaries).getByText(/No Reactive evidence is bundled in this build/)).toBeInTheDocument();
+    expect(within(boundaries).getByText(/A Reactive callback closing an epoch is not proven by the retained evidence/)).toBeInTheDocument();
     await screen.findByText('Online');
   });
 });

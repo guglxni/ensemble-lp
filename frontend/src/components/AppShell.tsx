@@ -14,7 +14,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="synthetic-banner" role="note">
       <span className="boundary-mark" aria-hidden="true" />
       {isHosted
-        ? <div><strong>SYNTHETIC DEMO (hosted)</strong><p>Arithmetic and interface behavior are real in this hosted demo; there is no wallet, chain connection, or economic outcome, and nothing you enter is stored.</p></div>
+        ? <div><strong>SYNTHETIC STUDIO</strong><p>This calculator does not send a transaction. Commit, reveal, and swap on the live epoch.</p></div>
         : <div><strong>SYNTHETIC / LOCAL ONLY</strong><p>Arithmetic and interface behavior are real in this local slice; chain execution and economic outcomes are not connected.</p></div>}
     </div>
     <nav className="step-rail" aria-label="Workflow" tabIndex={0}>

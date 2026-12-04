@@ -33,7 +33,7 @@ export function StudioStory() {
     { key: 'target', label: 'Target', values: shares(STORY.targetAfter), style: 'fill', tone: 'signal' },
   ];
   return <section className="section section-alt" aria-labelledby="studio-story">
-    <SectionHead id="studio-story" eyebrow={hostedDemoBuild() ? 'Forecast studio · synthetic demo' : 'Forecast studio · synthetic, local'} title="One curator changes her mind. Watch the target move." lead="The studio runs the aggregation through a real HTTP API on a declared synthetic fixture. It never claims an allocation happened." />
+    <SectionHead id="studio-story" eyebrow={hostedDemoBuild() ? 'Forecast studio · calculator' : 'Forecast studio · synthetic, local'} title="One curator changes her mind. Watch the target move." lead="The studio runs the aggregation through a real HTTP API on a declared synthetic fixture. It never claims an allocation happened." />
     <div className="story">
       <figure className="story-frame">
         <FiveBins series={before} label="Before: Alice 0.10, 0.20, 0.40, 0.20, 0.10; Bob 0.10, 0.10, 0.20, 0.25, 0.35; target 0.10, 0.15, 0.30, 0.225, 0.225" />

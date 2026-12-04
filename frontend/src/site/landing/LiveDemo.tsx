@@ -61,7 +61,7 @@ export function LiveDemoCard() {
           <p className="live-url"><Chip tone="notice">Deploying</Chip></p>
           <p className="fine">The hosted URL is not published in this build yet. Run the stack locally with the commands in the README.</p>
         </>}
-        <p className="fine">Label in hosted builds: <strong>SYNTHETIC DEMO</strong>. No wallet, no chain connection, nothing you enter is stored.</p>
+        <p className="fine">The live epoch is the wallet path. This studio is a separate calculator and does not send a transaction.</p>
       </article>
       <article className="live-card" aria-labelledby="live-api">
         <div className="live-card-head">
