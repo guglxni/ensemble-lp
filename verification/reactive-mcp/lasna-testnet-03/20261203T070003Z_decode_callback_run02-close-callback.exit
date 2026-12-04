@@ -1,0 +1,2 @@
+0
+command: mcporter call https://mcp.rnk.dev/mcp.decode_callback --args <105 bytes sha256 a92618b3830939a7b0081f92b705fa2f776895e7557e42771e26fcb2cac6dacf>

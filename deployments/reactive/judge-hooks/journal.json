@@ -1,0 +1,35 @@
+{
+  "balancesBefore": {
+    "base": 118778575247122872,
+    "ethereum": 2199994480055780507,
+    "lasna": 2039226099997892261,
+    "unichain": 118424606950010780
+  },
+  "lanes": {
+    "base-sepolia": {
+      "chainId": 84532,
+      "configHash": "0x0ac57f4b31df2196f4f5d25da160fe55712852dc45d784f4df82a564d0cbadfe",
+      "epoch": 2,
+      "hook": "0xb4904CF42970487C3fD53f7faA7546E6f2ecc040",
+      "poolId": "0x25bd53b5116d92124328908bf47c898c76aa9187581f2696faa1ef2821f40843",
+      "proxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585"
+    },
+    "ethereum-sepolia": {
+      "chainId": 11155111,
+      "configHash": "0xdbf51a5986f3b45dcf452bd6e4d58a3112c6fd7b7ce823c5573fd69739cc9c06",
+      "epoch": 2,
+      "hook": "0x4619f77908B6377a993F5E90B5dEf07F9Af48040",
+      "poolId": "0xd9316b3b7001261752f85765d8e26b57978b4fb475740cee0ad4e3437f5b0919",
+      "proxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4"
+    },
+    "unichain-sepolia": {
+      "chainId": 1301,
+      "configHash": "0x5e6070581bf1015e32687a73b6c8cac765698a7585aef180c959db77d0d1a7c9",
+      "epoch": 2,
+      "hook": "0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040",
+      "poolId": "0x1b0c71027e46625f012c9f8b75f3454728d6ce88cfacab64d034af225ad778fb",
+      "proxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1"
+    }
+  },
+  "stages": {}
+}

@@ -1,0 +1,6 @@
+HEALTH: FAIL
+mode: live
+- MCP_VERDICT_UNKNOWN: MCP diagnostic verdict is not the required OK_HEALTH
+- CANNOT_REACT: RC cannot react now
+- HEALTH_NO_ACTIVE_SUBSCRIPTION: health check reports no active subscriptions
+evidence records: 1

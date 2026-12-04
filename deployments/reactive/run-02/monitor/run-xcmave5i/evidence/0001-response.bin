@@ -1,0 +1,37 @@
+{
+  "tool": "list_subscriptions",
+  "network": "lasna",
+  "verdict": "NO_SUBSCRIPTION",
+  "confidence": "proven",
+  "summary": "No live filter lists 0x9b5E9c365F74FeA300e759F617f8e9d785BdD591 as a subscriber (filters version 23151).",
+  "findings": [],
+  "fix": [
+    "Check that subscribe() is called by the reactive contract (msg.sender is the subscriber) on 0x8888…8888, and that the transaction succeeded.",
+    "Remember that logs emitted before the Subscribe transaction are never replayed."
+  ],
+  "limits": [],
+  "data": {
+    "filtersVersion": 23151,
+    "totalFilters": 9607,
+    "subscriptions": [],
+    "subscriptionsTotal": 0,
+    "subscriptionsTruncated": false,
+    "history": [
+      {
+        "kind": "Unsubscribe",
+        "block": 9833955,
+        "tx": "0xcdcc0a0e5130c26631c5c0111993f2460811a555d4ebf2b8ce34939264a300f1",
+        "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c"
+      },
+      {
+        "kind": "Subscribe",
+        "block": 9832848,
+        "tx": "0x4c57d086f0e254f63d8bc47b86ae01a24e36c9cd6e9754e6140bf7e1badb14bb",
+        "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c"
+      }
+    ],
+    "historyTotal": 2,
+    "historyTruncated": false,
+    "rpcRequests": 13
+  }
+}

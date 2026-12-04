@@ -1,0 +1,121 @@
+[
+  {
+    "type": "function",
+    "name": "pool",
+    "inputs": [
+      {
+        "name": "qWad",
+        "type": "uint256[5][]",
+        "internalType": "uint256[5][]"
+      },
+      {
+        "name": "storedInfluence",
+        "type": "uint256[]",
+        "internalType": "uint256[]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "aggregate",
+        "type": "uint256[5]",
+        "internalType": "uint256[5]"
+      },
+      {
+        "name": "normalizedPriors",
+        "type": "uint256[]",
+        "internalType": "uint256[]"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "score",
+    "inputs": [
+      {
+        "name": "qWad",
+        "type": "uint256[5][]",
+        "internalType": "uint256[5][]"
+      },
+      {
+        "name": "priors",
+        "type": "uint256[]",
+        "internalType": "uint256[]"
+      },
+      {
+        "name": "elapsed",
+        "type": "uint64[5]",
+        "internalType": "uint64[5]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "yWad",
+        "type": "uint256[5]",
+        "internalType": "uint256[5]"
+      },
+      {
+        "name": "scores",
+        "type": "int256[]",
+        "internalType": "int256[]"
+      },
+      {
+        "name": "newWeights",
+        "type": "uint256[]",
+        "internalType": "uint256[]"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "error",
+    "name": "CohortSize",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "CohortSize",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "EmptyObservation",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidExponent",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidLogRatio",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NormalizationFailed",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "RoundedWeightVanished",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "WeightsNotNormalized",
+    "inputs": [
+      {
+        "name": "actualSum",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ZeroWeight",
+    "inputs": []
+  }
+]

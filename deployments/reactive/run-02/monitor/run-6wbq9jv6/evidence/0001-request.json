@@ -1,0 +1,1 @@
+{"arguments":{"network":"lasna"},"endpoint":"https://mcp.rnk.dev/mcp","invocation":"https://mcp.rnk.dev/mcp.get_network_info(network: \"lasna\")","tool":"get_network_info"}

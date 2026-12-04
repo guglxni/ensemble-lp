@@ -1,0 +1,6 @@
+SUBSCRIPTIONS: FAIL
+mode: live
+- MCP_VERDICT_UNKNOWN: MCP diagnostic verdict is not the required OK_SUBSCRIPTIONS
+- NO_ACTIVE_SUBSCRIPTION: RC has no active subscription
+- EXPECTED_FILTER_NOT_ACTIVE: no active RC subscription matches every expected filter field
+evidence records: 1

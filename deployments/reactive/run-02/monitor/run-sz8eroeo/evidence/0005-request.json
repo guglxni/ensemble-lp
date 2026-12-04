@@ -1,0 +1,1 @@
+{"body":{"id":1,"jsonrpc":"2.0","method":"eth_getBlockByNumber","params":["finalized",false]},"url":"https://ethereum-sepolia-rpc.publicnode.com"}

@@ -1,0 +1,118 @@
+{
+  "tool": "trace_origin_event",
+  "network": "lasna",
+  "verdict": "CALLBACK_NOT_POSTED",
+  "confidence": "cannot_prove",
+  "summary": "Reaction succeeded; callback problem: No delivery result for the callback (log 2) to Ethereum Sepolia, and no CallbackPosted event exists on this network in the last 30,000 blocks: results are not being posted back, so delivery cannot be read from Reactive.",
+  "findings": [
+    {
+      "stage": "sequencing",
+      "verdict": "SEQUENCED_CARRIED",
+      "confidence": "proven",
+      "summary": "Own-chain log reacted to in block 9832901.",
+      "evidence": [
+        {
+          "kind": "origin receipt",
+          "chainId": 5318007,
+          "ref": "0x535a19839bfd4e3e264e5d00e5b5e8b05ad044272ad86adb1ea01ce36b82cea5",
+          "note": "block 9832900, status 0x1, 3 log(s)"
+        }
+      ]
+    },
+    {
+      "stage": "reaction",
+      "verdict": "REACTED",
+      "confidence": "proven",
+      "summary": "react() succeeded and requested 1 callback(s).",
+      "evidence": [
+        {
+          "kind": "reactive tx",
+          "ref": "0x93b1c9c13063c757d98ca55f7c9554e3217a25ba47b807d25975e8989606977f",
+          "note": "block 9832901, gasUsed 87281",
+          "url": "https://lasna.reactscan.net/tx/0x93b1c9c13063c757d98ca55f7c9554e3217a25ba47b807d25975e8989606977f"
+        }
+      ]
+    },
+    {
+      "stage": "callback",
+      "verdict": "GAS_BUDGET",
+      "confidence": "likely",
+      "summary": "Of gasLimit 600000, about 374776 reaches the target (proxy overhead 200000, intrinsic ~25224).",
+      "evidence": []
+    },
+    {
+      "stage": "callback",
+      "verdict": "DEST_FUNDING",
+      "confidence": "proven",
+      "summary": "Recipient on Ethereum Sepolia (11155111) now: debt 0 native, reserves 0.004999999135519703 native at proxy 0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4.",
+      "evidence": []
+    },
+    {
+      "stage": "delivery",
+      "verdict": "CALLBACK_NOT_POSTED",
+      "confidence": "cannot_prove",
+      "summary": "No delivery result for the callback (log 2) to Ethereum Sepolia, and no CallbackPosted event exists on this network in the last 30,000 blocks: results are not being posted back, so delivery cannot be read from Reactive.",
+      "evidence": [
+        {
+          "kind": "getCallbacks",
+          "ref": "0x93b1c9c13063c757d98ca55f7c9554e3217a25ba47b807d25975e8989606977f",
+          "note": "empty"
+        }
+      ]
+    },
+    {
+      "stage": "delivery",
+      "verdict": "NO_FAILURE_SEEN",
+      "confidence": "cannot_prove",
+      "summary": "No CallbackFailure for 0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e at the Ethereum Sepolia proxy in blocks 12261335-12261402: the callback either succeeded or was never delivered. Check the recipient's own events.",
+      "evidence": []
+    }
+  ],
+  "fix": [],
+  "limits": [
+    "The type of the first callback parameter was not verified; pass functionSignature to check it."
+  ],
+  "data": {
+    "originLogs": {
+      "items": [
+        {
+          "logIndex": 2,
+          "address": "0x0000000000000000000000000000000000fffFfF",
+          "topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70",
+          "topics": 2
+        }
+      ],
+      "total": 1,
+      "truncated": false
+    },
+    "processedInBlock": 9832901,
+    "reaction": {
+      "tx": "0x93b1c9c13063c757d98ca55f7c9554e3217a25ba47b807d25975e8989606977f",
+      "block": 9832901,
+      "route": "omni (0x8888…8888)",
+      "rc": "0x9b5E9c365F74FeA300e759F617f8e9d785BdD591",
+      "rcAttribution": "proven",
+      "origin": {
+        "chainId": 5318007,
+        "chain": "Reactive Lasna",
+        "contract": "0x0000000000000000000000000000000000fffFfF",
+        "block": 9832900,
+        "tx": "0x535a19839bfd4e3e264e5d00e5b5e8b05ad044272ad86adb1ea01ce36b82cea5",
+        "logIndex": 2,
+        "topicCount": 2
+      },
+      "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c",
+      "gasUsed": 87281
+    },
+    "callbacks": [
+      {
+        "destination": "Ethereum Sepolia (11155111)",
+        "recipient": "0x9C282Ce8f2933B0ED10C8ee4a3dc00725FCB2e5e",
+        "gasLimit": "600000",
+        "legacy": false,
+        "payload": "0xeecbeb070000000000000000000000000000000000000000000000000000000000000000…"
+      }
+    ],
+    "rpcRequests": 21
+  }
+}

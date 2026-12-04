@@ -1,0 +1,385 @@
+{
+  "active": {
+    "configHash": "0x0ccadea0cd55f70584079d7820faf71ae594a7087db44949cd463f5fd516f881",
+    "epoch": 2,
+    "observationEndsAt": 1796247312,
+    "observationStartedAt": 1796246712
+  },
+  "epoch": {
+    "commitDeadline": 1796246136,
+    "configHash": "0x0ccadea0cd55f70584079d7820faf71ae594a7087db44949cd463f5fd516f881",
+    "epoch": 2,
+    "hook": "0xD519E52279248fa5D1e64B9201535C295fBB8040",
+    "openedAt": 1796245716,
+    "revealDeadline": 1796246616
+  },
+  "explorers": {
+    "lane": "https://sepolia.etherscan.io",
+    "lasna": "https://lasna.reactscan.net"
+  },
+  "funding": {
+    "expectedLreactWei": 5000000000000000000,
+    "faucet": "0x9b9BB25f1A81078C544C829c5EB7822d747Cf434",
+    "l1BalanceAfterWei": 2409999997092609848,
+    "l1BalanceBeforeWei": 2459999997092864128,
+    "l1SpentWeiIncludingGas": 50000000000254280,
+    "lasnaBalanceAfterWei": 5000000000000000000,
+    "lasnaBalanceBeforeWei": 0,
+    "lasnaDeltaWei": 5000000000000000000,
+    "transaction": "0x832c24a938f364bbc06dabea650fff2e7b71841045f575dc112288ed46761b37",
+    "valueWei": 50000000000000000
+  },
+  "hook": "0xD519E52279248fa5D1e64B9201535C295fBB8040",
+  "issue": "https://github.com/guglxni/ensemble-lp/issues/6",
+  "keeper": {
+    "adapter": {
+      "address": "0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81",
+      "block": 12259091,
+      "gasUsed": 6722456,
+      "transaction": "0x0c4b34d71c76bdf194b9c9a5605bde451d3915fda74b2b76cc438528869f5cf1"
+    },
+    "adapterReserveTransaction": "0xf154ccca5f019555116fb9634f8efec2056cd30c3ee2d69d7b21f8972ebf886c",
+    "destinationEvents": [],
+    "finalReadback": {
+      "adapterConsumed": {},
+      "rcStatus": {
+        "callback": "0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81",
+        "remainingRequests": "20",
+        "subscribed": "false"
+      },
+      "roster": "[0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC, 0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F]\n[568238581902278482 [5.682e17], 431761418097721518 [4.317e17]]\n0x501b891f97ff3a7517063c9dc9a70bc7dad0f269f3019367372fdc1adf5fd29f",
+      "state": {
+        "activationDeadline": 1796247492,
+        "activePositionSetHash": "0x1cbbb8285baf30b16a58d16fa7b3b3813204566d93ba212a2b7b1668091b6f67",
+        "allocationHash": "0xac40faf13a0e2578badc5c31dd062d2ac6a278eeb0cd92f9ed85bf74736bd94d",
+        "commitDeadline": 1796246136,
+        "configHash": "0x0ccadea0cd55f70584079d7820faf71ae594a7087db44949cd463f5fd516f881",
+        "elapsedSeconds": "[0, 0, 600, 0, 0]",
+        "epoch": 2,
+        "finalizeReason": "2",
+        "fixedCloseCap": 1796248692,
+        "generation": "2",
+        "gridHash": "0x449ca03963308c0623d7313af2f751b34292ad4393f94976b8267a46a410d5bb",
+        "lastObservedAt": "1796247312 [1.796e9]",
+        "lastTick": "-120",
+        "observationEndsAt": 1796247312,
+        "observationInitialized": "true",
+        "observationStartedAt": 1796246712,
+        "observationSwapCount": 2,
+        "openedAt": 1796245716,
+        "openingReferenceTick": "-120",
+        "phase": 5,
+        "policyDigest": "0xbc071079d85a3d2c68947979cd9b4236e680300c28b2bca34ead4bbd487ec30a",
+        "revealDeadline": 1796246616,
+        "rosterHash": "0xf8acdfba050d21b52158256e5e5456409a54bda20858dd8da9bb758438e5af44",
+        "startingTick": "-120",
+        "validCohortLocked": "true"
+      }
+    },
+    "pause": {
+      "block": 9804788,
+      "subscribedAfter": "false",
+      "transaction": "0x920c961ea7ff2789f022837909cc5bcc552ffbf1bc160a8b5b345c72a32275fa"
+    },
+    "rc": {
+      "address": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+      "block": 9804133,
+      "gasUsed": 926248,
+      "transaction": "0x73cf91fc6993a782531f2e1fdf2ff85466a280702477b5c4dceae4c4688da042"
+    },
+    "rcRequests": [],
+    "rcReserveTransaction": "0x255d0f5ad6a3a7c70a9a71cfd4b351248f7a53a1b9f467f514a31b9b29484890",
+    "readback": {
+      "adapter": {
+        "DESTINATION_CHAIN_ID": "11155111",
+        "EPOCH": "2",
+        "EXPECTED_CONFIG_HASH": "0x0ccadea0cd55f70584079d7820faf71ae594a7087db44949cd463f5fd516f881",
+        "HOOK": "0xD519E52279248fa5D1e64B9201535C295fBB8040",
+        "POOL_ID": "0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6",
+        "_CALLBACK_SENDER": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+        "_SERVICE_PROVIDER": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+        "proxyDebt": "0",
+        "proxyReserves": "5000000000000000",
+        "runtimeSha256": "413a1c8c8fe0bcc646937fa07a799ac8b94695af0fd9b83ee91bf37cdf21c7c7"
+      },
+      "rc": {
+        "DESTINATION_CHAIN_ID": "11155111",
+        "EPOCH": "2",
+        "EXPECTED_CONFIG_HASH": "0x0ccadea0cd55f70584079d7820faf71ae594a7087db44949cd463f5fd516f881",
+        "HOOK": "0xD519E52279248fa5D1e64B9201535C295fBB8040",
+        "MAX_REQUESTS": "20",
+        "POOL_ID": "0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6",
+        "callback": "0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81",
+        "owner": "0x503906a0743D146cb0202b7De09e1218bd05285d",
+        "remainingRequests": "20",
+        "runtimeSha256": "7c40eb23c456caf230c8711310e573512ddcab2e2970cfca3eb29d605fb2e0be",
+        "subscribed": "true",
+        "systemDebt": "0",
+        "systemReserves": "1988339700000000000"
+      }
+    },
+    "setCallback": {
+      "block": 9804175,
+      "transaction": "0x81f8cf744b4eff2ad282a278eef6e865a5dc0c47b4e16d4e6e044c328a40dd18"
+    }
+  },
+  "lane": "ethereum-sepolia",
+  "laneChainId": 11155111,
+  "lasnaChainId": 5318007,
+  "monitor": {
+    "note": "Read-only tools.reactive runs against the deployed RC. Every component is UNAVAILABLE (or OK for network only): the monitor's MCP parsers did not accept the live MCP verdicts (REACTED_NO_CALLBACK, HEALTHY, OK_SUBSCRIBED). No decode-callback, destination or report run exists because no callback was ever requested. This is not acceptance evidence.",
+    "runs": [
+      {
+        "findingCodes": [],
+        "kind": "network",
+        "mode": "live",
+        "resultSha256": "baa77a268acb40ac92b39f0672380db56a85dbb8de7a3ac3753cc9ae3a14f878",
+        "run": "run-8dtez_ef",
+        "verdict": "OK"
+      },
+      {
+        "findingCodes": [
+          "ORIGIN_EVENT_FILTER_UNAVAILABLE",
+          "ORIGIN_BLOCK_HASH_UNAVAILABLE",
+          "SOURCE_EVIDENCE_UNAVAILABLE",
+          "MCP_VERDICT_UNKNOWN",
+          "REACTIVE_TRANSACTION_NOT_RECORDED",
+          "CALLBACK_NOT_RECORDED",
+          "ORIGIN_FINALITY_UNKNOWN"
+        ],
+        "kind": "trace-origin",
+        "mode": "live",
+        "resultSha256": "d01fcd4de6d6efeb676227802568bf6834b26cd7898f5d00fb22420fb5c11553",
+        "run": "run-poyjf9zz",
+        "verdict": "UNAVAILABLE"
+      },
+      {
+        "findingCodes": [
+          "MALFORMED_MCP_RESPONSE"
+        ],
+        "kind": "subscriptions",
+        "mode": "live",
+        "resultSha256": "cb13ab70f843671036d440e53c6248ddd334793f9ad290a69d3e8b50c515a6e7",
+        "run": "run-sdff9366",
+        "verdict": "UNAVAILABLE"
+      },
+      {
+        "findingCodes": [
+          "ORIGIN_EVENT_FILTER_UNAVAILABLE",
+          "MCP_VERDICT_UNKNOWN",
+          "REACT_EXECUTION_UNKNOWN",
+          "ORIGIN_IDENTITY_UNKNOWN",
+          "ORIGIN_BLOCK_HASH_UNAVAILABLE",
+          "CALLBACK_NOT_RECORDED"
+        ],
+        "kind": "trace-reactive",
+        "mode": "live",
+        "resultSha256": "013752471b564ac534dc4e3fdeb59c3bbe2a3230ddf2b6e4faa2233b4b94c640",
+        "run": "run-vcbf_7ov",
+        "verdict": "UNAVAILABLE"
+      },
+      {
+        "findingCodes": [
+          "MCP_VERDICT_UNKNOWN",
+          "HEALTH_FIELDS_UNAVAILABLE",
+          "ACTIVE_SUBSCRIPTION_COUNT_UNKNOWN",
+          "PAY_CAPABILITY_UNKNOWN",
+          "REACT_CAPABILITY_UNKNOWN"
+        ],
+        "kind": "health",
+        "mode": "live",
+        "resultSha256": "369e5d7b8e6decf0070270e567615ddc75a3df9a0441a6d87daf05cf5e992ea4",
+        "run": "run-vnitvcy5",
+        "verdict": "UNAVAILABLE"
+      }
+    ],
+    "schema": "ensemblelp-reactive-monitor-index/v1"
+  },
+  "parameters": {
+    "adapterReserveWei": 5000000000000000,
+    "callbackGasLimit": 600000,
+    "callbackSelector": "0xeecbeb07",
+    "callbackSignature": "keepEpoch(address,address,uint64,bytes32,bytes32)",
+    "maxRequests": 20,
+    "observationSeconds": 600,
+    "rcReserveWei": 2000000000000000000
+  },
+  "phaseObservations": [
+    {
+      "chainTime": 1796246916,
+      "phase": "ACTIVE",
+      "wall": 1796246921
+    }
+  ],
+  "poolId": "0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6",
+  "priorEpoch": {
+    "activationDeadline": 1796236716,
+    "activePositionSetHash": "0xecf678a0bb5b97f1495b81d588f63405d23fd584612559cf74e1ee8155993510",
+    "allocationHash": "0x4799c0926ab1c934748ca80d45506a31560b49ed9ccc4e548772e2b1c78a5650",
+    "commitDeadline": 1796235360,
+    "configHash": "0x73422bfaf79dc276b68ef4762eaa4193c2f23704591c4989345822821c5dce09",
+    "elapsedSeconds": "[0, 0, 420, 0, 0]",
+    "epoch": 1,
+    "finalizeReason": "2",
+    "fixedCloseCap": 1796237916,
+    "generation": "1",
+    "gridHash": "0x449ca03963308c0623d7313af2f751b34292ad4393f94976b8267a46a410d5bb",
+    "lastObservedAt": "1796236620 [1.796e9]",
+    "lastTick": "-120",
+    "observationEndsAt": 1796236620,
+    "observationInitialized": "true",
+    "observationStartedAt": 1796236200,
+    "observationSwapCount": 2,
+    "openedAt": 1796234940,
+    "openingReferenceTick": "-120",
+    "phase": 5,
+    "policyDigest": "0x378cb454eb593cbd634e3b9c98a7d67dcb4986ff846a09093d14ccc9d1ee6381",
+    "revealDeadline": 1796235840,
+    "rosterHash": "0xc419c69be83b20216750fe6f363334bae767ed053673e2dbbd1f4232195d031f",
+    "startingTick": "-120",
+    "validCohortLocked": "true"
+  },
+  "reactiveNetwork": {
+    "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+    "cron100Topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70",
+    "cronEmitter": "0x0000000000000000000000000000000000fffFfF",
+    "docs": [
+      "https://dev.reactive.network/origins-and-destinations",
+      "https://dev.reactive.network/reactive-mainnet"
+    ],
+    "faucet": "0x9b9BB25f1A81078C544C829c5EB7822d747Cf434",
+    "system": "0x8888888888888888888888888888888888888888"
+  },
+  "roles": {
+    "curatorA": "0x3d13824c1397C10cCC3aebb397eFDeB1AD47d3fC",
+    "curatorB": "0xD20a1fb04096931c92d063BDa2FeCB03c92CEf1F",
+    "deployer": "0x503906a0743D146cb0202b7De09e1218bd05285d"
+  },
+  "schema": "ensemblelp-reactive-keeper/v1",
+  "stages": [
+    "fund-lasna",
+    "reset-epoch",
+    "open-epoch",
+    "commit-alice",
+    "commit-bob",
+    "mint-inventory",
+    "begin-reveal",
+    "reveal-alice",
+    "reveal-bob",
+    "lock",
+    "apply",
+    "deploy-rc",
+    "deploy-adapter",
+    "set-callback",
+    "fund-rc-reserves",
+    "fund-adapter-reserves",
+    "swap-one",
+    "swap-two",
+    "fallback-close",
+    "fallback-finalize",
+    "pause-rc",
+    "remove"
+  ],
+  "transactions": [
+    {
+      "chain": "lane",
+      "gasUsed": 25428,
+      "hash": "0x832c24a938f364bbc06dabea650fff2e7b71841045f575dc112288ed46761b37",
+      "stage": "fund-lasna"
+    },
+    {
+      "hash": "0xb35c196e2feb917e0df273182c5f00c3179daf2a8c80b054c02831b31d343cf9",
+      "stage": "reset-epoch"
+    },
+    {
+      "hash": "0xa63d7b8b1996c8b2a6f96cab6c211439dff61b9585b0999dae96c3b9511eabfe",
+      "stage": "open-epoch"
+    },
+    {
+      "hash": "0x552b5cc3de111d5da11eac112731b07ee15e7c9630058397cd12ce573b2cdf21",
+      "stage": "commit-alice"
+    },
+    {
+      "hash": "0x6b8902a899a632be68622f740963f1c9f8afb84607b8b0db8648533fa12de92a",
+      "stage": "commit-bob"
+    },
+    {
+      "hash": "0x371bd7d619888d6f710531dce532241caea5011a8c79e3ac580233446e641b62",
+      "stage": "begin-reveal"
+    },
+    {
+      "hash": "0x6adeaa0699dd169082953ae8d4fe5897247703e95a0694d35262d90136feb5e6",
+      "stage": "reveal-alice"
+    },
+    {
+      "hash": "0xe29bc1cebcdd409a9201a5e213d31b6dba277064156af041d97494e072b56f83",
+      "stage": "reveal-bob"
+    },
+    {
+      "hash": "0x6ea1c0aabf895c30c0d8b65c907da784102db980fc8ed71e7a901044922f7e10",
+      "stage": "lock"
+    },
+    {
+      "hash": "0xf80238b39d8aad0d4c1e8983f456701feb43c4ff2df0c2553a5116ba8eb06cfe",
+      "stage": "apply"
+    },
+    {
+      "chain": "lane",
+      "contractAddress": "0x0BBBBAd7d00F3bD81b62f95B0A25228F1b698f81",
+      "gasUsed": 6722456,
+      "hash": "0x0c4b34d71c76bdf194b9c9a5605bde451d3915fda74b2b76cc438528869f5cf1",
+      "stage": "deploy-adapter"
+    },
+    {
+      "chain": "lane",
+      "gasUsed": 140409,
+      "hash": "0xf154ccca5f019555116fb9634f8efec2056cd30c3ee2d69d7b21f8972ebf886c",
+      "stage": "fund-adapter-reserves"
+    },
+    {
+      "hash": "0x3245da52e6afa981a6f5aa471d465bd2804a3c93403d46f155f82fe7a04342e5",
+      "stage": "swap-one"
+    },
+    {
+      "hash": "0x77dfd4a38500d327e25b8d9bd9105033ab8805941b830318a5ef9e4089fdcd09",
+      "stage": "swap-two"
+    },
+    {
+      "hash": "0x97b810ea4133ad96bfac2d8beb06b10c1986cd683c3ffb9c1e477fff34d35692",
+      "stage": "fallback-close"
+    },
+    {
+      "hash": "0xf496451c935b73ad42a2d5878af70c31f88bdb3a642c6a2a9c2bf49b4c0d7874",
+      "stage": "fallback-finalize"
+    },
+    {
+      "hash": "0x2b2c96a82df6e1d71ea832b9aacd6779c1af0d25f0b306759358a05d864af2b7",
+      "stage": "remove"
+    },
+    {
+      "chain": "lasna",
+      "contractAddress": "0x1a7cD2B94AE13D4646528E08332c561b54FbD0DF",
+      "gasUsed": 926248,
+      "hash": "0x73cf91fc6993a782531f2e1fdf2ff85466a280702477b5c4dceae4c4688da042",
+      "stage": "deploy-rc"
+    },
+    {
+      "chain": "lasna",
+      "gasUsed": 46551,
+      "hash": "0x81f8cf744b4eff2ad282a278eef6e865a5dc0c47b4e16d4e6e044c328a40dd18",
+      "stage": "set-callback"
+    },
+    {
+      "chain": "lasna",
+      "gasUsed": 51795,
+      "hash": "0x255d0f5ad6a3a7c70a9a71cfd4b351248f7a53a1b9f467f514a31b9b29484890",
+      "stage": "fund-rc-reserves"
+    },
+    {
+      "chain": "lasna",
+      "gasUsed": 35776,
+      "hash": "0x920c961ea7ff2789f022837909cc5bcc552ffbf1bc160a8b5b345c72a32275fa",
+      "stage": "pause-rc"
+    }
+  ]
+}

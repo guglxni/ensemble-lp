@@ -1,0 +1,95 @@
+{
+  "tool": "get_network_info",
+  "network": "lasna",
+  "verdict": "OK_NETWORK",
+  "confidence": "proven",
+  "summary": "lasna (chain 5318007) at block 9804613; modules debug, eth, rnk, rpc, txpool; archive true.",
+  "findings": [
+    {
+      "stage": "sequencer",
+      "verdict": "SEQUENCER_MOVING",
+      "confidence": "proven",
+      "summary": "Committed sequence frontier 184601009 -> 184601022 at heights 9804614 -> 9804616.",
+      "evidence": [
+        {
+          "kind": "rnk_getCommittedSequenceFrontier",
+          "note": "{\"height\":9804614,\"fromSeq\":184601003,\"toSeq\":184601009} then {\"height\":9804616,\"fromSeq\":184601016,\"toSeq\":184601022}"
+        }
+      ]
+    }
+  ],
+  "fix": [],
+  "limits": [
+    "The public RPC is load-balanced: capabilities such as the archive flag can differ between requests, so treat them as hints."
+  ],
+  "data": {
+    "architecture": "omni",
+    "chainId": 5318007,
+    "rpcHost": "lasna-omni-erpc.lasna-omni.svc.cluster.local:4000",
+    "explorer": "https://lasna.reactscan.net",
+    "head": 9804613,
+    "systemContract": "0x8888888888888888888888888888888888888888",
+    "cronEmitter": "0x0000000000000000000000000000000000fffFfF",
+    "reactiveTxSender": "0x038E06667e42782E571EaB20432b9237F9bD6B82",
+    "capabilities": {
+      "modules": [
+        "debug",
+        "eth",
+        "rnk",
+        "rpc",
+        "txpool"
+      ],
+      "archive": true,
+      "rnk": {
+        "rnk_getCommittedSequenceFrontier": true,
+        "rnk_filtersDigest": true
+      }
+    },
+    "frontier": {
+      "first": {
+        "height": 9804614,
+        "fromSeq": 184601003,
+        "toSeq": 184601009
+      },
+      "after3s": {
+        "height": 9804616,
+        "fromSeq": 184601016,
+        "toSeq": 184601022
+      }
+    },
+    "feeParams": {
+      "extraGas": "100000",
+      "maxChargeGas": "50000",
+      "coeffPer1000": "1000",
+      "live": true,
+      "baseFeeGwei": 100
+    },
+    "chains": [
+      {
+        "chainId": 11155111,
+        "name": "Ethereum Sepolia",
+        "rpcHost": "ethereum-sepolia-rpc.publicnode.com",
+        "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4"
+      },
+      {
+        "chainId": 84532,
+        "name": "Base Sepolia",
+        "rpcHost": "base-sepolia-rpc.publicnode.com",
+        "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585"
+      },
+      {
+        "chainId": 1301,
+        "name": "Unichain Sepolia",
+        "rpcHost": "sepolia.unichain.org",
+        "callbackProxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1"
+      },
+      {
+        "chainId": 5318007,
+        "name": "Reactive Lasna",
+        "rpcHost": "lasna-rpc.rnk.dev",
+        "callbackProxy": null
+      }
+    ],
+    "rpcRequests": 11
+  }
+}

@@ -1,0 +1,1 @@
+{"arguments":{"network":"lasna","rc":"0x9b5e9c365f74fea300e759f617f8e9d785bdd591"},"endpoint":"https://mcp.rnk.dev/mcp","invocation":"https://mcp.rnk.dev/mcp.list_subscriptions(network: \"lasna\", rc: \"0x9b5e9c365f74fea300e759f617f8e9d785bdd591\")","tool":"list_subscriptions"}

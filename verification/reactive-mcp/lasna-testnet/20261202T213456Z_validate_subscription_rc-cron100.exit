@@ -1,0 +1,2 @@
+0
+command: mcporter call https://mcp.rnk.dev/mcp.validate_subscription --args <272 bytes sha256 5f5112e099102b1f8db58e52f5a601f17e5d62418791c9ed544582b9a566afaa>

@@ -41,6 +41,7 @@ PROTOCOL = ROOT / "protocol"
 WALLETS = ROOT / "verification" / "testnet-wallets.json"
 CREATE2_FACTORY = "0x4e59b44847b379578588920cA78FbF26c0B4956C"
 SCRIPT = "script/TestnetDemo.s.sol:TestnetDemo"
+SCRIPT_FILE = "TestnetDemo.s.sol"
 
 # Official Uniswap v4 PoolManager deployments (https://developers.uniswap.org/docs/protocols/v4/deployments),
 # cross-checked against nonempty runtime code in verification/testnet-readiness/.
@@ -247,6 +248,10 @@ class Fork:
 
 
 class Lane:
+    # Subclasses (e.g. the Reactive runner) stage a different Foundry script; broadcast logs live under its file name.
+    script_target = SCRIPT
+    script_file = SCRIPT_FILE
+
     def __init__(self, name: str, *, live: bool, url: str, wallets: Wallets, output: Path):
         self.name, self.live, self.lane = name, live, LANES[name]
         self.rpc, self.url, self.wallets, self.output = Rpc(url), url, wallets, output
@@ -360,7 +365,7 @@ class Lane:
     def script_stage(self, stage: str, signature: str, extra_env: dict | None = None, *, broadcast: bool = True) -> subprocess.CompletedProcess:
         env = self.base_env()
         env.update(extra_env or {})
-        cmd = [shutil.which("forge") or "forge", "script", SCRIPT, "--sig", signature, "--rpc-url", self.url, "--offline",
+        cmd = [shutil.which("forge") or "forge", "script", self.script_target, "--sig", signature, "--rpc-url", self.url, "--offline",
                "--color", "never", "-vv", *self.library_args()]
         if broadcast:
             # Let the node estimate gas per transaction: Forge's local EVM can underprice state creation relative to the
@@ -374,7 +379,7 @@ class Lane:
         process = self.run_with_retry(cmd, env)
         if broadcast:
             function = signature.split("(", 1)[0]
-            latest = PROTOCOL / "broadcast" / "TestnetDemo.s.sol" / str(self.lane["chainId"]) / f"{function}-latest.json"
+            latest = PROTOCOL / "broadcast" / self.script_file / str(self.lane["chainId"]) / f"{function}-latest.json"
             if not latest.exists():
                 raise LaneError(f"broadcast log missing for {stage}")
             directory = self.output / "broadcast"

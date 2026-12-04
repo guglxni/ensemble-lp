@@ -1,0 +1,56 @@
+{
+  "transactions": [
+    {
+      "hash": "0xfe0fed5eaa3e6118c41e8770c79e5b78520a48cc1d40b4215d285a86352f992a",
+      "transactionType": "CALL",
+      "contractName": null,
+      "contractAddress": "0xb7efb6462ac8b96b0d2673877b6542b25cb9c040",
+      "function": "beginReveal()",
+      "arguments": [],
+      "transaction": {
+        "from": "0x503906a0743d146cb0202b7de09e1218bd05285d",
+        "to": "0xb7efb6462ac8b96b0d2673877b6542b25cb9c040",
+        "value": "0x0",
+        "input": "0xed7f8e57",
+        "nonce": "0x25",
+        "chainId": "0x515"
+      },
+      "additionalContracts": [],
+      "isFixedGasLimit": false
+    }
+  ],
+  "receipts": [
+    {
+      "status": "0x1",
+      "cumulativeGasUsed": "0x7f535",
+      "logs": [],
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "type": "0x2",
+      "transactionHash": "0xfe0fed5eaa3e6118c41e8770c79e5b78520a48cc1d40b4215d285a86352f992a",
+      "transactionIndex": "0x3",
+      "blockHash": "0x7bd5f8314aef84adc213d690531288790af8a018254995b6783056d1fa51523d",
+      "blockNumber": "0x42439c9",
+      "gasUsed": "0x7348",
+      "effectiveGasPrice": "0xf4434",
+      "blobGasUsed": "0x9c40",
+      "from": "0x503906a0743d146cb0202b7de09e1218bd05285d",
+      "to": "0xb7efb6462ac8b96b0d2673877b6542b25cb9c040",
+      "contractAddress": null,
+      "daFootprintGasScalar": "0x190",
+      "l1BaseFeeScalar": "0x7d0",
+      "l1BlobBaseFee": "0x342560cc2",
+      "l1BlobBaseFeeScalar": "0xdbba0",
+      "l1Fee": "0x12552407c94",
+      "l1GasPrice": "0x1e",
+      "l1GasUsed": "0x640"
+    }
+  ],
+  "libraries": [
+    "src/libraries/ForecastValidation.sol:ForecastValidation:0x03D79e3AF183f799A047933b85E39b0D98B56018"
+  ],
+  "pending": [],
+  "returns": {},
+  "timestamp": 1796335381419,
+  "chain": 1301,
+  "commit": "07edcdc"
+}

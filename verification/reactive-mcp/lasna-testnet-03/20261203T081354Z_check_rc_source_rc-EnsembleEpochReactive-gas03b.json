@@ -1,0 +1,54 @@
+{
+  "tool": "check_rc_source",
+  "network": "lasna",
+  "verdict": "OK_SOURCE",
+  "confidence": "likely",
+  "summary": "No pitfall patterns found in 1 contract(s) (informational notes below).",
+  "findings": [
+    {
+      "stage": "source",
+      "verdict": "CRON_COST",
+      "confidence": "likely",
+      "summary": "Cron subscription: every tick is a charged reaction, whether react() does anything or not.",
+      "evidence": [
+        {
+          "kind": "source",
+          "ref": "line 253",
+          "note": "\"address constant CRON_EMITTER = 0x0000000000000000000000000000000000fffFfF;\""
+        }
+      ]
+    }
+  ],
+  "fix": [
+    "Pick the longest interval that works, add a way to unsubscribe, and size the funding with estimate_cost (pitfall 11)."
+  ],
+  "limits": [
+    "Payloads built with abi.encodeWithSelector or abi.encodeCall were not checked for the leading address parameter.",
+    "Static pattern check without a compiler: it reads text, not types or inheritance from imported files, so a clean result is not a proof. Compile and test before deploying."
+  ],
+  "data": {
+    "contracts": [
+      {
+        "name": "EnsembleEpochReactive",
+        "kind": "reactive",
+        "line": 19,
+        "bases": []
+      }
+    ],
+    "summary": {
+      "findings": 1,
+      "defects": 0,
+      "pitfallsChecked": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        15
+      ]
+    }
+  }
+}
