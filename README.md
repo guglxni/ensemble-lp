@@ -20,7 +20,7 @@ Forecast calibration and LP economics stay separate. A better score is not a cla
 
 ## Status on 2026-12-04
 
-**Hookathon project ID: `HK-UHI11-1317`.** This is testnet software. There is no mainnet deployment, no independent audit, and no economic-performance or return claim. Reactive callback finalize is not proven.
+**Hookathon project ID: `HK-UHI11-1317`.** This is testnet software. There is no mainnet deployment, no independent audit, and no economic-performance or return claim. The Unichain v1 callback finalize is not fully attested.
 
 The judge epochs are deployed on all three lanes, in the STRATUM live-demo pattern: the same actions, real addresses, and explorer links on each chain. The actions are connect, commit, reveal, and swap. Epoch 2 is still in `COMMIT`. Swaps count only after `activate`.
 
@@ -66,7 +66,17 @@ Each lane's `judgeEpoch.epoch` is `2` and `judgeEpoch.phase` is `COMMIT`. The ac
 
 ### Reactive Lasna keeper
 
-[Pull request #8](https://github.com/guglxni/ensemble-lp/pull/8) is open. Run 02 proved a callback `REQUEST_CLOSE` and did not prove callback finalize: the callback gas limit was 600,000, and the epoch was closed out with a manual fallback. That pull request raises the source gas limit to 2,550,000 and corrects the Cron100 filter so it matches the live log (block number in `topic1`, empty data). The tree on `main` still has the 600,000 limit and the earlier filter. This documentation change does not merge the keeper fix.
+[Pull request #8](https://github.com/guglxni/ensemble-lp/pull/8) is open and is not merged. It holds the keeper. The copy on `main` still has the earlier 600,000 callback gas limit and the earlier Cron100 filter.
+
+The judge reactive contract `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is deployed and paused. `subscribedAfterPause` is false. It is armed for the three epoch-2 judge hooks in the table above and was not left running. It had already been subscribed and held about 1.47 lREACT. Cron100 bills every tick for a week before the 2026-12-11 close window, and that reserve cannot cover the gap, so the pause keeps the reserve for a resume at the close window. The judge epochs were not shortened or finalized.
+
+| Lane | Adapter | Epoch-2 hook |
+|---|---|---|
+| Ethereum Sepolia | [`0x64369E7C77C64Ab8B90999B5147c4E0e6b9dF80c`](https://sepolia.etherscan.io/address/0x64369E7C77C64Ab8B90999B5147c4E0e6b9dF80c) | `0x4619f77908B6377a993F5E90B5dEf07F9Af48040` |
+| Base Sepolia | [`0x94b45f08B554e6522b75F8B0388f312981FeD7E7`](https://sepolia.basescan.org/address/0x94b45f08B554e6522b75F8B0388f312981FeD7E7) | `0xb4904CF42970487C3fD53f7faA7546E6f2ecc040` |
+| Unichain Sepolia | [`0x94b45f08B554e6522b75F8B0388f312981FeD7E7`](https://sepolia.uniscan.xyz/address/0x94b45f08B554e6522b75F8B0388f312981FeD7E7) | `0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040` |
+
+A separate Unichain v1 proof epoch, on the historical hook [`0xecAC20969ABf12542B1B5F28aF4931f3bE464040`](https://sepolia.uniscan.xyz/address/0xecAC20969ABf12542B1B5F28aF4931f3bE464040), was callback-closed and callback-finalized. That proof used Lasna contract `0x6f1B7D37259D8dEbCC9690e966Ba9588cB494DAA`, not the paused judge reactive contract. The destination receipts are [`0x1d3e33d948bff6242968d57b97a032cbc61d1cab575cfcbb56f7fec97d094c90`](https://sepolia.uniscan.xyz/tx/0x1d3e33d948bff6242968d57b97a032cbc61d1cab575cfcbb56f7fec97d094c90) (`REQUEST_CLOSE`, phase moved to `CLOSING`) and [`0x3af35d0739733388898d8de441988e4968c1d5385a072b1936734db27464f6e7`](https://sepolia.uniscan.xyz/tx/0x3af35d0739733388898d8de441988e4968c1d5385a072b1936734db27464f6e7) (`FINALIZE_MANUAL`, phase moved to `FINALIZED`). `getCallbacks` had not posted those results, so [issue #6](https://github.com/guglxni/ensemble-lp/issues/6) stays open. This is not a fully attested finalize. A destination receipt status of success is not that attestation.
 
 Published Reactive docs at [dev.reactive.network](https://dev.reactive.network) say one Lasna reactive contract can callback to several destinations. No Reactive MCP is connected; that sentence is from the published docs. Verified Omni callback proxies:
 
@@ -76,13 +86,11 @@ Published Reactive docs at [dev.reactive.network](https://dev.reactive.network) 
 | Base Sepolia | [`0x476F44b11F5C942c58f4c8E3d0300E5710743585`](https://sepolia.basescan.org/address/0x476F44b11F5C942c58f4c8E3d0300E5710743585) |
 | Unichain Sepolia | [`0x775c9B990ADe401060B78D0e98684eEf8d2466C1`](https://sepolia.uniscan.xyz/address/0x775c9B990ADe401060B78D0e98684eEf8d2466C1) |
 
-No Reactive keeper was deployed for these judge epochs. The keeper is not subscribed to these hooks. Callback finalize is not proven. A destination receipt with status success is not proof of a successful callback.
-
 ### Open pull requests
 
 Checked with `gh pr list` on 2026-12-04. Still open, and not a release log:
 
-- [#8](https://github.com/guglxni/ensemble-lp/pull/8) Reactive Lasna keeper, described above.
+- [#8](https://github.com/guglxni/ensemble-lp/pull/8) Reactive Lasna keeper, described above. Not merged.
 - [#10](https://github.com/guglxni/ensemble-lp/pull/10) pydantic lock bump, 2.14.1 to 2.14.4 in `backend/requirements.txt` and `backend/requirements.lock.txt`.
 - [#11](https://github.com/guglxni/ensemble-lp/pull/11) through [#17](https://github.com/guglxni/ensemble-lp/pull/17) are green Dependabot bumps and are not merged: httpx, pytest, uvicorn, fastapi, `actions/setup-node`, `actions/checkout`, and `actions/setup-python`.
 - [#19](https://github.com/guglxni/ensemble-lp/pull/19) hygiene notes. Issues [#1](https://github.com/guglxni/ensemble-lp/issues/1), [#2](https://github.com/guglxni/ensemble-lp/issues/2), [#3](https://github.com/guglxni/ensemble-lp/issues/3), [#4](https://github.com/guglxni/ensemble-lp/issues/4), and [#5](https://github.com/guglxni/ensemble-lp/issues/5) remain open. v1 contract sources stay `UNLICENSED` because review hashes bind them. This repository does not change those SPDX headers. The repository license is MIT.
@@ -95,7 +103,7 @@ Checked with `gh pr list` on 2026-12-04. Still open, and not a release log:
 
 - Testnet only.
 - No audit.
-- Callback finalize is not proven.
+- The Unichain v1 callback finalize is not fully attested. [Issue #6](https://github.com/guglxni/ensemble-lp/issues/6) stays open.
 - The Azure site is still the synthetic studio until the frontend pull request is merged and redeployed.
 
 The local acceptance record is unchanged and is not an audit: the protocol is accepted through HOOK-5B, the core lifecycle demo is approved, and the integrated Vault/direct-exit review is still in progress. See [Current status](#current-status).
@@ -493,7 +501,7 @@ The judge-facing picture is [Status on 2026-12-04](#status-on-2026-12-04). The t
 | Recorded test suites | 288 Forge tests, 77 helper tests, 17 core-demo regressions and 86 Vault-demo Python tests | [Suite inventory](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) |
 | Web interface | `main` and the hosted Azure app are the synthetic studio. The three-chain wallet UI is [pull request #20](https://github.com/guglxni/ensemble-lp/pull/20) and is not what the hosted site serves | [UI boundary](frontend/src/components/AppShell.tsx) · [status](#status-on-2026-12-04) |
 | Public testnets | Historical v1 lifecycle on Ethereum Sepolia, Base Sepolia and Unichain Sepolia (30 transactions each, all succeeded). Those hooks are finalized; visitors cannot commit on them. Open-roster epoch 2 is in `COMMIT` | [Live deployments](docs/TESTNET.md) · [run summaries](deployments) · [status](#status-on-2026-12-04) |
-| Reactive keeper | [Pull request #8](https://github.com/guglxni/ensemble-lp/pull/8): run 02 proved `REQUEST_CLOSE` and did not prove callback finalize | [Status](#status-on-2026-12-04) |
+| Reactive keeper | Judge RC `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is deployed and paused. A separate Unichain v1 proof was callback-closed and callback-finalized, and that finalize is not fully attested. [Pull request #8](https://github.com/guglxni/ensemble-lp/pull/8) is not merged | [Status](#status-on-2026-12-04) |
 | Root license | MIT. v1 Solidity sources stay `UNLICENSED` because review hashes bind them ([#19](https://github.com/guglxni/ensemble-lp/pull/19); SPDX headers unchanged) | [LICENSE](LICENSE) · [protocol/NOTICE.md](protocol/NOTICE.md) |
 
 Test counts come from the retained execution records; run the commands under [Tests](#tests) for current numbers. The integrated candidate manifest is not a final acceptance receipt; independent specification and quality/security review remain in progress.
@@ -649,7 +657,7 @@ The integrated candidate record includes 37 stages, 75 transactions and receipts
 
 ## Integration and sponsor research
 
-The [multi-chain and Reactive research](verification/HOOK-8-MULTICHAIN-REACTIVE-RESEARCH.md) verifies the official v4 deployment surface and Reactive's historical UHI8/UHI9 prize relationships. It recommends independent per-chain deployments, with Base Sepolia as the first additional Reactive-compatible testnet. Keeper and adapter sources are in `protocol/src/reactive/`. The Lasna testnet run, the corrected Cron100 filter, and the raised callback gas limit are on [pull request #8](https://github.com/guglxni/ensemble-lp/pull/8) and are not merged here. There is no bridge, shared Vault, or fund-moving cross-chain coordination. Callback finalize is not proven. See [Status on 2026-12-04](#status-on-2026-12-04).
+The [multi-chain and Reactive research](verification/HOOK-8-MULTICHAIN-REACTIVE-RESEARCH.md) verifies the official v4 deployment surface and Reactive's historical UHI8/UHI9 prize relationships. It recommends independent per-chain deployments, with Base Sepolia as the first additional Reactive-compatible testnet. Keeper and adapter sources are in `protocol/src/reactive/`. The deployed judge reactive contract, the pause, and the Unichain v1 proof receipts are recorded in [Status on 2026-12-04](#status-on-2026-12-04). [Pull request #8](https://github.com/guglxni/ensemble-lp/pull/8) is not merged. There is no bridge, shared Vault, or fund-moving cross-chain coordination. The Unichain v1 callback finalize is not fully attested.
 
 The [current UHI11 sponsor and track review](verification/HOOK-9-CURRENT-UHI11-SPONSOR-RESEARCH.md) verifies the **Active Management and Curation / Curated Liquidity** theme and separates current facts from historical sponsor results. It finds no evidence-based reason to put a partner integration on the critical path. The resulting [multiagent instruction pack](docs/agents/ENSEMBLELP-SPONSOR-INTEGRATIONS.md) and [Reactive MCP runbook](docs/agents/REACTIVE-MCP.md) describe an optional read-only monitoring path and the gates for a callback keeper. No Reactive MCP is connected for the 2026-12-04 keeper status. That status uses the published docs at [dev.reactive.network](https://dev.reactive.network). The runbook holds no keys and sends no transactions.
 
