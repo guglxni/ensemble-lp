@@ -72,6 +72,7 @@ jobs:
       - name: Helper tests
         run: python3 -m unittest discover -s tools/tests -v
       - name: Testnet lane, Reactive runner and report tests
+        # tools/testnet is the retired frozen-manifest runner. Do not execute it here.
         # Stdlib only; no network, keystores or Foundry needed (tests that call `cast` skip themselves when it is absent).
         run: python3 -m unittest discover -s tools/testnet_live -t . -p 'test_*.py' -v
       - name: Reactive monitor tests
