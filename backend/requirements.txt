@@ -4,4 +4,4 @@ uvicorn==0.54.0
 httpx==0.29.0
 # Starlette TestClient's installed implementation prefers the v2 transport.
 httpx2==2.16.2
-pytest==9.0.3
+pytest==9.2.0
