@@ -404,11 +404,11 @@ The browser in `frontend/` is a **synthetic/local forecast studio**. It demonstr
 |---|---|---|
 | Protocol | Local Hook, Router, Scoring, allocation, Vault and direct-exit implementation accepted through HOOK-5B | [Acceptance](verification/HOOK-5B-ACCEPTANCE.md) · [manifest](verification/HOOK-5B-REVIEW-MANIFEST-03.json) |
 | Core lifecycle demo | Approved for the owned local-Anvil core path, including fresh replay and independent artifact recomputation | [Final authentication review](verification/HOOK-6-DEMO-REVIEW-04.md) |
-| Integrated Vault demo | Real K0/K1/K5 run and fresh replay, plus 14,708 executed evidence mutations across 190 categories; **final integrated-demo review is in progress** | [Candidate manifest](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) · [repair receipt](verification/HOOK-6-VAULT-DEMO-TOOLING-REPAIR-04.md) |
+| Integrated Vault demo | Real K0/K1/K5 run and fresh replay. The retained mutation report has 14,708 executed cases across 190 categories. Manifest 06 binds a different hash. **Final integrated-demo review is in progress** | [Hash note](docs/VAULT-MUTATION-EVIDENCE.md) · [manifest 06](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) · [manifest 07](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-07.json) |
 | Recorded test suites | 288 Forge tests, 77 helper tests, 17 core-demo regressions and 86 Vault-demo Python tests | [Suite inventory](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) |
 | Web interface | Synthetic arithmetic and interface behavior only; execution and economics remain explicitly unavailable | [UI boundary](frontend/src/components/AppShell.tsx) |
 | Public testnets | **Full core lifecycle executed on chain on Ethereum Sepolia, Base Sepolia and Unichain Sepolia** (30 transactions each, all succeeded; the finalized-head tally is regenerated on the live page) | [Live deployments](docs/TESTNET.md) · [run summaries](deployments) |
-| Root license | MIT | [LICENSE](LICENSE) · dependency notices in [protocol/NOTICE.md](protocol/NOTICE.md) |
+| Root license | MIT | [LICENSE](LICENSE) · dependency notices in [protocol/NOTICE.md](protocol/NOTICE.md) · [SPDX note](docs/LICENSING.md) |
 
 Test counts come from the retained execution records; run the commands under [Tests](#tests) for current numbers. The integrated candidate manifest is not a final acceptance receipt; independent specification and quality/security review remain in progress.
 
@@ -724,4 +724,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing behavior. Protocol chang
 
 Do not commit credentials, `.env` files, keystores, signing material, raw secret-scan reports or unrelated nested dependency checkouts. Never place private keys or passphrases in source, issues, logs or chat. Commits use the contributor's existing signing configuration; do not bypass a locked key.
 
-Licensed under the [MIT License](LICENSE). Dependencies retain their own notices; see [`protocol/NOTICE.md`](protocol/NOTICE.md) and [`protocol/dependencies.lock.json`](protocol/dependencies.lock.json). Solidity sources under `protocol/` still carry the `SPDX-License-Identifier: UNLICENSED` headers from the reviewed baseline; they are left unchanged on purpose because the review manifests bind exact source hashes. The repository license applies, and the headers will be aligned in a reviewed follow-up.
+Licensed under the [MIT License](LICENSE). Dependencies retain their own notices; see [`protocol/NOTICE.md`](protocol/NOTICE.md) and [`protocol/dependencies.lock.json`](protocol/dependencies.lock.json). How that root license relates to the retained `UNLICENSED` Solidity headers is described in [`docs/LICENSING.md`](docs/LICENSING.md).

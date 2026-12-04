@@ -17,6 +17,7 @@ Start with the [root README](../README.md) for the project overview, then use th
 | [`RESEARCH-FOUNDATIONS.md`](RESEARCH-FOUNDATIONS.md) | Papers and sources mapped to formulas, contracts and tests; the [README research section](../README.md#research-foundations-the-papers-behind-ensemblelp) is the readable summary |
 | [`RESEARCH-LINK-CHECK.md`](RESEARCH-LINK-CHECK.md) | Generated record: every research URL, HTTP status and title match |
 | [`../SECURITY.md`](../SECURITY.md) | Threat model, trust boundaries and non-claims |
+| [`LICENSING.md`](LICENSING.md) | MIT repository license, and why `protocol/src` stays `UNLICENSED` |
 
 ## Run and verify
 
@@ -24,6 +25,8 @@ Start with the [root README](../README.md) for the project overview, then use th
 |---|---|
 | [`TESTNET.md`](TESTNET.md) | **Live Ethereum Sepolia deployment**: addresses, transactions, how to reproduce and verify |
 | [`REPRODUCE.md`](REPRODUCE.md) | Exact commands, toolchain pins and artifact rules for the local evidence |
+| [`VAULT-MUTATION-EVIDENCE.md`](VAULT-MUTATION-EVIDENCE.md) | Which mutation-report hash matches the retained file |
+| [`DOC-LINK-AUDIT.md`](DOC-LINK-AUDIT.md) | Current documentation-link audit findings |
 | [`EVIDENCE.md`](EVIDENCE.md) | Evidence vocabulary: planned, locally executed, fork verified, testnet verified, independently reviewed |
 | [`../TESTING.md`](../TESTING.md) | Test strategy, adversarial matrix and mutation controls |
 | [`DEMO.md`](DEMO.md) | Demo storyboard and acceptance plan |
