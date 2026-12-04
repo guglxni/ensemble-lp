@@ -13,6 +13,14 @@
   --observed: #f0eee4;
   --notice: #f2bd6b;
   --danger: #ff9c91;
+  /* Small metadata text: at least 5.3:1 on every surface (--faint is decoration only). */
+  --label: #8a988f;
+  /* Control and focusable boundaries: at least 3:1 on --ink-0. */
+  --line-strong: #56665e;
+  --ink-3: #212b27;
+  --signal-ink: #11170a;
+  --max: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
   --font-display: 'Space Grotesk', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', SFMono-Regular, Consolas, monospace;

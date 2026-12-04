@@ -104,6 +104,13 @@ export interface CalibrationPreviewResponse {
   evidence: { source: 'SYNTHETIC'; algorithm: string };
   forecasts: Array<{ curator_id: string; q: string[] }>;
 }
+export interface HealthResponse {
+  service: string;
+  version: string;
+  mode: 'SYNTHETIC_ONLY' | 'WALLET_DEMO';
+  chain_effects: false;
+  status: 'ok';
+}
 export interface ApiErrorEnvelope {
   error: { code: string; message: string; fields: string[] };
 }

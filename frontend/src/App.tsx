@@ -1,18 +1,33 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ApiError, getDemo, previewForecast } from './api/client';
+import { ApiError, getDemo, previewCalibration, previewForecast } from './api/client';
 import { AppShell } from './components/AppShell';
+import { CalibrationPanel, type CalibrationSource } from './components/CalibrationPanel';
 import { DistributionChart } from './components/DistributionChart';
 import { ExecutionPanel } from './components/ExecutionPanel';
 import { ForecastEditor, toRequest, validateForecasts, type EditorValues, type FieldErrors } from './components/ForecastEditor';
 import { Notice } from './components/Notice';
+import { ReceiptPanel } from './components/ReceiptPanel';
 import { formatPercent } from './lib/decimal';
-import type { DemoResponse, ForecastPreviewRequest, ForecastPreviewResponse } from './types/api';
+import type { CalibrationPreviewRequest, CalibrationPreviewResponse, DemoResponse, ForecastPreviewRequest, ForecastPreviewResponse } from './types/api';
 
 function initialValues(demo: DemoResponse): EditorValues {
   return demo.initial_preview.forecasts.map((row) => ({ curator_id: row.curator_id, q: [...row.q], weight: row.weight }));
 }
-function requestKey(request: ForecastPreviewRequest): string { return JSON.stringify(request); }
+function requestKey(request: ForecastPreviewRequest | CalibrationPreviewRequest): string { return JSON.stringify(request); }
 function messageOf(reason: unknown): string { return reason instanceof Error ? reason.message : 'The request could not be completed.'; }
+function calibrationRequest(demo: DemoResponse, preview: ForecastPreviewResponse): CalibrationPreviewRequest {
+  return {
+    schema_version: 1,
+    predictions: preview.forecasts.map((row) => ({ curator_id: row.curator_id, q: [...row.q] })),
+    observed: [...demo.fixture.observed_outcome_for_math_example],
+    reference: [...demo.fixture.uniform_reference],
+    prior_weights: preview.forecasts.map((row) => row.weight),
+    eta: demo.fixture.eta,
+    tau: demo.fixture.tau,
+    loss_cap: demo.fixture.loss_cap_D,
+  };
+}
+interface CalibrationState { response: CalibrationPreviewResponse; source: CalibrationSource; inputsKey: string }
 
 export function App() {
   const [loadAttempt, setLoadAttempt] = useState(0);
@@ -26,8 +41,12 @@ export function App() {
   const [previewError, setPreviewError] = useState<{ message: string; code?: string; fields: string[] } | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const [notice, setNotice] = useState('');
+  const [calibration, setCalibration] = useState<CalibrationState | null>(null);
+  const [calibrationPending, setCalibrationPending] = useState(false);
+  const [calibrationError, setCalibrationError] = useState<string | null>(null);
   const requestId = useRef(0);
   const previewController = useRef<AbortController | null>(null);
+  const calibrationController = useRef<AbortController | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -36,6 +55,7 @@ export function App() {
       if (controller.signal.aborted) return;
       setDemo(result);
       setCurrent(result.initial_preview);
+      setCalibration({ response: result.calibration, source: 'demo', inputsKey: requestKey(calibrationRequest(result, result.initial_preview)) });
       const initial = initialValues(result);
       setValues(initial);
       setSubmittedKey(requestKey(toRequest(initial)));
@@ -43,9 +63,26 @@ export function App() {
     return () => controller.abort();
   }, [loadAttempt]);
 
-  useEffect(() => () => { previewController.current?.abort(); requestId.current += 1; }, []);
+  useEffect(() => () => { previewController.current?.abort(); calibrationController.current?.abort(); requestId.current += 1; }, []);
+  const recomputeCalibration = useCallback(async () => {
+    if (!demo || !current || calibrationPending) return;
+    const body = calibrationRequest(demo, current);
+    calibrationController.current?.abort();
+    const controller = new AbortController();
+    calibrationController.current = controller;
+    setCalibrationPending(true); setCalibrationError(null);
+    try {
+      const response = await previewCalibration(body, controller.signal);
+      if (controller.signal.aborted) return;
+      setCalibration({ response, source: 'recomputed', inputsKey: requestKey(body) });
+      setAnnouncement('Synthetic calibration updated');
+    } catch (reason: unknown) {
+      if (controller.signal.aborted) return;
+      setCalibrationError(reason instanceof ApiError ? `${reason.code}: ${reason.message}` : messageOf(reason));
+    } finally { if (calibrationController.current === controller) setCalibrationPending(false); }
+  }, [calibrationPending, current, demo]);
   const retryLoad = useCallback(() => {
-    setDemo(null); setValues(null); setCurrent(null); setLoadError(null); setLoadAttempt((attempt) => attempt + 1);
+    setDemo(null); setValues(null); setCurrent(null); setCalibration(null); setLoadError(null); setLoadAttempt((attempt) => attempt + 1);
   }, []);
   const updateValues = useCallback((next: EditorValues) => {
     setValues(next); setErrors({}); setPreviewError(null); setAnnouncement('');
@@ -84,7 +121,7 @@ export function App() {
   const initialCenter = demo.initial_preview.aggregate_q[2]!;
   const fieldList = previewError?.fields.length ? <p className="error-fields">Fields: {previewError.fields.join(', ')}</p> : null;
   return <AppShell>
-    <div className="page-intro"><div><span className="eyebrow">FORECAST STUDIO / LOCAL SYNTHETIC SLICE</span><h1>Forecast the time.<br /><span>Inspect the liquidity.</span></h1></div><p>Curator distributions → weighted target. The calculation is local and inspectable; execution and economic outcomes are not connected.</p></div>
+    <div className="page-intro"><div><span className="eyebrow">FORECAST STUDIO / SYNTHETIC SLICE</span><h1 tabIndex={-1} data-route-heading>Forecast the time.<br /><span>Inspect the liquidity.</span></h1></div><div className="intro-side"><p>Curator distributions → weighted target. The calculation is server-side and inspectable; execution and economic outcomes are not connected.</p><p className="guided">Guided example: apply the deliberate Alice example, then compute. Alice moves 40% to 50% in the centre and the target centre mass moves from 30% to 35%.</p></div></div>
     {notice ? <Notice>{notice}</Notice> : null}
     <div className="workspace">
       <div className="workspace-input"><ForecastEditor fixture={demo.fixture} values={values} errors={errors} pending={pending} onChange={updateValues} onSubmit={() => { void submit(); }} onRetry={() => { void submit(); }} onExample={() => {
@@ -103,7 +140,8 @@ export function App() {
         <div className="result-status"><div><span className="eyebrow">SERVER RESULT</span><strong>{current.status}</strong></div><span className="mono">centre {formatPercent(changedCenter)} · initial {formatPercent(initialCenter)}</span></div>
         <div role="status" aria-live="polite" className="sr-only">{announcement}</div>
         <DistributionChart initial={demo.initial_preview} current={current} stale={stale} />
-        <details className="panel receipt-panel"><summary>Inspect exact synthetic response</summary><p>Server digest is preserved exactly. It is not a chain commitment.</p><code className="digest">{current.evidence.preview_digest}</code><pre>{JSON.stringify(current, null, 2)}</pre></details>
+        {calibration ? <CalibrationPanel fixture={demo.fixture} observation={demo.observation_example} calibration={calibration.response} source={calibration.source} stale={calibration.inputsKey !== requestKey(calibrationRequest(demo, current))} pending={calibrationPending} error={calibrationError} onRecompute={() => { void recomputeCalibration(); }} /> : null}
+        <ReceiptPanel response={current} />
       </div>
     </div>
   </AppShell>;

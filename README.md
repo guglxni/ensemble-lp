@@ -4,7 +4,7 @@
 
 **Hookathon project ID: `HK-UHI11-1317`** · UHI11 · Active Management and Curation
 
-**Live demo:** [https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io) (synthetic forecast studio only: no wallet, no chain; scales to zero, so the first load after idle can take up to a minute). See [Azure hosting](docs/DEPLOY-AZURE.md).
+**Live demo:** [https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io) still serves the synthetic forecast studio until the next Azure deploy. The wallet epoch (connect, commit, reveal, swap on Ethereum Sepolia, Base Sepolia, and Unichain Sepolia) is documented in [docs/JUDGE_GUIDE.md](docs/JUDGE_GUIDE.md) and [docs/LIVE_SYSTEM.md](docs/LIVE_SYSTEM.md). Azure updates only after merge, with `RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh`. See [Azure hosting](docs/DEPLOY-AZURE.md). The hosted container scales to zero, so the first load after idle can take up to a minute.
 
 [![CI](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml/badge.svg)](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
