@@ -99,7 +99,7 @@ async function chainHead(network: 'ink' | 'arbitrum', signal: AbortSignal): Prom
 }
 
 const canonicalUsdc = {
-  ink: '0x5fd84259d66Cd46123540766Be93DFE6D43130D7',
+  ink: '0xFabab97dCE620294D2B0b0e46C68964e326300Ac',
   arbitrum: '0x75faf114eafb1BDbe2F0316DF893fd58CE46AA4d',
 } as const;
 const usdcAbi = parseAbi([

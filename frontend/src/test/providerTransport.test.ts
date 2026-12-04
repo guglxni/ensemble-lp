@@ -5,7 +5,8 @@ import { RESEARCH_READS } from '../live/researchReads';
 const hash = '0x' + '33'.repeat(32);
 const alice = '0x1111111111111111111111111111111111111111';
 const bob = '0x2222222222222222222222222222222222222222';
-const inkUsdc = '0x5fd84259d66Cd46123540766Be93DFE6D43130D7';
+// Circle's published Ink testnet address.
+const inkUsdc = '0xFabab97dCE620294D2B0b0e46C68964e326300Ac';
 const transfer = parseAbi(['event Transfer(address indexed from,address indexed to,uint256 value)']);
 
 function rpc(respond: (method: string, params: unknown[]) => unknown) {
@@ -44,11 +45,12 @@ describe('research reads through the provider transport', () => {
         return { number: '0x100', hash, timestamp: '0x1', transactions: [] };
       }
       if (method === 'eth_call') {
+        expect(params[0]).toMatchObject({ to: inkUsdc });
         expect(params[1]).toBe('0x100');
         return encodeAbiParameters([{ type: 'uint8' }], [6]);
       }
       if (method === 'eth_getLogs') {
-        expect(params[0]).toMatchObject({ fromBlock: '0x9d', toBlock: '0x100' });
+        expect(params[0]).toMatchObject({ address: inkUsdc, fromBlock: '0x9d', toBlock: '0x100' });
         return parties.map(([from, to], index) => ({
           address: inkUsdc,
           blockNumber: '0x100',

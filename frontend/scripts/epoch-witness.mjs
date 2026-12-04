@@ -41,8 +41,10 @@ if (score.epoch !== BigInt(lane.epoch.epoch) || score.poolId !== lane.poolId)
   throw new Error('Score event identity mismatch.');
 if (args[1] === '--live') {
   if (!Object.hasOwn(networks, lane.chainId)) throw new Error('Unsupported witness chain.');
+  // The Ethereum browser RPC requires authentication for historical state reads.
+  const rpc = lane.chainId === 11155111 ? 'https://sepolia.gateway.tenderly.co' : networks[lane.chainId];
   const client = createPublicClient({
-    transport: http(networks[lane.chainId], { timeout: 8000, retryCount: 0 }),
+    transport: http(rpc, { timeout: 8000, retryCount: 0 }),
   });
   const [id, finalized, canonical, block, configHash] = await Promise.all([
     client.getChainId(),
