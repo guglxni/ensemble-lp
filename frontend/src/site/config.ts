@@ -40,21 +40,49 @@ export function hostedDemoUrl(location: Pick<Location, 'origin'> = window.locati
   return configuredHostedUrl() ?? (hostedDemoBuild() ? location.origin : null);
 }
 
+/** Same-host documents. Keys are repo paths; values are the paths the footer and doc links use. */
+export const HOSTED_DOCS = {
+  'README.md': '/docs/README.md',
+  'MATH.md': '/docs/MATH.md',
+  'SECURITY.md': '/docs/SECURITY.md',
+  'ARCHITECTURE.md': '/docs/ARCHITECTURE.md',
+  'LICENSE': '/docs/LICENSE',
+  'UI-UX.md': '/docs/UI-UX.md',
+  'docs/JUDGE_GUIDE.md': '/docs/JUDGE_GUIDE.md',
+  'docs/LIVE_SYSTEM.md': '/docs/LIVE_SYSTEM.md',
+  'docs/TESTNET.md': '/docs/TESTNET.md',
+  'docs/EVIDENCE.md': '/docs/EVIDENCE.md',
+  'docs/REPRODUCE.md': '/docs/REPRODUCE.md',
+  'docs/RESEARCH-FOUNDATIONS.md': '/docs/RESEARCH-FOUNDATIONS.md',
+  'docs/RESEARCH-LINK-CHECK.md': '/docs/RESEARCH-LINK-CHECK.md',
+  'docs/FRONTEND-BACKEND-MAPPING.md': '/docs/FRONTEND-BACKEND-MAPPING.md',
+  'docs/development/API-CONTRACT.md': '/docs/development/API-CONTRACT.md',
+  'docs/README.md': '/docs/guides/README.md',
+} as const;
+
+export function hostedDocHref(path: string): string | null {
+  const clean = path.replace(/^\.?\//, '');
+  const [file = '', fragment] = clean.split('#');
+  const mapped = HOSTED_DOCS[file as keyof typeof HOSTED_DOCS];
+  if (!mapped) return null;
+  return fragment ? `${mapped}#${fragment}` : mapped;
+}
+
 export const DOCS = {
-  readme: repoFile('README.md'),
-  testnet: repoFile('docs/TESTNET.md'),
-  math: repoFile('MATH.md'),
-  architecture: repoFile('ARCHITECTURE.md'),
-  security: repoFile('SECURITY.md'),
-  evidence: repoFile('docs/EVIDENCE.md'),
-  reproduce: repoFile('docs/REPRODUCE.md'),
-  researchFoundations: repoFile('docs/RESEARCH-FOUNDATIONS.md'),
-  researchLinkCheck: repoFile('docs/RESEARCH-LINK-CHECK.md'),
-  apiContract: repoFile('docs/development/API-CONTRACT.md'),
-  uiux: repoFile('UI-UX.md'),
-  license: repoFile('LICENSE'),
+  readme: HOSTED_DOCS['README.md'],
+  testnet: HOSTED_DOCS['docs/TESTNET.md'],
+  math: HOSTED_DOCS['MATH.md'],
+  architecture: HOSTED_DOCS['ARCHITECTURE.md'],
+  security: HOSTED_DOCS['SECURITY.md'],
+  evidence: HOSTED_DOCS['docs/EVIDENCE.md'],
+  reproduce: HOSTED_DOCS['docs/REPRODUCE.md'],
+  researchFoundations: HOSTED_DOCS['docs/RESEARCH-FOUNDATIONS.md'],
+  researchLinkCheck: HOSTED_DOCS['docs/RESEARCH-LINK-CHECK.md'],
+  apiContract: HOSTED_DOCS['docs/development/API-CONTRACT.md'],
+  uiux: HOSTED_DOCS['UI-UX.md'],
+  license: HOSTED_DOCS['LICENSE'],
   deployments: repoFile('deployments'),
-  frontendDesign: repoFile('docs/FRONTEND-REDESIGN.md'),
-  judgeGuide: repoFile('docs/JUDGE_GUIDE.md'),
-  liveSystem: repoFile('docs/LIVE_SYSTEM.md'),
+  frontendDesign: HOSTED_DOCS['UI-UX.md'],
+  judgeGuide: HOSTED_DOCS['docs/JUDGE_GUIDE.md'],
+  liveSystem: HOSTED_DOCS['docs/LIVE_SYSTEM.md'],
 } as const;

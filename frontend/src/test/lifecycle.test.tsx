@@ -73,11 +73,13 @@ describe('how-it-works stepper', () => {
     expect(screen.getByRole('img', { name: /Measured elapsed seconds on Ethereum Sepolia: 0, 0, 420, 0, 0 of 420/ })).toBeInTheDocument();
   });
 
-  it('labels the score and weight examples as synthetic', () => {
+  it('labels the score and weight examples as a worked README example', () => {
     render(<HowItWorks />);
     fireEvent.click(screen.getByRole('tab', { name: 'Update weights' }));
-    expect(screen.getByText('Synthetic worked fixture')).toBeInTheDocument();
+    expect(screen.getByText('Worked example from the README')).toBeInTheDocument();
+    expect(screen.queryByText(/synthetic/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: 'Score' }));
     expect(screen.getByText(/Relative log score measures forecast calibration, not LP return/)).toBeInTheDocument();
+    expect(screen.queryByText(/synthetic/i)).not.toBeInTheDocument();
   });
 });

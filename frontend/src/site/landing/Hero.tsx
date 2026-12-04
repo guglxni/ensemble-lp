@@ -22,7 +22,7 @@ export function Hero() {
       </ul>
       <div className="cta-row">
         <a className="button-link primary" href={href.live()}>Open the live epoch</a>
-        <a className="button-link" href={href.studio()}>Try the synthetic studio</a>
+        <a className="button-link" href={href.studio()}>Open the forecast studio</a>
         <a className="button-link" href={href.deployments()}>View finalized v1 evidence</a>
         <a className="button-link" href={href.research()}>Read the research</a>
         <ExternalLink className="button-link quiet" href={REPO_URL}>GitHub repository <span aria-hidden="true">↗</span></ExternalLink>

@@ -1,11 +1,13 @@
 import { Fragment, type ReactNode } from 'react';
-import { repoFile } from '../config';
+import { hostedDocHref, repoFile } from '../config';
 
-/** Resolves README-relative links (protocol/src/X.sol, MATH.md#..., #anchor) to the repository on GitHub. */
+/** Resolves README-relative links. Published docs stay on this host; source files stay on GitHub. */
 export function resolveDocLink(url: string): string {
   if (/^https?:\/\//.test(url)) return url;
-  if (url.startsWith('#')) return `${repoFile('README.md')}${url}`;
-  return repoFile(url.replace(/^\.\.\//, ''));
+  if (url.startsWith('/docs/')) return url;
+  if (url.startsWith('#')) return hostedDocHref(`README.md${url}`) ?? `${repoFile('README.md')}${url}`;
+  const hosted = hostedDocHref(url.replace(/^\.\.\//, ''));
+  return hosted ?? repoFile(url.replace(/^\.\.\//, ''));
 }
 
 type Token = { kind: 'text' | 'code' | 'strong' | 'em'; value: string } | { kind: 'link'; label: string; url: string };

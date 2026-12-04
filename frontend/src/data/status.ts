@@ -25,18 +25,23 @@ export const STATUS: StatusData = {
     },
     {
       "area": "Web interface",
-      "state": "Synthetic arithmetic and interface behavior only; execution and economics remain explicitly unavailable",
-      "evidence": "[UI boundary](frontend/src/components/AppShell.tsx)"
+      "state": "Forecast studio reads the live epoch on Ethereum Sepolia, Base Sepolia, and Unichain Sepolia. A transaction is sent only after the connected wallet confirms it",
+      "evidence": "[Judge guide](docs/JUDGE_GUIDE.md) · [Live system](docs/LIVE_SYSTEM.md)"
     },
     {
       "area": "Public testnets",
-      "state": "**Full core lifecycle executed on chain on Ethereum Sepolia, Base Sepolia and Unichain Sepolia** (30 transactions each, all succeeded; the finalized-head tally is regenerated on the live page)",
-      "evidence": "[Live deployments](docs/TESTNET.md) · [run summaries](deployments)"
+      "state": "Epoch 2 is `COMMIT` on the three open-roster hooks. Historical v1 lifecycles are finalized (30 transactions each, all succeeded)",
+      "evidence": "[Live deployments](docs/TESTNET.md) · [status](#status-on-2026-12-04)"
+    },
+    {
+      "area": "Reactive keeper",
+      "state": "Judge RC `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is paused. The separate Unichain v1 callback finalize is not fully attested",
+      "evidence": "[Status](#status-on-2026-12-04)"
     },
     {
       "area": "Root license",
-      "state": "MIT",
-      "evidence": "[LICENSE](LICENSE) · dependency notices in [protocol/NOTICE.md](protocol/NOTICE.md) · [SPDX note](docs/LICENSING.md)"
+      "state": "MIT. v1 Solidity sources stay `UNLICENSED` because review hashes bind them",
+      "evidence": "[LICENSE](LICENSE) · [SPDX note](docs/LICENSING.md)"
     }
   ],
   "suites": {
@@ -49,7 +54,7 @@ export const STATUS: StatusData = {
     "cases": 14708,
     "categories": 190
   },
-  "testnetBoundaries": "tokens are disposable mintable mocks, price marks are owner-supplied demo inputs, and the swap helper is a minimal unlock-callback router. The Vault/direct-exit path is covered by the local evidence, not by this testnet run. A fork rehearsal is part of the process but is not sufficient on its own: Sepolia prices contract creation several times higher than Forge's local EVM, which the runner handles by using node-side gas estimation (details on the live page).",
+  "testnetBoundaries": "tokens are disposable mintable mocks, price marks are owner-supplied demo inputs, and the swap helper in these historical lanes is a minimal unlock-callback router. That helper is separate from the public swap routers in [Status on 2026-12-04](#status-on-2026-12-04). The Vault/direct-exit path is covered by the local evidence, not by this testnet run. A fork rehearsal is part of the process but is not sufficient on its own: Sepolia prices contract creation several times higher than Forge's local EVM, which the runner handles by using node-side gas estimation (details on the live page).",
   "evidenceParagraphs": [
     "`demo/vault/` contains the integrated candidate run. `demo/vault-replay/` contains a separately generated fresh-chain run. The trees do not overlap.",
     "Offline `verify` checks schema, hashes, decoded state, accounting and artifact consistency without starting a chain. Fresh `replay` starts a separate owned Anvil, submits the captured transactions, and compares raw receipts, blocks, runtime code and historical reads. That distinction matters: offline consistency alone does not authenticate arbitrary chain data.",
@@ -74,7 +79,7 @@ export const STATUS: StatusData = {
     },
     {
       "label": "Networks",
-      "value": "Full core lifecycle executed on Ethereum Sepolia, Base Sepolia and Unichain Sepolia ([live deployments](docs/TESTNET.md))"
+      "value": "Ethereum Sepolia (`11155111`), Base Sepolia (`84532`) and Unichain Sepolia (`1301`). v1 hooks are finalized. Open-roster epoch 2 is in `COMMIT` ([status](#status-on-2026-12-04), [v1 record](docs/TESTNET.md))"
     },
     {
       "label": "Hook surface",

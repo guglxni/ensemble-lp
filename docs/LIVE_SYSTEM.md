@@ -2,7 +2,7 @@
 
 The judge-facing page is a wallet app on three testnets. Ethereum Sepolia (11155111), Base Sepolia (84532), and Unichain Sepolia (1301) share one chain switcher and the same actions: connect, read the open-roster epoch, commit, reveal, and swap.
 
-The synthetic studio and the deployments view stay in the site. The studio does not send transactions. The deployments view is finalized v1 evidence.
+The forecast studio and the live epoch are the same page. They read the open-roster hook on the chain you select. A transaction is sent only after the connected wallet confirms it. The deployments view is finalized v1 evidence.
 
 ## Addresses
 
@@ -52,13 +52,13 @@ Commitments use `ForecastValidation.commitment` (`ENSEMBLELP_OCCUPANCY_V1`). The
 
 ## Hosted site
 
-The Azure URL still serves the synthetic studio. This change does not redeploy it. After merge:
+The hosted site serves this page from the existing Azure Container App. Redeploy that app only with:
 
 ```bash
 RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh
 ```
 
-The hosted content-security policy allows `connect-src` to the public RPCs in `chains.ts` so the browser can read the three testnets. The container image has no keystore and no private key.
+Do not create a new resource group. The hosted content-security policy allows `connect-src` to the public RPCs in `chains.ts` so the browser can read the three testnets. The container image has no keystore and no private key.
 
 ## Regenerate
 
