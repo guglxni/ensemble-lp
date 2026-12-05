@@ -67,8 +67,8 @@ with the `main` branch selected. The deployment and its public URL appear in the
 ### GitHub and Azure configuration
 
 The GitHub `production` environment admits the `main` branch. Its Azure sign-in uses OIDC with a
-dedicated user-assigned managed identity (`ensemblelp-github-deploy`) and the federated subject
-`repo:guglxni/ensemble-lp:environment:production`. The token issuer is
+dedicated user-assigned managed identity (`ensemblelp-github-deploy`) and the immutable federated
+subject `repo:guglxni@84870556/ensemble-lp@1479816867:environment:production`. The token issuer is
 `https://token.actions.githubusercontent.com` and the audience is `api://AzureADTokenExchange`.
 The identity has `AcrPush` and `Reader` on the registry and `Container Apps Contributor` on the app.
 
