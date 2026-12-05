@@ -55,6 +55,19 @@ describe('reactive panel', () => {
     expect(screen.getByRole('note')).toHaveTextContent('labelled manual fallback (fallback-close, fallback-finalize), which is not Reactive evidence');
   });
 
+  it('shows finalized epoch 5 evidence on the Ethereum callback proof card', () => {
+    render(<DeploymentsView param="reactive" />);
+    const proof = within(screen.getByRole('heading', { name: 'Ethereum Sepolia callback proof' }).closest('article')!);
+    expect(proof.getByText(/closed and finalized v1 epoch 5/)).toBeInTheDocument();
+    expect(proof.getByRole('link', { name: /Close receipt/ })).toHaveAttribute(
+      'href', 'https://sepolia.etherscan.io/tx/0x0d8031bf8c9202af7969082011d0e38d2374dd441f885af741ed79f0a1bb5a5b');
+    expect(proof.getByRole('link', { name: /Finalization receipt/ })).toHaveAttribute(
+      'href', 'https://sepolia.etherscan.io/tx/0x0a4b7e6242afa5375113144f8814165de65da725000cfe2904a05fef8b221ab0');
+    expect(proof.getByRole('link', { name: /Evidence record/ })).toHaveAttribute(
+      'href', 'https://github.com/guglxni/ensemble-lp/blob/main/deployments/reactive/ethereum-callback-proof.json');
+    expect(screen.getByRole('heading', { name: /Archived keeper trial/ })).toBeInTheDocument();
+  });
+
   it('labels each manual fallback transaction and links Lasna rows to the Lasna explorer', () => {
     render(<ReactivePanel data={data(PR8)} />);
     const table = screen.getByRole('table', { name: /Keeper transactions/ });

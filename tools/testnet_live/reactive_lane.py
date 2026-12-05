@@ -998,22 +998,35 @@ class ReactiveRun(Lane):
         (self.output / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
         return summary
 
-    def verify(self) -> dict:
-        """Receipt + finalized-head check for the lane and Lasna transactions; writes ``verify.json``."""
+    def verify(self, *, callbacks_only: bool = False) -> dict:
+        """Check canonical finalized receipts for the full journal or the decisive callback pair."""
         rows, ok = [], True
         keeper = self.reactive().get("keeper", {})
+        events = keeper.get("destinationEvents", [])
+        requests = keeper.get("rcRequests", [])
+        lane_txs, lasna_txs = self.state["txs"], self.state["lasnaTxs"]
+        if callbacks_only:
+            events = [event for event in events if event.get("event") == "EpochKeepApplied"]
+            if len(events) != 2 or {event["action"] for event in events} != {"REQUEST_CLOSE", "FINALIZE_MANUAL"}:
+                raise LaneError("collect a matching close and finalize callback pair before verifying")
+            request_keys = {event["requestKey"] for event in events}
+            requests = [request for request in requests if request["requestKey"] in request_keys]
+            if len(requests) != 2 or {request["requestKey"] for request in requests} != request_keys:
+                raise LaneError("collect the matching Lasna request for each callback before verifying")
+            lane_txs, lasna_txs = [], []
         destination_txs = [
             {"stage": f"callback-{event.get('action') or event.get('outcome')}", "hash": event["transactionHash"]}
-            for event in keeper.get("destinationEvents", [])
+            for event in events
         ]
         request_txs = [
             {"stage": "callback-request", "hash": tx_hash}
-            for tx_hash in dict.fromkeys(request["transactionHash"] for request in keeper.get("rcRequests", []))
+            for tx_hash in dict.fromkeys(request["transactionHash"] for request in requests)
         ]
         for chain, rpc, txs in (
-            ("lane", self.rpc, [*self.state["txs"], *destination_txs]),
-            ("lasna", self.lasna, [*self.state["lasnaTxs"], *request_txs]),
+            ("lane", self.rpc, [*lane_txs, *destination_txs]),
+            ("lasna", self.lasna, [*lasna_txs, *request_txs]),
         ):
+            self.expect_chain(rpc, chain)
             finalized = rpc.block("finalized")
             finalized_number = int(finalized["number"], 16)
             for item in txs:
@@ -1030,9 +1043,12 @@ class ReactiveRun(Lane):
                 ok = ok and row["status"] == "SUCCESS" and row["finalized"]
                 rows.append(row)
         state = self.epoch_state()
-        report = {"lane": self.name, "chainId": self.rpc.chain_id(), "lasnaChainId": self.lasna.chain_id(),
+        if callbacks_only and (state["phase"] != 5 or state["epoch"] != self.reactive()["epoch"]["epoch"]):
+            raise LaneError("the recorded hook is not finalized at the target epoch")
+        report = {"lane": self.name, "chainId": self.lane["chainId"], "lasnaChainId": LASNA["chainId"],
                   "allFinalized": ok, "phase": PHASES[state["phase"]], "transactions": rows}
-        (self.output / "verify.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        path = self.output / ("callback-verify.json" if callbacks_only else "verify.json")
+        path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
         return report
 
     # -- run --------------------------------------------------------------------------------------------------------
@@ -1120,6 +1136,8 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--finish", action="store_true", help="pause the RC (stops Cron100 billing) and remove the epoch's positions")
     group.add_argument("--summary", action="store_true", help="write summary.json from the journal")
     group.add_argument("--verify", action="store_true", help="receipts + finalized-head check; writes verify.json")
+    group.add_argument("--verify-callbacks", action="store_true",
+                       help="read-only finality check for the close/finalize pair and their Lasna requests; writes callback-verify.json")
     parser.add_argument("--lane", default=SOURCE_LANE, choices=sorted(REACTIVE_LANES))
     parser.add_argument("--run", help="retention sub-directory under deployments/reactive/ (for example run-02); default is the first run's root")
     parser.add_argument("--rpc-url", help="override the lane's public RPC URL")
@@ -1180,7 +1198,7 @@ def main(argv: list[str] | None = None) -> int:
                     runner.script_stage("remove", "removeCurrentAllocation()", {"LIVE_PLAN": runner.state["env"]["LIVE_PLAN"]})
                     runner.mark("remove")
             else:
-                report = runner.verify()
+                report = runner.verify(callbacks_only=args.verify_callbacks)
                 print(json.dumps({k: v for k, v in report.items() if k != "transactions"}, indent=2))
                 completed = True
                 return 0 if report["allFinalized"] else 3

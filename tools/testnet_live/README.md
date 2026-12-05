@@ -87,10 +87,10 @@ The first Ethereum trial used a filter that rejected Lasna’s deployed Cron100 
 python3 -u -m tools.testnet_live.reactive_lane --lane ethereum-sepolia --run proof-eth-canonical --live --recover-expired-commit
 python3 -m tools.testnet_live.reactive_lane --lane ethereum-sepolia --run proof-eth-canonical --pause
 python3 -m tools.testnet_live.reactive_lane --lane ethereum-sepolia --run proof-eth-canonical --collect
-python3 -m tools.testnet_live.reactive_lane --lane ethereum-sepolia --run proof-eth-canonical --verify
+python3 -m tools.testnet_live.reactive_lane --lane ethereum-sepolia --run proof-eth-canonical --verify-callbacks
 python3 -m tools.testnet_live.reactive_lane --lane ethereum-sepolia --run proof-eth-canonical --summary
-npm --prefix frontend run sync:data
+node frontend/scripts/sync-keepers.mjs --retain-ethereum-proof
 ```
 
-Wait for both chains’ finalized heads to cover the transactions before running verification. The deployments page needs two successful, finalized Lasna requests matched to the destination adapter’s finalized `REQUEST_CLOSE` and `FINALIZE_MANUAL` receipts for the same hook, epoch and configuration. Preserve the journal if any stage fails. Manual fallback finishes the epoch without proving the automation. Lasna result posting is a separate check.
+Wait for both chains’ finalized heads to cover the transactions before running verification. The deployments page needs two successful, finalized Lasna requests matched to the destination adapter’s finalized `REQUEST_CLOSE` and `FINALIZE_MANUAL` receipts for the same hook, epoch and configuration. The targeted verifier writes `callback-verify.json` alongside the full journal. The retention command publishes only the paired evidence to `deployments/reactive/ethereum-callback-proof.json` and regenerates the frontend data. Preserve the journal if any stage fails. Manual fallback finishes the epoch without proving the automation. Lasna result posting is a separate check.
 

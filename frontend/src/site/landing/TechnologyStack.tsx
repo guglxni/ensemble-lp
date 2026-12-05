@@ -50,7 +50,7 @@ const groups: { title: string; entries: TechnologyDetail[] }[] = [
         mark: 'reactive',
         name: 'Reactive Network',
         role: 'EnsembleLP uses a reactive contract on the Lasna testnet to listen for events and request epoch close and finalization through a callback adapter on the destination chain.',
-        evidence: 'Unichain Sepolia recorded both transitions in an archived v1 run. The retained evidence covers execution on the destination chain.',
+        evidence: 'Ethereum Sepolia recorded both transitions in finalized epoch 5 receipts. An earlier Unichain Sepolia run also recorded both transitions.',
         link: { label: 'Inspect Reactive callbacks', href: href.deployments('reactive') },
       },
     ],

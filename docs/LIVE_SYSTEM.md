@@ -42,6 +42,8 @@ The three finalized v1 hooks are listed in the same module so the page can refus
 
 The judge keeper is `deployments/reactive/judge-hooks/summary.json`: Lasna RC `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` (paused), Ethereum Sepolia adapter `0x64369E7C77C64Ab8B90999B5147c4E0e6b9dF80c` for hook `0x4619f77908B6377a993F5E90B5dEf07F9Af48040`, and Base and Unichain adapter `0x94b45f08B554e6522b75F8B0388f312981FeD7E7` for hooks `0xb4904CF42970487C3fD53f7faA7546E6f2ecc040` and `0xb7EFb6462ac8B96b0d2673877B6542B25Cb9c040`. The pause did not close or finalize epoch 2. `proof-uni/state.json` records a separate Unichain v1 callback close and finalize for hook `0xecAC20969ABf12542B1B5F28aF4931f3bE464040` epoch 2. That file has no getCallbacks posting, so the proof is not fully attested and is shown only on the v1 lane.
 
+On Ethereum Sepolia, Reactive closed and finalized v1 epoch 5 on hook `0xD519E52279248fa5D1e64B9201535C295fBB8040`. The retained proof matches the two finalized Lasna requests to the two finalized destination receipts. The finalization receipt used 1,786,948 gas against the configured 2,550,000 limit. The proof keeper was paused after the run. Lasna result posting remains unverified. [Ethereum callback evidence](../deployments/reactive/ethereum-callback-proof.json)
+
 ## Wallet and chain reads
 
 The app uses an injected connector only. `frontend/src/live/wagmi.ts` registers the three testnets and polls every 3 seconds. Public RPC URLs live in `frontend/src/live/chains.ts`, with `VITE_RPC_<chainId>` as an optional comma-separated override. No API key is required and none is committed.

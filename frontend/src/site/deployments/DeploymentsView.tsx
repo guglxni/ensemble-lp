@@ -3,7 +3,7 @@ import { DEPLOYMENTS, laneBySlug, recognisedReactive, testnetTotals } from '../.
 import type { DeploymentsData } from '../../data/types';
 import { v1CallbackProofs } from '../../live/keepers.generated';
 import { STATUS } from '../../data/status';
-import { DOCS } from '../config';
+import { DOCS, repoFile } from '../config';
 import { href } from '../router';
 import { InlineMarkdown } from '../ui/InlineMarkdown';
 import { Chip, ExternalLink } from '../ui/primitives';
@@ -49,7 +49,11 @@ export function DeploymentsView({ param, data = DEPLOYMENTS }: { param: string |
         <h2>{sourceLane.name} callback proof</h2>
         <p>Reactive callbacks closed and finalized v1 epoch {proof.epoch}. The public judge epoch uses a separate hook and schedule.</p>
         {!proof.attested && <p>Lasna result posting is unverified for these transactions.</p>}
-        <div className="cta-row"><ExternalLink className="button-link" href={sourceLane.explorer + '/tx/' + proof.closeTx}>Close receipt ↗</ExternalLink><ExternalLink className="button-link" href={sourceLane.explorer + '/tx/' + proof.finalizeTx}>Finalization receipt ↗</ExternalLink></div>
+        <div className="cta-row">
+          <ExternalLink className="button-link" href={sourceLane.explorer + '/tx/' + proof.closeTx}>Close receipt ↗</ExternalLink>
+          <ExternalLink className="button-link" href={sourceLane.explorer + '/tx/' + proof.finalizeTx}>Finalization receipt ↗</ExternalLink>
+          <ExternalLink className="button-link" href={repoFile('deployments/reactive/' + proof.source)}>Evidence record ↗</ExternalLink>
+        </div>
       </article>;
     }) : null}
     {!unknown && param === 'reactive' ? <ReactivePanel data={data} /> : null}

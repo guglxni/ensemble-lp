@@ -80,6 +80,15 @@ export const judgeKeepers: readonly JudgeKeeperRecord[] = [
 
 export const v1CallbackProofs: readonly V1CallbackProof[] = [
   {
+    "chainId": 11155111,
+    "hook": "0xD519E52279248fa5D1e64B9201535C295fBB8040",
+    "epoch": 5,
+    "closeTx": "0x0d8031bf8c9202af7969082011d0e38d2374dd441f885af741ed79f0a1bb5a5b",
+    "finalizeTx": "0x0a4b7e6242afa5375113144f8814165de65da725000cfe2904a05fef8b221ab0",
+    "attested": false,
+    "source": "ethereum-callback-proof.json"
+  },
+  {
     "chainId": 1301,
     "hook": "0xecAC20969ABf12542B1B5F28aF4931f3bE464040",
     "epoch": 2,
