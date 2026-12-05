@@ -1,9 +1,8 @@
-"""Verify the release, API, bundled frontend and same-host guide through public ingress."""
+"""Verify the release, API, bundled frontend and same-host guides over HTTP."""
+import argparse
 import json
-import sys
 import time
 from html.parser import HTMLParser
-from urllib.error import URLError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import urlopen
 
@@ -34,6 +33,8 @@ def check(origin, revision, fetch):
     health = json.loads(get("/api/v1/health")[1])
     if (health.get("status"), health.get("mode")) != ("ok", "WALLET_DEMO"):
         raise ValueError("Unexpected hosted health response")
+    if not json.loads(get("/api/v1/demo")[1]).get("fixture"):
+        raise ValueError("Demo fixture unavailable")
     entry = EntryAssets()
     entry.feed(get("/")[1].decode())
     if not entry.modules or not entry.styles:
@@ -58,14 +59,24 @@ def fetch(url):
         return response.headers.get_content_type(), response.read()
 
 
-if __name__ == "__main__":
-    origin, revision = sys.argv[1:]
-    for attempt in range(8):
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("origin")
+    parser.add_argument("revision")
+    parser.add_argument("--wait-seconds", type=int, default=180)
+    args = parser.parse_args()
+    deadline = time.monotonic() + args.wait_seconds
+    while True:
         try:
-            check(origin, revision, fetch)
-            print("Verified hosted wallet demo at revision", revision)
-            break
-        except (ValueError, OSError, URLError):
-            if attempt == 7:
+            check(args.origin, args.revision, fetch)
+            print("Verified hosted wallet demo at revision", args.revision)
+            return
+        except (ValueError, OSError):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
                 raise
-            time.sleep(4)
+            time.sleep(min(remaining, 4))
+
+
+if __name__ == "__main__":
+    main()

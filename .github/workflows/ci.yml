@@ -4,13 +4,18 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
 
 env:
   V4_CORE_SHA: bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6
@@ -18,12 +23,18 @@ env:
 
 jobs:
   protocol:
-    name: Protocol (Forge)
+    name: Protocol (Forge ${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
-      - uses: actions/checkout@v7
-      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1
         with:
           version: v1.5.0
       - name: Bootstrap pinned dependencies
@@ -37,6 +48,7 @@ jobs:
           test "$(git -C lib/v4-core rev-parse HEAD)" = "$V4_CORE_SHA"
           test "$(git -C lib/forge-std rev-parse HEAD)" = "$FORGE_STD_SHA"
       - name: Format check
+        if: matrix.shard == 1
         working-directory: protocol
         run: forge fmt --check
       # The default profile compiles with via-IR. Compiling the whole project (src + 40 test files) in one solc invocation
@@ -45,15 +57,19 @@ jobs:
       # into `forge build --sizes`. Compile in smaller sparse units instead: production sources first (this is the
       # EIP-170 contract-size gate), then the test files in batches of four (each batch peaks at roughly 2-3 GB).
       - name: Build production contracts (with contract sizes)
+        if: matrix.shard == 1
         working-directory: protocol
         run: forge build --sizes --skip test --skip script
       - name: Test
         working-directory: protocol
+        env:
+          FORGE_SHARD: ${{ matrix.shard }}
         run: |
-          # forge only compiles the matched test files and their imports (sparse mode); artifacts accumulate in cache/out.
-          mapfile -t files < <(find test -name '*.t.sol' | sort)
+          mapfile -t files < <(find test -name '*.t.sol' | LC_ALL=C sort)
           batch=4
-          for ((i = 0; i < ${#files[@]}; i += batch)); do
+          first=$(((FORGE_SHARD - 1) * batch))
+          test "${#files[@]}" -gt "$first"
+          for ((i = first; i < ${#files[@]}; i += 4 * batch)); do
             group=("${files[@]:i:batch}")
             glob="{$(IFS=,; echo "${group[*]}")}"
             echo "::group::forge test ${group[*]}"
@@ -64,9 +80,12 @@ jobs:
   python-tools:
     name: Evidence and documentation tooling
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
       - name: Helper tests
@@ -87,9 +106,12 @@ jobs:
   backend:
     name: Backend (FastAPI)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
           cache: pip
@@ -100,9 +122,12 @@ jobs:
   frontend:
     name: Frontend (React)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "22"
           cache: npm
@@ -111,3 +136,115 @@ jobs:
       - run: npm --prefix frontend run typecheck
       - run: npm --prefix frontend run test -- --run
       - run: npm --prefix frontend run build
+
+  package:
+    name: Build and smoke-test container
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check deployment and rollback behavior
+        run: python3 -m unittest discover -s infra/azure -p 'test_*.py'
+      - name: Build and test release image
+        run: |
+          image="ensemblelp-demo:$GITHUB_SHA"
+          docker build --build-arg "SOURCE_REVISION=$GITHUB_SHA" --tag "$image" .
+          docker run --rm --detach --publish 127.0.0.1::8000 --name ensemblelp-ci "$image"
+          trap 'docker stop ensemblelp-ci >/dev/null' EXIT
+          endpoint="$(docker port ensemblelp-ci 8000/tcp)"
+          if ! python3 infra/azure/smoke.py "http://$endpoint" "$GITHUB_SHA"; then
+            docker logs ensemblelp-ci
+            exit 1
+          fi
+      - name: Export tested image
+        if: github.repository == 'guglxni/ensemble-lp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          docker save "ensemblelp-demo:$GITHUB_SHA" | gzip -1 > image.tar.gz
+          sha256sum image.tar.gz > image.tar.gz.sha256
+      - name: Store release artifact
+        if: github.repository == 'guglxni/ensemble-lp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: web-image-${{ github.sha }}
+          path: |
+            image.tar.gz
+            image.tar.gz.sha256
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
+
+  deploy:
+    name: Deploy Azure demo
+    if: github.repository == 'guglxni/ensemble-lp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [protocol, python-tools, backend, frontend, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: ${{ steps.release.outputs.url }}
+    concurrency:
+      group: ensemblelp-azure-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_CONTAINER_APP: ${{ vars.AZURE_CONTAINER_APP }}
+      AZURE_REGISTRY: ${{ vars.AZURE_REGISTRY }}
+      AZURE_CORE_OUTPUT: none
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Skip superseded commits
+        id: candidate
+        run: |
+          main="$(git ls-remote --exit-code origin refs/heads/main)"
+          if [[ "${main%%$'\t'*}" == "$GITHUB_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "A newer commit is already on main."
+          fi
+      - name: Download tested image
+        if: steps.candidate.outputs.current == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: web-image-${{ github.sha }}
+          path: ${{ runner.temp }}/ensemblelp-image
+      - name: Load tested image
+        if: steps.candidate.outputs.current == 'true'
+        working-directory: ${{ runner.temp }}/ensemblelp-image
+        run: |
+          sha256sum --check image.tar.gz.sha256
+          docker load --input image.tar.gz
+      - name: Sign in to Azure using OIDC
+        if: steps.candidate.outputs.current == 'true'
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Publish tested image to ACR
+        if: steps.candidate.outputs.current == 'true'
+        id: image
+        run: |
+          server="$(az acr show --name "$AZURE_REGISTRY" --resource-group "$AZURE_RESOURCE_GROUP" --query loginServer -o tsv)"
+          test -n "$server"
+          repository="ensemblelp-demo"
+          tagged="$server/$repository:$GITHUB_SHA"
+          az acr login --name "$AZURE_REGISTRY"
+          docker tag "$repository:$GITHUB_SHA" "$tagged"
+          docker push "$tagged"
+          digest="$(az acr repository show --name "$AZURE_REGISTRY" --image "$repository:$GITHUB_SHA" --query digest -o tsv)"
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "uri=$server/$repository@$digest" >> "$GITHUB_OUTPUT"
+      - name: Deploy, verify and roll back on failure
+        if: steps.candidate.outputs.current == 'true'
+        id: release
+        env:
+          RELEASE_IMAGE: ${{ steps.image.outputs.uri }}
+        run: bash infra/azure/release.sh "$GITHUB_SHA" "$RELEASE_IMAGE"

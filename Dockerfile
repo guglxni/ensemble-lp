@@ -1,6 +1,6 @@
 # Hosted wallet demo: built frontend + FastAPI API. The browser may call public testnet RPCs.
 # The image contains no keystore, private key, or secret. See docs/DEPLOY-AZURE.md.
-# Azure is not updated by a pull request. After merge: RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh
+# GitHub Actions deploys the tested image after CI passes on main.
 
 FROM node:22-slim AS frontend
 WORKDIR /app/frontend

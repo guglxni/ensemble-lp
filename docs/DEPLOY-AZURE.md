@@ -46,7 +46,42 @@ Expect roughly USD 5/month in total. Check the Azure Cost Management blade for a
 Trade-off: scale to zero means the first request after idle waits for a cold start (observed up to about 60 s on the very first
 start; image pull dominates). To avoid it set `minReplicas: 1` in the Bicep (this leaves the free grant, a few USD/month).
 
-## Deploy / redeploy
+## Continuous delivery
+
+The [GitHub Actions workflow](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml)
+runs Forge, the evidence tools, backend tests, frontend tests, and a container smoke test on pull
+requests and on `main`. Four Forge jobs divide the tests into small compiler batches.
+
+After all jobs pass on `main`, the deploy job loads the same container image from the run artifact,
+checks its checksum, publishes it to ACR, and updates the Container App by digest. Production jobs
+run one at a time and skip commits that have been superseded on `main`. The public smoke test checks
+the full commit SHA at `/release.json`, wallet-mode health, the demo API, bundled JavaScript and CSS,
+and the hosted guides. If verification fails, the job restores and checks the previously serving
+image when the failed candidate is still the latest revision. The workflow reports the failure
+even when rollback succeeds.
+
+To rebuild and deploy the current `main`, use [Run workflow](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml)
+with the `main` branch selected. The deployment and its public URL appear in the
+[production environment](https://github.com/guglxni/ensemble-lp/deployments/production).
+
+### GitHub and Azure configuration
+
+The GitHub `production` environment admits the `main` branch. Its Azure sign-in uses OIDC with a
+dedicated user-assigned managed identity (`ensemblelp-github-deploy`) and the federated subject
+`repo:guglxni/ensemble-lp:environment:production`. The token issuer is
+`https://token.actions.githubusercontent.com` and the audience is `api://AzureADTokenExchange`.
+The identity has `AcrPush` and `Reader` on the registry and `Container Apps Contributor` on the app.
+
+| Environment setting | Value |
+|---|---|
+| Secret `AZURE_CLIENT_ID` | Deployment identity client ID |
+| Secret `AZURE_TENANT_ID` | Microsoft Entra tenant ID |
+| Secret `AZURE_SUBSCRIPTION_ID` | Azure subscription ID |
+| Variable `AZURE_RESOURCE_GROUP` | `rg-ensemblelp-demo` |
+| Variable `AZURE_CONTAINER_APP` | `ensemblelp-web` |
+| Variable `AZURE_REGISTRY` | `ensemblelp4pa7qg5tkaixq` |
+
+### Provision or recover manually
 
 Prerequisites: `az login`, a subscription where you can create resources and role assignments.
 
@@ -56,13 +91,16 @@ az account set --subscription <subscription-id>   # optional; the default subscr
 RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh
 ```
 
-The script registers `Microsoft.App` and `Microsoft.ContainerRegistry`, creates the resource group,
+The provisioning script registers `Microsoft.App` and `Microsoft.ContainerRegistry`, creates the resource group,
 deploys the registry and identity, builds the image remotely with `az acr build` (no local Docker
 needed), and deploys the Container App at the new tag. It archives the committed HEAD and tags the image with its first 12 hash characters. The image includes the full SHA at `/release.json`. The deployment finishes when public ingress serves the requested revision, wallet-mode health, built JavaScript and CSS, and the published judge and research guides.
 
+Use the production run log to find the previous verified image digest when recovering a failed
+release manually. Update the existing app with
+`az containerapp update -g rg-ensemblelp-demo -n ensemblelp-web --image "$KNOWN_GOOD_IMAGE"`
+and check public ingress with `python3 infra/azure/smoke.py "$URL" "$KNOWN_GOOD_SHA"`.
+
 The Dockerfile sets `VITE_HOSTED_DEMO=true` at build time, which switches the UI label to the hosted wording.
-No credentials are stored in the repository or in GitHub; there is intentionally no CI deploy workflow
-(it would need federated credentials set up in your tenant).
 
 ## Smoke test
 
