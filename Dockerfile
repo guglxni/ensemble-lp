@@ -24,7 +24,7 @@ COPY backend/ensemblelp backend/ensemblelp
 COPY research/integrator/math-fixture.json research/integrator/math-fixture.json
 COPY README.md MATH.md SECURITY.md ARCHITECTURE.md LICENSE UI-UX.md ./
 COPY docs/RESEARCH-STUDIO.md docs/JUDGE_GUIDE.md docs/LIVE_SYSTEM.md docs/TESTNET.md docs/EVIDENCE.md docs/REPRODUCE.md docs/RESEARCH-FOUNDATIONS.md docs/RESEARCH-LINK-CHECK.md docs/FRONTEND-BACKEND-MAPPING.md docs/README.md docs/
-COPY docs/agents/RESEARCH-STACK-IMPLEMENTATION-PLAN.md docs/agents/
+COPY docs/agents/RESEARCH-STACK-IMPLEMENTATION-PLAN.md docs/agents/NEXT-ENHANCEMENTS-CODING-GUIDE.md docs/agents/
 COPY docs/development/API-CONTRACT.md docs/development/
 COPY --from=frontend /app/frontend/dist /app/static
 RUN useradd --system --uid 10001 --no-create-home appuser

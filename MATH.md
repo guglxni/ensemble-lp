@@ -194,7 +194,7 @@ One-token proportions, active liquidity mix and probability/time bins are not th
 Define `P_raw = 1.0001^tick` and for any position `P_a = 1.0001^a`, `P_b = 1.0001^b`, with pool-specific TickMath constraints. Conventional asymptotic/fixed-point concentrated-liquidity amounts are:
 
 \[
-\Delta x = L(1/\sqrt{P_a}-1/\sqrt{P_b}),\quad \Delta y = L(\sqrt{P_b}-\sqrt{P_a}),\quad P<P_a,
+\Delta x = L(1/\sqrt{P_a}-1/\sqrt{P_b}),\quad \Delta y = 0,\quad P<P_a,
 \]
 
 \[
@@ -202,7 +202,7 @@ Define `P_raw = 1.0001^tick` and for any position `P_a = 1.0001^a`, `P_b = 1.000
 \]
 
 \[
-\Delta x = L(1/\sqrt{P_a}-1/\sqrt{P_b}),\quad \Delta y = 0,\quad P\geq P_b.
+\Delta x = 0,\quad \Delta y = L(\sqrt{P_b}-\sqrt{P_a}),\quad P\geq P_b.
 \]
 
 These conventional formulas need exact protocol-library behavior, tick selection and rounding. They do not prove equal weight on monetary value or loss probability. Use modern exact `SqrtPriceMath`/`LiquidityAmounts` helpers at verified compatible pins rather than shadow-copying these equations into unchecked Solidity. Pricing and returns from older AMM formulas do not automatically hold on every pool fee/state with custom dynamic policy.[16][231]

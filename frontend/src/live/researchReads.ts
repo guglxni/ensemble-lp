@@ -1,4 +1,5 @@
 import networks from './researchNetworks.json';
+import corpus from '../data/epoch-replay.json';
 import {
   createPublicClient,
   formatUnits,
@@ -11,7 +12,11 @@ import {
 } from 'viem';
 import { arbitrumSepolia, baseSepolia, inkSepolia, sepolia, unichainSepolia } from 'viem/chains';
 
-const ETH_FEED = '0x694AA1769357215DE4FAC081bf1f309aDC325306';
+const ETH_USD = {
+  address: '0x694AA1769357215DE4FAC081bf1f309aDC325306',
+  decimals: 8,
+  maxAge: 86400n,
+} as const;
 const FLAUNCH = '0xC17a8523290ea839B4C1DdeF121D8736A06F5623';
 const feedAbi = parseAbi([
   'function decimals() view returns (uint8)',
@@ -53,6 +58,7 @@ export function referenceMark(
   decimals: number,
   timestamp: bigint,
   now: bigint,
+  maxAge: bigint = ETH_USD.maxAge,
 ): string {
   const [id, price, started, updated, answered] = round;
   if (
@@ -63,7 +69,7 @@ export function referenceMark(
     updated <= 0n ||
     updated > timestamp ||
     updated > now ||
-    now - updated > 86400n ||
+    now - updated > maxAge ||
     answered < id ||
     !Number.isInteger(decimals) ||
     decimals < 0 ||
@@ -76,16 +82,40 @@ export function referenceMark(
 
 async function mark(signal: AbortSignal): Promise<Observation> {
   const { client, block, explorer } = await finalized('ethereum', signal);
-  const query = { address: ETH_FEED, abi: feedAbi, blockNumber: block.number } as const;
+  const query = { address: ETH_USD.address, abi: feedAbi, blockNumber: block.number } as const;
   const [round, decimals] = await Promise.all([
     client.readContract({ ...query, functionName: 'latestRoundData' }),
     client.readContract({ ...query, functionName: 'decimals' }),
   ]);
+  if (decimals !== ETH_USD.decimals) throw new Error('Unexpected reference feed precision.');
   const value = referenceMark(round, decimals, block.timestamp, BigInt(Math.floor(Date.now() / 1000)));
   return {
     value: '$' + value,
     detail: `ETH/USD · round ${round[0]} at block ${block.number} · ${new Date(Number(round[3]) * 1000).toISOString()}`,
-    url: explorer + '/address/' + ETH_FEED,
+    url: explorer + '/address/' + ETH_USD.address,
+  };
+}
+
+async function archivedMark(signal: AbortSignal): Promise<Observation> {
+  const anchor = corpus.epochs.find((record) => record.chainId === 11155111)?.intervals.at(-1);
+  if (!anchor) throw new Error('Archived observation is unavailable.');
+  const { client, block: head, explorer } = await finalized('ethereum', signal);
+  const blockNumber = BigInt(anchor.block);
+  if (blockNumber > head.number) throw new Error('Archived block is above the finalized head.');
+  const query = { address: ETH_USD.address, abi: feedAbi, blockNumber } as const;
+  const [round, decimals, canonical] = await Promise.all([
+    client.readContract({ ...query, functionName: 'latestRoundData' }),
+    client.readContract({ ...query, functionName: 'decimals' }),
+    client.getBlock({ blockNumber }),
+  ]);
+  if (canonical.hash !== anchor.blockHash || decimals !== ETH_USD.decimals || canonical.timestamp < BigInt(anchor.to)) {
+    throw new Error('Historical price anchor does not match the archive.');
+  }
+  const value = referenceMark(round, decimals, canonical.timestamp, canonical.timestamp);
+  return {
+    value: '$' + value,
+    detail: `ETH/USD at the archived close block · round ${round[0]} · ${new Date(Number(round[3]) * 1000).toISOString()}`,
+    url: explorer + '/block/' + canonical.hash,
   };
 }
 
@@ -174,6 +204,15 @@ async function circle(signal: AbortSignal): Promise<Observation> {
   };
 }
 
+async function circleTreasuryFee(signal: AbortSignal): Promise<Observation> {
+  const url = 'https://iris-api-sandbox.circle.com/v2/burn/USDC/fees/6/3';
+  return {
+    value: standardFee(await providerJSON(url, signal)) + ' bps',
+    detail: 'Base → Arbitrum · standard transfer minimum for the treasury pair',
+    url,
+  };
+}
+
 export function routeCount(data: unknown): number {
   if (!Array.isArray(data)) throw new Error('Across route list unavailable.');
   const pairs = new Set<string>();
@@ -220,7 +259,9 @@ export const RESEARCH_READS = [
     run: (signal: AbortSignal) => usdcActivity('arbitrum', signal),
   },
   { name: 'Chainlink', title: 'Sepolia reference mark', run: mark },
+  { name: 'Chainlink', title: 'Archived epoch reference mark', run: archivedMark },
   { name: 'Circle CCTP', title: 'USDC fee schedule', run: circle },
+  { name: 'Circle CCTP', title: 'Treasury pair fee', run: circleTreasuryFee },
   { name: 'Across', title: 'Testnet routes', run: across },
   { name: 'Flaunch', title: 'Base Sepolia launches', run: launches },
 ];

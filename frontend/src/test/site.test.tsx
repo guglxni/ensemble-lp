@@ -16,11 +16,15 @@ function installFetch(health: () => Promise<Response> = () => Promise.resolve(js
   return fetchMock;
 }
 
-async function go(hash: string) {
+async function go(hash: string, loadView?: () => Promise<unknown>) {
   await act(async () => {
     window.location.hash = hash;
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   });
+  if (loadView) {
+    // Wait for the same module React.lazy imports before starting DOM assertions.
+    await act(async () => { await loadView(); });
+  }
 }
 
 describe('site shell and landing', () => {
@@ -216,14 +220,14 @@ describe('site shell and landing', () => {
     installFetch();
     render(<Site />);
     await screen.findByText('Online');
-    await go('#/deployments');
+    await go('#/deployments', () => import('../site/deployments/DeploymentsView'));
     const deployments = await screen.findByRole('heading', { level: 1, name: 'On-chain deployments' });
     await waitFor(() => expect(deployments).toHaveFocus());
     expect(document.title).toBe('On-chain deployments · EnsembleLP');
     expect(screen.getByRole('link', { name: 'Deployments' })).toHaveAttribute('aria-current', 'page');
-    await go('#/research');
+    await go('#/research', () => import('../site/research/ResearchView'));
     expect(await screen.findByRole('heading', { level: 1, name: 'Research foundations' })).toBeInTheDocument();
-    await go('#/studio');
+    await go('#/studio', () => import('../site/live/WalletStudio'));
     const studio = await screen.findByRole('heading', { level: 1, name: 'Commit the five bins.' });
     await waitFor(() => expect(studio).toHaveFocus());
     expect(screen.getByText(/0xb4904CF42970487C3fD53f7faA7546E6f2ecc040/i)).toBeInTheDocument();

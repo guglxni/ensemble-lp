@@ -52,7 +52,8 @@ function Blockie({ address }: { address: string }) {
       const nibble = Number.parseInt(nibbles[y * 3 + x] ?? '0', 16);
       if (nibble < 8) continue;
       const fill = `#${nibbles.slice((x + y) % 8, ((x + y) % 8) + 6).padEnd(6, 'a')}`;
-      cells.push({ x, y, fill }, { x: 4 - x, y, fill });
+      cells.push({ x, y, fill });
+      if (x < 2) cells.push({ x: 4 - x, y, fill });
     }
   }
   return <svg className="blockie" viewBox="0 0 5 5" aria-hidden="true">{cells.map((cell) => <rect key={`${cell.x}-${cell.y}`} x={cell.x} y={cell.y} width="1" height="1" fill={cell.fill} />)}</svg>;

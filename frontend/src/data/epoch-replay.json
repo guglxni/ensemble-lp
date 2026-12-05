@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "source": "retained-finalized-receipts",
+  "epochs": [
+    {
+      "lane": "ethereum-sepolia",
+      "chainId": 11155111,
+      "hook": "0xD519E52279248fa5D1e64B9201535C295fBB8040",
+      "poolId": "0x9461cd3386aa9d0d945ef3737095b4bb00d5530f899bdd98f2d50528578b69d6",
+      "epoch": 1,
+      "configHash": "0x73422bfaf79dc276b68ef4762eaa4193c2f23704591c4989345822821c5dce09",
+      "gridHash": "0x449ca03963308c0623d7313af2f751b34292ad4393f94976b8267a46a410d5bb",
+      "commitCutoff": 1796235360,
+      "observationStart": 1796236200,
+      "observationEnd": 1796236620,
+      "finalityObservedAt": null,
+      "finalizedHead": 12258651,
+      "elapsedSeconds": [
+        0,
+        0,
+        420,
+        0,
+        0
+      ],
+      "intervals": [
+        {
+          "block": 12258319,
+          "blockHash": "0xa3cf6b7c8bac3c60743de6b49f75f631650ab1a84ebff44cbd0cda7565750126",
+          "txHash": "0x01d5bc71c6b9b33a50fd18f264ac066401cd0459bd239051f257985783158fd3",
+          "txIndex": 72,
+          "logIndex": 104,
+          "emitter": "0xd519e52279248fa5d1e64b9201535c295fbb8040",
+          "stage": "swap-one",
+          "from": 1796236200,
+          "to": 1796236260,
+          "tick": -120,
+          "bin": 2
+        },
+        {
+          "block": 12258322,
+          "blockHash": "0x435d04e59b243987e07021a6797a84846e4eaab00fff9fc9b498940f35ddc51b",
+          "txHash": "0x5f31aa759c927f7915e11039fd4fe3b31ca4a0568b3131d5af50d4606e25d135",
+          "txIndex": 92,
+          "logIndex": 122,
+          "emitter": "0xd519e52279248fa5d1e64b9201535c295fbb8040",
+          "stage": "swap-two",
+          "from": 1796236260,
+          "to": 1796236296,
+          "tick": -121,
+          "bin": 2
+        },
+        {
+          "block": 12258347,
+          "blockHash": "0x5d678af87a2220d3e061bfea3ab4366b1e5b75280361038430488bee7b893f3d",
+          "txHash": "0x748718f2bdf71d57521f8a52219d1e17c41a58a2b2ca85cfee0e3953c0bd2751",
+          "txIndex": 160,
+          "logIndex": 667,
+          "emitter": "0xd519e52279248fa5d1e64b9201535c295fbb8040",
+          "stage": "close",
+          "from": 1796236296,
+          "to": 1796236620,
+          "tick": -120,
+          "bin": 2
+        }
+      ],
+      "swaps": [
+        {
+          "block": 12258319,
+          "blockHash": "0xa3cf6b7c8bac3c60743de6b49f75f631650ab1a84ebff44cbd0cda7565750126",
+          "txHash": "0x01d5bc71c6b9b33a50fd18f264ac066401cd0459bd239051f257985783158fd3",
+          "txIndex": 72,
+          "logIndex": 105,
+          "emitter": "0xd519e52279248fa5d1e64b9201535c295fbb8040",
+          "poolLogIndex": 103,
+          "tick": -121,
+          "amount0": "-1000000000000000000",
+          "amount1": "985105749273309418"
+        },
+        {
+          "block": 12258322,
+          "blockHash": "0x435d04e59b243987e07021a6797a84846e4eaab00fff9fc9b498940f35ddc51b",
+          "txHash": "0x5f31aa759c927f7915e11039fd4fe3b31ca4a0568b3131d5af50d4606e25d135",
+          "txIndex": 92,
+          "logIndex": 123,
+          "emitter": "0xd519e52279248fa5d1e64b9201535c295fbb8040",
+          "poolLogIndex": 121,
+          "tick": -120,
+          "amount0": "2000000000000000000",
+          "amount1": "-1982090912322386301"
+        }
+      ],
+      "costs": {
+        "receiptCount": 17,
+        "expectedReceipts": 17,
+        "scope": "open-through-unwind",
+        "executionWei": "126773486",
+        "l1DataWei": null,
+        "l1DataReceipts": 0,
+        "quoteCurrency": null,
+        "realizedReturn": null
+      }
+    },
+    {
+      "lane": "base-sepolia",
+      "chainId": 84532,
+      "hook": "0x26E1868D9A037C642DC85e9f96874Bb9858d4040",
+      "poolId": "0xef203ddb2461b3340d832778232f9fe8652d331df43a5fdea2899e1ba8636507",
+      "epoch": 1,
+      "configHash": "0xaf8b1fc6558b3ba390ab99e828883aa49d56a642ec9fff4aba96b7ec1b6a11dc",
+      "gridHash": "0x8f29e3cb2418f161069d52ccb519976d6f6fdb82590419e8b807a5f075b8d04d",
+      "commitCutoff": 1796239260,
+      "observationStart": 1796239812,
+      "observationEnd": 1796240232,
+      "finalityObservedAt": null,
+      "finalizedHead": 66593306,
+      "elapsedSeconds": [
+        0,
+        0,
+        420,
+        0,
+        0
+      ],
+      "intervals": [
+        {
+          "block": 66589910,
+          "blockHash": "0x6cf5f231f3deacd51346fe8b40d6388061cabb3e6883d56d682e5461d6fbff98",
+          "txHash": "0x3bc7bfd923c86b84fcc894ff3aed48acd0cf9eae9c3cd0a5ba2dd2067a84ed95",
+          "txIndex": 4,
+          "logIndex": 11,
+          "emitter": "0x26e1868d9a037c642dc85e9f96874bb9858d4040",
+          "stage": "swap-one",
+          "from": 1796239812,
+          "to": 1796239850,
+          "tick": -120,
+          "bin": 2
+        },
+        {
+          "block": 66590142,
+          "blockHash": "0x286fa7cfd1e9b0e14c356a252630268e345bc61d60593ffafb70f6a979e112e4",
+          "txHash": "0x0678ef19a1a492c5e5d8d59e7a5f882624b0313f09c5d4df2ff904c53d0e07bb",
+          "txIndex": 2,
+          "logIndex": 1,
+          "emitter": "0x26e1868d9a037c642dc85e9f96874bb9858d4040",
+          "stage": "swap-two",
+          "from": 1796239850,
+          "to": 1796239897,
+          "tick": -121,
+          "bin": 2
+        },
+        {
+          "block": 66591922,
+          "blockHash": "0x70ecc7270fef4676fb620ce069b28fc758684fde277ddb2a0612331aad139885",
+          "txHash": "0x29a159cb14bb01ce8c13a77a03e333f2ac1b2d7ba79fde27740aafde6020934c",
+          "txIndex": 3,
+          "logIndex": 1,
+          "emitter": "0x26e1868d9a037c642dc85e9f96874bb9858d4040",
+          "stage": "close",
+          "from": 1796239897,
+          "to": 1796240232,
+          "tick": -120,
+          "bin": 2
+        }
+      ],
+      "swaps": [
+        {
+          "block": 66589910,
+          "blockHash": "0x6cf5f231f3deacd51346fe8b40d6388061cabb3e6883d56d682e5461d6fbff98",
+          "txHash": "0x3bc7bfd923c86b84fcc894ff3aed48acd0cf9eae9c3cd0a5ba2dd2067a84ed95",
+          "txIndex": 4,
+          "logIndex": 12,
+          "emitter": "0x26e1868d9a037c642dc85e9f96874bb9858d4040",
+          "poolLogIndex": 10,
+          "tick": -121,
+          "amount0": "-1000000000000000000",
+          "amount1": "985105749273309418"
+        },
+        {
+          "block": 66590142,
+          "blockHash": "0x286fa7cfd1e9b0e14c356a252630268e345bc61d60593ffafb70f6a979e112e4",
+          "txHash": "0x0678ef19a1a492c5e5d8d59e7a5f882624b0313f09c5d4df2ff904c53d0e07bb",
+          "txIndex": 2,
+          "logIndex": 2,
+          "emitter": "0x26e1868d9a037c642dc85e9f96874bb9858d4040",
+          "poolLogIndex": 0,
+          "tick": -120,
+          "amount0": "2000000000000000000",
+          "amount1": "-1982090912322386301"
+        }
+      ],
+      "costs": {
+        "receiptCount": 17,
+        "expectedReceipts": 17,
+        "scope": "open-through-unwind",
+        "executionWei": "24462267030000",
+        "l1DataWei": "26963271217441",
+        "l1DataReceipts": 17,
+        "quoteCurrency": null,
+        "realizedReturn": null
+      }
+    },
+    {
+      "lane": "unichain-sepolia",
+      "chainId": 1301,
+      "hook": "0xecAC20969ABf12542B1B5F28aF4931f3bE464040",
+      "poolId": "0xc882f47cce10e11434f1530a0d7026a1c84b8162d46e6823a7b7ad442f0d43ae",
+      "epoch": 1,
+      "configHash": "0x67e1b1dae9bebb67be9aca64bc9c07998277e7fac6f4d2869a5014ad574a35bf",
+      "gridHash": "0x2f6b14adaecbbc914a20f0a4f6efe28dea11f3730de9fa49272e6146f1355bc6",
+      "commitCutoff": 1796239294,
+      "observationStart": 1796239863,
+      "observationEnd": 1796240283,
+      "finalityObservedAt": null,
+      "finalizedHead": 69388003,
+      "elapsedSeconds": [
+        0,
+        0,
+        420,
+        0,
+        0
+      ],
+      "intervals": [
+        {
+          "block": 69387483,
+          "blockHash": "0x07d8058a831e5f213a75c7ef6b191a47bbf47f53b8dfd47c0f2303464ccbdd10",
+          "txHash": "0xe47b2ba5fb5bdafdf726dca3b82d7461b827db025935411215c14635108c84fa",
+          "txIndex": 1,
+          "logIndex": 1,
+          "emitter": "0xecac20969abf12542b1b5f28af4931f3be464040",
+          "stage": "swap-one",
+          "from": 1796239863,
+          "to": 1796239911,
+          "tick": -120,
+          "bin": 2
+        },
+        {
+          "block": 69387529,
+          "blockHash": "0x1e4839af15177442c2bac936732f85cafcfbda8cb16993cddea45f8942686d5c",
+          "txHash": "0xccb13c65caae23bbc6ec7c172b676993253954e6632212966b419a94ba880166",
+          "txIndex": 1,
+          "logIndex": 1,
+          "emitter": "0xecac20969abf12542b1b5f28af4931f3be464040",
+          "stage": "swap-two",
+          "from": 1796239911,
+          "to": 1796239957,
+          "tick": -121,
+          "bin": 2
+        },
+        {
+          "block": 69387884,
+          "blockHash": "0x1880c29ad5ab6c364ecd8fdffd334e6d4f025b10293a6d622e7aae5e6aac3662",
+          "txHash": "0xffcf6840264b43f960602ec5cb8df2c0095e471eb9158cb8c940d4d65918a109",
+          "txIndex": 1,
+          "logIndex": 0,
+          "emitter": "0xecac20969abf12542b1b5f28af4931f3be464040",
+          "stage": "close",
+          "from": 1796239957,
+          "to": 1796240283,
+          "tick": -120,
+          "bin": 2
+        }
+      ],
+      "swaps": [
+        {
+          "block": 69387483,
+          "blockHash": "0x07d8058a831e5f213a75c7ef6b191a47bbf47f53b8dfd47c0f2303464ccbdd10",
+          "txHash": "0xe47b2ba5fb5bdafdf726dca3b82d7461b827db025935411215c14635108c84fa",
+          "txIndex": 1,
+          "logIndex": 2,
+          "emitter": "0xecac20969abf12542b1b5f28af4931f3be464040",
+          "poolLogIndex": 0,
+          "tick": -121,
+          "amount0": "-1000000000000000000",
+          "amount1": "985105749273309418"
+        },
+        {
+          "block": 69387529,
+          "blockHash": "0x1e4839af15177442c2bac936732f85cafcfbda8cb16993cddea45f8942686d5c",
+          "txHash": "0xccb13c65caae23bbc6ec7c172b676993253954e6632212966b419a94ba880166",
+          "txIndex": 1,
+          "logIndex": 2,
+          "emitter": "0xecac20969abf12542b1b5f28af4931f3be464040",
+          "poolLogIndex": 0,
+          "tick": -120,
+          "amount0": "2000000000000000000",
+          "amount1": "-1982090912322386301"
+        }
+      ],
+      "costs": {
+        "receiptCount": 8,
+        "expectedReceipts": 17,
+        "scope": "open-through-unwind",
+        "executionWei": "11421201900244",
+        "l1DataWei": "22373737807293",
+        "l1DataReceipts": 8,
+        "quoteCurrency": null,
+        "realizedReturn": null
+      }
+    }
+  ]
+}

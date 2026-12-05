@@ -1,7 +1,7 @@
 import { ReplayLab } from './ReplayLab';
 import { RESEARCH } from '../../data/research';
 import type { ResearchData } from '../../data/types';
-import { DOCS } from '../config';
+import { DOCS, HOSTED_DOCS } from '../config';
 import { href } from '../router';
 import { InlineMarkdown } from '../ui/InlineMarkdown';
 import { ExternalLink } from '../ui/primitives';
@@ -17,6 +17,7 @@ export function ResearchView({ param, data = RESEARCH }: { param: string | null;
       <p className="eyebrow">{data.sources.length} sources · {data.linkCheck.summary[0] ?? ''}</p>
       <h1 tabIndex={-1} data-route-heading>Research foundations</h1>
       <p className="lead">Explore the forecasting rules and liquidity research behind the hook. Replay a measured epoch, then follow each method from its paper to its implementation.</p>
+      <a href={HOSTED_DOCS['docs/agents/NEXT-ENHANCEMENTS-CODING-GUIDE.md']}>Research methods and implementation guide ↗</a>
       {data.discipline ? <p className="discipline"><InlineMarkdown source={data.discipline} /></p> : null}
     </header>
     <ReplayLab />

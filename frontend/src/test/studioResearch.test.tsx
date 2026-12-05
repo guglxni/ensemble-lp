@@ -36,7 +36,7 @@ describe('studio research interactions', () => {
         <ResearchSignals />
       </QueryClientProvider>,
     );
-    const card = within(screen.getByText('Circle CCTP').closest('article')!);
+    const card = within(screen.getByRole('heading', { name: 'USDC fee schedule' }).closest('article')!);
     expect(fetch).not.toHaveBeenCalled();
     fireEvent.click(card.getByText('Read source'));
     expect(await card.findByText('0 bps')).toBeVisible();

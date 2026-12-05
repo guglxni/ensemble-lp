@@ -4,9 +4,9 @@
 
 **Hookathon project ID: `HK-UHI11-1317`** · UHI11 · Active Management and Curation
 
-**Live demo:** [https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io). The page in this repository is the wallet epoch. Connect an injected wallet, commit one five-bin forecast, reveal it, and swap. Swaps count only after `activate`. The steps are in [docs/JUDGE_GUIDE.md](docs/JUDGE_GUIDE.md) and [docs/JUDGE-EPOCH.md](docs/JUDGE-EPOCH.md). Redeploy from this main with `RG=rg-ensemblelp-demo LOCATION=centralindia ./infra/azure/deploy.sh`. The container scales to zero, so the first load after idle can take up to a minute. See [Azure hosting](docs/DEPLOY-AZURE.md).
+**[Open the live demo](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io/)** · [Forecast Studio](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io/#/studio) · [Deployment explorer](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io/#/deployments) · [Research replay](https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io/#/research)
 
-The [research studio guide](docs/RESEARCH-STUDIO.md) covers testnet provider reads, recorded forecast replay and the experimental contracts.
+Use the Forecast Studio to draft a five-bin forecast. The [judge guide](docs/JUDGE_GUIDE.md) covers connecting a testnet wallet, committing, revealing and swapping on an active epoch. The deployment explorer has 90 finalized core lifecycle receipts across three testnets and the separate [Reactive proof for Ethereum Sepolia epoch 5](deployments/reactive/ethereum-callback-proof.json). The [research studio guide](docs/RESEARCH-STUDIO.md) explains the replay and testnet provider reads. See [Azure hosting](docs/DEPLOY-AZURE.md) for the deployment procedure and cold-start behavior.
 
 [![CI](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml/badge.svg)](https://github.com/guglxni/ensemble-lp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -489,7 +489,7 @@ The judge-facing picture is [Status on 2026-12-04](#status-on-2026-12-04). The t
 | Recorded test suites | 288 Forge tests, 77 helper tests, 17 core-demo regressions and 86 Vault-demo Python tests | [Suite inventory](verification/HOOK-6-VAULT-DEMO-REVIEW-MANIFEST-06.json) |
 | Web interface | Forecast studio reads the live epoch on Ethereum Sepolia, Base Sepolia, and Unichain Sepolia. A transaction is sent only after the connected wallet confirms it | [Judge guide](docs/JUDGE_GUIDE.md) · [Live system](docs/LIVE_SYSTEM.md) |
 | Public testnets | Epoch 2 is `COMMIT` on the three open-roster hooks. Historical v1 lifecycles are finalized (30 transactions each, all succeeded) | [Live deployments](docs/TESTNET.md) · [status](#status-on-2026-12-04) |
-| Reactive keeper | Judge RC `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is paused. The separate Unichain v1 callback finalize is not fully attested | [Status](#status-on-2026-12-04) |
+| Reactive keeper | The judge RC is paused. Ethereum Sepolia v1 epoch 5 has finalized destination receipts for both automated transitions. Lasna result posting is unverified. | [Ethereum proof](deployments/reactive/ethereum-callback-proof.json) · [Judge and Unichain status](#status-on-2026-12-04) |
 | Root license | MIT. v1 Solidity sources stay `UNLICENSED` because review hashes bind them | [LICENSE](LICENSE) · [SPDX note](docs/LICENSING.md) |
 
 Test counts come from the retained execution records; run the commands under [Tests](#tests) for current numbers. The integrated candidate manifest is not a final acceptance receipt; independent specification and quality/security review remain in progress.
@@ -621,7 +621,11 @@ python3 -m tools.testnet_live.lane --lane ethereum-sepolia --live     # real tes
 python3 -m tools.testnet_live.lane --lane ethereum-sepolia --verify   # receipts + finalized-head check
 ```
 
-**Reactive keeper (issue [#6](https://github.com/guglxni/ensemble-lp/issues/6)) - real callbacks delivered; callback finalization NOT achieved.** Run 01 (frozen `react()` filter) deployed an RC on Reactive Lasna and an adapter on the Ethereum Sepolia lane, but the filter expected a Cron event shape the network does not emit, so no callback was ever requested. With the owner-approved filter correction, run 02 (new RC, adapter and epoch 3) received **real Reactive callbacks**: five `NOT_DUE` no-ops and a **`REQUEST_CLOSE` callback that moved the Hook from ACTIVE to CLOSING**. The following `FINALIZE_MANUAL` callbacks all failed at the callback proxy because the frozen 600000 callback gas limit is far below the roughly 1.6M-1.75M gas that `finalizeManual()` needs on the live chain, so the epoch was finalized by a clearly labelled manual fallback. Evidence: [`deployments/reactive/`](deployments/reactive) (run 01) and [`deployments/reactive/run-02/`](deployments/reactive/run-02), findings [01](verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md) and [02](verification/HOOK-10-REACTIVE-TESTNET-FINDING-02.md), the independent reviews, and the Reactive sections of the [live deployment page](docs/TESTNET.md). Not proven: callback-driven finalization, behavior under a corrected gas limit, validator decentralization, delivery guarantees beyond what was observed, mainnet behavior.
+### Reactive callback evidence
+
+Reactive Lasna closed and finalized Ethereum Sepolia v1 epoch 5 without manual fallback. Two finalized requests match the finalized [close receipt](https://sepolia.etherscan.io/tx/0x0d8031bf8c9202af7969082011d0e38d2374dd441f885af741ed79f0a1bb5a5b) and [finalize receipt](https://sepolia.etherscan.io/tx/0x0a4b7e6242afa5375113144f8814165de65da725000cfe2904a05fef8b221ab0). The finalize callback used 1,786,948 gas against a 2,550,000 limit. The proof keeper was paused afterward, and Lasna result posting is still unverified. See the [finalized proof record](deployments/reactive/ethereum-callback-proof.json) and [issue #6](https://github.com/guglxni/ensemble-lp/issues/6).
+
+The earlier Ethereum attempts identified a [Cron log filter mismatch](verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md) and a [600,000-gas callback limit that prevented finalization](verification/HOOK-10-REACTIVE-TESTNET-FINDING-02.md). Their receipts and manual fallback are preserved in the [historical testnet records](docs/TESTNET.md).
 
 ## Evidence and replay
 
@@ -647,7 +651,17 @@ The integrated candidate record includes 37 stages, 75 transactions and receipts
 
 ## Integration and sponsor research
 
-The [multi-chain and Reactive research](verification/HOOK-8-MULTICHAIN-REACTIVE-RESEARCH.md) verifies the official v4 deployment surface and Reactive's historical UHI8/UHI9 prize relationships. It recommends independent per-chain deployments, with Base Sepolia as the first additional Reactive-compatible testnet. Keeper and adapter sources are in `protocol/src/reactive/`. The deployed judge reactive contract, the pause, and the Unichain v1 proof receipts are recorded in [Status on 2026-12-04](#status-on-2026-12-04). The judge keeper stays paused. There is no bridge, shared Vault, or fund-moving cross-chain coordination. The Unichain v1 callback finalize is not fully attested. Issue #6 stays open.
+| Integration | Project evidence |
+|---|---|
+| Uniswap v4 and Unichain | Core forecast, allocation, swap and scoring lifecycle on Ethereum, Base and Unichain Sepolia. |
+| Reactive Network | Finalized close and finalize receipts for Ethereum v1 epoch 5. The earlier Unichain proof records both destination transitions. The open-roster judge keeper is paused. |
+| Ink and Arbitrum | The observatory reads finalized chain state and canonical test USDC transfer activity. Arbitrum is also configured as the treasury experiment's destination. |
+| Chainlink | A finalized Ethereum Sepolia ETH/USD reference feed read. The scoring path uses the pool's tick observations. |
+| Circle CCTP and Across | Fee and route reads, plus a capped testnet treasury implementation and a receipt reconciler. Live transfer settlement evidence is pending. |
+| Flaunch | The observatory counts finalized issuance events for a pinned Base Sepolia collection. Attributed fee revenue awaits a verified claim and receipt. |
+| Brevis, EigenLayer and Fhenix | Local proof-consumer, operator-ballot and encrypted-cohort experiments. Public integration evidence is pending. |
+
+See the [research studio guide](docs/RESEARCH-STUDIO.md) for the evidence requirements and [implementation plan](docs/agents/RESEARCH-STACK-IMPLEMENTATION-PLAN.md) for the work orders. Keeper and adapter sources are in [`protocol/src/reactive/`](protocol/src/reactive/).
 
 The [current UHI11 sponsor and track review](verification/HOOK-9-CURRENT-UHI11-SPONSOR-RESEARCH.md) verifies the **Active Management and Curation / Curated Liquidity** theme and separates current facts from historical sponsor results. It finds no evidence-based reason to put a partner integration on the critical path. The resulting [multiagent instruction pack](docs/agents/ENSEMBLELP-SPONSOR-INTEGRATIONS.md) and [Reactive MCP runbook](docs/agents/REACTIVE-MCP.md) describe an optional read-only monitoring path and the gates for a callback keeper. No Reactive MCP is connected for the 2026-12-04 keeper status. That status uses the published docs at [dev.reactive.network](https://dev.reactive.network). The runbook holds no keys and sends no transactions.
 

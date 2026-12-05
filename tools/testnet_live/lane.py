@@ -75,6 +75,7 @@ CORE_LANES = {
     },
 }
 TESTNET_CHAIN_IDS = {lane["chainId"] for lane in LANES.values()}
+MIN_ROLE_BALANCE_WEI = {"deployer": 5 * 10**15, "curatorA": 10**15, "curatorB": 10**15}
 STATE_FIELDS = (
     "phase epoch generation openingReferenceTick openedAt commitDeadline revealDeadline activationDeadline "
     "fixedCloseCap observationInitialized observationStartedAt startingTick activePositionSetHash observationEndsAt "
@@ -348,7 +349,7 @@ class Lane:
         for role in Wallets.ROLES:
             balance = self.rpc.balance(self.wallets.address(role))
             self.log(f"{role} {self.wallets.address(role)} balance {balance / 1e18:.6f} ETH")
-            minimum = 5 * 10**15 if role == "deployer" else 10**15
+            minimum = MIN_ROLE_BALANCE_WEI[role]
             if balance < minimum:
                 raise LaneError(f"{role} balance below {minimum / 1e18} ETH; fund it first")
         self.state["chainId"] = chain_id

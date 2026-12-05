@@ -82,9 +82,35 @@ contract TestnetTreasury {
     }
 
     function deposit(bytes32 operation, uint256 amount, uint256 output, uint32 quoteTime, uint32 deadline) external {
+        _deposit(operation, amount, output, quoteTime, deadline, address(0), 0);
+    }
+
+    function depositQuoted(
+        bytes32 operation,
+        uint256 amount,
+        uint256 output,
+        uint32 quoteTime,
+        uint32 deadline,
+        address relayer,
+        uint32 exclusivityDeadline
+    ) external {
+        _deposit(operation, amount, output, quoteTime, deadline, relayer, exclusivityDeadline);
+    }
+
+    function _deposit(
+        bytes32 operation,
+        uint256 amount,
+        uint256 output,
+        uint32 quoteTime,
+        uint32 deadline,
+        address relayer,
+        uint32 exclusivityDeadline
+    ) private {
         if (
             output == 0 || quoteTime > block.timestamp || block.timestamp - quoteTime > 5 minutes
                 || deadline <= block.timestamp || deadline > block.timestamp + 6 hours
+                || (relayer == address(0) && exclusivityDeadline != 0)
+                || (relayer != address(0) && (exclusivityDeadline <= block.timestamp || exclusivityDeadline > deadline))
         ) revert InvalidTransfer();
         uint256 priorBalance = _fund(operation, spoke, amount);
         IAcrossSpoke(spoke)
@@ -96,10 +122,10 @@ contract TestnetTreasury {
                 amount,
                 output,
                 DESTINATION_CHAIN,
-                0,
+                _word(relayer),
                 quoteTime,
                 deadline,
-                0,
+                exclusivityDeadline,
                 ""
             );
         _finish(operation, spoke, priorBalance, amount, output);

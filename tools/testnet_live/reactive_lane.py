@@ -31,8 +31,10 @@ import re
 import shutil
 import signal
 import sys
+import tempfile
 import time
 from pathlib import Path
+from urllib.error import URLError
 
 from tools.demo.local_demo import parse_bytes_label
 from tools.testnet_live.lane import (
@@ -89,6 +91,7 @@ REACTIVE_LANES = {
 }
 KEEP_EPOCH_SIGNATURE = "keepEpoch(address,address,uint64,bytes32,bytes32)"
 KEEP_EPOCH_SELECTOR = "0xeecbeb07"
+POSTBACK_SIGNATURE = "getCallbacks(uint256)((uint256,address,uint256,uint256,uint256,bytes)[])"
 CALLBACK_GAS_LIMIT = 2_550_000  # raised from 600000 by the 2026-12-03 owner decision (HOOK-10-REACTIVE-GAS-DESIGN-03)
 # Node-side Ethereum Sepolia measurement behind the limit (Forge under-measures this path about 4x): with epoch 3's Hook state
 # reconstructed from storage on the live node, the proxy's deliverCallback applied FINALIZE_MANUAL from this limit up and
@@ -1000,7 +1003,7 @@ class ReactiveRun(Lane):
 
     def verify(self, *, callbacks_only: bool = False) -> dict:
         """Check canonical finalized receipts for the full journal or the decisive callback pair."""
-        rows, ok = [], True
+        rows, ok, heads = [], True, {}
         keeper = self.reactive().get("keeper", {})
         events = keeper.get("destinationEvents", [])
         requests = keeper.get("rcRequests", [])
@@ -1029,6 +1032,7 @@ class ReactiveRun(Lane):
             self.expect_chain(rpc, chain)
             finalized = rpc.block("finalized")
             finalized_number = int(finalized["number"], 16)
+            heads[chain] = {"number": finalized_number, "hash": finalized["hash"], "observedAt": int(time.time())}
             for item in txs:
                 receipt = rpc.receipt(item["hash"])
                 if receipt is None:
@@ -1046,9 +1050,52 @@ class ReactiveRun(Lane):
         if callbacks_only and (state["phase"] != 5 or state["epoch"] != self.reactive()["epoch"]["epoch"]):
             raise LaneError("the recorded hook is not finalized at the target epoch")
         report = {"lane": self.name, "chainId": self.lane["chainId"], "lasnaChainId": LASNA["chainId"],
-                  "allFinalized": ok, "phase": PHASES[state["phase"]], "transactions": rows}
+                  "allFinalized": ok, "phase": PHASES[state["phase"]], "finalizedObservations": heads,
+                  "transactions": rows}
         path = self.output / ("callback-verify.json" if callbacks_only else "verify.json")
         path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        return report
+
+    def observe_postback(self) -> dict:
+        """Check what the finalized Lasna system contract has posted for each verified request."""
+        saved = self.output / "callback-verify.json"
+        if not saved.is_file():
+            raise LaneError("verify the canonical callback pair before collecting post-back evidence")
+        proof = json.loads(saved.read_text())
+        if (not proof.get("allFinalized") or proof.get("lane") != self.name
+                or proof.get("chainId") != self.lane["chainId"] or proof.get("lasnaChainId") != LASNA["chainId"]):
+            raise LaneError("callback verification is incomplete or belongs to another chain")
+        requests = [row for row in proof["transactions"] if row["chain"] == "lasna" and row["stage"] == "callback-request"]
+        if len(requests) != 2 or len({row["hash"] for row in requests}) != 2:
+            raise LaneError("expected two distinct Lasna request receipts")
+        self.expect_chain(self.lasna, "lasna")
+        block = self.lasna.block("finalized")
+        observed_at = int(time.time())
+        cast = shutil.which("cast") or "cast"
+        rows = []
+        for request in requests:
+            tx_hash = request["hash"]
+            if not re.fullmatch(r"0x[0-9a-fA-F]{64}", tx_hash):
+                raise LaneError("invalid Lasna request hash")
+            receipt = self.lasna.receipt(tx_hash)
+            if (not receipt or receipt.get("blockHash") != request["blockHash"] or receipt.get("status") != "0x1"
+                    or int(receipt["blockNumber"], 16) > int(block["number"], 16)):
+                raise LaneError("saved Lasna request no longer matches the finalized receipt")
+            data = run([cast, "calldata", "getCallbacks(uint256)", str(int(tx_hash, 16))]).stdout.strip()
+            raw = self.lasna.call("eth_call", [{"to": LASNA["system"], "data": data}, block["number"]])
+            if not isinstance(raw, str) or len(raw) > 65538 or not re.fullmatch(r"0x(?:[0-9a-fA-F]{2})+", raw):
+                raise LaneError("invalid getCallbacks response")
+            decoded = json.loads(run([cast, "decode-abi", "--json", POSTBACK_SIGNATURE, raw]).stdout)
+            if not isinstance(decoded, list) or len(decoded) != 1 or not isinstance(decoded[0], list):
+                raise LaneError("unexpected getCallbacks ABI")
+            rows.append({"requestHash": tx_hash, "entries": len(decoded[0]),
+                         "status": "returned-unmatched" if decoded[0] else "not-posted-at-check", "raw": raw})
+        if self.lasna.block(int(block["number"], 16))["hash"] != block["hash"]:
+            raise LaneError("Lasna finalized block changed during post-back collection")
+        report = {"schema": 1, "lane": self.name, "lasnaChainId": LASNA["chainId"],
+                  "observedAt": observed_at, "block": int(block["number"], 16), "blockHash": block["hash"],
+                  "requests": rows}
+        (self.output / "callback-postback.json").write_text(json.dumps(report, indent=2) + "\n")
         return report
 
     # -- run --------------------------------------------------------------------------------------------------------
@@ -1138,6 +1185,8 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--verify", action="store_true", help="receipts + finalized-head check; writes verify.json")
     group.add_argument("--verify-callbacks", action="store_true",
                        help="read-only finality check for the close/finalize pair and their Lasna requests; writes callback-verify.json")
+    group.add_argument("--preflight", action="store_true", help="check lane readiness and live balances without signing")
+    group.add_argument("--postback", action="store_true", help="read finalized Lasna result postings for a verified callback pair")
     parser.add_argument("--lane", default=SOURCE_LANE, choices=sorted(REACTIVE_LANES))
     parser.add_argument("--run", help="retention sub-directory under deployments/reactive/ (for example run-02); default is the first run's root")
     parser.add_argument("--rpc-url", help="override the lane's public RPC URL")
@@ -1163,7 +1212,14 @@ def main(argv: list[str] | None = None) -> int:
         # Read-only commands never need the keystore passwords, so they never touch the Keychain.
         if args.live or args.fork or args.pause or args.finish or args.fallback:
             wallets.unlock()
-        if args.fork:
+        if args.preflight:
+            with tempfile.TemporaryDirectory(prefix="ensemblelp-keeper-preflight-") as temp:
+                runner = ReactiveRun(args.lane, live=True, url=args.rpc_url or lane["rpc"], lasna_url=LASNA["rpc"], wallets=wallets, output=Path(temp))
+                runner.load_lane_environment()
+                runner.keeper_preflight()
+                print(json.dumps({"lane": args.lane, "phase": PHASES[runner.epoch_state()["phase"]],
+                                  "lasnaBalanceWei": str(runner.lasna.balance(wallets.address("deployer")))}, indent=2))
+        elif args.fork:
             fork = Fork({**lane, "rpc": args.rpc_url or lane["rpc"]})
             output = OUTPUT / "fork-rehearsal"
             state_file = output / "state.json"
@@ -1180,6 +1236,9 @@ def main(argv: list[str] | None = None) -> int:
                 runner.run_live(recover_expired_commit=args.recover_expired_commit)
             elif args.collect:
                 runner.collect()
+            elif args.postback:
+                report = runner.observe_postback()
+                print(json.dumps(report, indent=2))
             elif args.summary:
                 runner.write_summary()
             elif args.clear_inflight:
@@ -1206,6 +1265,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     except LaneError as error:
         print(f"ERROR: {error}", file=sys.stderr)
+        return 2
+    except URLError:
+        print("ERROR: RPC endpoint unavailable", file=sys.stderr)
         return 2
     except Exception as error:  # noqa: BLE001 - reported below; re-raised so the traceback is kept
         print(f"UNEXPECTED ERROR ({type(error).__name__}): {error}", file=sys.stderr)
