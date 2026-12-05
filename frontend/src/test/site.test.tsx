@@ -51,6 +51,65 @@ describe('site shell and landing', () => {
     await screen.findByText('Online');
   });
 
+  it('opens project details and an evidence link for every technology card', async () => {
+    // JSDOM exposes dialog elements without implementing their native methods.
+    const dialogPrototype = HTMLDialogElement.prototype;
+    const originalMethods = Object.getOwnPropertyDescriptors(dialogPrototype);
+    Object.assign(dialogPrototype, {
+      showModal(this: HTMLDialogElement) {
+        this.open = true;
+        this.querySelector('button')?.focus();
+      },
+      close(this: HTMLDialogElement) {
+        this.open = false;
+        this.dispatchEvent(new Event('close'));
+      },
+    });
+    try {
+      installFetch();
+      render(<Site />);
+      await screen.findByText('Online');
+      const technology = within(screen.getByRole('region', { name: 'Networks and protocols' }));
+      const entries = [
+        ['Uniswap v4', /afterSwap/, '#/how'],
+        ['Ethereum Sepolia', /mock-token pool/, '#/deployments/ethereum-sepolia'],
+        ['Base Sepolia', /separate EnsembleLP pool/, '#/deployments/base-sepolia'],
+        ['Unichain Sepolia', /archived Reactive callbacks/, '#/deployments/unichain-sepolia'],
+        ['Reactive Network', /Lasna testnet/, '#/deployments/reactive'],
+        ['Ink', /canonical test USDC transfers/, '#/deployments'],
+        ['Arbitrum', /receiving chain/, '#/deployments'],
+        ['Chainlink', /ETH\/USD feed/, '#/deployments'],
+        ['Circle CCTP', /burn-and-mint/, '#/deployments'],
+        ['Across', /route catalogue/, '#/deployments'],
+        ['Flaunch', /launch fees/, '#/deployments'],
+        ['Brevis', /designated Brevis callback/, '/docs/RESEARCH-STUDIO.md'],
+        ['EigenLayer', /registered EigenLayer operator set/, '/docs/RESEARCH-STUDIO.md'],
+        ['Fhenix', /encrypted five-bin forecasts/, '/docs/RESEARCH-STUDIO.md'],
+      ] as const;
+      expect(technology.getAllByRole('button')).toHaveLength(entries.length);
+      for (const [name, role, link] of entries) {
+        const card = technology.getByRole('button', { name });
+        expect(card).toHaveAttribute('aria-haspopup', 'dialog');
+        fireEvent.click(card.querySelector('img')!);
+        const dialog = screen.getByRole('dialog', { name });
+        expect(dialog).toHaveAccessibleDescription(role);
+        expect(within(dialog).getByRole('link')).toHaveAttribute('href', link);
+        expect(window.location.hash).toBe('');
+        const close = within(dialog).getByRole('button', { name: 'Close technology details' });
+        expect(close).toHaveFocus();
+        fireEvent.click(close);
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+        expect(card).toHaveFocus();
+      }
+    } finally {
+      for (const method of ['showModal', 'close']) {
+        const original = originalMethods[method];
+        if (original) Object.defineProperty(dialogPrototype, method, original);
+        else Reflect.deleteProperty(dialogPrototype, method);
+      }
+    }
+  });
+
   it('uses retained forecasts and updates their bin shares and receipt link as the controls change', async () => {
     installFetch();
     render(<Site />);

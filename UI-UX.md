@@ -204,7 +204,7 @@ The landing page identifies the chain, protocol or provider relevant to each act
 | Fhenix | Fhenix docs mark. [Source artwork](https://github.com/FhenixProtocol/fhenix-docs/blob/3ebe92f29e4ca59e63b7f4110672bb4550d5c09e/favicon.svg) |
 | Flaunch | Magenta icon from the official kit, resized to 160 pixels. [Source artwork](https://github.com/flayerlabs/flaunch-gitbook/blob/bc9f1e39800d55a30d08cc9fb7e2b2bebf269c4e/.gitbook/assets/Flaunch-Logos.zip) |
 | Ink | Ink docs symbol. [Source artwork](https://github.com/inkonchain/docs/blob/43c4b28f16323c8bbadc04556298f36021bbdc1c/public/logo/icon.svg) |
-| Reactive Network | White docs lockup. [Source artwork](https://github.com/Reactive-Network/documentation/blob/0ac3064f8a56760e67aec75abf67f485f7859698/static/img/rn-docs-logo-white.svg) |
+| Reactive Network | Network symbol and white Reactive wordmark, cropped to the primary brand artwork. [Source artwork](https://github.com/Reactive-Network/documentation/blob/0ac3064f8a56760e67aec75abf67f485f7859698/static/img/rn-docs-logo-white.svg) |
 | Unichain | Pink icon from Uniswap’s interface. [Source artwork](https://github.com/Uniswap/interface/blob/675b2c959406a7b92ba025888fe19bd09c9b7dfe/packages/mycelium/src/assets/icons/unichain.svg) |
 | Uniswap | Pink unicorn from Uniswap’s brand kit. [Source artwork](https://github.com/Uniswap/brand-assets/blob/1d829912a8b1c154b700984f88baa83142ee1a1b/Uniswap%20Brand%20Assets/Uniswap_icon_pink.svg) |
 | USDC | USDC mark from Circle’s Arc Commerce example. [Source artwork](https://github.com/circlefin/arc-commerce/blob/1a4f09d79883c15cb2fa8527a3ad210b3e01a552/public/usdc-logo.svg) |
