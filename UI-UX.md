@@ -6,7 +6,16 @@ state: earlier interface contract; the hosted forecast studio reads the live epo
 
 # UI/UX design — a calm instrument for uncertain forecasts
 
-The hosted forecast studio reads the live epoch on the chain you select. It does not show a sample roster. The sections below are the earlier interface contract.
+The public root opens the landing page. The forecast studio reads the live epoch for the selected testnet. The sections below describe the earlier interface contract.
+
+## Public landing and motion
+
+The first screen pairs a one-sentence product explanation and a direct studio action with a forecast surface. The surface uses the two retained reveals from the selected finalized epoch. The slider changes their display weights locally. A table gives the five forecast shares and the observed tick-time distribution. The shape between bins is an illustration of those shares. The receipt link follows the selected epoch.
+
+The landing page leads from the recorded epoch through the protocol steps, deployments and research. Architecture, operating constraints and service status are available under Technical reference. Existing deep links open the corresponding section. The wallet code loads when the visitor enters the studio.
+
+The graphic uses Canvas 2D with a short, interruptible interpolation. It renders on mount, input changes and resize, and stops scheduling frames once it reaches the target. Reduced motion skips interpolation. CSS entrance effects use opacity and translation. Lucide supplies interface icons and DM Sans is self-hosted through Fontsource. This approach was selected over a persistent WebGL scene or a pre-rendered video because the graphic needs to respond to real data and work with ordinary controls. [High-performance animation guide](https://web.dev/articles/animations-guide), [reduced motion guidance](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html), [Motion accessibility documentation](https://motion.dev/docs/react-accessibility).
+
 
 ## 1. Design thesis
 
@@ -177,3 +186,25 @@ Avoid: “AI alpha,” “guaranteed yield,” “live profit,” “verified on
 ## 10. Design QA checklist
 
 Before calling the UI complete, inspect the actual rendered behavior at wide and phone widths where a browser check is available. Confirm: no clipped vector fields, no unreadable mono text, no chart without a table, no missing focus ring, no status conveyed only by color, no misleading successful transaction affordance, and no console/runtime errors. If browser-visual verification is not available, report that limitation explicitly; a successful Vite build is not a visual QA claim.
+
+## Technology marks
+
+The landing page identifies the chain, protocol or provider relevant to each action. Its groups describe EnsembleLP's usage and deployment status. Brand assets are served from the application origin, retain their aspect ratios and sit beside text labels. The brand owners retain their marks.
+
+| Technology | Artwork and provenance |
+| --- | --- |
+| Across | Across primary lockup in aqua. [Source artwork](https://github.com/across-protocol/user-docs/blob/f7a8e7ab5a68916703ad1cfcb5708f83bd48054f/.gitbook/assets/Across%20Primary%20Logo%20Aqua.svg) |
+| Arbitrum | Official docs hex mark. [Source artwork](https://github.com/OffchainLabs/arbitrum-docs/blob/c72e23c9310b275011647122832ab0b88db6fa68/public/img/logo.svg) |
+| Base | Blue Base Square. [Source artwork](https://github.com/base/brand-kit/blob/eba9e730be34f8c9ae7f9a21f32cc6aafebe2ad1/logo/TheSquare/Digital/Base_square_blue.svg) |
+| Brevis | White Brevis wordmark from the AaveAPY integration, checked against provider and ecosystem branding. [Source artwork](https://github.com/0xPabloLI/aaveapy/blob/d93f07a5649772fce262cc2afd7329c2b95c16f3/public/icons/partners/brevis-white.svg) |
+| Chainlink | Blue hexagonal symbol from the official examples. [Source artwork](https://github.com/smartcontractkit/chainlink-functions-demo-app/blob/91af26b24c9dee0a879660b5b178c5cb9d44a42c/public/assets/ChainlinkSymbolBlue.svg) |
+| Circle | Circle square mark. [Source artwork](https://github.com/circlefin/skills/blob/a0457677ce1ba6e1e20ca06cee1c21a39b77aaa8/plugins/circle/assets/logo-square.svg) |
+| EigenLayer | White EigenLayer symbol from its docs. [Source artwork](https://github.com/Layr-Labs/eigenlayer-docs/blob/b265bd95169a06c4b61cefe452717a335a50a21b/static/img/eigenlayer-logo-dark.png) |
+| Ethereum | Purple diamond from Ethereum.org. [Source artwork](https://github.com/ethereum/ethereum-org-website/blob/dec7910713eef210b55fcb86128606027c1dccbb/public/images/assets/svgs/eth-diamond-purple.svg) |
+| Fhenix | Fhenix docs mark. [Source artwork](https://github.com/FhenixProtocol/fhenix-docs/blob/3ebe92f29e4ca59e63b7f4110672bb4550d5c09e/favicon.svg) |
+| Flaunch | Magenta icon from the official kit, resized to 160 pixels. [Source artwork](https://github.com/flayerlabs/flaunch-gitbook/blob/bc9f1e39800d55a30d08cc9fb7e2b2bebf269c4e/.gitbook/assets/Flaunch-Logos.zip) |
+| Ink | Ink docs symbol. [Source artwork](https://github.com/inkonchain/docs/blob/43c4b28f16323c8bbadc04556298f36021bbdc1c/public/logo/icon.svg) |
+| Reactive Network | White docs lockup. [Source artwork](https://github.com/Reactive-Network/documentation/blob/0ac3064f8a56760e67aec75abf67f485f7859698/static/img/rn-docs-logo-white.svg) |
+| Unichain | Pink icon from Uniswap’s interface. [Source artwork](https://github.com/Uniswap/interface/blob/675b2c959406a7b92ba025888fe19bd09c9b7dfe/packages/mycelium/src/assets/icons/unichain.svg) |
+| Uniswap | Pink unicorn from Uniswap’s brand kit. [Source artwork](https://github.com/Uniswap/brand-assets/blob/1d829912a8b1c154b700984f88baa83142ee1a1b/Uniswap%20Brand%20Assets/Uniswap_icon_pink.svg) |
+| USDC | USDC mark from Circle’s Arc Commerce example. [Source artwork](https://github.com/circlefin/arc-commerce/blob/1a4f09d79883c15cb2fa8527a3ad210b3e01a552/public/usdc-logo.svg) |

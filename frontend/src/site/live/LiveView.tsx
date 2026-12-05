@@ -8,6 +8,7 @@ import { mockErc20Abi } from '../../abis/generated';
 import { formatUnixUtc } from '../../lib/format';
 import { CopyButton, ExplorerLink, ExternalLink } from '../ui/primitives';
 import { href } from '../router';
+import { networkMark, TechnologyMark } from '../ui/TechnologyMark';
 import {
   BASE_PUBLIC_ROUTER_CANDIDATE,
   OPEN_LANES,
@@ -69,19 +70,12 @@ function TestnetAmount({ amount, symbol }: { amount: string; symbol: string }) {
   return <span>{amount} {symbol} <span className="fine">testnet · no market price</span></span>;
 }
 
-export function HeaderWallet() {
+function ConnectedWallet() {
   const { address, isConnected, chain } = useAccount();
-  const { connect, connectors, isPending, error } = useConnect();
   const { disconnect } = useDisconnect();
-  const injected = connectors.find((connector) => connector.type === 'injected') ?? connectors[0];
   const lane = openLaneByChain(chain?.id);
-  if (!isConnected || !address) {
-    return <div className="header-wallet">
-      <button type="button" className="button-link" disabled={isPending || !injected} onClick={() => { if (injected) connect({ connector: injected }); }}>{isPending ? 'Connecting…' : 'Connect wallet'}</button>
-      {error ? <span className="sr-only">{explainError(error)}</span> : null}
-    </div>;
-  }
-  return <div className="header-wallet">
+  if (!isConnected || !address) return null;
+  return <div className="connected-wallet">
     <AddressChip address={address} explorer={lane?.explorer} label="Connected wallet" />
     <button type="button" className="button-link quiet" onClick={() => disconnect()}>Disconnect</button>
   </div>;
@@ -163,9 +157,10 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
   const canBind = Boolean(address && lane.hook && epoch && boundPool && BigInt(epoch.gridHash) !== 0n && BigInt(epoch.rosterHash) !== 0n && parsed.qWad);
   const revealReady = stored ?? saltRecord(saltDraft, bins);
   const revealBins = stored ? parseBins(stored.bins) : parsed;
-  const action: PrimaryAction = epochQuery.isError
-    ? { id: 'commit', label: 'Commit forecast', pendingLabel: 'Committing…', enabled: false, reason: explainError(epochQuery.error) }
-    : primaryAction(actionContext(lane, Boolean(isConnected && address), chainId ?? null, epoch, now, (epoch?.phase === 'REVEAL' ? revealBins : parsed).error === null, canBind, revealReady));
+  const nextAction = primaryAction(actionContext(lane, Boolean(isConnected && address), chainId ?? null, epoch, now, (epoch?.phase === 'REVEAL' ? revealBins : parsed).error === null, canBind, revealReady));
+  const action: PrimaryAction = epochQuery.isError && nextAction.id !== 'connect' && nextAction.id !== 'switch'
+    ? { ...nextAction, enabled: false, reason: explainError(epochQuery.error) }
+    : nextAction;
   const native = useBalance({ address, chainId: lane.chainId, query: { enabled: Boolean(address) } });
   const feed = useQuery({
     queryKey: ['open-feed', lane.chainId, lane.hook],
@@ -258,11 +253,17 @@ export function LiveView({ initialSlug }: { initialSlug?: string | null }) {
         </div>
         <ForecastProfile bins={bins} valid={parsed.error === null} />
       </header>
-      <div className="chain-switch" role="group" aria-label="Live chain">
-        {OPEN_LANES.map((item) => <button key={item.slug} type="button" aria-pressed={item.chainId === lane.chainId} onClick={() => {
-          setPicked(item.chainId);
-          window.location.hash = href.live(item.slug);
-        }}>{item.name}{item.hook ? '' : ' · not deployed yet'}</button>)}
+      <div className="studio-network">
+        <div className="chain-switch" role="group" aria-label="Live chain">
+          {OPEN_LANES.map((item) => {
+            const mark = networkMark(item.chainId);
+            return <button key={item.slug} type="button" aria-pressed={item.chainId === lane.chainId} onClick={() => {
+            setPicked(item.chainId);
+            window.location.hash = href.live(item.slug);
+            }}>{mark && <TechnologyMark technology={mark} />}{item.name}{item.hook ? '' : ' · not deployed yet'}</button>;
+          })}
+        </div>
+        <ConnectedWallet />
       </div>
       <details className="epoch-guide"><summary>How to participate</summary><ol className="live-steps">
         <li><span>1 · Connect</span>Use the injected wallet on this chain.</li>

@@ -90,8 +90,8 @@ export function HowItWorks() {
   };
   const lanesWithEvidence = DEPLOYMENTS.lanes.filter((lane) => phaseTransactions(lane, stage.phase).length > 0);
   const perLane = DEPLOYMENTS.lanes[0] ? phaseTransactions(DEPLOYMENTS.lanes[0], stage.phase).length : 0;
-  return <section className="section" aria-labelledby="how" id="section-how">
-    <SectionHead id="how" eyebrow={`Lifecycle · ${LIFECYCLE.length} steps per epoch`} title="Decide first, then let the pool answer." lead="An epoch is a precommitted experiment: forecasts are sealed before the outcome exists, the outcome is measured in tick time by the hook, and only then is influence updated." />
+  return <section className="section editorial-method" aria-labelledby="how" id="section-how">
+    <SectionHead id="how" eyebrow="The epoch lifecycle" title="From a forecast to five ranges." lead="Seal a forecast. Allocate liquidity. Measure where the pool trades. Select a step to see the mechanics and the recorded transaction." />
     <div className="stepper">
       <div className="stepper-tabs" role="tablist" aria-label="Lifecycle steps" aria-orientation="vertical">
         {LIFECYCLE.map((entry, index) => <button key={entry.id} ref={(node) => { tabs.current[index] = node; }} role="tab" id={`step-tab-${entry.id}`} aria-selected={index === active} aria-controls="step-panel" aria-describedby={`step-sum-${entry.id}`} tabIndex={index === active ? 0 : -1} onClick={() => setActive(index)} onKeyDown={onKey} className="step-tab">

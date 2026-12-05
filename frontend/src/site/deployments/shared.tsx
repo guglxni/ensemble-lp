@@ -4,6 +4,7 @@ import { laneVerified, phaseTransactions } from '../../data/deployments';
 import { formatInteger, formatUnixUtc, shortHex } from '../../lib/format';
 import { href } from '../router';
 import { Chip, ExplorerLink } from '../ui/primitives';
+import { networkMark, TechnologyMark } from '../ui/TechnologyMark';
 
 export function FinalityBadge({ lane }: { lane: LaneDeployment }) {
   const { finalizedCount, total, finalizedHead } = lane.verify;
@@ -21,9 +22,11 @@ export function PhaseBadge({ phase }: { phase: string }) {
 export function LaneCards({ data, level = 3 }: { data: DeploymentsData; level?: 3 | 4 }) {
   const H = level === 3 ? 'h3' : 'h4';
   return <ul className="lane-cards">
-    {data.lanes.map((lane) => <li key={lane.lane} className="lane-card">
+    {data.lanes.map((lane) => {
+      const mark = networkMark(lane.chainId);
+      return <li key={lane.lane} className="lane-card">
       <div className="lane-card-head">
-        <H>{lane.name}</H>
+        <H className="technology-label">{mark && <TechnologyMark technology={mark} />}{lane.name}</H>
         <span className="mono-value muted">chain {lane.chainId}</span>
       </div>
       <div className="chip-row"><PhaseBadge phase={lane.epoch.phase} /><FinalityBadge lane={lane} /></div>
@@ -35,7 +38,8 @@ export function LaneCards({ data, level = 3 }: { data: DeploymentsData; level?: 
         <div><dt>Blocks</dt><dd className="mono-value">{formatInteger(lane.totals.firstBlock)} → {formatInteger(lane.totals.lastBlock)}</dd></div>
       </dl>
       <a className="text-link" href={href.deployments(lane.lane)}>Inspect all {lane.totals.transactions} transactions<span aria-hidden="true"> →</span></a>
-    </li>)}
+    </li>;
+    })}
   </ul>;
 }
 

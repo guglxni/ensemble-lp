@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parseHealthResponse, ResponseValidationError } from '../api/parsers';
 import { formatUnixUtc, plural, shortHex } from '../lib/format';
 import { configuredHostedUrl, hostedDemoUrl, repoFile, runtimeEnvironment } from '../site/config';
-import { hostedEntryHash, href, parseRoute } from '../site/router';
+import { href, parseRoute } from '../site/router';
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -31,15 +31,7 @@ describe('hash routes', () => {
     expect(parseRoute(href.deployments('unichain-sepolia')).param).toBe('unichain-sepolia');
   });
 
-  it('opens the wallet epoch for a hosted visitor who has not picked a route', () => {
-    expect(hostedEntryHash('', true)).toBe('#/live');
-    expect(hostedEntryHash('#', true)).toBe('#/live');
-    expect(hostedEntryHash('#/', true)).toBe('#/live');
-    expect(hostedEntryHash('#/studio', true)).toBeNull();
-    expect(hostedEntryHash('#/live', true)).toBeNull();
-    expect(hostedEntryHash('', false)).toBeNull();
-    expect(hostedEntryHash('#/', false)).toBeNull();
-  });
+
 });
 
 describe('runtime configuration', () => {

@@ -1,6 +1,23 @@
 import { useQuery } from '@tanstack/react-query';
 import { CONTRACT_READS, RESEARCH_READS, UNREGISTERED_EXPERIMENTS } from '../../live/researchReads';
 import { ExternalLink } from '../ui/primitives';
+import { TechnologyMark, type Technology } from '../ui/TechnologyMark';
+
+const sourceMarks: Record<string, Technology> = {
+  'Ink Sepolia': 'ink',
+  'Ink USDC': 'usdc',
+  'Arbitrum Sepolia': 'arbitrum',
+  'Arbitrum USDC': 'usdc',
+  Chainlink: 'chainlink',
+  'Circle CCTP': 'circle',
+  Across: 'across',
+  Flaunch: 'flaunch',
+  'Brevis proof result': 'brevis',
+  'EigenLayer quorum digest': 'eigenlayer',
+  'Fhenix submissions': 'fhenix',
+  'Canary USDC dispatched': 'usdc',
+  'Research ETH forwarded': 'flaunch',
+};
 
 function Signal({ source }: { source: (typeof RESEARCH_READS)[number] }) {
   const read = useQuery({
@@ -9,9 +26,13 @@ function Signal({ source }: { source: (typeof RESEARCH_READS)[number] }) {
     enabled: false,
     retry: false,
   });
+  const mark = sourceMarks[source.name];
   return (
     <article className="signal-card">
-      <span className="eyebrow">{source.name}</span>
+      <span className="eyebrow technology-label">
+        {mark && <TechnologyMark technology={mark} />}
+        {source.name}
+      </span>
       <h3>{source.title}</h3>
       <div aria-live="polite">
         {read.isFetching ? (

@@ -2,7 +2,7 @@
 
 Live demo: <https://ensemblelp-web.braveocean-fbf99499.centralindia.azurecontainerapps.io>
 
-This image serves the wallet live epoch. A visitor with no hash route lands on `#/live`. The studio at `#/studio` opens the forecast editor. The research replay and baseline comparisons are at `#/research`, and the testnet observatory is at `#/deployments`. Hosted `/api/v1/health` reports `mode: WALLET_DEMO`. The local API, with no static directory, still reports `SYNTHETIC_ONLY`.
+The hosted site opens on the EnsembleLP landing page. The wallet-connected epoch is available at `#/live`. The studio at `#/studio` opens the forecast editor. The research replay and baseline comparisons are at `#/research`, and the testnet observatory is at `#/deployments`. Hosted `/api/v1/health` reports `mode: WALLET_DEMO`. The local API, with no static directory, still reports `SYNTHETIC_ONLY`.
 
 ## What is hosted, and what is not
 

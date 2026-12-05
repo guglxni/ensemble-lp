@@ -1,28 +1,24 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { WagmiProvider } from 'wagmi';
-import { wagmiConfig } from '../live/wagmi';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { DOCS, EVENT, PROJECT_ID, REPO_URL, TRACK } from './config';
 import { href, useHashRoute, type Route, type View } from './router';
 import { Landing } from './landing/Landing';
-import { HeaderWallet, LiveView } from './live/LiveView';
 import { BinMark, ExternalLink } from './ui/primitives';
 import { revealAndFocus, scrollToTop } from './ui/scroll';
 
+const WalletStudio = lazy(() => import('./live/WalletStudio'));
 const Deployments = lazy(() => import('./deployments/DeploymentsView'));
 const Research = lazy(() => import('./research/ResearchView'));
 
 const NAV: Array<{ label: string; to: string; view: View; section?: string }> = [
-  { label: 'Live epoch', to: href.live(), view: 'live' },
   { label: 'How it works', to: href.section('how'), view: 'home', section: 'how' },
-  { label: 'Studio', to: href.studio(), view: 'studio' },
   { label: 'Deployments', to: href.deployments(), view: 'deployments' },
   { label: 'Research', to: href.research(), view: 'research' },
-  { label: 'Evidence', to: href.section('evidence'), view: 'home', section: 'evidence' },
 ];
 
 const TITLES: Record<View, string> = {
-  home: 'EnsembleLP · Forecast the time. Inspect the liquidity.',
+  home: 'EnsembleLP · Liquidity, with foresight',
   live: 'Live epoch · EnsembleLP',
   studio: 'Forecast studio · EnsembleLP',
   deployments: 'On-chain deployments · EnsembleLP',
@@ -31,13 +27,17 @@ const TITLES: Record<View, string> = {
 
 function SiteHeader({ route }: { route: Route }) {
   const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
   useEffect(() => setOpen(false), [route.view, route.param]);
-  return <header className="site-header">
+  return <header className="site-header" onKeyDown={event => {
+    if (event.key !== 'Escape' || !open) return;
+    setOpen(false);
+    menu.current?.focus();
+  }}>
     <div className="site-header-inner">
       <a className="brand" href={href.home()} aria-label="EnsembleLP home"><BinMark size={26} /><span>ensemble<b>LP</b></span></a>
       <div className="header-end">
-        <HeaderWallet />
-        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((value) => !value)}>Menu</button>
+        <button type="button" className="menu-toggle" ref={menu} aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((value) => !value)}>{open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />} Menu</button>
       </div>
       <nav id="site-nav" className={`site-nav${open ? ' is-open' : ''}`} aria-label="Primary">
         <ul>
@@ -46,7 +46,7 @@ function SiteHeader({ route }: { route: Route }) {
             return <li key={item.label}><a href={item.to} aria-current={current ? (item.section ? 'location' : 'page') : undefined}>{item.label}</a></li>;
           })}
         </ul>
-        <ExternalLink className="nav-github" href={REPO_URL}>GitHub <span aria-hidden="true">↗</span></ExternalLink>
+        <a className="nav-studio" href={href.studio()} aria-current={route.view === 'studio' ? 'page' : undefined}>Forecast studio <ArrowUpRight size={16} aria-hidden="true" /></a>
       </nav>
     </div>
   </header>;
@@ -97,7 +97,11 @@ function RouteFocus({ route, initial }: { route: Route; initial: { current: stri
     const key = `${route.view}/${route.param ?? ''}`;
     const isFirst = initial.current === null || initial.current === key;
     const target = route.view === 'home' && route.param ? document.getElementById(route.param) : null;
-    if (target) revealAndFocus(target);
+    if (target) {
+      const details = target.closest('details');
+      if (details) details.open = true;
+      revealAndFocus(target);
+    }
     else if (!isFirst) {
       scrollToTop();
       document.querySelector<HTMLElement>('[data-route-heading]')?.focus({ preventScroll: true });
@@ -110,7 +114,7 @@ function RouteFocus({ route, initial }: { route: Route; initial: { current: stri
 
 export function Site() {
   const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } }));
-  return <WagmiProvider config={wagmiConfig}><QueryClientProvider client={queryClient}><SiteFrame /></QueryClientProvider></WagmiProvider>;
+  return <QueryClientProvider client={queryClient}><SiteFrame /></QueryClientProvider>;
 }
 
 function SiteFrame() {
@@ -122,7 +126,7 @@ function SiteFrame() {
     <SiteHeader route={route} />
     <main id="main" tabIndex={-1}>
       {route.view === 'home' ? <><Landing /><RouteFocus route={route} initial={initial} /></> : <Suspense fallback={<ViewFallback />}>
-        {route.view === 'live' || route.view === 'studio' ? <LiveView initialSlug={route.view === 'live' ? route.param : null} /> : null}
+        {route.view === 'live' || route.view === 'studio' ? <WalletStudio initialSlug={route.view === 'live' ? route.param : null} /> : null}
         {route.view === 'deployments' ? <Deployments param={route.param} /> : null}
         {route.view === 'research' ? <Research param={route.param} /> : null}
         <RouteFocus route={route} initial={initial} />

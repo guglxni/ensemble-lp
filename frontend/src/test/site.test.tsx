@@ -31,46 +31,39 @@ describe('site shell and landing', () => {
     vi.unstubAllEnvs();
   });
 
-  it('renders the hero thesis, project ID, status chips and calls to action', async () => {
+  it('presents a testnet landing page and direct studio and lifecycle links', async () => {
     installFetch();
     render(<Site />);
-    expect(screen.getByRole('heading', { level: 1, name: /Forecast the time\.\s*Inspect the liquidity\./ })).toBeInTheDocument();
-    expect(screen.getAllByText('HK-UHI11-1317').length).toBeGreaterThanOrEqual(1);
-    const chips = screen.getByRole('list', { name: 'Project status' });
-    expect(within(chips).getByText('Testnet verified on 3 chains')).toBeInTheDocument();
-    expect(within(chips).getByText('MIT')).toBeInTheDocument();
-    expect(within(chips).getByText(/Uniswap v4 hook/)).toBeInTheDocument();
-    const hero = screen.getByRole('region', { name: /Forecast the time/ });
-    expect(within(hero).getByRole('link', { name: 'Open the live epoch' })).toHaveAttribute('href', '#/live');
-    expect(within(hero).getByRole('link', { name: 'Open the forecast studio' })).toHaveAttribute('href', '#/studio');
-    expect(within(hero).getByRole('link', { name: 'View finalized v1 evidence' })).toHaveAttribute('href', '#/deployments');
-    expect(within(hero).getByRole('link', { name: 'Read the research' })).toHaveAttribute('href', '#/research');
-    const github = within(hero).getByRole('link', { name: /GitHub repository/ });
-    expect(github).toHaveAttribute('href', 'https://github.com/guglxni/ensemble-lp');
-    expect(github).toHaveAttribute('rel', 'noreferrer');
+    const hero = screen.getByRole('region', { name: /Liquidity,\s*with foresight/ });
+    expect(within(hero).getByText(/Uniswap v4 · Public testnet/)).toBeInTheDocument();
+    expect(within(hero).getByRole('link', { name: 'Open forecast studio' })).toHaveAttribute('href', '#/studio');
+    expect(within(hero).getByRole('link', { name: 'How it works' })).toHaveAttribute('href', '#/how');
     await screen.findByText('Online');
   });
 
-  it('shows the proof ledger with evidence-derived numbers and their sources', async () => {
+  it('links verified lane, receipt and research counts to their respective evidence', async () => {
     installFetch();
     render(<Site />);
     const ledger = screen.getByRole('region', { name: 'Verifiable facts' });
-    expect(within(ledger).getByText('90/90')).toBeInTheDocument();
-    expect(within(ledger).getByText('288')).toBeInTheDocument();
-    expect(within(ledger).getByText('14,708')).toBeInTheDocument();
-    expect(within(ledger).getByText(/26\/26 links verified/)).toBeInTheDocument();
-    expect(within(ledger).getByRole('link', { name: /deployments\/\*\/live\/verify\.json/ })).toBeInTheDocument();
+    expect(within(ledger).getByRole('link', { name: '3 Verified testnet lanes' })).toHaveAttribute('href', '#/deployments');
+    expect(within(ledger).getByRole('link', { name: '90/90 Finalized testnet receipts' })).toHaveAttribute('href', '#/deployments');
+    expect(within(ledger).getByRole('link', { name: /Research sources/ })).toHaveAttribute('href', '#/research');
     await screen.findByText('Online');
   });
 
-  it('drives the hero instrument from retained reveals and lets the reader switch lanes', async () => {
+  it('uses retained forecasts and updates their bin shares and receipt link as the controls change', async () => {
     installFetch();
     render(<Site />);
-    const lanes = screen.getAllByRole('group', { name: 'Testnet lane' })[0]!;
-    expect(within(lanes).getByRole('button', { name: 'Base' })).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.click(within(lanes).getByRole('button', { name: 'Unichain' }));
-    expect(screen.getByText('Epoch 1 · Unichain Sepolia')).toBeInTheDocument();
-    expect(screen.getAllByRole('img', { name: /Alice revealed 0\.1, 0\.2, 0\.4, 0\.2, 0\.1; Bob revealed 0\.1, 0\.1, 0\.2, 0\.25, 0\.35/ }).length).toBeGreaterThan(0);
+    const surface = screen.getByRole('figure', { name: 'Forecast surface' });
+    const controls = within(surface);
+    expect(controls.getByRole('combobox', { name: 'Testnet' })).toHaveValue('base-sepolia');
+    fireEvent.change(controls.getByRole('combobox', { name: 'Testnet' }), { target: { value: 'unichain-sepolia' } });
+    expect(controls.getByRole('table', { name: /Unichain Sepolia/ })).toBeInTheDocument();
+    expect(controls.getByRole('link', { name: /Inspect epoch/ })).toHaveAttribute('href', '#/deployments/unichain-sepolia');
+    const slider = controls.getByRole('slider', { name: 'Curator weights' });
+    fireEvent.change(slider, { target: { value: '100' } });
+    expect(slider).toHaveAttribute('aria-valuetext', 'Alice 100%, Bob 0%');
+    expect(controls.getByRole('row', { name: 'Forecast 10% 20% 40% 20% 10%' })).toBeInTheDocument();
     await screen.findByText('Online');
   });
 
@@ -79,6 +72,7 @@ describe('site shell and landing', () => {
     render(<Site />);
     expect(screen.getByText('Checking')).toBeInTheDocument();
     expect(await screen.findByText('Online')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Service status'));
     const api = screen.getByRole('region', { name: 'Running right now.' });
     expect(within(api).getByText('local API')).toBeInTheDocument();
     expect(within(api).queryByText(/synthetic/i)).not.toBeInTheDocument();
@@ -93,6 +87,7 @@ describe('site shell and landing', () => {
     expect(await screen.findByText('Offline')).toBeInTheDocument();
     expect(screen.getByText(/Network down/)).toBeInTheDocument();
     healthy = true;
+    fireEvent.click(screen.getByText('Service status'));
     fireEvent.click(screen.getByRole('button', { name: 'Check again' }));
     expect(await screen.findByText('Online')).toBeInTheDocument();
   });
@@ -115,6 +110,7 @@ describe('site shell and landing', () => {
     vi.stubEnv('VITE_HOSTED_URL', 'https://ensemblelp.example.test/some/path');
     installFetch();
     render(<Site />);
+    fireEvent.click(screen.getByText('Service status'));
     expect(screen.getByRole('link', { name: /ensemblelp\.example\.test/ })).toHaveAttribute('href', 'https://ensemblelp.example.test');
     expect(screen.queryByText('Deploying')).not.toBeInTheDocument();
     await screen.findByText('Online');
@@ -168,7 +164,10 @@ describe('site shell and landing', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('navigation', { name: 'Primary' })).toBeInTheDocument();
+    const nav = screen.getByRole('navigation', { name: 'Primary' });
+    fireEvent.keyDown(within(nav).getByRole('link', { name: 'Research' }), { key: 'Escape' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
     await screen.findByText('Online');
   });
 
@@ -197,11 +196,14 @@ describe('site shell and landing', () => {
   it('states the boundaries, including that no Reactive automation is claimed without evidence', async () => {
     installFetch();
     render(<Site />);
+    await go('#/boundaries');
     const boundaries = screen.getByRole('region', { name: 'Honest by construction.' });
+    expect(boundaries.closest('details')).toHaveAttribute('open');
+    expect(within(boundaries).getByRole('heading', { name: 'Honest by construction.' })).toHaveFocus();
     for (const title of ['Testnet only', 'Mock tokens, demo marks', 'Not audited', 'No yield or return claims', 'Live epoch']) {
       expect(within(boundaries).getByRole('heading', { name: title })).toBeInTheDocument();
     }
-    expect(within(boundaries).getByText(/A Reactive callback closing an epoch is not proven by the retained evidence/)).toBeInTheDocument();
+    expect(within(boundaries).getByText(/older Ethereum keeper run lacks a proven callback close/)).toBeInTheDocument();
     await screen.findByText('Online');
   });
 });

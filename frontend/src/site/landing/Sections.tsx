@@ -4,10 +4,10 @@ import { STATUS } from '../../data/status';
 import { formatInteger } from '../../lib/format';
 import { formatUnixUtc } from '../../lib/format';
 import { OPEN_LANES } from '../../live/addresses';
-import { DOCS, PROJECT_ID, REPO_URL } from '../config';
+import { DOCS, REPO_URL } from '../config';
 import { href } from '../router';
-import { DeploymentsOverview } from '../deployments/Overview';
-import { ConceptFlows, SourceCard } from '../research/cards';
+import { LaneCards } from '../deployments/shared';
+import { SourceCard } from '../research/cards';
 import { InlineMarkdown } from '../ui/InlineMarkdown';
 import { ExternalLink, SectionHead } from '../ui/primitives';
 
@@ -35,8 +35,8 @@ export function StudioStory() {
 
 export function TestnetsSection() {
   return <section className="section" aria-labelledby="testnets">
-    <SectionHead id="testnets" eyebrow={`Testnet · ${DEPLOYMENTS.lanes.length} lanes · ${DEPLOYMENTS.lanes.reduce((sum, lane) => sum + lane.verify.total, 0)} transactions`} title={`Executed end to end on ${DEPLOYMENTS.lanes.length} public testnets.`} lead="Each lane is an independent deployment against the chain's canonical v4 PoolManager. Every number below is bundled from the retained summaries and finality checks." />
-    <DeploymentsOverview data={DEPLOYMENTS} level={3} />
+    <SectionHead id="testnets" eyebrow={`Testnet · ${DEPLOYMENTS.lanes.length} lanes · ${DEPLOYMENTS.lanes.reduce((sum, lane) => sum + lane.verify.total, 0)} transactions`} title="Follow the receipts." lead="Each deployment runs against its chain’s canonical Uniswap v4 PoolManager. Open a lane to inspect the transactions from commit to finalization." />
+    <LaneCards data={DEPLOYMENTS} level={3} />
     <div className="cta-row"><a className="button-link primary" href={href.deployments()}>Open the deployment explorer</a><ExternalLink className="button-link quiet" href={DOCS.testnet}>docs/TESTNET.md <span aria-hidden="true">↗</span></ExternalLink></div>
   </section>;
 }
@@ -77,11 +77,8 @@ const FEATURED = ['A01', 'A02', 'A05', 'B08'];
 export function ResearchTeaser() {
   const featured = RESEARCH.sources.filter((source) => FEATURED.includes(source.id));
   return <section className="section" aria-labelledby="research-teaser">
-    <SectionHead id="research-teaser" eyebrow={`Research · ${RESEARCH.sources.length} sources in ${RESEARCH.groups.length} groups`} title="Built from the literature, bounded by it." lead="Proper scoring rules, forecast combination and Hedge decide what the protocol computes; the LP-economics papers decide what it refuses to claim." />
-    <ul className="group-strip">{RESEARCH.groups.map((group) => <li key={group.id}><a href={href.research(group.id)}><span className="group-tag">{group.id}</span>{group.title}<span className="count">{RESEARCH.sources.filter((source) => source.group === group.id).length}</span></a></li>)}</ul>
+    <SectionHead id="research-teaser" eyebrow={`Research · ${RESEARCH.sources.length} sources in ${RESEARCH.groups.length} groups`} title="Replay the reasoning." lead="Compare forecast pooling, scoring and liquidity allocation with the papers that shaped them." />
     <div className="source-grid">{featured.map((source) => <SourceCard key={source.id} source={source} />)}</div>
-    <h3 className="h-block">Paper → formula → contract → evidence</h3>
-    <ConceptFlows />
     <div className="cta-row"><a className="button-link primary" href={href.research()}>Read all {RESEARCH.sources.length} sources</a></div>
   </section>;
 }
@@ -120,7 +117,7 @@ export function BoundariesSection() {
     { title: 'Not audited', body: 'There is no independent audit. Specification and quality/security review of the integrated Vault demo are in progress.' },
     { title: 'No yield or return claims', body: 'No APY, profit or performance figure is computed or shown. A better forecast score is not LP income.' },
     { title: 'Live epoch', body: 'The forecast studio reads the open-roster hook. It does not show a sample roster. Swaps count only after activate.' },
-    { title: 'Reactive automation', body: reactive ? (reactive.callbacks.proven ? 'A Reactive callback is evidenced in the retained keeper run; delivery guarantees are not claimed.' : 'A Reactive callback closing an epoch is not proven by the retained evidence.') : 'No Reactive evidence is bundled in this build, so no automation is claimed.' },
+    { title: 'Reactive automation', body: reactive ? (reactive.callbacks.proven ? 'A Reactive callback is evidenced in the retained keeper run; delivery guarantees are not claimed.' : 'The older Ethereum keeper run lacks a proven callback close. The separate Unichain proof records both close and finalization.') : 'No Reactive evidence is bundled in this build, so no automation is claimed.' },
   ];
   return <section className="section" aria-labelledby="boundaries">
     <SectionHead id="boundaries" eyebrow="Boundaries · what we do not claim" title="Honest by construction." />
@@ -131,7 +128,7 @@ export function BoundariesSection() {
 export function ClosingCta() {
   return <section className="closing" aria-labelledby="closing-title">
     <h2 id="closing-title">Edit a forecast. Then check the chain.</h2>
-    <p>{PROJECT_ID} · UHI11 · Active Management and Curation</p>
+
     <div className="cta-row center">
       <a className="button-link primary" href={href.studio()}>Open the forecast studio</a>
       <a className="button-link" href={href.deployments()}>View on-chain deployments</a>
