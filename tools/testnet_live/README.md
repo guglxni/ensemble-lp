@@ -79,3 +79,18 @@ It refuses to send value unless the faucet and callback-proxy runtime hashes mat
 0.1 ETH, and checks the chain ID before every signature. Outcome of the first run: `deployments/reactive/` and
 `verification/HOOK-10-REACTIVE-TESTNET-FINDING-01.md`.
 
+### Ethereum Sepolia callback proof
+
+The first Ethereum trial used a filter that rejected Lasna’s deployed Cron100 log shape. The second received a close callback and ran out of gas during finalization. The current keeper handles the observed log shape and requests 2,550,000 gas. Use a fresh journal on the archived v1 Ethereum pool. The runner selects the hook from the retained finalized lane summary. The public judge epoch has a separate hook and schedule. The optional recovery flag retires a fully expired, unobserved COMMIT epoch through the hook’s normal reveal and cohort-lock transitions before starting the fresh epoch.
+
+```bash
+python3 -u -m tools.testnet_live.reactive_lane --lane ethereum-sepolia --run proof-eth-canonical --live --recover-expired-commit
+python3 -m tools.testnet_live.reactive_lane --lane ethereum-sepolia --run proof-eth-canonical --pause
+python3 -m tools.testnet_live.reactive_lane --lane ethereum-sepolia --run proof-eth-canonical --collect
+python3 -m tools.testnet_live.reactive_lane --lane ethereum-sepolia --run proof-eth-canonical --verify
+python3 -m tools.testnet_live.reactive_lane --lane ethereum-sepolia --run proof-eth-canonical --summary
+npm --prefix frontend run sync:data
+```
+
+Wait for both chains’ finalized heads to cover the transactions before running verification. The deployments page needs two successful, finalized Lasna requests matched to the destination adapter’s finalized `REQUEST_CLOSE` and `FINALIZE_MANUAL` receipts for the same hook, epoch and configuration. Preserve the journal if any stage fails. Manual fallback finishes the epoch without proving the automation. Lasna result posting is a separate check.
+

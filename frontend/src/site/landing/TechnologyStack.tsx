@@ -1,5 +1,5 @@
 import { ArrowRight, Plus, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { href } from '../router';
 import { TechnologyMark, type Technology } from '../ui/TechnologyMark';
 
@@ -134,10 +134,23 @@ export function TechnologyStack() {
   const [selected, setSelected] = useState<TechnologyDetail | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const evidenceLink = useRef<HTMLAnchorElement>(null);
+  const nativeModal = typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototype.showModal === 'function';
 
-  useEffect(() => {
-    if (selected && dialog.current && !dialog.current.open) dialog.current.showModal();
-  }, [selected]);
+  useLayoutEffect(() => {
+    if (selected) {
+      if (nativeModal && dialog.current && !dialog.current.open) dialog.current.showModal();
+      closeButton.current?.focus({ preventScroll: true });
+    } else {
+      trigger.current?.focus({ preventScroll: true });
+    }
+  }, [nativeModal, selected]);
+
+  function dismiss() {
+    if (nativeModal) dialog.current?.close();
+    else setSelected(null);
+  }
 
   return (
     <section className="section technology-stack" aria-labelledby="technology-heading">
@@ -169,14 +182,26 @@ export function TechnologyStack() {
           </ul>
         </section>
       ))}
+      {!nativeModal && selected && <div className="technology-dialog-overlay" aria-hidden="true" onClick={dismiss} />}
       <dialog
         ref={dialog}
-        className="technology-dialog"
+        className={nativeModal ? 'technology-dialog' : 'technology-dialog technology-dialog-fallback'}
+        open={nativeModal ? undefined : selected !== null}
+        aria-modal="true"
         aria-labelledby="technology-dialog-title"
         aria-describedby="technology-dialog-role"
-        onClose={() => {
-          setSelected(null);
-          trigger.current?.focus({ preventScroll: true });
+        onClose={() => setSelected(null)}
+        onKeyDown={(event) => {
+          if (nativeModal) return;
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            dismiss();
+          }
+          const last = event.shiftKey ? closeButton.current : evidenceLink.current;
+          if (event.key === 'Tab' && event.target === last) {
+            event.preventDefault();
+            (event.shiftKey ? evidenceLink.current : closeButton.current)?.focus();
+          }
         }}
         onClick={(event) => {
           if (event.target !== event.currentTarget) return;
@@ -192,10 +217,11 @@ export function TechnologyStack() {
             <header>
               <TechnologyMark technology={selected.mark} />
               <button
+                ref={closeButton}
                 type="button"
                 className="technology-dialog-close"
                 aria-label="Close technology details"
-                onClick={() => dialog.current?.close()}
+                onClick={dismiss}
               >
                 <X size={20} aria-hidden="true" />
               </button>
@@ -203,7 +229,7 @@ export function TechnologyStack() {
             <h3 id="technology-dialog-title">{selected.name}</h3>
             <p id="technology-dialog-role">{selected.role}</p>
             <p className="technology-dialog-evidence">{selected.evidence}</p>
-            <a className="button-link" href={selected.link.href} onClick={() => dialog.current?.close()}>
+            <a ref={evidenceLink} className="button-link" href={selected.link.href} onClick={dismiss}>
               {selected.link.label} <ArrowRight size={15} aria-hidden="true" />
             </a>
           </div>

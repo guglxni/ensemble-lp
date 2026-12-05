@@ -28,7 +28,7 @@ export function ReactivePanel({ data }: { data: DeploymentsData }) {
   const { lane: laneExplorer, lasna } = evidence.explorers;
   return <article className="reactive-card" aria-labelledby="reactive-title">
     <div className="reactive-head">
-      <h2 id="reactive-title" className="h-block">Reactive Lasna keeper · epoch {evidence.epoch.epoch} on {evidence.lane}</h2>
+      <h2 id="reactive-title" className="h-block">Archived keeper trial · epoch {evidence.epoch.epoch} on {evidence.lane}</h2>
       <div className="chip-row">
         <Chip tone={evidence.rc && evidence.adapter ? 'signal' : 'notice'}>{evidence.rc && evidence.adapter ? 'Deployed' : 'Not fully deployed'}</Chip>
         <Chip tone={armed.tone}>{armed.title}</Chip>

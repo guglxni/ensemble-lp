@@ -342,14 +342,27 @@ class ReactiveRun(Lane):
         return self.state["reactive"]
 
     def load_lane_environment(self) -> None:
-        """Adopt the contracts of the existing live lane; never redeploys them."""
+        """Use the retained, finalized lane record as the source of the hook and its dependencies."""
+        source = json.loads((ROOT / "deployments" / self.name / "live" / "summary.json").read_text())
+        if source["chainId"] != self.lane["chainId"] or source["finalEpochState"]["phase"] != 5:
+            raise LaneError("expected the retained finalized deployment for this lane")
+        contracts = source["contracts"]
         if self.state["env"].get("LIVE_HOOK"):
+            if (self.state["env"]["LIVE_HOOK"].lower() != contracts["EnsembleHook"].lower()
+                    or self.state["pool_id"].lower() != source["poolId"].lower()):
+                raise LaneError("this journal targets a different hook or pool; preserve it and use a fresh --run")
             return
-        source = json.loads((ROOT / "deployments" / self.name / "live" / "state.json").read_text())
-        keep = ("LIVE_HOOK", "LIVE_ROUTER", "LIVE_SCORING", "LIVE_SWAP_ROUTER", "LIVE_TOKEN0", "LIVE_TOKEN1", "LIVE_TOKEN_A", "LIVE_TOKEN_B")
-        self.state["env"] = {key: source["env"][key] for key in keep}
-        self.state["libraries"] = dict(source["libraries"])
-        self.state["pool_id"] = source["pool_id"]
+        self.state["chainId"] = source["chainId"]
+        self.state["env"] = {
+            "LIVE_HOOK": contracts["EnsembleHook"],
+            "LIVE_ROUTER": contracts["EnsembleRouter"],
+            "LIVE_SCORING": contracts["EnsembleScoring"],
+            "LIVE_SWAP_ROUTER": contracts["SwapHelper"],
+            "LIVE_TOKEN0": contracts["tokens"]["token0"],
+            "LIVE_TOKEN1": contracts["tokens"]["token1"],
+        }
+        self.state["libraries"] = dict(contracts["libraries"])
+        self.state["pool_id"] = source["poolId"]
         self.save()
 
     def record_tx(self, stage: str, tx_hash: str, chain: str = "lane", **extra) -> None:
@@ -566,13 +579,44 @@ class ReactiveRun(Lane):
             raise LaneError(f"unexpected lREACT delta {funding['lasnaDeltaWei']} for {amount} wei; stop and report")
         self.mark("fund-lasna")
 
-    def open_epoch_two(self) -> dict:
+    def retire_expired_commit(self, state: dict) -> dict:
+        """Retire an expired, unobserved v1 epoch through its normal lifecycle."""
+        recovery = self.reactive().get("expiredCommit")
+        if recovery is None and state["phase"] != 1:
+            raise LaneError("expired COMMIT recovery requires the hook in COMMIT")
+        if (state["phase"] not in (1, 2, 5) or state["observationInitialized"] != "false"
+                or self.rpc.timestamp() < max(state["revealDeadline"], state["fixedCloseCap"])):
+            raise LaneError("recovery requires a fully expired epoch without an observation")
+        if recovery is None:
+            recovery = {"epoch": state["epoch"], "configHash": state["configHash"]}
+            self.reactive()["expiredCommit"] = recovery
+            self.save()
+        if state["epoch"] != recovery["epoch"] or state["configHash"] != recovery["configHash"]:
+            raise LaneError("epoch identity changed during expired COMMIT recovery")
+
         hook = self.state["env"]["LIVE_HOOK"]
-        phase = self.epoch_state()["phase"]
+        if state["phase"] == 1:
+            self.send("retire-expired-begin-reveal", hook, "beginReveal()")
+            state = self.wait_state(2)
+        if state["phase"] == 2:
+            self.send("retire-expired-lock-cohort", hook, "lockCohort()")
+            state = self.wait_state(5)
+        if (state["phase"] != 5 or state["epoch"] != recovery["epoch"]
+                or state["configHash"] != recovery["configHash"] or state["finalizeReason"].split()[0] != "1"):
+            raise LaneError("expired epoch did not finalize without an applied forecast")
+        self.log(f"Retired expired epoch {state['epoch']} without an applied forecast")
+        return state
+
+    def open_epoch_two(self, *, recover_expired_commit: bool = False) -> dict:
+        hook = self.state["env"]["LIVE_HOOK"]
+        current = self.epoch_state()
         if not self.done("reset-epoch"):
-            if PHASES[phase] != "FINALIZED":
-                raise LaneError(f"expected FINALIZED before reset, got {PHASES[phase]}")
-            self.reactive()["priorEpoch"] = self.epoch_state()
+            if recover_expired_commit and (current["phase"] != 5 or self.reactive().get("expiredCommit")):
+                current = self.retire_expired_commit(current)
+            if PHASES[current["phase"]] != "FINALIZED":
+                raise LaneError(f"expected FINALIZED before reset, got {PHASES[current['phase']]}")
+            self.reactive()["priorEpoch"] = current
+            self.save()
             self.script_stage("reset-epoch", "resetEpochStage()")
             self.mark("reset-epoch")
         if not self.done("open-epoch"):
@@ -774,7 +818,7 @@ class ReactiveRun(Lane):
         return logs
 
     def collect(self) -> dict:
-        """Gather callback evidence from both chains and write ``summary.json``."""
+        """Gather callback evidence from both chains and update the run journal."""
         keeper = self.reactive()["keeper"]
         rc, adapter = keeper["rc"]["address"], keeper["adapter"]["address"]
         epoch = self.reactive()["epoch"]
@@ -957,7 +1001,19 @@ class ReactiveRun(Lane):
     def verify(self) -> dict:
         """Receipt + finalized-head check for the lane and Lasna transactions; writes ``verify.json``."""
         rows, ok = [], True
-        for chain, rpc, txs in (("lane", self.rpc, self.state["txs"]), ("lasna", self.lasna, self.state["lasnaTxs"])):
+        keeper = self.reactive().get("keeper", {})
+        destination_txs = [
+            {"stage": f"callback-{event.get('action') or event.get('outcome')}", "hash": event["transactionHash"]}
+            for event in keeper.get("destinationEvents", [])
+        ]
+        request_txs = [
+            {"stage": "callback-request", "hash": tx_hash}
+            for tx_hash in dict.fromkeys(request["transactionHash"] for request in keeper.get("rcRequests", []))
+        ]
+        for chain, rpc, txs in (
+            ("lane", self.rpc, [*self.state["txs"], *destination_txs]),
+            ("lasna", self.lasna, [*self.state["lasnaTxs"], *request_txs]),
+        ):
             finalized = rpc.block("finalized")
             finalized_number = int(finalized["number"], 16)
             for item in txs:
@@ -973,17 +1029,6 @@ class ReactiveRun(Lane):
                        "finalized": number <= finalized_number and block["hash"] == receipt["blockHash"]}
                 ok = ok and row["status"] == "SUCCESS" and row["finalized"]
                 rows.append(row)
-        keeper = self.reactive().get("keeper", {})
-        for event in keeper.get("destinationEvents", []):
-            receipt = self.rpc.receipt(event["transactionHash"])
-            number = int(receipt["blockNumber"], 16)
-            finalized_number = int(self.rpc.block("finalized")["number"], 16)
-            row = {"stage": f"callback-{event.get('action') or event.get('outcome')}", "hash": event["transactionHash"], "chain": "lane",
-                   "block": number, "blockHash": receipt["blockHash"], "gasUsed": int(receipt["gasUsed"], 16),
-                   "status": "SUCCESS" if receipt["status"] == "0x1" else "REVERTED", "finalizedHead": finalized_number,
-                   "finalized": number <= finalized_number and self.rpc.block(number)["hash"] == receipt["blockHash"]}
-            ok = ok and row["status"] == "SUCCESS" and row["finalized"]
-            rows.append(row)
         state = self.epoch_state()
         report = {"lane": self.name, "chainId": self.rpc.chain_id(), "lasnaChainId": self.lasna.chain_id(),
                   "allFinalized": ok, "phase": PHASES[state["phase"]], "transactions": rows}
@@ -991,14 +1036,14 @@ class ReactiveRun(Lane):
         return report
 
     # -- run --------------------------------------------------------------------------------------------------------
-    def run_live(self) -> None:
+    def run_live(self, *, recover_expired_commit: bool = False) -> None:
         self.load_lane_environment()
         self.reactive().setdefault("parameters", {"rcReserveWei": RC_RESERVE_WEI, "adapterReserveWei": ADAPTER_RESERVE_WEI,
                                                   "callbackGasLimit": CALLBACK_GAS_LIMIT})
         self.save()
         self.keeper_preflight()
         self.fund_lasna()
-        state = self.open_epoch_two()
+        state = self.open_epoch_two(recover_expired_commit=recover_expired_commit)
         epoch = self.reactive()["epoch"]
         active = self.drive_to_active(epoch)
         self.arm_keeper(epoch)
@@ -1078,7 +1123,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--lane", default=SOURCE_LANE, choices=sorted(REACTIVE_LANES))
     parser.add_argument("--run", help="retention sub-directory under deployments/reactive/ (for example run-02); default is the first run's root")
     parser.add_argument("--rpc-url", help="override the lane's public RPC URL")
+    parser.add_argument("--recover-expired-commit", action="store_true",
+                        help="retire a fully expired v1 COMMIT epoch through beginReveal and lockCohort before the fresh proof")
     args = parser.parse_args(argv)
+    if args.recover_expired_commit and not args.live:
+        parser.error("--recover-expired-commit requires --live")
 
     lane = LANES[args.lane]
     wallets = Wallets()
@@ -1110,7 +1159,7 @@ def main(argv: list[str] | None = None) -> int:
                 raise LaneError("--run must be a short plain directory name")
             runner = ReactiveRun(args.lane, live=True, url=args.rpc_url or lane["rpc"], lasna_url=LASNA["rpc"], wallets=wallets, output=output)
             if args.live:
-                runner.run_live()
+                runner.run_live(recover_expired_commit=args.recover_expired_commit)
             elif args.collect:
                 runner.collect()
             elif args.summary:

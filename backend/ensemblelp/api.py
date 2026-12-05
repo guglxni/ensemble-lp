@@ -206,6 +206,8 @@ def mount_frontend(target: FastAPI, directory: str | os.PathLike[str]) -> None:
         response = await call_next(request)
         for name, value in _SECURITY_HEADERS.items():
             response.headers.setdefault(name, value)
+        if request.url.path in ("/", "/index.html", "/release.json"):
+            response.headers["Cache-Control"] = "no-cache"
         return response
 
     target.mount("/", StaticFiles(directory=root, html=True), name="frontend")

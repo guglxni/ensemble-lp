@@ -42,10 +42,13 @@ export function DeploymentsView({ param, data = DEPLOYMENTS }: { param: string |
     {unknown ? <div className="empty-state" role="note"><p>No retained lane is called <code>{param}</code>. Choose a lane above.</p></div> : null}
     {!unknown && lane ? <LaneDetail lane={lane} phases={data.phases} /> : null}
     {param === 'reactive' && data.reactive ? v1CallbackProofs.map(proof => {
-      const sourceLane = data.lanes.find(item => item.chainId === proof.chainId);
+      const sourceLane = data.lanes.find(item =>
+        item.chainId === proof.chainId && item.hook.address.toLowerCase() === proof.hook.toLowerCase());
       if (!sourceLane) return null;
-      return <article className="block" key={proof.finalizeTx}><p className="eyebrow">{sourceLane.name} · retained destination receipts</p>
-        <h2>Callback-driven close and finalization</h2><p>Reactive moved v1 epoch {proof.epoch} through both transitions. The separate judge epoch uses its own keeper and schedule.</p>
+      return <article className="block" key={proof.finalizeTx}>
+        <h2>{sourceLane.name} callback proof</h2>
+        <p>Reactive callbacks closed and finalized v1 epoch {proof.epoch}. The public judge epoch uses a separate hook and schedule.</p>
+        {!proof.attested && <p>Lasna result posting is unverified for these transactions.</p>}
         <div className="cta-row"><ExternalLink className="button-link" href={sourceLane.explorer + '/tx/' + proof.closeTx}>Close receipt ↗</ExternalLink><ExternalLink className="button-link" href={sourceLane.explorer + '/tx/' + proof.finalizeTx}>Finalization receipt ↗</ExternalLink></div>
       </article>;
     }) : null}

@@ -110,6 +110,25 @@ describe('site shell and landing', () => {
     }
   });
 
+  it('keeps a technology popup on the same page when the native modal method is unavailable', async () => {
+    installFetch();
+    render(<Site />);
+    await screen.findByText('Online');
+    const card = screen.getByRole('button', { name: 'Reactive Network' });
+    fireEvent.click(card.querySelector('img')!);
+    const dialog = screen.getByRole('dialog', { name: 'Reactive Network' });
+    const close = within(dialog).getByRole('button', { name: 'Close technology details' });
+    const link = within(dialog).getByRole('link', { name: 'Inspect Reactive callbacks' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(close).toHaveFocus();
+    fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+    expect(link).toHaveFocus();
+    fireEvent.keyDown(link, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(card).toHaveFocus();
+    expect(window.location.hash).toBe('');
+  });
+
   it('uses retained forecasts and updates their bin shares and receipt link as the controls change', async () => {
     installFetch();
     render(<Site />);

@@ -43,6 +43,45 @@ class FundingTests(unittest.TestCase):
             rl.check_funding_amount(0.05)  # type: ignore[arg-type]
 
 
+class ArchivedEpochRecoveryTests(unittest.TestCase):
+    def test_finishes_expired_commit_with_normal_epoch_transitions(self):
+        runner = object.__new__(rl.ReactiveRun)
+        runner.state = {"reactive": {}, "env": {"LIVE_HOOK": HOOK}}
+        runner.rpc = mock.Mock()
+        runner.rpc.timestamp.return_value = 100
+        runner.save = mock.Mock()
+        runner.log = mock.Mock()
+        runner.send = mock.Mock()
+        state = {
+            "phase": 1, "epoch": 4, "configHash": CONFIG, "revealDeadline": 90,
+            "fixedCloseCap": 100, "observationInitialized": "false",
+        }
+        final = {**state, "phase": 5, "finalizeReason": "1"}
+        runner.wait_state = mock.Mock(side_effect=[{**state, "phase": 2}, final])
+        self.assertEqual(runner.retire_expired_commit(state), final)
+        self.assertEqual(runner.send.call_args_list, [
+            mock.call("retire-expired-begin-reveal", HOOK, "beginReveal()"),
+            mock.call("retire-expired-lock-cohort", HOOK, "lockCohort()"),
+        ])
+
+        runner.send.reset_mock()
+        with self.assertRaisesRegex(lane.LaneError, "fully expired"):
+            runner.retire_expired_commit({**state, "fixedCloseCap": 101})
+        runner.send.assert_not_called()
+
+    def test_new_run_uses_the_tracked_finalized_ethereum_hook(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner = rl.ReactiveRun(
+                "ethereum-sepolia", live=True, url="https://example.test", lasna_url=None,
+                wallets=mock.Mock(), output=Path(directory),
+            )
+            runner.load_lane_environment()
+            self.assertEqual(runner.state["env"]["LIVE_HOOK"], "0xD519E52279248fa5D1e64B9201535C295fBB8040")
+            runner.state["env"]["LIVE_HOOK"] = HOOK
+            with self.assertRaisesRegex(lane.LaneError, "different hook"):
+                runner.load_lane_environment()
+
+
 class ConstructorArgumentTests(unittest.TestCase):
     def test_rc_tuple_follows_reactive_lane_config_field_order(self):
         arg = rl.rc_constructor_arg(destination_chain_id=11155111, hook=HOOK, pool_id=KEY, epoch=2, config_hash=CONFIG)

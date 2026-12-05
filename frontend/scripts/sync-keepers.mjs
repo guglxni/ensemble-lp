@@ -24,7 +24,7 @@ const LANE_CHAIN = {
 const TX = /^0x[0-9a-fA-F]{64}$/;
 
 function reactiveRoot() {
-  return resolve(process.env.ENSEMBLELP_REACTIVE_ROOT ?? join(FRONTEND_ROOT, '..', '..', 'ensemble-lp', 'deployments', 'reactive'));
+  return resolve(process.env.ENSEMBLELP_REACTIVE_ROOT ?? join(FRONTEND_ROOT, '..', 'deployments', 'reactive'));
 }
 
 function walkSummaries(dir, out = []) {
@@ -46,16 +46,6 @@ function chainOf(json) {
   if (Number.isInteger(fromRequest)) return fromRequest;
   const explorer = typeof json.explorers?.lane === 'string' ? json.explorers.lane.replace(/\/$/, '') : '';
   return EXPLORER_CHAIN[explorer] ?? null;
-}
-
-function walk(value, visit) {
-  if (!value || typeof value !== 'object') return;
-  if (Array.isArray(value)) {
-    for (const item of value) walk(item, visit);
-    return;
-  }
-  visit(value);
-  for (const child of Object.values(value)) walk(child, visit);
 }
 
 /** Judge keeper from judge-hooks/summary.json. One paused RC, one adapter per open-roster lane. */
@@ -84,32 +74,66 @@ export function collectJudge(root) {
   return records.sort((a, b) => a.chainId - b.chainId);
 }
 
-/** Destination callback txs on the v1 Unichain hook. No getCallbacks field means the Lasna post is absent. */
-export function collectV1Proof(root) {
-  const path = join(root, 'proof-uni', 'state.json');
-  if (!existsSync(path)) return [];
+function readProof(root, run, chainId, requireFinality) {
+  const path = join(root, run, 'state.json');
+  const verifyPath = join(root, run, 'verify.json');
+  if (!existsSync(path) || (requireFinality && !existsSync(verifyPath))) return [];
   const json = JSON.parse(readFileSync(path, 'utf8'));
-  const events = [];
-  walk(json, (obj) => {
-    if ((obj.action === 'REQUEST_CLOSE' || obj.action === 'FINALIZE_MANUAL') && typeof obj.transactionHash === 'string' && TX.test(obj.transactionHash)) {
-      events.push(obj);
-    }
+  const { epoch, keeper } = json.reactive ?? {};
+  const hook = json.env?.LIVE_HOOK;
+  if (json.chainId !== chainId || !ADDRESS.test(hook) || !Number.isSafeInteger(epoch?.epoch)) return [];
+  if (json.reactive?.fallback || json.txs?.some((tx) => tx.stage?.startsWith('fallback-'))) return [];
+  const same = (a, b) => typeof a === 'string' && typeof b === 'string' && a.toLowerCase() === b.toLowerCase();
+  const matchesEpoch = (entry) => entry?.epoch === epoch.epoch && same(entry.hook, hook)
+    && TX.test(epoch.configHash) && same(entry.expectedConfigHash, epoch.configHash);
+  const readback = keeper?.finalReadback;
+  if (readback?.state?.phase !== 5 || readback.state.epoch !== epoch.epoch
+    || !same(readback.state.configHash, epoch.configHash)) return [];
+  const proofEvent = (action, priorPhase, resultingPhase) => keeper?.destinationEvents?.find((event) => {
+    const request = event.rcRequest;
+    return event.event === 'EpochKeepApplied' && event.action === action && matchesEpoch(event)
+      && event.priorPhase === priorPhase && event.resultingPhase === resultingPhase
+      && event.status === '0x1' && TX.test(event.transactionHash) && TX.test(event.requestKey)
+      && ADDRESS.test(keeper.readback?.adapter?._SERVICE_PROVIDER)
+      && same(event.to, keeper.readback.adapter._SERVICE_PROVIDER)
+      && readback.adapterConsumed?.[event.requestKey] === 'true'
+      && matchesEpoch(request) && request.destinationChainId === chainId
+      && ADDRESS.test(keeper.adapter?.address) && same(request.callback, keeper.adapter.address)
+      && same(request.requestKey, event.requestKey) && TX.test(request.transactionHash)
+      && keeper.rcRequests?.some((item) => same(item.transactionHash, request.transactionHash)
+        && same(item.requestKey, request.requestKey));
   });
-  const hook = typeof json.env?.LIVE_HOOK === 'string' && ADDRESS.test(json.env.LIVE_HOOK) ? json.env.LIVE_HOOK : null;
-  if (!hook) return [];
-  const match = (action) => events.find((event) => event.action === action && Number(event.epoch) === 2 && String(event.hook).toLowerCase() === hook.toLowerCase());
-  const close = match('REQUEST_CLOSE');
-  const finalize = match('FINALIZE_MANUAL');
-  if (!close || !finalize) return [];
+  const close = proofEvent('REQUEST_CLOSE', 'ACTIVE', 'CLOSING');
+  const finalize = proofEvent('FINALIZE_MANUAL', 'CLOSING', 'FINALIZED');
+  if (!close || !finalize || close.blockNumber >= finalize.blockNumber || same(close.requestKey, finalize.requestKey)) return [];
+  if (requireFinality) {
+    const verify = JSON.parse(readFileSync(verifyPath, 'utf8'));
+    const confirmed = (hash, chain, stage, blockHash) => verify.transactions?.some((tx) =>
+      same(tx.hash, hash) && tx.chain === chain && tx.stage === stage && tx.status === 'SUCCESS' && tx.finalized === true
+      && (blockHash === undefined || same(tx.blockHash, blockHash)));
+    if (verify.chainId !== chainId || verify.lasnaChainId !== 5318007 || verify.phase !== 'FINALIZED'
+      || !confirmed(close.transactionHash, 'lane', 'callback-REQUEST_CLOSE', close.blockHash)
+      || !confirmed(finalize.transactionHash, 'lane', 'callback-FINALIZE_MANUAL', finalize.blockHash)
+      || !confirmed(close.rcRequest.transactionHash, 'lasna', 'callback-request')
+      || !confirmed(finalize.rcRequest.transactionHash, 'lasna', 'callback-request')) return [];
+  }
   return [{
-    chainId: LANE_CHAIN['unichain-sepolia'],
+    chainId,
     hook,
-    epoch: 2,
+    epoch: epoch.epoch,
     closeTx: close.transactionHash,
     finalizeTx: finalize.transactionHash,
-    attested: JSON.stringify(json).includes('getCallbacks'),
+    attested: false,
     source: relative(root, path),
   }];
+}
+
+/** Keep the archived Unichain destination receipts and require finality verification for the Ethereum run. */
+export function collectV1Proof(root) {
+  return [
+    ...readProof(root, 'proof-eth-canonical', LANE_CHAIN['ethereum-sepolia'], true),
+    ...readProof(root, 'proof-uni', LANE_CHAIN['unichain-sepolia'], false),
+  ];
 }
 
 export function collect(root = reactiveRoot()) {

@@ -7,6 +7,7 @@ from backend.ensemblelp.api import app, mount_frontend
 
 def _hosted_app(tmp_path):
     (tmp_path / "index.html").write_text("<!doctype html><title>EnsembleLP</title>", encoding="utf-8")
+    (tmp_path / "release.json").write_text('{"revision":"test"}', encoding="utf-8")
     (tmp_path / "assets").mkdir()
     (tmp_path / "assets" / "app.js").write_text("console.log(1)", encoding="utf-8")
     hosted = FastAPI()
@@ -25,6 +26,18 @@ def test_hosted_serves_frontend_and_api_same_origin(tmp_path):
     root = client.get("/")
     assert root.status_code == 200 and "EnsembleLP" in root.text
     assert client.get("/assets/app.js").status_code == 200
+
+
+def test_hosted_revalidates_the_entrypoint_and_release_marker(tmp_path):
+    client = _hosted_app(tmp_path)
+    for path in ("/", "/index.html", "/release.json"):
+        response = client.get(path)
+        assert response.status_code == 200
+        assert response.headers["cache-control"] == "no-cache"
+        unchanged = client.get(path, headers={"If-None-Match": response.headers["etag"]})
+        assert unchanged.status_code == 304
+        assert unchanged.headers["cache-control"] == "no-cache"
+    assert "cache-control" not in client.get("/assets/app.js").headers
 
 
 def test_hosted_sets_security_headers_and_no_cors(tmp_path):

@@ -4,15 +4,15 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "sync:data": "node scripts/sync-deployments.mjs && node scripts/sync-research.mjs",
-    "check:data": "node scripts/sync-deployments.mjs --check && node scripts/sync-research.mjs --check",
+    "sync:data": "node scripts/sync-deployments.mjs && node scripts/sync-research.mjs && node scripts/sync-keepers.mjs",
+    "check:data": "node scripts/sync-deployments.mjs --check && node scripts/sync-research.mjs --check && node scripts/sync-keepers.mjs --check",
     "predev": "npm run sync:data",
     "dev": "vite --config vite.config.ts --host 127.0.0.1",
     "prebuild": "npm run sync:data",
     "build": "tsc --noEmit --pretty false && vite build --config vite.config.ts",
     "pretypecheck": "npm run sync:data",
     "typecheck": "tsc --noEmit --pretty false",
-    "pretest": "npm run sync:data && node --test scripts/treasury-receipt.test.mjs",
+    "pretest": "npm run sync:data && node --test scripts/sync-keepers.test.mjs scripts/treasury-receipt.test.mjs",
     "test": "vitest --config vite.config.ts"
   },
   "dependencies": {

@@ -667,6 +667,20 @@ body {
   background: #0b100dcc;
   backdrop-filter: blur(4px);
 }
+.technology-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0b100dcc;
+  backdrop-filter: blur(4px);
+}
+.technology-dialog-fallback[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  height: fit-content;
+  margin: auto;
+}
 .technology-dialog-content {
   padding: clamp(22px, 5vw, 34px);
 }
