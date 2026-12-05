@@ -8,12 +8,14 @@ from __future__ import annotations
 
 import html
 import re
+from posixpath import dirname, normpath
 from pathlib import Path
 
 from fastapi.responses import HTMLResponse
 
 # URL path under /docs/ -> repository path. Keep this aligned with frontend HOSTED_DOCS.
 DOC_FILES: dict[str, str] = {
+    "agents/NEXT-ENHANCEMENTS-CODING-GUIDE.md": "docs/agents/NEXT-ENHANCEMENTS-CODING-GUIDE.md",
     "agents/RESEARCH-STACK-IMPLEMENTATION-PLAN.md": "docs/agents/RESEARCH-STACK-IMPLEMENTATION-PLAN.md",
     "RESEARCH-STUDIO.md": "docs/RESEARCH-STUDIO.md",
     "JUDGE_GUIDE.md": "docs/JUDGE_GUIDE.md",
@@ -55,7 +57,7 @@ def strip_frontmatter(text: str) -> str:
     return text
 
 
-def rewrite_href(url: str) -> str | None:
+def rewrite_href(url: str, source_path: str = "") -> str | None:
     if url.startswith(("http://", "https://", "mailto:")):
         return url
     if url.startswith("#"):
@@ -64,21 +66,22 @@ def rewrite_href(url: str) -> str | None:
         return url
     path, _, fragment = url.partition("#")
     path = path.removeprefix("./")
-    key = _BY_REPO_PATH.get(path) or (path if path in DOC_FILES else None)
+    resolved = normpath(f"{dirname(source_path)}/{path}") if dirname(source_path) else normpath(path)
+    key = _BY_REPO_PATH.get(resolved) or _BY_REPO_PATH.get(path) or (path if path in DOC_FILES else None)
     if key is None:
         return None
     suffix = f"#{fragment}" if fragment else ""
     return f"/docs/{key}{suffix}"
 
 
-def inline(text: str) -> str:
+def inline(text: str, source_path: str = "") -> str:
     parts: list[str] = []
     last = 0
     for match in _LINK.finditer(text):
         parts.append(html.escape(text[last : match.start()]))
         if match.group(1) is not None:
-            label = inline(match.group(1))
-            href = rewrite_href(match.group(2))
+            label = inline(match.group(1), source_path)
+            href = rewrite_href(match.group(2), source_path)
             if href is None:
                 parts.append(label)
             else:
@@ -97,15 +100,15 @@ def _cells(row: str) -> list[str]:
     return [cell.strip() for cell in body.split("|")]
 
 
-def _table(header: list[str], rows: list[list[str]]) -> str:
-    head = "".join(f"<th>{inline(cell)}</th>" for cell in header)
+def _table(header: list[str], rows: list[list[str]], source_path: str) -> str:
+    head = "".join(f"<th>{inline(cell, source_path)}</th>" for cell in header)
     body = []
     for row in rows:
-        body.append("<tr>" + "".join(f"<td>{inline(cell)}</td>" for cell in row) + "</tr>")
+        body.append("<tr>" + "".join(f"<td>{inline(cell, source_path)}</td>" for cell in row) + "</tr>")
     return "<table><thead><tr>" + head + "</tr></thead><tbody>" + "".join(body) + "</tbody></table>"
 
 
-def render_markdown(source: str) -> str:
+def render_markdown(source: str, source_path: str = "") -> str:
     lines = strip_frontmatter(source).replace("\r\n", "\n").split("\n")
     parts: list[str] = []
     index = 0
@@ -132,25 +135,25 @@ def render_markdown(source: str) -> str:
             while index < count and lines[index].strip().startswith("|"):
                 rows.append(_cells(lines[index].strip()))
                 index += 1
-            parts.append(_table(header, rows))
+            parts.append(_table(header, rows, source_path))
             continue
         heading = _HEADING.match(stripped)
         if heading:
             level = min(len(heading.group(1)), 3)
-            parts.append(f"<h{level}>{inline(heading.group(2))}</h{level}>")
+            parts.append(f"<h{level}>{inline(heading.group(2), source_path)}</h{level}>")
             index += 1
             continue
         if stripped.startswith(("- ", "* ")):
             items: list[str] = []
             while index < count and lines[index].strip().startswith(("- ", "* ")):
-                items.append("<li>" + inline(lines[index].strip()[2:]) + "</li>")
+                items.append("<li>" + inline(lines[index].strip()[2:], source_path) + "</li>")
                 index += 1
             parts.append("<ul>" + "".join(items) + "</ul>")
             continue
         if _ORDERED.match(stripped):
             items = []
             while index < count and _ORDERED.match(lines[index].strip()):
-                items.append("<li>" + inline(_ORDERED.sub("", lines[index].strip())) + "</li>")
+                items.append("<li>" + inline(_ORDERED.sub("", lines[index].strip()), source_path) + "</li>")
                 index += 1
             parts.append("<ol>" + "".join(items) + "</ol>")
             continue
@@ -166,7 +169,7 @@ def render_markdown(source: str) -> str:
                 break
             paragraph.append(nxt)
             index += 1
-        parts.append("<p>" + inline(" ".join(paragraph)) + "</p>")
+        parts.append("<p>" + inline(" ".join(paragraph), source_path) + "</p>")
     return "\n".join(parts)
 
 
@@ -187,7 +190,7 @@ def document_html(key: str) -> HTMLResponse | None:
         return None
     source = path.read_text(encoding="utf-8")
     title = _title(source, key)
-    body = render_markdown(source)
+    body = render_markdown(source, relative)
     page = f"""<!doctype html>
 <html lang="en">
 <head>

@@ -94,3 +94,13 @@ node frontend/scripts/sync-keepers.mjs --retain-ethereum-proof
 
 Wait for both chains’ finalized heads to cover the transactions before running verification. The deployments page needs two successful, finalized Lasna requests matched to the destination adapter’s finalized `REQUEST_CLOSE` and `FINALIZE_MANUAL` receipts for the same hook, epoch and configuration. The targeted verifier writes `callback-verify.json` alongside the full journal. The retention command publishes only the paired evidence to `deployments/reactive/ethereum-callback-proof.json` and regenerates the frontend data. Preserve the journal if any stage fails. Manual fallback finishes the epoch without proving the automation. Lasna result posting is a separate check.
 
+### Unichain readiness and Lasna post-back
+
+```bash
+python3 -m tools.testnet_live.funding --lane unichain-sepolia --lane lasna --lane base-sepolia --lane arbitrum-sepolia
+python3 -m tools.testnet_live.reactive_lane --lane unichain-sepolia --preflight
+python3 -m tools.testnet_live.reactive_lane --lane unichain-sepolia --run "$APPROVED_PROOF_RUN" --postback
+```
+
+The funding tool reads public balances without unlocking a wallet. Its admission floors include the Unichain callback adapter reserve and the Base test USDC needed for two one-unit canaries. Use current gas estimates for the actual transaction budget. The keeper preflight checks the archived proof lane and its live provider bindings in a temporary journal. Run the post-back read after `--verify-callbacks`. It records the finalized Lasna block, observed time and number of system-contract result entries per request. Entries require separate matching to the destination receipts before they establish corroboration. The public judge epoch uses separate contracts.
+

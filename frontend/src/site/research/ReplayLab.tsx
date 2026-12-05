@@ -1,5 +1,7 @@
 import { useId, useState } from 'react';
 import { DEPLOYMENTS, laneVerified } from '../../data/deployments';
+import corpus from '../../data/epoch-replay.json';
+import { formatEther } from 'viem';
 import { forecastBenchmark } from '../../lib/forecastBenchmark';
 import { probabilityScores } from '../../lib/probabilityScores';
 import { BIN_LABELS } from '../../live/forecastForm';
@@ -14,11 +16,39 @@ const benchmarks = forecastBenchmark(
     epoch: lane.epoch.epoch,
     cutoff: lane.epoch.commitDeadline,
     // The retained verification snapshot has a block height but no wall-clock time of label availability.
-    availableAt: null,
+    availableAt: corpus.epochs.find((record) => record.lane === lane.lane && record.epoch === lane.epoch.epoch)?.finalityObservedAt ?? null,
     seconds: lane.epoch.elapsedSeconds,
     curators: lane.reveals.map((row) => row.q.map(Number)),
   })),
 );
+
+function ReceiptReplay({ record, explorer }: { record: (typeof corpus.epochs)[number]; explorer: string }) {
+  const { costs } = record;
+  return (
+    <details className="benchmark-details">
+      <summary>Reconstructed occupancy and execution costs</summary>
+      <p className="fine">
+        {record.intervals.length} dwell intervals and {record.swaps.length} swaps reproduce the retained finalized epoch.
+        Cost coverage is {costs.receiptCount}/{costs.expectedReceipts} receipts from opening through unwind.
+      </p>
+      <dl className="replay-scores">
+        <div><dt>Execution on matched receipts</dt><dd>{formatEther(BigInt(costs.executionWei))} <small>ETH</small></dd></div>
+        <div><dt>L1 data on matched receipts</dt><dd>{costs.l1DataWei === null ? 'Unavailable' : <>{formatEther(BigInt(costs.l1DataWei))} <small>ETH</small></>}</dd></div>
+        <div><dt>Net LP return</dt><dd>Unavailable</dd></div>
+      </dl>
+      <p className="fine">The pool uses mock assets and has no independently marked portfolio. These receipts establish execution costs in testnet ETH.</p>
+      <ul className="plain-list">
+        {record.intervals.map((interval) => (
+          <li key={`${interval.txHash}:${interval.logIndex}`}>
+            <a target="_blank" rel="noreferrer" href={`${explorer}/tx/${interval.txHash}`}>
+              {interval.to - interval.from}s at tick {interval.tick} · {BIN_LABELS[interval.bin]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 
 export function ReplayLab() {
   const lanes = DEPLOYMENTS.lanes.filter(laneVerified);
@@ -36,6 +66,7 @@ export function ReplayLab() {
   const benchmark = benchmarks.find(
     (row) => row.series === seriesFor(lane) && row.epoch === lane.epoch.epoch,
   );
+  const evidence = corpus.epochs.find((row) => row.chainId === lane.chainId && row.poolId === lane.poolId && row.configHash === lane.epoch.configHash);
   if (!scores || !benchmark) return null;
   return (
     <section className="block replay-lab" aria-labelledby="replay-title">
@@ -149,6 +180,7 @@ export function ReplayLab() {
             </tbody>
           </table>
         </details>
+        {evidence && <ReceiptReplay record={evidence} explorer={lane.explorer} />}
         <p className="fine">
           Higher log skill and lower Brier and ranked scores indicate better forecasts. The observation
           lasted {lane.epoch.observationSeconds} seconds.

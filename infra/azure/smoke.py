@@ -48,6 +48,7 @@ def check(origin, revision, fetch):
         ("/docs/JUDGE_GUIDE.md", b"Judge"),
         ("/docs/RESEARCH-STUDIO.md", b"Operator and cohort transactions"),
         ("/docs/agents/RESEARCH-STACK-IMPLEMENTATION-PLAN.md", b"EnsembleLP research and multichain implementation plan"),
+        ("/docs/agents/NEXT-ENHANCEMENTS-CODING-GUIDE.md", b"EnsembleLP next enhancements and coding-agent guide"),
     ]:
         mime, content = get(path)
         if "text/html" not in mime or heading not in content:

@@ -13,6 +13,9 @@ contract MockUSDC is ERC20 {
 }
 
 contract ResearchRails is IAcrossSpoke, ITokenMessengerV2 {
+    bytes32 public lastRelayer;
+    uint32 public lastExclusivity;
+
     function depositForBurn(
         uint256 amount,
         uint32 domain,
@@ -42,14 +45,36 @@ contract ResearchRails is IAcrossSpoke, ITokenMessengerV2 {
     ) external payable {
         require(depositor != 0 && receiver == bytes32(uint256(7)) && outputToken == bytes32(uint256(8)));
         require(
-            destination == 421614 && relayer == 0 && exclusive == 0 && quoteTime == block.timestamp
-                && deadline > block.timestamp && message.length == 0 && output == amount
+            destination == 421614 && quoteTime == block.timestamp && deadline > block.timestamp && message.length == 0
+                && output == amount
         );
+        lastRelayer = relayer;
+        lastExclusivity = exclusive;
         MockUSDC(address(uint160(uint256(token)))).transferFrom(msg.sender, address(this), amount);
     }
 }
 
 contract TestnetTreasuryTest is Test {
+    function testQuotedDepositPreservesExclusiveTerms() public {
+        vm.chainId(84532);
+        vm.warp(1_800_000_000);
+        MockUSDC coin = new MockUSDC();
+        ResearchRails across = new ResearchRails();
+        TestnetTreasury treasury = new TestnetTreasury(
+            address(this), address(7), coin, address(8), address(new ResearchRails()), address(across)
+        );
+        coin.approve(address(treasury), 1e6);
+        bytes32 op = bytes32(uint256(1));
+        address relayer = address(42);
+        uint32 nowTime = uint32(block.timestamp);
+        vm.expectRevert(TestnetTreasury.InvalidTransfer.selector);
+        treasury.depositQuoted(op, 1e6, 1e6, nowTime, nowTime + 60, relayer, nowTime + 61);
+        assertFalse(treasury.initiated(op));
+        treasury.depositQuoted(op, 1e6, 1e6, nowTime, nowTime + 60, relayer, nowTime + 30);
+        assertEq(across.lastRelayer(), bytes32(uint256(uint160(relayer))));
+        assertEq(across.lastExclusivity(), nowTime + 30);
+    }
+
     function testBothRailsShareOperationIDsAndBudget() public {
         vm.chainId(84532);
         MockUSDC coin = new MockUSDC();

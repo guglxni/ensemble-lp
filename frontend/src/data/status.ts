@@ -35,8 +35,8 @@ export const STATUS: StatusData = {
     },
     {
       "area": "Reactive keeper",
-      "state": "Judge RC `0x86B17Bf9eA1029dE5974f7e460dAcf5860100553` is paused. The separate Unichain v1 callback finalize is not fully attested",
-      "evidence": "[Status](#status-on-2026-12-04)"
+      "state": "The judge RC is paused. Ethereum Sepolia v1 epoch 5 has finalized destination receipts for both automated transitions. Lasna result posting is unverified.",
+      "evidence": "[Ethereum proof](deployments/reactive/ethereum-callback-proof.json) · [Judge and Unichain status](#status-on-2026-12-04)"
     },
     {
       "area": "Root license",

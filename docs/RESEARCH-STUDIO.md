@@ -4,11 +4,21 @@ Open the live epoch to edit a five-bin distribution. The contour profile shows t
 
 The replay also scores three fixed forecasts per epoch: uniform, equal curator weights, and an equal pool shrunk 25% toward uniform. The walk-forward evaluator admits trailing occupancy only from the same chain, hook, pool and grid with a finalized label available strictly before the new commitment cutoff. It adds one pseudo-second per bin. The retained runs lack a timestamp for when finality was observed and give one window per series, so the trailing row is unavailable. A chronological holdout across many comparable windows and costed LP positions is still required for a performance study.
 
+The receipt replay independently joins archived `Swap` events and hook dwell intervals and reproduces the recorded occupancy. It sums execution gas charges from opening through unwind, with L1 receipt charges shown separately for applicable lanes. Nine early Unichain receipts have a different archived block hash than the finality record. The report excludes those transactions from cost measurements and shows 8/17 coverage. The matched swaps and close still reproduce the epoch. ETH/USD at the Ethereum archive's close block is a reference mark. Net LP return remains unavailable for the mock assets.
+
+```bash
+node frontend/scripts/sync-epoch-replay.mjs --check
+python3 -m tools.research_returns path/to/marked-study.json
+python3 -m tools.testnet_live.funding
+```
+
+The offline return tool takes a `sourceRevision` and `numeraire` plus ordered `windows` with `start`, `end`, `postFlowNav` and `preFlowNav`. Optional `swaps` carry an `identity`, `horizonSeconds`, signed atomic `amounts`, `decimals` and later `marks`. Submit decimal amounts and values as strings. Missing marks and NAV are `null`. Use independently sourced valuations and the [implementation guide](agents/NEXT-ENHANCEMENTS-CODING-GUIDE.md) to assemble a study.
+
 ## What can be checked
 
 | Surface | Operation | Evidence boundary |
 |---|---|---|
-| Reactive and Unichain | Inspect the v1 close and finalize transactions on the deployments page | The Unichain destination recorded both transitions. The published Lasna results were still missing at the recorded check. The open-roster judge hooks use different addresses. |
+| Reactive and Unichain | Inspect the v1 close and finalize transactions on the deployments page | [Ethereum v1 epoch 5](../deployments/reactive/ethereum-callback-proof.json) has two finalized Lasna requests matched to successful finalized destination receipts. Unichain v1 also recorded both destination transitions. Lasna result posting is unverified. The open-roster judge hooks use different addresses. |
 | Ink and Arbitrum | Read the chain ID, finalized head, and gross transfers of [canonical test USDC](https://developers.circle.com/stablecoins/usdc-contract-addresses#testnet) in the last 100 finalized blocks | Transfer volume excludes minting, burning and self-transfers. It measures activity across the token contract. The core runner also has an Arbitrum Sepolia configuration. |
 | Chainlink | Read ETH/USD on Ethereum Sepolia at a finalized block, including feed precision and round timestamp | The display rejects incomplete, nonpositive, future and older-than-24-hour readings. The mock pool tokens have no USD marks. |
 | Circle | Query the standard USDC transfer minimum from Unichain domain 10 to Arbitrum domain 3 | The provider fee schedule is separate from execution, gas and any forwarding fee. |
@@ -19,7 +29,7 @@ Use **Read source** to query each provider. A failed read renders an unavailable
 
 ## Release status, 2026-12-05
 
-The retained Ethereum, Base and Unichain runs contain 90 finalized core receipts. Their three epoch witnesses can be rebuilt from the repository. The new observatory and experimental contracts have local checks only. The current release has no registered research-contract addresses, live proof, operator votes, cohort decryption, fee claim or reconciled transfer. The available three test epochs support scoring demonstrations. A costed LP performance study still needs position, fee, cash-flow, price and gas history.
+The retained Ethereum, Base and Unichain runs contain 90 finalized core receipts. Their three epoch witnesses can be rebuilt from the repository. The observatory queries testnet providers on demand. The experimental contracts have local checks, with public research-contract deployments, Brevis proofs, operator votes, cohort decryption, fee claims and reconciled transfers still pending. The three test epochs support scoring demonstrations. A costed LP performance study still needs position, fee, cash-flow, price and gas history.
 
 The epoch witnesses were checked against finalized RPC data on Ethereum Sepolia at block 12,258,351, Base Sepolia at block 66,592,137 and Unichain Sepolia at block 69,387,927. For the current hosted build, `/release.json` identifies the source commit and the Azure smoke check below verifies what public ingress is serving. The wallet demo requires a connected testnet wallet for signed actions.
 
@@ -67,6 +77,8 @@ node frontend/scripts/prepare-operator.mjs "$CHAIN" "$COHORT" "$CURATOR" publish
 ```
 
 ### Treasury reconciliation
+
+The observatory exposes a separate standard fee read for the Base-to-Arbitrum canary. `node frontend/scripts/prepare-treasury.mjs INTENT.json` prepares unsent calldata after binding the route and units. Set `rail`, `operation`, `amount`, `treasury`, `operator`, `receiver` and `chainTimestamp`. For Circle supply `maxFee` from the Base-to-Arbitrum standard quote in atomic USDC. For Across supply a provider quote's direct SpokePool transaction as `quote` with `chainId`, `to`, `value` and `data`. The helper validates the pair and recipient and passes the quoted relayer and absolute exclusivity deadline through `depositQuoted`. Simulate against the registered treasury and verify the operator, balance, cap and approved allowance before signing. Quotes whose execution requires a different contract need a separate reviewed adapter.
 
 For a Circle burn, pin the destination domain and recipient, read the source MessageSent event, obtain the corresponding message and attestation, submit to the destination MessageTransmitter if needed, then reconcile the received canonical USDC and consumed nonce. For Across, use the source deposit ID and exact quoted route to match a destination fill with the expected recipient, output token and amount. Match refunds independently on the origin. Keep the operation in flight until finalized events support a terminal result. Until then its funds are unavailable for reuse. The canary enforces source initiation and caps. Destination settlement and refund processing require provider evidence.
 
