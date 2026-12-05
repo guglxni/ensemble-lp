@@ -21,6 +21,9 @@ async function go(hash: string) {
     window.location.hash = hash;
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   });
+  await act(async () => {
+    await vi.dynamicImportSettled();
+  });
 }
 
 describe('site shell and landing', () => {
