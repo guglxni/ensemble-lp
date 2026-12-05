@@ -236,10 +236,10 @@ jobs:
           test -n "$server"
           repository="ensemblelp-demo"
           tagged="$server/$repository:$GITHUB_SHA"
-          az acr login --name "$AZURE_REGISTRY"
+          az acr login --name "$AZURE_REGISTRY" --resource-group "$AZURE_RESOURCE_GROUP"
           docker tag "$repository:$GITHUB_SHA" "$tagged"
           docker push "$tagged"
-          digest="$(az acr repository show --name "$AZURE_REGISTRY" --image "$repository:$GITHUB_SHA" --query digest -o tsv)"
+          digest="$(docker buildx imagetools inspect "$tagged" --format '{{json .Manifest}}' | jq -er .digest)"
           [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
           echo "uri=$server/$repository@$digest" >> "$GITHUB_OUTPUT"
       - name: Deploy, verify and roll back on failure
